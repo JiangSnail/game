@@ -80,7 +80,7 @@ html.rot canvas#c{width:100vh;height:100vw}
 #tc.inv #joy,#tc.inv #tbtns,#tc.inv #ttop button:not(:first-child){display:none}
 #tbtns .big{width:58px;border-radius:0;font-size:14px;height:auto}#tbtns .tA{grid-row:1/3;grid-column:2}#tbtns .tB{grid-row:3;grid-column:2}#tbtns .sm{grid-column:1}
 #tbtns .sm{width:46px;height:34px}
-#ttop{position:absolute;left:8px;top:104px;display:flex;flex-direction:column;gap:6px}
+#ttop{position:absolute;left:8px;top:128px;display:flex;flex-direction:column;gap:6px}
 #ttop button{width:44px;height:28px;font-size:11px}
 html.mob #menu{padding-top:10px;gap:6px}
 html.mob #titleC{width:300px}
@@ -831,7 +831,7 @@ function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Arr
 let cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
-function initWorld(seed){projs=[];gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
+function initWorld(seed){projs=[];EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
 function newGame(seed){initWorld(seed);const [sx,sy]=findSpawn();P=newPlayer(sx,sy);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(objAt(sx+dx,sy+dy))setObj(sx+dx,sy+dy,0);
  inv=new Array(36).fill(null);equip=newEquip();sel=0;time=.05;day=1;cam.x=P.x;cam.y=P.y;helpT=0;}
 function newEquip(){return {head:null,body:null,legs:null,acc:[null,null,null,null,null]};}
@@ -1158,6 +1158,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
  const wf=Math.floor(now*7)%WN;
  const ccx0=Math.floor(tx0/CH),ccx1=Math.floor(tx1/CH),ccy0=Math.floor(ty0/CH),ccy1=Math.floor(ty1/CH);
  for(let cy=ccy0;cy<=ccy1;cy++)for(let cx=ccx0;cx<=ccx1;cx++){const c=getChunk(cx,cy);c.seen=true;chunkCanvas(c);}
+ if(state==='play')markExp(tx0,ty0,tx1,ty1);
  // 水
  for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const ch=getChunk(Math.floor(tx/CH),Math.floor(ty/CH));if(!ch.nearW[(ty-ch.cy*CH)*CH+(tx-ch.cx*CH)])continue;const fr=WF[1][wf],sx=((tx*TS)%64+64)%64,sy=((ty*TS)%64+64)%64;b.drawImage(fr,sx,sy,16,16,tx*TS-cx0,ty*TS-cy0,16,16);}
  const nfL=nightF(),lavaL=[];for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const ch=getChunk(Math.floor(tx/CH),Math.floor(ty/CH));if(!ch.nearL||!ch.nearL[(ty-ch.cy*CH)*CH+(tx-ch.cx*CH)])continue;const fr=LF[Math.floor(now*3)%WN],sx=((tx*TS)%64+64)%64,sy=((ty*TS)%64+64)%64;b.drawImage(fr,sx,sy,16,16,tx*TS-cx0,ty*TS-cy0,16,16);
@@ -1268,7 +1269,7 @@ function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;
  {const bs=mobs.find(m=>MD[m.type].boss&&m.dying==null);if(bs){const bw=Math.min(420,W-300),bx=Math.round(W/2-bw/2),by=20;panel(bx-10,by-6,bw+20,40);T(MD[bs.type].n,W/2,by+4,'#ffe08a',13,'center');ctx.fillStyle='#0b121c';ctx.fillRect(bx,by+14,bw,12);ctx.fillStyle='#3a1418';ctx.fillRect(bx+2,by+16,bw-4,8);const fw=Math.round((bw-4)*clamp(bs.hp/bs.max,0,1));ctx.fillStyle='#d8383e';ctx.fillRect(bx+2,by+16,fw,8);ctx.fillStyle='#ff8a8a';ctx.fillRect(bx+2,by+16,fw,2);T(Math.max(0,Math.ceil(bs.hp))+' / '+bs.max,W/2,by+20,'#ffffff',10,'center');}}
  if(P.dmgT>0){ctx.fillStyle=`rgba(200,20,20,${P.dmgT>.2?.5:.25})`;ctx.fillRect(0,0,W,6);ctx.fillRect(0,H-6,W,6);ctx.fillRect(0,0,6,H);ctx.fillRect(W-6,0,6,H);}
  // 状态条
- panel(12,12,230,92);bar(46,20,150,P.hp*100/ST.maxhp,P.poison>0?['#6ab040','#a0e070','#3e7a26']:['#d8383e','#ff7a7a','#8a1a22'],'heart',Math.ceil(P.hp));bar(46,40,150,P.food,['#e09030','#ffc060','#8a5414'],'food');bar(46,60,150,P.water,['#3a94dc','#8ad0ff','#1e5a92'],'drop');bar(46,80,150,P.sta,['#e0c830','#fff080','#8a7a10'],'bolt');
+ panel(12,12,230,110);bar(46,20,150,P.hp*100/ST.maxhp,P.poison>0?['#6ab040','#a0e070','#3e7a26']:['#d8383e','#ff7a7a','#8a1a22'],'heart',Math.ceil(P.hp));bar(46,40,150,P.food,['#e09030','#ffc060','#8a5414'],'food');bar(46,60,150,P.water,['#3a94dc','#8ad0ff','#1e5a92'],'drop');bar(46,80,150,P.sta,['#e0c830','#fff080','#8a7a10'],'bolt');
  // 浮动文字
  for(const t of texts){T(t.s,(t.x-cx0)*SCALE,(t.y-cy0-t.t*14)*SCALE,t.c,13);}
  // 悬停提示
@@ -1292,19 +1293,30 @@ function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;
  // 拾取记录
  feed.forEach((f,i)=>{ctx.globalAlpha=Math.min(1,(3-f.t)*2);T('+'+f.n+' '+IT[f.id].n,W-16,H-80-i*18,'#c8f0a0',13,'right');ctx.globalAlpha=1;});
  // 小地图与时间
- const ms=150,mx0=W-ms-12,my0=12;panel(mx0-4,my0-4,ms+8,ms+44);drawMap(mx0,my0,ms,ms,1);
- const hh=Math.floor(hours()),mm=Math.floor((hours()%1)*60);T('第'+day+'天  '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+(isNight()?' 夜':''),mx0+ms/2,my0+ms+12,'#eaf4ff',12,'center');
- const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);T(T_NAME[tileAt(ptx,pty)]+'  ('+ptx+', '+pty+')',mx0+ms/2,my0+ms+28,'#9fc3e0',11,'center');
+ const ms=MOBILE?96:120,mx0=W-ms-16,my0=14;drawMap(mx0,my0,ms,ms,2,1);
+ const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);T('('+ptx+', '+pty+')',mx0+ms/2,my0+ms+14,'#eaf4ff',12,'center');
+ {const hh=Math.floor(hours()),mm=Math.floor((hours()%1)*60);T('第'+day+'天  '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+(isNight()?'  夜晚':''),24,112,'#eaf4ff',12);}
 
- if(mapOpen){ctx.fillStyle='rgba(4,10,20,.8)';ctx.fillRect(0,0,W,H);const s=Math.min(W,H)-80;panel(W/2-s/2-6,H/2-s/2-6,s+12,s+12);drawMap(W/2-s/2,H/2-s/2,s,s,2);T('地图',W/2,H/2-s/2-22,'#ffe08a',15,'center');}
+ if(mapOpen){ctx.fillStyle='rgba(4,10,20,.8)';ctx.fillRect(0,0,W,H);const s=Math.min(W,H)-70;drawMap(W/2-s/2,H/2-s/2,s,s,2);T('地图（只显示去过的地方）',W/2,H/2-s/2-20,'#ffe08a',14,'center');}
  if(invOpen)drawInv();
  if(cursor){ctx.drawImage(ICON[cursor.id],mouse.x-16,mouse.y-16,32,32);if(cursor.n>1)T(''+cursor.n,mouse.x+14,mouse.y+12,'#fff',11,'right');}}
-function drawMap(x,y,w,h,s){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#0a1622';ctx.fillRect(x,y,w,h);ctx.imageSmoothingEnabled=false;
+const EXP=new Map();let expLast='';
+function expOf(cx,cy,mk){const k=cx+','+cy;let e=EXP.get(k);if(!e&&mk){e={a:new Uint8Array(CH*CH),cv:null,dirty:1};EXP.set(k,e);}return e;}
+function markExp(tx0,ty0,tx1,ty1){const key=tx0+','+ty0+','+tx1+','+ty1;if(key===expLast)return;expLast=key;
+ for(let cy=Math.floor(ty0/CH);cy<=Math.floor(ty1/CH);cy++)for(let cx=Math.floor(tx0/CH);cx<=Math.floor(tx1/CH);cx++){const e=expOf(cx,cy,1),X0=cx*CH,Y0=cy*CH;
+  for(let ty=Math.max(ty0,Y0);ty<=Math.min(ty1,Y0+CH-1);ty++)for(let tx=Math.max(tx0,X0);tx<=Math.min(tx1,X0+CH-1);tx++){const i=(ty-Y0)*CH+(tx-X0);if(!e.a[i]){e.a[i]=1;e.dirty=1;}}}}
+function expCanvas(cx,cy){const e=expOf(cx,cy,0);if(!e)return null;const c=chunks.get(cx+','+cy);if(!c||!c.mini)return null;
+ if(e.dirty||!e.cv){if(!e.cv){e.cv=document.createElement('canvas');e.cv.width=e.cv.height=CH;}const g=e.cv.getContext('2d');g.clearRect(0,0,CH,CH);g.drawImage(c.mini,0,0);const d=g.getImageData(0,0,CH,CH);for(let i=0;i<CH*CH;i++)if(!e.a[i])d.data[i*4+3]=0;g.putImageData(d,0,0);e.dirty=0;}return e.cv;}
+function expRle(a){const r=[];let v=0,n=0;for(let i=0;i<a.length;i++){if(a[i]===v)n++;else{r.push(n);v=a[i];n=1;}}r.push(n);return r.join('.');}
+function expUnrle(str){const a=new Uint8Array(CH*CH);let p=0,v=0;for(const t of str.split('.')){const n=+t;if(v)a.fill(1,p,p+n);p+=n;v^=1;}return a;}
+function isExp(tx,ty){const e=expOf(Math.floor(tx/CH),Math.floor(ty/CH),0);return !!(e&&e.a[(ty-Math.floor(ty/CH)*CH)*CH+(tx-Math.floor(tx/CH)*CH)]);}
+function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2,0,6.283);ctx.clip();ctx.fillStyle='#0a1622';ctx.fillRect(x,y,w,h);ctx.imageSmoothingEnabled=false;
  const ptx=P.x/TS,pty=P.y/TS,cx=x+w/2,cy=y+h/2;const r=Math.ceil(w/s/2/CH)+1,pcx=Math.floor(ptx/CH),pcy=Math.floor(pty/CH);
- for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const c=chunks.get((pcx+i)+','+(pcy+j));if(!c||!c.seen)continue;ctx.drawImage(c.mini,Math.round(cx+((pcx+i)*CH-ptx)*s),Math.round(cy+((pcy+j)*CH-pty)*s),CH*s,CH*s);}
- for(const r of ruinCache.values()){if(!r)continue;const chn=chunks.get(Math.floor(r.cx/CH)+','+Math.floor(r.cy/CH));if(!(chn&&chn.seen)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(mx<x-4||my<y-4||mx>x+w+4||my>y+h+4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
- const bx=P.sx,by=P.sy;ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(bx-ptx)*s)-2,Math.round(cy+(by-pty)*s)-2,4,4);
- ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.restore();}
+ for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const ec=expCanvas(pcx+i,pcy+j);if(!ec)continue;ctx.drawImage(ec,Math.round(cx+((pcx+i)*CH-ptx)*s),Math.round(cy+((pcy+j)*CH-pty)*s),CH*s,CH*s);}
+ if(!mini){for(const r of ruinCache.values()){if(!r)continue;if(!isExp(r.cx,r.cy)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(Math.hypot(mx-cx,my-cy)>w/2-4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
+  if(isExp(Math.floor(P.sx),Math.floor(P.sy))){ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(P.sx-ptx)*s)-2,Math.round(cy+(P.sy-pty)*s)-2,4,4);}}
+ const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
+ ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
 function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const sz=H<520?36:44,iw=9*sz+24,rw=Math.min(340,W-iw-40),tw=iw+16+rw,x0=Math.max(70,Math.round(W/2-tw/2)),y0=H<520?8:Math.max(110,Math.round(H/2-170));const ih=4*sz+80;
  panel(x0,y0,iw,ih);T('背包',x0+12,y0+16,'#ffe08a',14);UI.slots=[];
  for(let r=0;r<4;r++)for(let c=0;c<9;c++){const i=r===3?c:9+r*9+c;const sx=x0+12+c*sz,sy=y0+32+r*sz+(r===3?10:0);slot(sx,sy,inv[i],sz-2,i===sel&&r===3);UI.slots.push({x:sx,y:sy,w:sz-2,i,arr:inv});}
@@ -1372,9 +1384,9 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!=='play')return;if(invOpen){rcScroll+=e.deltaY>0?1:-1;return;}sel=(sel+(e.deltaY>0?1:-1)+9)%9;},{passive:false});
 
 // ============ 存档 ============
-function save(quiet){if(state!=='play'&&state!=='pause')return;try{const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat)};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
+function save(quiet){if(state!=='play'&&state!=='pause')return;try{const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)])};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
-function loadGame(o){initWorld(o.seed);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;}
+function loadGame(o){initWorld(o.seed);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';}
 function show(id){document.getElementById(id).classList.remove('hide');}function hide(id){document.getElementById(id).classList.add('hide');}
 function seedFrom(s){s=(s||'').trim();if(!s)return (Math.random()*1e9)|0;if(/^-?\d+$/.test(s))return +s|0;let h=7;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h|0;}
 const bCont=document.getElementById('bCont');function refreshMenu(){bCont.classList.toggle('hide',!loadSave());}
@@ -1506,7 +1518,7 @@ requestAnimationFrame(loop);
   const up=e=>{b.classList.remove('dn');if(a==='act')mouse.l=false;else if(a==='use')mouse.r=false;};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault());}
  setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on)document.getElementById('tUse').textContent=invOpen?'—':(curItem()&&(curItem().food||curItem().heal)?'吃':curItem()&&(curItem().place||curItem().floor)?'放置':'使用');},150);}
 
-window.__mob=mobSpr;window.__dbg={waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
+window.__mob=mobSpr;window.__dbg={expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
 window.__game={get P(){return P},get state(){return state},get mobs(){return mobs},get inv(){return inv},addItem:(i,n)=>addItem(i,n),setTime:v=>time=v,objAt,ruinAt,getChunk,chunkCanvas,get equip(){return equip},get ST(){return ST},get hover(){return hover},get cam(){return cam},get drops(){return drops},spawnMob:(t,x,y)=>mobs.push(newMob(t,x,y,1))};
 }
 </script>
