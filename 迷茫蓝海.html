@@ -434,6 +434,21 @@ ic('jheart',g=>heart(g,['#1a5a2a','#3aa04a','#8ae08a']));ic('icecore',g=>{heart(
 ic('scarab',g=>{blob(g,8,8.5,4,5,['#6a4a08','#c8941a','#f0c040','#fff0a0'],2);R(g,8,4,1,9,'#6a4a08');[[3,6],[3,9],[12,6],[12,9]].forEach(([x,y])=>R(g,x,y,2,1,'#6a4a08'));R(g,7,2,3,2,'#6a4a08');});
 ic('witch',g=>{str(g,'#6a5a7a');blob(g,8,10,4,4,['#3a1a4a','#7a3a9a','#a060c8','#e0b0ff'],2);R(g,7,9,3,2,'#f0f0c0');R(g,8,9,1,2,'#1a1020');});
 ic('belt',g=>{R(g,1,6,14,5,'#6a4426');R(g,1,6,14,1,'#8a5a32');R(g,1,10,14,1,'#3a2414');R(g,6,5,5,7,'#d4a31c');R(g,7,6,3,5,'#6a4426');R(g,6,5,5,1,'#ffe066');});
+ic('shell_charm',g=>{str(g);blob(g,8,11,4,3.2,['#a86a5a','#f0b8a0','#ffd8c8','#fff4ee'],5);for(let x=5;x<12;x+=2)R(g,x,9,1,4,'#c88a78');});
+ic('anchor_pin',g=>{R(g,7,2,2,11,'#8a8a96');R(g,5,4,6,1,'#8a8a96');ln(g,3,10,7,13,'#8a8a96');ln(g,13,10,9,13,'#8a8a96');R(g,7,2,2,1,'#d8d8e4');R(g,7,1,2,1,'#d4a31c');});
+ic('captain_badge',g=>{blob(g,8,8,5,5,['#6a4a10','#c8961c','#f0c84a','#fff0a0'],3);R(g,6,6,4,4,'#2a4a8a');R(g,7,7,2,2,'#ffffff');});
+ic('stone_idol',g=>{R(g,5,3,6,11,'#6a6a72');R(g,5,3,6,1,'#a8a8b2');R(g,6,5,1,1,'#2a2a30');R(g,9,5,1,1,'#2a2a30');R(g,7,8,2,1,'#2a2a30');R(g,4,13,8,2,'#4a4a52');R(g,6,10,4,2,'#86868e');});
+ic('rune_stone',g=>{blob(g,8,9,5,5,['#2a3a4a','#4a6a7a','#6a8a9a','#a8c8d8'],6);ln(g,6,6,10,12,'#7af0e0');ln(g,10,6,6,12,'#7af0e0');});
+ic('feather_charm',g=>{str(g);for(let i=0;i<8;i++){R(g,8+Math.round(i*.4),6+i,1,1,'#f0f0f0');R(g,6+Math.round(i*.4),7+i,2,1,i%2?'#c84a3a':'#e8e0d0');R(g,9+Math.round(i*.4),7+i,2,1,'#e8e0d0');}});
+ic('jade_ring',g=>{blob(g,8,9,5,4.6,['#1a4a2a','#3a8a5a','#6ac08a','#c0f0d0'],7);blob(g,8,9,2.6,2.2,['#00000000','#00000000','#00000000','#00000000'],1);g.clearRect(6,8,5,3);R(g,7,3,3,2,'#6ac08a');});
+ic('sun_pendant',g=>{str(g);blob(g,8,11,3.6,3.6,['#8a4a10','#e08a1a','#f8c040','#fff4a0'],4);for(const [dx,dy] of [[0,-5],[0,5],[-5,0],[5,0]])R(g,8+dx,11+dy,1,1,'#f8c040');});
+ic('clay_jar',g=>{blob(g,8,10,5,4.6,['#5a2e14','#a85a2a','#d07a3a','#f0a868'],8);R(g,6,3,4,3,'#a85a2a');R(g,5,3,6,1,'#d07a3a');R(g,5,9,7,1,'#5a2e14');});
+ic('frog_charm',g=>{str(g);blob(g,8,11,4.4,3.4,['#1a4a1a','#3a8a2a','#6ac04a','#b0f080'],9);R(g,6,8,2,2,'#ffffff');R(g,9,8,2,2,'#ffffff');R(g,6,9,1,1,'#111');R(g,10,9,1,1,'#111');});
+ic('miner_lamp',g=>{R(g,6,3,4,2,'#4a4a52');R(g,5,5,6,8,'#d4a31c');R(g,6,6,4,6,'#ffe066');R(g,7,7,2,3,'#fff8d0');R(g,4,13,8,2,'#4a4a52');});
+ic('old_pick',toolIc('pick',['#4a3a2a','#8a7060','#b8a090']));ic('rusty_cutlass',toolIc('sword',['#5a3a20','#a0602a','#d8a070']));ic('bone_dagger',toolIc('sword',['#8a8270','#d8d0b8','#ffffff']));ic('obsidian_knife',toolIc('sword',['#140a1e','#3a2a4a','#8a6aa8']));
+ic('frost_ring',g=>{blob(g,8,9,5,4.6,['#3a6a9a','#8ac0f0','#c8e8ff','#ffffff'],7);g.clearRect(6,8,5,3);R(g,7,3,3,3,'#e0f4ff');R(g,8,2,1,1,'#ffffff');});
+ic('fur_charm',g=>{str(g);blob(g,8,11,4.6,3.6,['#5a3a20','#a07040','#c89a60','#e8c890'],11);for(let x=5;x<12;x+=2)R(g,x,13,1,2,'#a07040');});
+ic('ember_charm',g=>{str(g);blob(g,8,11,3.6,3.6,['#4a1a0a','#a8301a','#f0701a','#ffd060'],12);R(g,8,8,1,2,'#ffd060');});
 ic('lavacore',g=>{blob(g,8,8,5,5,['#6a1a0a','#d0441a','#f08a2a','#ffe080'],2);R(g,7,6,2,2,'#fff4c0');});
 
 function fit(c){return g=>{const s=Math.min(16/c.width,16/c.height);const w=Math.round(c.width*s),h=Math.round(c.height*s);g.imageSmoothingEnabled=false;g.drawImage(c,(16-w)>>1,16-h,w,h);};}
@@ -564,7 +579,13 @@ const MAPC=['#1f5b97','#3a86c3','#e9d79f','#62a23f','#3f7a2f','#2f6a26','#e2bf78
 const IT={wood:{n:'木头'},stick:{n:'树枝'},fiber:{n:'纤维'},stone:{n:'石头'},flint:{n:'燧石'},berry:{n:'浆果',food:[12,6,0]},apple:{n:'苹果',food:[10,10,1]},sand:{n:'沙子'},glass:{n:'玻璃'},bowl:{n:'木碗',fill:'wbowl'},bottle:{n:'玻璃瓶',fill:'wbottle'},
  wbowl:{n:'一碗水',food:[0,18,0],ret:'bowl',drink:1},wbottle:{n:'一瓶水',food:[0,28,0],ret:'bottle',drink:1},pbottle:{n:'净水',food:[0,42,1],ret:'bottle',drink:1},juice:{n:'浆果汁',food:[6,40,2],ret:'bottle',drink:1},fsoup:{n:'鱼汤',food:[30,25,4],ret:'bottle'},chest:{n:'储物箱',place:37},mushroom:{n:'蘑菇',food:[8,0,-2]},coconut:{n:'椰子',food:[6,22,0]},
  shell:{n:'贝壳'},clay:{n:'黏土'},coal:{n:'煤炭'},cuore:{n:'铜矿石'},feore:{n:'铁矿石'},auore:{n:'金矿石'},cu:{n:'铜锭'},fe:{n:'铁锭'},au:{n:'金锭'},obsidian:{n:'黑曜石'},hide:{n:'兽皮'},bone:{n:'骨头'},gel:{n:'黏液'},
- meat:{n:'生肉',food:[10,0,-4]},cmeat:{n:'烤肉',food:[35,0,6]},fish:{n:'生鱼',food:[8,2,-3]},cfish:{n:'烤鱼',food:[30,6,4]},boat:{n:'小船',boat:1,stack:1},cflower:{n:'仙人掌花',summon:'cactusboss',desc:'右键放下会唤醒仙人掌怪！'},rod:{n:'鱼竿',rod:1,pow:1,stack:1,desc:'左键把鱼钩抛进水里，浮漂往下沉、冒出“！”时立刻再点左键收竿'},gold_rod:{n:'精铁鱼竿',rod:1,pow:1.6,stack:1,desc:'咬钩更快、更容易钓到好东西'},
+ meat:{n:'生肉',food:[10,0,-4]},cmeat:{n:'烤肉',food:[35,0,6]},fish:{n:'生鱼',food:[8,2,-3]},cfish:{n:'烤鱼',food:[30,6,4]},boat:{n:'小船',boat:1,stack:1},cflower:{n:'仙人掌花',summon:'cactusboss',desc:'右键放下会唤醒仙人掌怪！'},shell_charm:{n:'贝壳项链',slot:'acc',fx:{swim:.85},stack:1,rare:1},anchor_pin:{n:'锚形胸针',slot:'acc',fx:{def:1},stack:1,rare:1},captain_badge:{n:'船长徽章',slot:'acc',fx:{spd:1.03},stack:1,rare:1},
+ rusty_cutlass:{n:'生锈弯刀',dmg:12,stack:1,wpn:1,kind:'sword',rare:1},bone_dagger:{n:'骨匕首',dmg:11,stack:1,wpn:1,kind:'sword',rare:1},obsidian_knife:{n:'黑曜石刀',dmg:14,stack:1,wpn:1,kind:'sword',rare:1},
+ stone_idol:{n:'石像小雕',slot:'acc',fx:{maxhp:8},stack:1,rare:1},rune_stone:{n:'符文石',slot:'acc',fx:{mine:.5},stack:1,rare:1},feather_charm:{n:'羽毛护符',slot:'acc',fx:{spd:1.04},stack:1,rare:1},
+ jade_ring:{n:'翡翠戒指',slot:'acc',fx:{regen:.12},stack:1,rare:1},sun_pendant:{n:'太阳坠饰',slot:'acc',fx:{thirst:.88},stack:1,rare:1},clay_jar:{n:'陶罐护符',slot:'acc',fx:{hunger:.88},stack:1,rare:1},
+ frog_charm:{n:'青蛙护符',slot:'acc',fx:{poisonImm:1},stack:1,rare:1},miner_lamp:{n:'矿工小灯',slot:'acc',fx:{light:1},stack:1,rare:1},old_pick:{n:'旧矿镐',tool:'pick',tier:2,pow:3,dmg:6,stack:1,rare:1},
+ frost_ring:{n:'霜之戒',slot:'acc',fx:{coldImm:1},stack:1,rare:1},fur_charm:{n:'毛皮护身符',slot:'acc',fx:{maxhp:5,def:1},stack:1,rare:1},ember_charm:{n:'余烬护符',slot:'acc',fx:{atk:1,light:1},stack:1,rare:1},
+ rod:{n:'鱼竿',rod:1,pow:1,stack:1,desc:'左键把鱼钩抛进水里，浮漂往下沉、冒出“！”时立刻再点左键收竿'},gold_rod:{n:'精铁鱼竿',rod:1,pow:1.6,stack:1,desc:'咬钩更快、更容易钓到好东西'},
  crucian:{n:'鲫鱼',food:[8,2,-2]},carp:{n:'鲤鱼',food:[10,2,-2]},catfish:{n:'鲶鱼',food:[12,2,-3]},trout:{n:'虹鳟',food:[12,3,-2]},goldfish:{n:'金鱼',desc:'漂亮的小金鱼，舍不得吃'},
  sardine:{n:'沙丁鱼',food:[6,1,-2]},mackerel:{n:'鲭鱼',food:[10,1,-2]},tuna:{n:'金枪鱼',food:[16,2,-3]},puffer:{n:'河豚',food:[6,0,-14],desc:'有毒！生吃会伤身'},swordfish:{n:'剑鱼',food:[16,2,-3]},
  sfsteak:{n:'烤剑鱼排',food:[45,6,10]},cbig:{n:'香煎金枪鱼',food:[40,6,8]},whalemeat:{n:'鲸肉',food:[14,2,-2]},cwhale:{n:'烤鲸肉',food:[60,8,15]},
@@ -581,12 +602,12 @@ const IT={wood:{n:'木头'},stick:{n:'树枝'},fiber:{n:'纤维'},stone:{n:'石�
  ag_helm:{n:'银盔',slot:'head',def:4,mat:'ag',stack:1},ag_body:{n:'银胸甲',slot:'body',def:6,mat:'ag',stack:1},ag_legs:{n:'银护腿',slot:'legs',def:4,mat:'ag',stack:1},
  cu_plate:{n:'铜护板',slot:'acc',fx:{def:1},stack:1},fe_plate:{n:'铁护板',slot:'acc',fx:{def:2},stack:1},ag_plate:{n:'银护板',slot:'acc',fx:{def:3},stack:1},
  boots:{n:'皮靴',slot:'acc',fx:{spd:1.1},stack:1},shellneck:{n:'贝壳项链',slot:'acc',fx:{swim:.7},stack:1},fangneck:{n:'骨牙项链',slot:'acc',fx:{atk:2},stack:1},sachet:{n:'草药香囊',slot:'acc',fx:{regen:.3},stack:1},
- moonstone:{n:'星月石',slot:'acc',fx:{maxhp:20},stack:1,rare:1},compass:{n:'古代罗盘',slot:'acc',fx:{compass:1,spd:1.05},stack:1,rare:1},tear:{n:'海神之泪',slot:'acc',fx:{swim:.25,swimSpd:1.4},stack:1,rare:1},
- jheart:{n:'丛林之心',slot:'acc',fx:{regen:.6},stack:1,rare:1},scarab:{n:'圣甲虫护符',slot:'acc',fx:{thirst:.6},stack:1,rare:1},witch:{n:'女巫护符',slot:'acc',fx:{poisonImm:1,regen:.2},stack:1,rare:1},
+ moonstone:{n:'星月石',slot:'acc',fx:{maxhp:15},stack:1,rare:1},compass:{n:'古代罗盘',slot:'acc',fx:{compass:1,spd:1.05},stack:1,rare:1},tear:{n:'海神之泪',slot:'acc',fx:{swim:.25,swimSpd:1.4},stack:1,rare:1},
+ jheart:{n:'丛林之心',slot:'acc',fx:{regen:.35},stack:1,rare:1},scarab:{n:'圣甲虫护符',slot:'acc',fx:{thirst:.6},stack:1,rare:1},witch:{n:'女巫护符',slot:'acc',fx:{poisonImm:1,regen:.2},stack:1,rare:1},
  belt:{n:'巨人腰带',slot:'acc',fx:{mine:1,atk:1},stack:1,rare:1},icecore:{n:'冰晶之心',slot:'acc',fx:{coldImm:1,def:2},stack:1,rare:1},lavacore:{n:'熔岩核心',slot:'acc',fx:{atk:3,light:1},stack:1,rare:1},
  agore:{n:'银矿石'},ag:{n:'银锭'},ag_sword:{n:'银剑',dmg:21,stack:1,wpn:1,kind:'sword'},ag_axe:{n:'银斧',tool:'axe',tier:4,pow:7,dmg:11,stack:1},stone_sword:{n:'石剑',dmg:8,stack:1,wpn:1,kind:'sword'},
  stone_hammer:{n:'石锤',tool:'hammer',tier:1,pow:2,dmg:6,stack:1},cu_hammer:{n:'铜锤',tool:'hammer',tier:2,pow:3,dmg:8,stack:1},fe_hammer:{n:'铁锤',tool:'hammer',tier:3,pow:5,dmg:10,stack:1},ag_hammer:{n:'银锤',tool:'hammer',tier:4,pow:7,dmg:12,stack:1},ag_pick:{n:'银镐',tool:'pick',tier:4,pow:7,dmg:9,stack:1},
- ancient_sword:{n:'古代长剑',dmg:15,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:18,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:16,reach:36,arc:.5,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
+ ancient_sword:{n:'古代长剑',dmg:15,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:16,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:15,reach:36,arc:.5,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
 
  workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33},torch:{n:'火把',place:34},wwall:{n:'木墙',place:35},swall:{n:'石墙',place:36},wfloor:{n:'木地板',floor:1},bridge:{n:'木桥',floor:2}};
 const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2],['apple',0,1]],pc:'#7a5230'},2:{n:'雪松',hp:12,tree:1,drip:[['wood',1],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2]],pc:'#5a3a1e'},
@@ -712,20 +733,20 @@ function genObj(x,y,t){const r=hsh(x,y,SEED+99),rt=hsh(x,y,SEED+97),d=Math.hypot
  case 9:{const gv=grove(x,y,47,.045);if(rt<clamp(.03+gv*.6,0,.32))return 2;const va=fbm(x*.08,y*.08,SEED+33,2);if(va>.34&&r<Math.min(.14,(va-.3)*.7))return 63;return r<.03?7:r<.04?21:r<.046?9:0;}
  case 10:return r<.035?12:r<.075?7:r<.09?10:r<.1?11:r<.105?22:0;}return 0;}
 const RTPL={"ship": ["  HHH  ", " HdddH ", "HdddddH", "HddMddH", "HdddddH", "HddCddH", " HdddH ", "  HHH  "], "circle": ["...P.P...", ".P.....P.", "..._S_...", "P.__C__.P", "..._._...", ".P.....P.", "...P.P..."], "shrine": ["P.......P", "..#####..", "..#_S_#..", "..#_C_#..", "..#___#..", "..##_##..", "P...S...P"], "temple": ["P..#####..P", "...#_S_#...", ".###___###.", ".#___C___#.", ".#_S___S_#.", ".#_______#.", ".####_####.", "P....._...P"], "desert": ["P.......P", ".#######.", ".#_____#.", ".#_S_S_#.", ".#__C__#.", ".#_____#.", ".###_###.", "P.......P"], "hut": [".#_#.", "#___#", "#_C_#", "#___#", ".#_#."], "mine": ["O..r..O", ".P._.P.", "r._C_.r", ".P._.P.", "O..r..O"], "altar": ["...S...", ".._._..", "P__C__P", ".._._..", "...P..."], "village_s": ["N...........N", ".............", ".............", "..G.......G..", ".............", "......F......", ".............", ".............", "......G...C..", "N...........N"], "village_l": ["N...............N", ".................", ".................", "..G.....G.....G..", ".................", ".................", "........F........", ".................", "..G.....C.....G..", ".................", ".................", ".................", "........G........", "N...............N"], "village": ["N.............N", "...............", "...............", "..G.........G..", "...............", "...............", ".......F.......", "...............", "..G....C....G..", "...............", "N......N......N"], "volcano": ["P.#####.P", "..#_S_#..", "###___###", "#___C___#", "###___###", "P.......P"]};
-const RUINS={ship:{n:'沉船残骸',bi:2,st:'wood',wt:.6,sp:['tear','fe_plate'],ex:[['rope',2,4],['fe',2,4],['au',1,2],['cfish',2,3],['coconut',1,3]]},
- circle:{n:'石环遗迹',bi:3,st:'stone',sp:['moonstone','ancient_sword'],ex:[['herb',1,3],['flint',2,4],['cu',2,4],['bandage',1,2]]},
- shrine:{n:'林间神龛',bi:4,st:'stone',sp:['compass','ancient_sword'],ex:[['plank',4,8],['rope',2,4],['cu',2,4],['bandage',1,3]]},
- temple:{n:'丛林神庙',bi:5,st:'moss',sp:['jheart','sun_blade'],ex:[['au',2,4],['herb',2,4],['obsidian',1,2],['bandage',1,3]]},
- desert:{n:'沙漠遗殿',bi:6,st:'sand',sp:['scarab','sun_blade'],ex:[['au',2,5],['ag',1,3],['cactus',2,4],['bone',2,4]]},
- hut:{n:'沼泽废屋',bi:7,st:'moss',wl:60,sp:['witch','sachet'],ex:[['gel',2,4],['mushroom',2,4],['herb',2,3],['bandage',1,2]]},
- mine:{n:'废弃矿坑',bi:8,st:'stone',sp:['belt','ag_pick'],ex:[['fe',2,4],['ag',1,3],['coal',3,6],['cu',2,5]]},
- altar:{n:'冰封祭坛',bi:9,st:'ice',sp:['icecore','frost_spear'],ex:[['ag',2,4],['ice',2,4],['hide',2,4]]},
- village:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:5,gd:1,sp:['snowboots','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['ag',1,3],['pbottle',1,2]]},
- village_s:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:4,gd:1,dup:1,tpl:'village_s',sp:['snowboots','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['pbottle',1,2]]},
- village_l:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:6,gd:2,dup:1,tpl:'village_l',sp:['snowboots','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['ag',1,3],['pbottle',1,2]]},
- fvillage:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:5,gd:1,tpl:'village',house:75,deco:6,sp:['compass','leather'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['rope',2,3],['apple',2,4]]},
- fvillage_s:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:4,gd:1,dup:1,tpl:'village_s',house:75,deco:6,sp:['compass','leather'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['apple',2,4]]},
- fvillage_l:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:6,gd:2,dup:1,tpl:'village_l',house:75,deco:6,sp:['compass','leather'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['rope',2,3],['apple',2,4],['fe',1,3]]},volcano:{n:'熔岩神殿',bi:10,st:'obs',sp:['lavacore','sun_blade'],ex:[['obsidian',2,4],['au',2,4],['ag',2,4]]}};
+const RUINS={ship:{n:'沉船残骸',bi:2,st:'wood',wt:.6,sp:['tear','fe_plate','shell_charm','anchor_pin','captain_badge','rusty_cutlass'],ex:[['rope',2,4],['fe',2,4],['au',1,2],['cfish',2,3],['coconut',1,3]]},
+ circle:{n:'石环遗迹',bi:3,st:'stone',sp:['moonstone','ancient_sword','stone_idol','rune_stone','feather_charm'],ex:[['herb',1,3],['flint',2,4],['cu',2,4],['bandage',1,2]]},
+ shrine:{n:'林间神龛',bi:4,st:'stone',sp:['compass','ancient_sword','feather_charm','jade_ring','stone_idol'],ex:[['plank',4,8],['rope',2,4],['cu',2,4],['bandage',1,3]]},
+ temple:{n:'丛林神庙',bi:5,st:'moss',sp:['jheart','sun_blade','jade_ring','frog_charm','bone_dagger'],ex:[['au',2,4],['herb',2,4],['obsidian',1,2],['bandage',1,3]]},
+ desert:{n:'沙漠遗殿',bi:6,st:'sand',sp:['scarab','sun_blade','sun_pendant','clay_jar','bone_dagger'],ex:[['au',2,5],['ag',1,3],['cactus',2,4],['bone',2,4]]},
+ hut:{n:'沼泽废屋',bi:7,st:'moss',wl:60,sp:['witch','sachet','frog_charm','bone_dagger','jade_ring'],ex:[['gel',2,4],['mushroom',2,4],['herb',2,3],['bandage',1,2]]},
+ mine:{n:'废弃矿坑',bi:8,st:'stone',sp:['belt','ag_pick','miner_lamp','old_pick','rune_stone'],ex:[['fe',2,4],['ag',1,3],['coal',3,6],['cu',2,5]]},
+ altar:{n:'冰封祭坛',bi:9,st:'ice',sp:['icecore','frost_spear','frost_ring','fur_charm','stone_idol'],ex:[['ag',2,4],['ice',2,4],['hide',2,4]]},
+ village:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:5,gd:1,sp:['snowboots','frost_ring','fur_charm','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['ag',1,3],['pbottle',1,2]]},
+ village_s:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:4,gd:1,dup:1,tpl:'village_s',sp:['snowboots','frost_ring','fur_charm','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['pbottle',1,2]]},
+ village_l:{n:'雪原村庄',st:'ice',wl:60,bi:9,wt:.04,vil:6,gd:2,dup:1,tpl:'village_l',sp:['snowboots','frost_ring','fur_charm','icecore'],ex:[['cmeat',2,4],['cfish',2,4],['hide',2,4],['ag',1,3],['pbottle',1,2]]},
+ fvillage:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:5,gd:1,tpl:'village',house:75,deco:6,sp:['compass','feather_charm','jade_ring','clay_jar'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['rope',2,3],['apple',2,4]]},
+ fvillage_s:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:4,gd:1,dup:1,tpl:'village_s',house:75,deco:6,sp:['compass','feather_charm','jade_ring','clay_jar'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['apple',2,4]]},
+ fvillage_l:{n:'森林村庄',st:'wood',bi:4,wt:.04,vil:6,gd:2,dup:1,tpl:'village_l',house:75,deco:6,sp:['compass','feather_charm','jade_ring','clay_jar'],ex:[['cmeat',2,4],['berry',3,6],['plank',4,8],['rope',2,3],['apple',2,4],['fe',1,3]]},volcano:{n:'熔岩神殿',bi:10,st:'obs',sp:['lavacore','sun_blade','obsidian_knife','ember_charm','miner_lamp'],ex:[['obsidian',2,4],['au',2,4],['ag',2,4]]}};
 const RSTY={stone:{f:3,w:51,p:50,s:64},sand:{f:4,w:53,p:52,s:65},moss:{f:5,w:55,p:54,s:66},ice:{f:6,w:57,p:56,s:67},obs:{f:7,w:59,p:58,s:68},wood:{f:8,w:60,p:61}};RSTY.moss.w=RSTY.ice.w=RSTY.obs.w=51;
 const BI_RUIN={2:'ship',3:'circle',4:'shrine',5:'temple',6:'desert',7:'hut',8:'mine',9:'altar',10:'volcano'};
 const RCELL=80,ruinCache=new Map(),ruinFound=new Set();
@@ -757,7 +778,7 @@ function stampRuin(r,X0,Y0,tiles,obj,flo){const S=RSTY[RUINS[r.type].st],tpl=RTP
   obj[id]=o;flo[id]=0;}}
 function ruinNear(tx,ty){const gx=Math.floor(tx/RCELL),gy=Math.floor(ty/RCELL);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const r=ruinAt(gx+i,gy+j);if(r&&tx>=r.x0-1&&tx<=r.x0+r.w&&ty>=r.y0-1&&ty<=r.y0+r.h)return r;}return null;}
 function openChest(h){sfx('chest');const r=ruinNear(h.tx,h.ty),L=RUINS[r?r.type:'circle'];setObj(h.tx,h.ty,41);const q=i=>hsh(h.tx,h.ty,SEED+600+i);
- const sp=q(2)<.6?L.sp[q(1)<.65?0:1]:null;if(sp)spawnDrop(sp,1,h.cx,h.cy+6);L.ex.forEach(([id,a,b2],i)=>{if(q(10+i)<.75){const n=a+Math.floor(q(20+i)*(b2-a+1));if(n>0)spawnDrop(id,n,h.cx,h.cy+6);}});
+ const sp=q(2)<.4?L.sp[Math.floor(q(1)*L.sp.length)]:null;if(sp)spawnDrop(sp,1,h.cx,h.cy+6);if(q(3)<.3)spawnDrop('ruby',1+Math.floor(q(4)*2),h.cx,h.cy+6);L.ex.forEach(([id,a,b2],i)=>{if(q(10+i)<.75){const n=a+Math.floor(q(20+i)*(b2-a+1));if(n>0)spawnDrop(id,n,h.cx,h.cy+6);}});
  chips(h.cx,h.cy,'#ffe066',16);toastMsg(sp?'打开了'+L.n+'的宝箱！获得 '+IT[sp].n:'打开了'+L.n+'的宝箱',4);}
 function genChunk(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH*CH);let water=0;
  for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;obj[j*CH+i]=genObj(x,y,t);}
@@ -1508,7 +1529,7 @@ const GUIDE=[
  ['地形与遗迹',()=>{const bi=[[2,'海滩','椰子树、沙堆、贝壳、海龟和沙蟹'],[3,'草原','零散树丛、成片野花、鹿、野鸡、野牛'],[4,'森林','成片树林、浆果丛、蘑菇、狐狸'],[8,'丘陵（石头地）','岩石、铜/铁/银/煤矿脉、山羊'],[5,'丛林','巨树、草药、猴子、毒蛇'],[6,'沙漠','各种仙人掌和仙人掌花、金矿、骆驼、沙漠蝎、骆驼商队；白天口渴更快'],[7,'沼泽','沼泽树、黏土、鳄鱼、史莱姆'],[9,'雪原','雪松、冰晶、银矿、企鹅、雪原熊、雪怪，还有雪原村庄；饿得更快'],[10,'火山','火山口周围环绕着岩浆池，火山会定期喷发，抛出火山弹并带出岩浆怪；还有黑曜石、金矿、熔岩史莱姆']];
   const rn=Object.keys(RUINS).filter(k=>!RUINS[k].dup).map(k=>{const R0=RUINS[k],biome=T_NAME[R0.bi];return `<tr><td><b>${esc(R0.n)}</b></td><td>${esc(biome)}</td><td>${R0.sp.map(id=>icn(id)+esc(IT[id].n)).join('　')}</td></tr>`;}).join('');
   return `<h3>地形</h3>大陆没有边界，越往远处走越危险、资源越好：出生点附近是海滩、草原、森林和丘陵；约 500 格外出现丛林、沙漠、沼泽；约 2000 格外是雪原和火山。<table>${bi.map(([t,n,d])=>`<tr><td style="width:150px"><span class="sw" style="background:${MAPC[t]}"></span>${n}</td><td>${d}</td></tr>`).join('')}</table>
-<h3>遗迹</h3>走近遗迹会提示“发现”。遗迹宝箱大约六成概率开出稀有物品。右键或按 ${K('E')} 打开宝箱。<table>${rn}</table>`;}],
+<h3>遗迹</h3>走近遗迹会提示“发现”。遗迹宝箱大约四成概率开出一件遗物（每种遗迹有好几种遗物），有时还会有红宝石。右键或按 ${K('E')} 打开宝箱。<table>${rn}</table>`;}],
  ['生存与装备',()=>`<h3>四项属性</h3><b>生命</b>归零会倒下，背包物品掉在原地（身上装备保留）。<b>饱食</b>和<b>口渴</b>会慢慢下降，归零开始掉血；两者都充足时生命会自动恢复。<b>体力</b>用于奔跑和深水游泳，耗尽在深水里会溺水。
 <h3>吃喝</h3>生肉、生鱼会扣一点血，放篝火上烤熟更好。苹果、椰子、仙人掌肉、浆果汁、净水能补口渴。
 <h3>工具</h3>${icn('fe_axe')}<b>斧</b>砍树　${icn('fe_pick')}<b>镐</b>挖石头和矿（铁矿要铜镐，金/银/黑曜石要铁镐）　${icn('fe_hammer')}<b>锤</b>砸建筑、遗迹墙柱和雕像，效果是别的工具两倍多　${icn('fe_sword')}<b>剑</b>范围大，按住左键会一上一下连续挥砍。<br>树越高越结实；树和矿每挖掉约四分之一就会先掉一点资源，矿还会掉石头。
