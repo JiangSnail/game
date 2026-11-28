@@ -91,7 +91,7 @@ html.mob .foot{display:none}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tc" class="hide"><div id="joy"><div id="knob"></div></div>
- <div id="ttop"><button class="sec" data-a="Tab">背包</button><button class="sec" data-a="KeyM">地图</button><button class="sec" data-a="Escape">暂停</button></div>
+ <div id="ttop"><button class="sec" data-a="Tab">背包</button><button class="sec" data-a="Escape">暂停</button></div>
  <div id="tbtns"><button class="sec sm" data-a="KeyE">交互</button><button class="sec sm" data-a="KeyQ">丢弃</button><button class="sec sm" data-a="run">奔跑</button><button class="big tA" data-a="act">摧毁</button><button id="tUse" class="prim big tB" data-a="use">放置</button></div></div>
 <div id="menu" class="ov">
  <canvas id="titleC" role="img" aria-label="迷茫蓝海"></canvas>
@@ -871,6 +871,24 @@ function moveEnt(e,dx,dy,r,mode){if(dx&&!boxBlocked(e.x+dx,e.y,r,mode))e.x+=dx;i
 function mWorld(){return {x:cam.x-BW/2+mouse.x/SCALE,y:cam.y-BH/2+mouse.y/SCALE};}
 function pCenter(){return {x:P.x,y:P.y-10};}
 function objRect(tx,ty,o){const c=objSpr(o,tx,ty);return {x:tx*TS+8-c.width/2+jit(o,tx,ty),y:ty*TS+16-c.height,w:c.width,h:c.height};}
+let tapT=-1e9;
+function mobileAim(){const it=curItem(),pc=pCenter(),fx=P.fdx||1,fy=P.fdy||0;
+ const setW=(x,y)=>{mouse.x=(x-(cam.x-BW/2))*SCALE;mouse.y=(y-(cam.y-BH/2))*SCALE;};
+ const fin=h=>{h.dist=Math.hypot(h.cx-pc.x,h.cy-pc.y);h.inRange=h.dist<=REACH;setW(h.cx,h.cy);return h;};
+ if(it&&(it.rod||it.boat||it.fill)){const mx=it.rod?6:3;let bw=null,bd=1e9;for(let ty=-mx;ty<=mx;ty++)for(let tx=-mx;tx<=mx;tx++){const X=Math.floor(P.x/TS)+tx,Y=Math.floor(P.y/TS)+ty;if(!isWater(X,Y))continue;const cx=X*TS+8,cy=Y*TS+8,d=Math.hypot(cx-pc.x,cy-pc.y);if(!it.rod&&d>REACH)continue;const sc=d-((cx-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*14+(it.rod&&d<24?40:0);if(sc<bd){bd=sc;bw={k:'water',tx:X,ty:Y,cx,cy};}}
+  if(bw)return fin(bw);}
+ if(it&&(it.place||it.floor)){setW(P.x+fx*20,P.y-4+fy*18);return findHover();}
+ let best=null,bs=1e9;const weap=!it||it.kind==='sword'||it.dmg;
+ for(const e of mobs){if(e.dying!=null||e.z<-60)continue;const D=MD[e.type];if(D.npc&&!D.trader)continue;const sp=mobSpr(e.type,0,false,false),cy=e.y-(e.z||0)-sp.height/2,d=Math.hypot(e.x-pc.x,cy-pc.y);if(d>REACH+(D.r||4))continue;
+  const sc=d-((e.x-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(D.hostile&&weap?30:0)-(D.trader?5:0);if(sc<bs){bs=sc;best={k:'mob',e,cx:e.x,cy};}}
+ for(const bt of boats){if(bt===P.boat)continue;const d=Math.hypot(bt.x-pc.x,bt.y-5-pc.y);if(d<=REACH&&d+4<bs){bs=d+4;best={k:'boat',bt,cx:bt.x,cy:bt.y-5};}}
+ const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);
+ for(let ty=pty-4;ty<=pty+3;ty++)for(let tx=ptx-4;tx<=ptx+4;tx++){const o=objAt(tx,ty);if(!o||o===71)continue;const d0=OB[o];if(!d0)continue;const usable=d0.store||d0.st||o===40;if(d0.tool==='none'&&!usable)continue;
+  const cx=tx*TS+8,cy=ty*TS+10,d=Math.hypot(cx-pc.x,cy-pc.y);if(d>REACH)continue;const good=mineDmg(o,it)>(it&&it.pow?1:0);
+  const sc=d-((cx-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(good?8:0);if(sc<bs){bs=sc;best={k:'obj',tx,ty,o,cx,cy,r:objRect(tx,ty,o)};}}
+ if(best)return fin(best);
+ const ftx=Math.floor((P.x+fx*16)/TS),fty=Math.floor((P.y-4+fy*16)/TS),fl=floorAt(ftx,fty);if(fl&&it&&it.tool==='hammer')return fin({k:'floor',tx:ftx,ty:fty,fl,cx:ftx*TS+8,cy:fty*TS+8});
+ setW(P.x+fx*24,P.y-10+fy*24);return null;}
 function findHover(){const m=mWorld(),pc=pCenter();let best=null;
  for(const e of mobs){if(e.dying!=null||e.z<-60)continue;const D=MD[e.type],s=mobSpr(e.type,0,false,false);const ez=e.z||0;if(Math.abs(m.x-e.x)<=s.width/2+1&&m.y>=e.y-ez-s.height-1&&m.y<=e.y-ez+2){best={k:'mob',e,cx:e.x,cy:e.y-ez-s.height/2};break;}}
  if(!best)for(const bt of boats){if(bt===P.boat)continue;if(Math.abs(m.x-bt.x)<=15&&m.y>=bt.y-13&&m.y<=bt.y+3){best={k:'boat',bt,cx:bt.x,cy:bt.y-5};break;}}
@@ -1126,7 +1144,8 @@ function update(dt){menuT+=dt;
  // 鼠标行为
  if(container&&Math.hypot(container.tx*TS+8-P.x,container.ty*TS+10-P.y)>REACH*1.8)closeInv();
  if(trader&&(trader.e.dead||trader.e.dying!=null||Math.hypot(trader.e.x-P.x,trader.e.y-P.y)>REACH*2.4))closeInv();
- hover=(invOpen||mapOpen)?null:findHover();
+ if(MOBILE&&(JOY.x||JOY.y)){const l=Math.hypot(JOY.x,JOY.y);P.fdx=JOY.x/l;P.fdy=JOY.y/l;}
+ hover=(invOpen||mapOpen)?null:(MOBILE&&performance.now()-tapT>2500?mobileAim():findHover());
  if((mouse.l||mouse.lp)&&!invOpen&&!mapOpen)startSwing();
  if((mouse.r||mouse.rp)&&!invOpen&&!mapOpen)rightAction();
  mouse.lp=mouse.rp=false;
@@ -1297,7 +1316,6 @@ function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;
  const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);T('('+ptx+', '+pty+')',mx0+ms/2,my0+ms+14,'#eaf4ff',12,'center');
  {const hh=Math.floor(hours()),mm=Math.floor((hours()%1)*60);T('第'+day+'天  '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+(isNight()?'  夜晚':''),24,112,'#eaf4ff',12);}
 
- if(mapOpen){ctx.fillStyle='rgba(4,10,20,.8)';ctx.fillRect(0,0,W,H);const s=Math.min(W,H)-70;drawMap(W/2-s/2,H/2-s/2,s,s,2);T('地图（只显示去过的地方）',W/2,H/2-s/2-20,'#ffe08a',14,'center');}
  if(invOpen)drawInv();
  if(cursor){ctx.drawImage(ICON[cursor.id],mouse.x-16,mouse.y-16,32,32);if(cursor.n>1)T(''+cursor.n,mouse.x+14,mouse.y+12,'#fff',11,'right');}}
 const EXP=new Map();let expLast='';
@@ -1369,7 +1387,6 @@ addEventListener('keydown',e=>{if(e.code==='Tab'||e.code==='F5'||e.code==='Space
   if(/^Digit[1-9]$/.test(e.code))sel=+e.code.slice(5)-1;
   else if(e.code==='Tab'||e.code==='KeyI'||e.code==='KeyC'){sfx('ui');if(invOpen)closeInv();else{invOpen=true;mapOpen=false;}}
   else if(e.code==='KeyB'){if(invOpen&&rcCat==='建造')closeInv();else{invOpen=true;mapOpen=false;rcCat='建造';rcScroll=0;}}
-  else if(e.code==='KeyM'){mapOpen=!mapOpen;if(mapOpen)closeInv();}
   else if(e.code==='KeyQ'&&!invOpen)dropSel();
   else if(e.code==='KeyE'&&!invOpen){if(P.boat)leaveBoat();else interact(hover);}
   else if(e.code==='KeyX'&&!invOpen)removeBuilt();
@@ -1465,7 +1482,7 @@ function mobCard(t){const D=MD[t],seen=SEEN.has(t),c0=mobSpr(t,0,false,false),c=
 const GUIDE=[
  ['操作',()=>`<h3>移动与视角</h3>${K('W')}${K('A')}${K('S')}${K('D')} 或 ${K('↑')}${K('←')}${K('↓')}${K('→')} 移动　${K('Shift')} 奔跑 / 游得更快（消耗体力）<br>角色始终面朝鼠标，镜头会轻轻朝鼠标方向偏移（暂停菜单可调强弱）。
 <h3>鼠标</h3><b>左键（可按住）</b>：指向目标采集；拿着武器时朝鼠标方向挥砍。只有目标出现<b>白色框</b>（在范围内）才挖得到，红色框表示太远。<br><b>右键</b>：放置建筑、吃喝、穿戴装备；拿着木碗/玻璃瓶指向水面舀水；指向床设置重生点。<br>鼠标悬停在任何东西上会显示名字和血量。
-<h3>按键</h3>${K('E')} 交互（开宝箱、储物箱、工作台）　${K('Tab')} / ${K('C')} 背包与合成　${K('B')} 建造配方<br>${K('X')} 拆除指向的建筑　${K('Q')} 丢弃（${K('Ctrl')}+${K('Q')} 丢整组）　${K('1')}–${K('9')} 或滚轮 切换快捷栏<br>${K('M')} 地图　${K('F5')} 保存　${K('Esc')} 暂停
+<h3>按键</h3>${K('E')} 交互（开宝箱、储物箱、工作台）　${K('Tab')} / ${K('C')} 背包与合成　${K('B')} 建造配方<br>${K('X')} 拆除指向的建筑　${K('Q')} 丢弃（${K('Ctrl')}+${K('Q')} 丢整组）　${K('1')}–${K('9')} 或滚轮 切换快捷栏<br>${K('F5')} 保存　${K('Esc')} 暂停
 <h3>背包里</h3>左键拿起/放下，右键拆分一半或放一个，${K('Shift')}+左键 在背包、快捷栏和箱子之间快速移动。`],
  ['新手教学',()=>`<ol class="steps">
 <li><b>先找吃喝。</b>徒手采集${icn('fiber')}高草得到纤维、${icn('stone')}碎石得到石头，摘${icn('berry')}浆果、捡${icn('coconut')}椰子可以顶一阵饥渴。</li>
@@ -1505,8 +1522,8 @@ requestAnimationFrame(loop);
  addEventListener('touchend',tryFS,{passive:true});
  cv.addEventListener('touchstart',e=>{e.preventDefault();audioInit();for(const t of e.changedTouches){const p=cpt(t.clientX,t.clientY);mouse.x=p.x;mouse.y=p.y;if(state!=='play')continue;
    if(invOpen){invClick(0,false);inv0={id:t.identifier,y:p.y,acc:0};continue;}if(mapOpen){mapOpen=false;continue;}
-   const hs=UI.slots.find(s=>p.x>=s.x&&p.x<s.x+s.w&&p.y>=s.y&&p.y<s.y+s.w);if(hs){sel=hs.i;sfx('ui');continue;}}},{passive:false});
- cv.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches){const p=cpt(t.clientX,t.clientY);if(invOpen&&inv0&&inv0.id===t.identifier){inv0.acc+=p.y-inv0.y;inv0.y=p.y;while(Math.abs(inv0.acc)>28){rcScroll+=inv0.acc<0?1:-1;inv0.acc+=inv0.acc<0?28:-28;}continue;}if(!invOpen){mouse.x=p.x;mouse.y=p.y;}}},{passive:false});
+   const hs=UI.slots.find(s=>p.x>=s.x&&p.x<s.x+s.w&&p.y>=s.y&&p.y<s.y+s.w);if(hs){sel=hs.i;sfx('ui');continue;}tapT=performance.now();}},{passive:false});
+ cv.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches){const p=cpt(t.clientX,t.clientY);if(invOpen&&inv0&&inv0.id===t.identifier){inv0.acc+=p.y-inv0.y;inv0.y=p.y;while(Math.abs(inv0.acc)>28){rcScroll+=inv0.acc<0?1:-1;inv0.acc+=inv0.acc<0?28:-28;}continue;}if(!invOpen){mouse.x=p.x;mouse.y=p.y;tapT=performance.now();}}},{passive:false});
  cv.addEventListener('touchend',e=>{e.preventDefault();inv0=null;},{passive:false});
  let jid=null,j0=null;
  joy.addEventListener('pointerdown',e=>{e.preventDefault();jid=e.pointerId;joy.setPointerCapture(e.pointerId);j0=cpt(e.clientX,e.clientY);knob.style.transform='translate(0px,0px)';});
