@@ -76,10 +76,12 @@ html.rot canvas#c{width:100vh;height:100vw}
 #tc button.on{background:var(--gold);box-shadow:inset 0 -4px 0 #a06a12,0 0 0 3px var(--deep)}
 #joy{position:absolute;left:14px;bottom:14px;width:104px;height:104px;border-radius:50%;background:rgba(10,26,43,.35);box-shadow:inset 0 0 0 3px rgba(234,244,255,.35);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:33px;top:33px;width:38px;height:38px;border-radius:50%;background:rgba(234,244,255,.55);box-shadow:0 0 0 3px rgba(10,26,43,.6)}
-#tbtns{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:46px 58px;grid-template-rows:repeat(3,34px);gap:6px;grid-auto-flow:column}
+#tbtns{position:absolute;right:14px;bottom:14px;width:150px;height:130px}
+#tc .ib{position:absolute;width:66px;height:66px;background:#6a4628;border:3px solid #2a1a0c;box-shadow:inset 0 -5px 0 #4a2e16,inset 0 3px 0 #8a5e36;opacity:.9;padding:0}
+#tc .ib canvas{width:44px;height:44px;image-rendering:pixelated;display:block;margin:auto}
+#tc .tA{right:0;bottom:0}#tc .tB{left:0;top:0}
 #tc.inv #joy,#tc.inv #tbtns,#tc.inv #ttop button:not(:first-child){display:none}
-#tbtns .big{width:58px;border-radius:0;font-size:14px;height:auto}#tbtns .tA{grid-row:1/3;grid-column:2}#tbtns .tB{grid-row:3;grid-column:2}#tbtns .sm{grid-column:1}
-#tbtns .sm{width:46px;height:34px}
+
 #ttop{position:absolute;left:8px;top:128px;display:flex;flex-direction:column;gap:6px}
 #ttop button{width:44px;height:28px;font-size:11px}
 html.mob #menu{padding-top:10px;gap:6px}
@@ -92,7 +94,7 @@ html.mob .foot{display:none}
 <canvas id="c"></canvas>
 <div id="tc" class="hide"><div id="joy"><div id="knob"></div></div>
  <div id="ttop"><button class="sec" data-a="Tab">背包</button><button class="sec" data-a="Escape">暂停</button></div>
- <div id="tbtns"><button class="sec sm" data-a="KeyE">交互</button><button class="sec sm" data-a="KeyQ">丢弃</button><button class="sec sm" data-a="run">奔跑</button><button class="big tA" data-a="act">摧毁</button><button id="tUse" class="prim big tB" data-a="use">放置</button></div></div>
+ <div id="tbtns"><button class="ib tB" data-a="use" aria-label="放置/交互"><canvas id="icB" width="16" height="16"></canvas></button><button class="ib tA" data-a="act" aria-label="摧毁"><canvas id="icA" width="16" height="16"></canvas></button></div></div>
 <div id="menu" class="ov">
  <canvas id="titleC" role="img" aria-label="迷茫蓝海"></canvas>
  <p class="sub">无边大陆 · 河流与海 · 生存探索</p>
@@ -581,10 +583,10 @@ const IT={wood:{n:'木头'},stick:{n:'树枝'},fiber:{n:'纤维'},stone:{n:'石�
  boots:{n:'皮靴',slot:'acc',fx:{spd:1.1},stack:1},shellneck:{n:'贝壳项链',slot:'acc',fx:{swim:.7},stack:1},fangneck:{n:'骨牙项链',slot:'acc',fx:{atk:2},stack:1},sachet:{n:'草药香囊',slot:'acc',fx:{regen:.3},stack:1},
  moonstone:{n:'星月石',slot:'acc',fx:{maxhp:20},stack:1,rare:1},compass:{n:'古代罗盘',slot:'acc',fx:{compass:1,spd:1.05},stack:1,rare:1},tear:{n:'海神之泪',slot:'acc',fx:{swim:.25,swimSpd:1.4},stack:1,rare:1},
  jheart:{n:'丛林之心',slot:'acc',fx:{regen:.6},stack:1,rare:1},scarab:{n:'圣甲虫护符',slot:'acc',fx:{thirst:.6},stack:1,rare:1},witch:{n:'女巫护符',slot:'acc',fx:{poisonImm:1,regen:.2},stack:1,rare:1},
- belt:{n:'巨人腰带',slot:'acc',fx:{mine:1,atk:1},stack:1,rare:1},icecore:{n:'冰晶之心',slot:'acc',fx:{coldImm:1,def:2},stack:1,rare:1},lavacore:{n:'熔岩核心',slot:'acc',fx:{atk:5,light:1},stack:1,rare:1},
+ belt:{n:'巨人腰带',slot:'acc',fx:{mine:1,atk:1},stack:1,rare:1},icecore:{n:'冰晶之心',slot:'acc',fx:{coldImm:1,def:2},stack:1,rare:1},lavacore:{n:'熔岩核心',slot:'acc',fx:{atk:3,light:1},stack:1,rare:1},
  agore:{n:'银矿石'},ag:{n:'银锭'},ag_sword:{n:'银剑',dmg:21,stack:1,wpn:1,kind:'sword'},ag_axe:{n:'银斧',tool:'axe',tier:4,pow:7,dmg:11,stack:1},stone_sword:{n:'石剑',dmg:8,stack:1,wpn:1,kind:'sword'},
  stone_hammer:{n:'石锤',tool:'hammer',tier:1,pow:2,dmg:6,stack:1},cu_hammer:{n:'铜锤',tool:'hammer',tier:2,pow:3,dmg:8,stack:1},fe_hammer:{n:'铁锤',tool:'hammer',tier:3,pow:5,dmg:10,stack:1},ag_hammer:{n:'银锤',tool:'hammer',tier:4,pow:7,dmg:12,stack:1},ag_pick:{n:'银镐',tool:'pick',tier:4,pow:7,dmg:9,stack:1},
- ancient_sword:{n:'古代长剑',dmg:20,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:26,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:22,reach:36,arc:.5,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
+ ancient_sword:{n:'古代长剑',dmg:15,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:18,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:16,reach:36,arc:.5,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
 
  workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33},torch:{n:'火把',place:34},wwall:{n:'木墙',place:35},swall:{n:'石墙',place:36},wfloor:{n:'木地板',floor:1},bridge:{n:'木桥',floor:2}};
 const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2],['apple',0,1]],pc:'#7a5230'},2:{n:'雪松',hp:12,tree:1,drip:[['wood',1],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2]],pc:'#5a3a1e'},
@@ -755,8 +757,8 @@ function stampRuin(r,X0,Y0,tiles,obj,flo){const S=RSTY[RUINS[r.type].st],tpl=RTP
   obj[id]=o;flo[id]=0;}}
 function ruinNear(tx,ty){const gx=Math.floor(tx/RCELL),gy=Math.floor(ty/RCELL);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const r=ruinAt(gx+i,gy+j);if(r&&tx>=r.x0-1&&tx<=r.x0+r.w&&ty>=r.y0-1&&ty<=r.y0+r.h)return r;}return null;}
 function openChest(h){sfx('chest');const r=ruinNear(h.tx,h.ty),L=RUINS[r?r.type:'circle'];setObj(h.tx,h.ty,41);const q=i=>hsh(h.tx,h.ty,SEED+600+i);
- const sp=L.sp[q(1)<.65?0:1];spawnDrop(sp,1,h.cx,h.cy+6);L.ex.forEach(([id,a,b2],i)=>{if(q(10+i)<.75){const n=a+Math.floor(q(20+i)*(b2-a+1));if(n>0)spawnDrop(id,n,h.cx,h.cy+6);}});
- chips(h.cx,h.cy,'#ffe066',16);toastMsg('打开了'+L.n+'的宝箱！获得 '+IT[sp].n,4);}
+ const sp=q(2)<.6?L.sp[q(1)<.65?0:1]:null;if(sp)spawnDrop(sp,1,h.cx,h.cy+6);L.ex.forEach(([id,a,b2],i)=>{if(q(10+i)<.75){const n=a+Math.floor(q(20+i)*(b2-a+1));if(n>0)spawnDrop(id,n,h.cx,h.cy+6);}});
+ chips(h.cx,h.cy,'#ffe066',16);toastMsg(sp?'打开了'+L.n+'的宝箱！获得 '+IT[sp].n:'打开了'+L.n+'的宝箱',4);}
 function genChunk(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH*CH);let water=0;
  for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;obj[j*CH+i]=genObj(x,y,t);}
  const flo=new Uint8Array(CH*CH),X0=cx*CH,Y0=cy*CH;
@@ -827,7 +829,7 @@ function findSpawn(){for(let r=0;r<900;r+=4){const n=Math.max(8,Math.round(r/3))
 let state='menu',camMode=1;const CAMK=[.18,.1,0],CAMN=['强','中','关'];
 let P,inv,equip=null,ST=null,sel=0,time=.05,day=1,mobs=[],drops=[],parts=[],texts=[],ripples=[],feed=[],toast={s:'',t:0};
 let chests=new Map(),container=null,boats=[],trader=null;
-function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Array(18).fill(null);chests.set(k,a);}container={key:k,tx,ty,arr:a};invOpen=true;mapOpen=false;}
+function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Array(36).fill(null);chests.set(k,a);}while(a.length<36)a.push(null);sfx('chest');container={key:k,tx,ty,arr:a};invOpen=true;mapOpen=false;}
 let cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
@@ -878,6 +880,7 @@ function mobileAim(){const it=curItem(),pc=pCenter(),fx=P.fdx||1,fy=P.fdy||0;
  if(it&&(it.rod||it.boat||it.fill)){const mx=it.rod?6:3;let bw=null,bd=1e9;for(let ty=-mx;ty<=mx;ty++)for(let tx=-mx;tx<=mx;tx++){const X=Math.floor(P.x/TS)+tx,Y=Math.floor(P.y/TS)+ty;if(!isWater(X,Y))continue;const cx=X*TS+8,cy=Y*TS+8,d=Math.hypot(cx-pc.x,cy-pc.y);if(!it.rod&&d>REACH)continue;const sc=d-((cx-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*14+(it.rod&&d<24?40:0);if(sc<bd){bd=sc;bw={k:'water',tx:X,ty:Y,cx,cy};}}
   if(bw)return fin(bw);}
  if(it&&(it.place||it.floor)){setW(P.x+fx*20,P.y-4+fy*18);return findHover();}
+ if(it&&(it.food||it.heal||it.open||it.summon)){const ck=inv[sel]&&COOK[inv[sel].id];if(ck){const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);for(let ty=pty-3;ty<=pty+3;ty++)for(let tx=ptx-3;tx<=ptx+3;tx++)if(objAt(tx,ty)&&OB[objAt(tx,ty)].st==='fire'){const cx=tx*TS+8,cy=ty*TS+10;if(Math.hypot(cx-pc.x,cy-pc.y)<=REACH)return fin({k:'obj',tx,ty,o:objAt(tx,ty),cx,cy,r:objRect(tx,ty,objAt(tx,ty))});}}setW(P.x+fx*24,P.y-10+fy*24);return null;}
  let best=null,bs=1e9;const weap=!it||it.kind==='sword'||it.dmg;
  for(const e of mobs){if(e.dying!=null||e.z<-60)continue;const D=MD[e.type];if(D.npc&&!D.trader)continue;const sp=mobSpr(e.type,0,false,false),cy=e.y-(e.z||0)-sp.height/2,d=Math.hypot(e.x-pc.x,cy-pc.y);if(d>REACH+(D.r||4))continue;
   const sc=d-((e.x-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(D.hostile&&weap?30:0)-(D.trader?5:0);if(sc<bs){bs=sc;best={k:'mob',e,cx:e.x,cy};}}
@@ -925,6 +928,7 @@ function die(){sfx('die');P.fish=null;container=null;trader=null;P.boat=null;P.d
 function respawn(){const sx=P.sx,sy=P.sy;P.x=sx*TS+8;P.y=sy*TS+12;if(objAt(sx,sy)===33)P.y+=16;P.hp=100;P.food=Math.max(P.food,60);P.water=Math.max(P.water,60);P.sta=100;P.dead=false;P.poison=0;P.iv=2;state='play';hide('dead');}
 function rightAction(){const it=curItem(),s=inv[sel],h=hover;if(P.rcd>0)return;P.rcd=.25;
  if(it&&it.summon){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastMsg(MD[it.summon].n+'已经醒着了');sfx('deny');return;}s.n--;if(!s.n)inv[sel]=null;const mw=mWorld();let ax=mw.x-P.x,ay=mw.y-P.y,al=Math.hypot(ax,ay)||1;const dd=clamp(al,48,70);const m=newMob(it.summon,P.x+ax/al*dd,P.y+ay/al*dd,1);m.z=-120;m.st='rise';m.stT=9;mobs.push(m);quake=2.6;toastMsg('地面在震动……仙人掌怪钻出来了！',3);sfx('roar');for(let i=0;i<24;i++)chips(m.x+rnd(-24,24),m.y+rnd(-4,4),i%2?'#8a6a3a':'#e8d49a',2);return;}
+ if(h&&h.k==='obj'&&h.inRange&&(h.o===37||h.o===40)){interact(h);return;}
  if(it&&it.boat){if(h&&h.k==='water'&&h.inRange){boats.push({x:h.cx,y:h.cy+3,dir:1});s.n--;if(!s.n)inv[sel]=null;for(let i=0;i<3;i++)ripples.push({x:h.cx+rnd(-6,6),y:h.cy+rnd(-2,4),t:-i*.12});}else toastMsg('小船要放在水面上');return;}
  if(h&&h.k==='boat'&&h.inRange&&!P.boat){boardBoat(h.bt);return;}
  if(h&&h.k==='mob'&&MD[h.e.type].trader&&h.inRange&&h.e.cv){openTrade(h.e);return;}
@@ -1335,7 +1339,7 @@ function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,
   if(isExp(Math.floor(P.sx),Math.floor(P.sy))){ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(P.sx-ptx)*s)-2,Math.round(cy+(P.sy-pty)*s)-2,4,4);}}
  const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
  ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
-function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const sz=H<520?36:44,iw=9*sz+24,rw=Math.min(340,W-iw-40),tw=iw+16+rw,x0=Math.max(70,Math.round(W/2-tw/2)),y0=H<520?8:Math.max(110,Math.round(H/2-170));const ih=4*sz+80;
+function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const sz=H<520?36:44,iw=9*sz+24,rw=Math.min(340,W-iw-40),tw=iw+16+rw,x0=Math.max(70,Math.round(W/2-tw/2)),y0=H<520?8:Math.max(110,Math.round(H/2-170));const ih=4*sz+80;UI.pr=[x0,y0,iw+16+rw,Math.max(ih+112,4*sz+180)];
  panel(x0,y0,iw,ih);T('背包',x0+12,y0+16,'#ffe08a',14);UI.slots=[];
  for(let r=0;r<4;r++)for(let c=0;c<9;c++){const i=r===3?c:9+r*9+c;const sx=x0+12+c*sz,sy=y0+32+r*sz+(r===3?10:0);slot(sx,sy,inv[i],sz-2,i===sel&&r===3);UI.slots.push({x:sx,y:sy,w:sz-2,i,arr:inv});}
  const ay=y0+ih+8;panel(x0,ay-4,iw,96);UI.eq=[];T('盔甲',x0+12,ay+8,'#ffe08a',12);T('饰品（5格）',x0+12+3*sz+14,ay+8,'#ffe08a',12);
@@ -1347,7 +1351,7 @@ function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const s
   offs.forEach((o,i2)=>{const y=y0+34+i2*36,ok=o.stock>0&&o.give.every(([id,n])=>count(id)>=n),hv=mouse.x>=rx+6&&mouse.x<rx+rw-6&&mouse.y>=y&&mouse.y<y+33;ctx.fillStyle='#0b121c';ctx.fillRect(rx+6,y,rw-12,33);ctx.fillStyle=hv?(ok?'#2f5a3a':'#3a2e2e'):(ok?'#1e3a2a':'#172738');ctx.fillRect(rx+8,y+2,rw-16,29);
    let ix=rx+12;ctx.globalAlpha=o.stock>0?1:.4;for(const [id,n] of o.give){ctx.drawImage(ICON[id],ix,y+3,26,26);T('×'+n,ix+28,y+17,count(id)>=n?'#a8f0a8':'#ff9a8a',12);ix+=74;}T('→',ix-6,y+17,'#ffe08a',14);ix+=18;ctx.drawImage(ICON[o.get[0]],ix,y+3,26,26);T(IT[o.get[0]].n+(o.get[1]>1?' ×'+o.get[1]:''),ix+30,y+17,'#ffffff',12);
    T(o.stock>0?'剩'+o.stock:'售罄',rx+rw-14,y+17,o.stock>0?'#9fc3e0':'#ff9a8a',11,'right');ctx.globalAlpha=1;UI.tr.push({x:rx+6,y,w:rw-12,h:33,o});});}
- else if(container){const rx=x0+iw+16,rh=4*sz+180;panel(rx,y0,rw,rh);T('储物箱',rx+12,y0+16,'#ffe08a',14);const cols=Math.max(4,Math.min(6,Math.floor((rw-24)/sz)));
+ else if(container){const rx=x0+iw+16,rh=Math.max(4*sz+80,Math.ceil(container.arr.length/6)*sz+50);panel(rx,y0,rw,rh);T('储物箱',rx+12,y0+16,'#ffe08a',14);const cols=6;
   container.arr.forEach((v,i2)=>{const sx=rx+12+(i2%cols)*sz,sy=y0+36+Math.floor(i2/cols)*sz;slot(sx,sy,v,sz-2,false);UI.slots.push({x:sx,y:sy,w:sz-2,i:i2,arr:container.arr});});UI.rc=[];UI.cats=[];}
  else{
  // 合成
@@ -1375,6 +1379,7 @@ function invClick(btn,shift){
  for(const r of UI.rc)if(mouse.x>=r.x&&mouse.x<r.x+r.w&&mouse.y>=r.y&&mouse.y<r.y+r.h){if(!cursor)craft(r.r);return;}
  for(const e of UI.eq||[])if(mouse.x>=e.x&&mouse.x<e.x+e.w&&mouse.y>=e.y&&mouse.y<e.y+e.w){const cur=e.k==='acc'?equip.acc[e.i]:equip[e.k];const put=v=>{if(e.k==='acc')equip.acc[e.i]=v;else equip[e.k]=v;};
   if(cursor){const d=IT[cursor.id];if(d.slot!==e.k){toastMsg(d.slot?'这件要放在'+({head:'头部',body:'身体',legs:'腿部',acc:'饰品'}[d.slot])+'栏':'这里只能放装备');return;}if(e.k==='acc'&&equip.acc.some((a,j)=>a&&a.id===cursor.id&&j!==e.i)){toastMsg('同一种饰品只能戴一个');return;}put({id:cursor.id,n:1});cursor=cur;}else if(cur){cursor=cur;put(null);}return;}
+ if(MOBILE&&cursor&&UI.pr&&!(mouse.x>=UI.pr[0]&&mouse.x<UI.pr[0]+UI.pr[2]&&mouse.y>=UI.pr[1]&&mouse.y<UI.pr[1]+UI.pr[3])&&!UI.slots.some(s=>mouse.x>=s.x&&mouse.x<s.x+s.w&&mouse.y>=s.y&&mouse.y<s.y+s.w)){spawnDrop(cursor.id,cursor.n,P.x+(P.fdx||1)*14,P.y,true,1.2,cursor.u);toastMsg('丢掉了 '+IT[cursor.id].n);cursor=null;return;}
  for(const s of UI.slots)if(mouse.x>=s.x&&mouse.x<s.x+s.w&&mouse.y>=s.y&&mouse.y<s.y+s.w){const A=s.arr,v=A[s.i];
   if(btn===0&&shift&&!cursor){quickMove(s);return;}
   if(btn===0){if(cursor&&v&&v.id===cursor.id){const k=Math.min(cursor.n,stackMax(v.id)-v.n);v.n+=k;cursor.n-=k;if(!cursor.n)cursor=null;}else{A[s.i]=cursor;cursor=v;}}
@@ -1481,7 +1486,8 @@ function mobCard(t){const D=MD[t],seen=SEEN.has(t),c0=mobSpr(t,0,false,false),c=
  return `<div class="card"><div class="pic${D.water?' w':''}"><img src="${c.toDataURL()}" width="${Math.min(c.width*sc,64)}" height="${Math.round(c.height*sc*Math.min(1,64/(c.width*sc)))}" alt=""></div><div><div class="nm">${esc(D.n)}<span class="tg ${cls}">${tag}</span></div><div class="ds">${esc(GD[t]||'')}</div></div></div>`;}
 const GUIDE=[
  ['操作',()=>`<h3>移动与视角</h3>${K('W')}${K('A')}${K('S')}${K('D')} 或 ${K('↑')}${K('←')}${K('↓')}${K('→')} 移动　${K('Shift')} 奔跑 / 游得更快（消耗体力）<br>角色始终面朝鼠标，镜头会轻轻朝鼠标方向偏移（暂停菜单可调强弱）。
-<h3>鼠标</h3><b>左键（可按住）</b>：指向目标采集；拿着武器时朝鼠标方向挥砍。只有目标出现<b>白色框</b>（在范围内）才挖得到，红色框表示太远。<br><b>右键</b>：放置建筑、吃喝、穿戴装备；拿着木碗/玻璃瓶指向水面舀水；指向床设置重生点。<br>鼠标悬停在任何东西上会显示名字和血量。
+<h3>鼠标</h3><b>左键（可按住）</b>：指向目标采集；拿着武器时朝鼠标方向挥砍。只有目标出现<b>白色框</b>（在范围内）才挖得到，红色框表示太远。<br><b>右键</b>：放置建筑、吃喝、穿戴装备、打开储物箱和宝箱；拿着木碗/玻璃瓶指向水面舀水；指向床设置重生点。<br>鼠标悬停在任何东西上会显示名字和血量。
+<h3>手机</h3>左下摇杆移动，推到底会奔跑。右下两个按键：<b>剑</b>是摧毁（采集、攻击），<b>方块</b>是放置和交互（放建筑、吃喝、开箱子、上下船）。走到东西旁边会自动选中它，点一下画面也可以手动选。背包里拿起物品后点背包外面就能丢掉。
 <h3>按键</h3>${K('E')} 交互（开宝箱、储物箱、工作台）　${K('Tab')} / ${K('C')} 背包与合成　${K('B')} 建造配方<br>${K('X')} 拆除指向的建筑　${K('Q')} 丢弃（${K('Ctrl')}+${K('Q')} 丢整组）　${K('1')}–${K('9')} 或滚轮 切换快捷栏<br>${K('F5')} 保存　${K('Esc')} 暂停
 <h3>背包里</h3>左键拿起/放下，右键拆分一半或放一个，${K('Shift')}+左键 在背包、快捷栏和箱子之间快速移动。`],
  ['新手教学',()=>`<ol class="steps">
@@ -1502,7 +1508,7 @@ const GUIDE=[
  ['地形与遗迹',()=>{const bi=[[2,'海滩','椰子树、沙堆、贝壳、海龟和沙蟹'],[3,'草原','零散树丛、成片野花、鹿、野鸡、野牛'],[4,'森林','成片树林、浆果丛、蘑菇、狐狸'],[8,'丘陵（石头地）','岩石、铜/铁/银/煤矿脉、山羊'],[5,'丛林','巨树、草药、猴子、毒蛇'],[6,'沙漠','各种仙人掌和仙人掌花、金矿、骆驼、沙漠蝎、骆驼商队；白天口渴更快'],[7,'沼泽','沼泽树、黏土、鳄鱼、史莱姆'],[9,'雪原','雪松、冰晶、银矿、企鹅、雪原熊、雪怪，还有雪原村庄；饿得更快'],[10,'火山','火山口周围环绕着岩浆池，火山会定期喷发，抛出火山弹并带出岩浆怪；还有黑曜石、金矿、熔岩史莱姆']];
   const rn=Object.keys(RUINS).filter(k=>!RUINS[k].dup).map(k=>{const R0=RUINS[k],biome=T_NAME[R0.bi];return `<tr><td><b>${esc(R0.n)}</b></td><td>${esc(biome)}</td><td>${R0.sp.map(id=>icn(id)+esc(IT[id].n)).join('　')}</td></tr>`;}).join('');
   return `<h3>地形</h3>大陆没有边界，越往远处走越危险、资源越好：出生点附近是海滩、草原、森林和丘陵；约 500 格外出现丛林、沙漠、沼泽；约 2000 格外是雪原和火山。<table>${bi.map(([t,n,d])=>`<tr><td style="width:150px"><span class="sw" style="background:${MAPC[t]}"></span>${n}</td><td>${d}</td></tr>`).join('')}</table>
-<h3>遗迹</h3>走近遗迹会提示“发现”，地图上金色方块是没开过的宝箱。右键或按 ${K('E')} 打开宝箱。<table>${rn}</table>`;}],
+<h3>遗迹</h3>走近遗迹会提示“发现”。遗迹宝箱大约六成概率开出稀有物品。右键或按 ${K('E')} 打开宝箱。<table>${rn}</table>`;}],
  ['生存与装备',()=>`<h3>四项属性</h3><b>生命</b>归零会倒下，背包物品掉在原地（身上装备保留）。<b>饱食</b>和<b>口渴</b>会慢慢下降，归零开始掉血；两者都充足时生命会自动恢复。<b>体力</b>用于奔跑和深水游泳，耗尽在深水里会溺水。
 <h3>吃喝</h3>生肉、生鱼会扣一点血，放篝火上烤熟更好。苹果、椰子、仙人掌肉、浆果汁、净水能补口渴。
 <h3>工具</h3>${icn('fe_axe')}<b>斧</b>砍树　${icn('fe_pick')}<b>镐</b>挖石头和矿（铁矿要铜镐，金/银/黑曜石要铁镐）　${icn('fe_hammer')}<b>锤</b>砸建筑、遗迹墙柱和雕像，效果是别的工具两倍多　${icn('fe_sword')}<b>剑</b>范围大，按住左键会一上一下连续挥砍。<br>树越高越结实；树和矿每挖掉约四分之一就会先掉一点资源，矿还会掉石头。
@@ -1517,6 +1523,10 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;try{update(dt);rend
 requestAnimationFrame(loop);
 // ============ 手机触屏 ============
 {const tc=document.getElementById('tc'),joy=document.getElementById('joy'),knob=document.getElementById('knob');let fsTried=0,inv0=null;
+ {const pix=(id,rows,pal)=>{const g=document.getElementById(id).getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(x,y,1,1);}}));};
+  const pal={o:'#2a1a0c',l:'#f8dc88',y:'#e0b050',d:'#a87830',g:'#7a4a20',h:'#4a2e14',p:'#c89040'};
+  pix('icA',['............ooo.','...........olyo.','..........olyyo.','.........olyydo.','........olyydo..','.......olyydo...','......olyydo....','..oo.olyydo.....','..ogoolyydo.....','...oggyydo......','....ogggo.......','...ohoggo.......','..ohho.oo.......','.oppo...........','.ooo............','................'],pal);
+  pix('icB',['................','.......oo.......','.....oolloo.....','...oollllllo....','..ollllllllloo..','..odllllllllyo..','..oddddllyyyyo..','..oddddddyyyyo..','..oddddddyyyyo..','..oddddddyyyyo..','..oddddddyyyyo..','..oddddddyyyyo..','...oodddyyyoo...','.....oodyoo.....','.......oo.......','................'],pal);}
  const key=c=>{dispatchEvent(new KeyboardEvent('keydown',{code:c}));dispatchEvent(new KeyboardEvent('keyup',{code:c}));};
  const tryFS=()=>{if(!MOBILE||fsTried)return;fsTried=1;try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq){const p=rq.call(el);if(p&&p.then)p.then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});setTimeout(resize,300);}).catch(()=>{});}}catch(e){}};
  addEventListener('touchend',tryFS,{passive:true});
@@ -1531,9 +1541,9 @@ requestAnimationFrame(loop);
  const jEnd=e=>{if(e.pointerId!==jid)return;jid=null;JOY.x=JOY.y=0;knob.style.transform='translate(0px,0px)';};joy.addEventListener('pointerup',jEnd);joy.addEventListener('pointercancel',jEnd);
  for(const b of tc.querySelectorAll('button')){const a=b.dataset.a;
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');audioInit();
-   if(a==='act'){mouse.l=true;mouse.lp=true;}else if(a==='use'){mouse.r=true;mouse.rp=true;}else if(a==='run'){keys.ShiftLeft=!keys.ShiftLeft;b.classList.toggle('on',!!keys.ShiftLeft);}else key(a);});
+   if(a==='act'){mouse.l=true;mouse.lp=true;}else if(a==='use'){const it=curItem(),h=hover;if(it&&it.rod){mouse.lp=true;}else if(h&&h.inRange&&h.k==='obj'&&OB[h.o].st&&!(inv[sel]&&COOK[inv[sel].id]&&OB[h.o].st==='fire')){interact(h);}else if(P.boat&&!(h&&h.inRange&&h.k!=='water')&&!(it&&(it.food||it.heal||it.fill))){leaveBoat();}else{mouse.r=true;mouse.rp=true;}}else if(a==='run'){keys.ShiftLeft=!keys.ShiftLeft;b.classList.toggle('on',!!keys.ShiftLeft);}else key(a);});
   const up=e=>{b.classList.remove('dn');if(a==='act')mouse.l=false;else if(a==='use')mouse.r=false;};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault());}
- setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on)document.getElementById('tUse').textContent=invOpen?'—':(curItem()&&(curItem().food||curItem().heal)?'吃':curItem()&&(curItem().place||curItem().floor)?'放置':'使用');},150);}
+ setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on){const sp=Math.hypot(JOY.x,JOY.y)>.92;if(sp!==!!keys.ShiftLeft)keys.ShiftLeft=sp;}},150);}
 
 window.__mob=mobSpr;window.__dbg={expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
 window.__game={get P(){return P},get state(){return state},get mobs(){return mobs},get inv(){return inv},addItem:(i,n)=>addItem(i,n),setTime:v=>time=v,objAt,ruinAt,getChunk,chunkCanvas,get equip(){return equip},get ST(){return ST},get hover(){return hover},get cam(){return cam},get drops(){return drops},spawnMob:(t,x,y)=>mobs.push(newMob(t,x,y,1))};
