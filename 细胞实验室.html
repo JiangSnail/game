@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>细胞实验室 · 3D 交互细胞图鉴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1012;--panel:#111a1d;--panel2:#162226;--panel3:#1c2b30;--line:#22343a;
+  --text:#e4eee9;--muted:#88a29a;--faint:#5c7470;--acc:#7be0b0;--acc-d:#2c6b52;--warn:#ff8a65;--gold:#ffd166;
+  --glass:#0d171aee;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+#app:fullscreen{background:var(--bg)}
+#app{display:grid;grid-template-columns:276px minmax(0,1fr) 268px;height:100vh;height:100dvh}
+.panel{overflow-y:auto;background:var(--panel);padding:14px 12px 20px;scrollbar-width:thin;scrollbar-color:#2a3d43 transparent}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;margin:2px 2px 14px}
+.brand .logo{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c6ffe4,#3fb488 45%,#123d30 75%);box-shadow:0 0 0 3px #173a2f,0 0 18px #3fb48855;flex:none}
+.brand h1{margin:0;font-size:17px;letter-spacing:.04em}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.12em}
+.sec:first-child{margin-top:0}
+.sec small{font-weight:500;letter-spacing:0;font-family:var(--mono);color:var(--acc)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;user-select:none;transition:border-color .15s,transform .15s;text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{border-color:#3a5a55;transform:translateY(-1px)}
+.card img{width:100%;aspect-ratio:4/3;display:block;background:radial-gradient(circle,#173236,#0c1719);object-fit:cover;pointer-events:none}
+.card .nm{padding:6px 8px 0;font-weight:700;font-size:13px}
+.card .lt{padding:0 8px;font-size:10.5px;color:var(--faint);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{margin:6px 8px 8px;height:3px;border-radius:2px;background:#22343a;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.linkbtn{background:none;border:0;padding:0;margin-left:6px;color:var(--faint);text-decoration:underline;font-size:11.5px}.linkbtn:hover{color:var(--warn)}
+.drag-tip{font-size:11.5px;color:var(--faint);margin:10px 2px 0}
+
+#detail .back{background:none;border:0;color:var(--muted);padding:2px 0;font-size:13px}
+#detail .back:hover{color:var(--text)}
+#detail .hero{margin:8px 0 10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle,#173236,#0c1719)}
+#detail .hero img{width:100%;display:block}
+#detail h2{margin:0;font-size:20px}
+#detail .latin{color:var(--muted);font-style:italic;font-size:12.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--panel3);color:#bcd3cb;border:1px solid var(--line)}
+.tag.cat{background:#1f3b31;color:var(--acc);border-color:#2c5646}
+#detail p.desc{margin:6px 0 4px;color:#cfdcd6;font-size:13.5px}
+.structs{display:grid;gap:4px;margin:6px 0}
+.structs div{font-size:12.5px;color:#b7cbc4}
+.structs b{color:var(--text);font-weight:500;margin-right:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;border:1px solid var(--line);background:var(--panel3);padding:7px 12px;font-size:13px;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#3d5e59;background:#21343a}
+.btn.pri{background:var(--acc);color:#07140f;border-color:var(--acc);font-weight:700}
+.btn.pri:hover{background:#97ecc4}
+.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn-row{display:flex;gap:6px;margin:10px 0 4px}
+.btn-row .btn{flex:1}
+.disc{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.disc .row{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;background:var(--panel2);border:1px solid transparent;cursor:pointer;font-size:12.5px}
+.disc .row:hover{border-color:var(--line)}
+.disc .row .tx{color:var(--faint);padding-top:2px}
+.disc .row.found .tx{color:#d7e6e0}
+.disc .row .sn{color:var(--muted);flex:none;width:62px;padding-top:2px}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0a1210;background:var(--c);flex:none}
+.ic.off{background:#26363b;color:#5d7370}
+
+.reagents{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rg{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);user-select:none;text-align:left;font-size:12.5px;transition:border-color .15s,background .15s}
+.rg .ic{width:26px;height:26px;font-size:13px}
+.rg:hover{border-color:#3d5e59}
+.rg.armed{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel2));box-shadow:0 0 0 1px var(--c) inset}
+.exps{display:grid;gap:6px}
+.exp{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);transition:border-color .15s}
+.exp:hover{border-color:#3d5e59}
+.exp b{display:block;font-size:13px}
+.exp span{font-size:11.5px;color:var(--muted)}
+.hint{font-size:11.5px;color:var(--faint);margin:10px 2px 0;line-height:1.6}
+
+/* stage (no backdrop-filter over the live canvas: it forces a re-blur every frame) */
+#center{display:flex;flex-direction:column;min-width:0;min-height:0}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#12262a 0%,#0a1315 60%,#070c0d 100%);contain:strict}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#stage.armed canvas{cursor:crosshair}
+#vignette{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease;background:radial-gradient(circle at calc(50% - var(--ox,0px)) calc(50% - var(--oy,0px)),transparent 18%,rgba(3,8,9,.5) 52%,rgba(3,8,9,.88) 100%)}
+#stage.closeup #vignette{opacity:1}
+#stage.spec #vignette{opacity:1;background:radial-gradient(circle at calc(50% - var(--ox,0px)) calc(50% - var(--oy,0px)),transparent 30%,rgba(3,8,9,.6) 44%,rgba(2,5,6,.96) 56%)}
+#stage.spec #toolbar .tb#bWash{border-color:#2c5646}
+#hud .hdesc{margin:8px 0 0;font-size:12.5px;color:#cfdcd6;line-height:1.65}
+#hud .tags{margin:10px 0 0}
+.schips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.schip{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-size:12px;text-align:left}
+.schip .ic{width:20px;height:20px;font-size:10.5px}
+.schip:hover{border-color:#3d5e59}
+.schip.found::after{content:'✓';margin-left:auto;color:var(--acc);font-size:11px}
+.schip.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+#hWait .wait{margin-top:8px;padding:7px 9px;border-radius:8px;background:#1c2b30;font-size:12px;color:#cfdcd6;line-height:1.6}
+#hud .structs div{font-size:12px}
+#toolbar{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none;z-index:3}
+#toolbar>*{pointer-events:auto}
+.tb{background:var(--glass);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.tb:hover{border-color:#3d5e59}
+.seg{display:inline-flex;background:var(--glass);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 9px;font-size:12px;font-family:var(--mono);color:var(--muted)}
+.seg button.on{background:var(--acc-d);color:#dffff0}
+.count{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:5px 8px}
+#guide{position:absolute;left:12px;top:54px;width:min(520px,calc(100% - 290px));background:var(--glass);border:1px solid #2c5646;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 30px #0008;z-index:2}
+#guide b{color:var(--acc)}
+#guide .gx{float:right;margin-left:8px}
+#guide p{margin:4px 0 0;color:#cfdcd6}
+#selCard{position:absolute;right:12px;top:12px;width:250px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;box-shadow:0 8px 30px #0008;z-index:2}
+#selCard h3{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
+.st{color:var(--acc);font-weight:500}
+.st.dead{color:var(--warn)}
+.envl{color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:6px;line-height:1.7}
+.bar{height:5px;border-radius:3px;background:#22343a;margin:6px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fb488,#b6f5d6);transition:width .3s}
+#hud canvas.vtrace{width:100%;height:80px;display:block;margin-top:8px;border-radius:6px;background:#081013}
+#selCard .btn-row .btn{padding:5px 6px;font-size:12px}
+#stage.closeup #selCard,#stage.closeup #guide{display:none}
+#armHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--glass);border:1px solid var(--c);border-radius:99px;padding:6px 14px;font-size:12.5px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 24px);z-index:3}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:700;will-change:transform;transition:opacity .4s}
+.lbl span{display:block;transform:translate(-50%,-100%);padding:3px 9px;border-radius:99px;background:#0b1416ee;border:1px solid var(--c);color:#fff;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translate(-50%,-80%) scale(.7);opacity:0}}
+#toast{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:4}
+.tst{background:#1f3b31f2;border:1px solid #3a7a60;color:#dffff0;padding:6px 14px;border-radius:99px;font-size:12.5px;animation:pop2 .3s ease-out;transition:opacity .5s;max-width:min(560px,calc(100vw - 32px));text-align:center}
+@keyframes pop2{from{transform:translateY(8px);opacity:0}}
+
+/* close-up */
+#cuPill{position:absolute;left:calc(50% - var(--ox,0px));bottom:14px;transform:translateX(-50%);background:var(--glass);border:1px solid #2c5646;border-radius:99px;padding:5px 14px;font-size:12px;color:#cfe;z-index:3;opacity:0;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+#stage.closeup #cuPill{opacity:1}
+#hud{position:absolute;right:12px;top:56px;bottom:12px;width:300px;background:var(--glass);border:1px solid #2c4a46;border-radius:14px;padding:14px;overflow-y:auto;z-index:3;box-shadow:0 10px 40px #000a;transform:translateX(calc(100% + 24px));transition:transform .55s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin;scrollbar-color:#2a3d43 transparent}
+#stage.closeup #hud{transform:none}
+#hud .ht{display:flex;align-items:center;gap:10px}
+#hud .ht img{width:54px;height:40px;border-radius:8px;object-fit:cover;background:#0c1719;border:1px solid var(--line)}
+#hud .hn{font-size:18px;font-weight:700;line-height:1.2}
+#hud .hn small{font-size:11px;color:var(--faint);font-weight:400;font-family:var(--mono)}
+#hud .hl{font-size:11.5px;color:var(--muted);font-style:italic}
+#hud .mag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--gold);border:1px solid #5a4a20;border-radius:6px;padding:2px 6px;white-space:nowrap}
+#hud .htip{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:#1c2b30;border:1px solid var(--line);font-size:12.5px;color:#cfdcd6;line-height:1.6}
+#hud .htip>b:first-child{display:block;color:var(--gold);font-size:11.5px;letter-spacing:.1em;margin-bottom:2px}
+#hud .hs{margin:12px 0 4px;padding:8px 10px;border-radius:10px;background:#12302a;border:1px solid #2c5646;font-size:14px;font-weight:500;color:var(--acc)}
+#hud .hs.dead{background:#3a1d14;border-color:#6a3420;color:var(--warn)}
+#hud .hg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#hud .hg>div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+#hud .hg label{display:block;font-size:11px;color:var(--faint)}
+#hud .hg b{font-family:var(--mono);font-size:13px;font-weight:500}
+#hud .hg .wide{grid-column:span 2}
+#hud h4{margin:12px 0 6px;font-size:11.5px;color:var(--muted);letter-spacing:.12em}
+.envrow{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
+.envrow .ic{width:20px;height:20px;font-size:10.5px}
+.envrow .nm2{width:66px;color:#b7cbc4}
+.envrow .eb{flex:1;height:6px;border-radius:3px;background:#22343a;overflow:hidden}
+.envrow .eb i{display:block;height:100%;background:var(--c);transition:width .3s}
+.envrow .pc{width:36px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.hrx{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #1b2a2e;font-size:12.5px}
+.hrx .ic{width:20px;height:20px;font-size:10.5px;margin-top:1px}
+.hrx .tm{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:4px}
+.hrx p{margin:3px 0 0;color:#a9bfb8;font-size:12px}
+.none{color:var(--faint);font-size:12px}
+#callouts{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+#callouts.show{opacity:1}
+#callouts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.co{position:absolute;left:0;top:0;font-size:12px;font-weight:500;color:#eafff6;white-space:nowrap;will-change:transform}
+.co span{display:block;padding:2px 8px;border-radius:6px;background:#0b1416dd;border:1px solid #3f7d68}
+.co.l span{transform:translate(-100%,-50%)}
+.co.r span{transform:translate(0,-50%)}
+
+#intro{position:absolute;inset:0;display:grid;place-items:center;background:#050a0bd8;padding:16px;z-index:10}
+#intro .box{max-width:470px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 20px 60px #000a}
+#intro h2{margin:0 0 4px;font-size:21px}
+#intro .sub{color:var(--muted);margin:0 0 14px;font-size:13px}
+#intro ol{margin:0 0 14px;padding-left:20px;color:#cfdcd6}
+#intro li{margin:6px 0}
+#intro .keys{font-size:12px;color:var(--faint);margin-bottom:16px}
+#intro .btn-row{margin:0}
+#log{height:178px;border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#log .lh{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.12em;border-bottom:1px solid #1a282c}
+#log .lh button{background:none;border:0;color:var(--faint);font-size:12px;letter-spacing:0}
+#log .lh button:hover{color:var(--text)}
+#logList{overflow-y:auto;padding:6px 10px 10px;flex:1;scrollbar-width:thin;scrollbar-color:#2a3d43 transparent}
+.le{display:flex;gap:10px;padding:7px 6px;border-bottom:1px solid #18262a;animation:fadein .4s}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}}
+.le .ic{width:24px;height:24px;margin-top:1px}
+.le .t1{font-size:13px}
+.le .t1 b{color:var(--acc);font-weight:500}
+.le .t1 .tm{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:6px}
+.le .t2{font-size:12.5px;color:#a9bfb8;margin-top:1px}
+.empty{color:var(--faint);font-size:12.5px;padding:14px 6px}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:6px 12px;border-radius:99px;background:#0f1a1df0;border:1px solid var(--acc);font-size:12.5px;display:flex;gap:6px;align-items:center;box-shadow:0 6px 20px #0009}
+.ghost img{width:40px;height:30px;border-radius:5px;object-fit:cover}
+[hidden]{display:none!important}
+
+@media (max-width:980px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
+  #center{order:1;height:74vh;height:74dvh}
+  #left{order:2;border-right:0;border-top:1px solid var(--line)}
+  #right{order:3;border-left:0;border-top:1px solid var(--line)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .reagents{grid-template-columns:repeat(3,1fr)}
+  #log{height:150px}
+  #selCard{width:210px;top:auto;bottom:12px;right:12px}
+  #guide{top:auto;bottom:12px;width:calc(100% - 240px)}
+  #hud{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:40%;transform:translateY(calc(100% + 24px))}
+  #cuPill{display:none}
+  #toolbar{flex-wrap:nowrap;overflow-x:auto;right:12px;scrollbar-width:none;padding-bottom:2px}
+  #toolbar::-webkit-scrollbar{display:none}
+  #toolbar>*{flex:none}
+  .count{display:none}
+  #stage.closeup #toast{bottom:auto;top:90px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="left" class="panel">
+    <div class="brand"><div class="logo"></div><div><h1>细胞实验室</h1><p>3D 交互细胞图鉴 · 教学模拟 · <a href="./" style="color:var(--acc);text-decoration:none">← 全部作品</a></p></div></div>
+    <div id="catalogView">
+      <div class="sec">细胞图鉴 <small id="discTotal"></small></div>
+      <div id="catalog" class="cards"></div>
+      <p class="drag-tip">点击卡片查看详情；也可以直接把卡片拖进培养皿。双击培养皿里的细胞进入特写。<button id="discReset" class="linkbtn">重置图鉴进度</button></p>
+    </div>
+    <div id="detail" hidden></div>
+  </aside>
+
+  <main id="center">
+    <div id="stage">
+      <canvas id="cv" tabindex="0"></canvas>
+      <div id="vignette"></div>
+      <div id="callouts"><svg></svg></div>
+      <div id="labels"></div>
+      <div id="toolbar">
+        <div class="seg" id="modeTabs"><button data-m="lab" class="on">培养皿实验</button><button data-m="spec">🔬 标本观察</button></div>
+        <button class="tb" id="bPause">⏸ 暂停</button>
+        <div class="seg" id="speeds"><button data-s="0.25">¼×</button><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></div>
+        <button class="tb" id="bView">⟲ 视角</button>
+        <button class="tb" id="bWash" title="清除所有溶液和刺激装置（保留细胞）">💧 换液</button>
+        <button class="tb" id="bClear">🗑 清空</button>
+        <button class="tb" id="bFull" title="全屏显示，适合投影上课">⛶ 全屏</button>
+        <button class="tb" id="bHelp" title="查看使用说明">？说明</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="cuPill">🔬 特写观察 · 拖动旋转 · 滚轮缩放 · 双击空白处或按 Esc 退出</div>
+      <div id="guide" hidden></div>
+      <div id="selCard" hidden></div>
+      <div id="hud"></div>
+      <div id="armHint" hidden></div>
+      <div id="toast"></div>
+      <div id="intro">
+        <div class="box">
+          <h2>欢迎来到细胞实验室</h2>
+          <p class="sub">在 3D 培养皿里观察不同细胞对食物和刺激的反应</p>
+          <ol>
+            <li>在左侧<b>图鉴</b>选择一种细胞，点「放入培养皿」，或把卡片直接拖进来。</li>
+            <li>在右侧选一种<b>食物或刺激源</b>，再点击培养皿中的位置投放。</li>
+            <li><b>双击</b>任意细胞进入特写：镜头会推近并跟随它，显示实时状态和结构标注。</li>
+            <li>想安静地看清一个细胞？点顶部的<b>「标本观察」</b>：细胞固定在载玻片上不动，可以看科普、结构，并逐个试验它对各种刺激的反应。</li>
+          </ol>
+          <div class="keys">拖动旋转 · 滚轮缩放（朝鼠标位置）· 右键或 Shift+拖动平移 · 空格暂停 · Esc 取消 / 退出特写</div>
+          <div class="btn-row">
+            <button class="btn" id="introFree">自由探索</button>
+            <button class="btn pri" id="introExp">从推荐实验开始</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="log">
+      <div class="lh"><span>观察记录</span><button id="logClear">清空记录</button></div>
+      <div id="logList"><div class="empty">投放食物或刺激源后，细胞的反应和原理会记录在这里。</div></div>
+    </section>
+  </main>
+
+  <aside id="right" class="panel">
+    <div class="sec">食物</div>
+    <div id="foods" class="reagents"></div>
+    <div class="sec">刺激源</div>
+    <div id="stims" class="reagents"></div>
+    <p class="hint" id="rgHint">点一下试剂卡片，再点击培养皿中的位置投放；溶液会慢慢扩散，颜色深浅代表浓度。</p>
+    <div class="sec">推荐实验</div>
+    <div id="exps" class="exps"></div>
+    <p class="hint">说明：为了便于观察，各细胞没有按真实比例绘制，反应速度也做了加快。培养液对每种细胞都设定为等渗。</p>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+if(!window.THREE){document.getElementById('stage').insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:grid;place-items:center;color:#ff8a65">3D 引擎加载失败，请刷新页面重试。</div>');return;}
+
+/* ================= utils ================= */
+const $=s=>document.querySelector(s);
+const TAU=Math.PI*2;
+const rand=(a=0,b=1)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const damp=(rate,dt)=>1-Math.exp(-rate*dt);
+const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function wrapA(a){a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI;}
+function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/0.5;}
+
+const R_DISH=20, R_SAFE=18.4, Y_CELL=0.6, MAX_CELLS=72, MAX_SRC=36, MAX_FOOD=650;
+
+/* ================= stimuli ================= */
+const STIM={
+  glucose:{name:'葡萄糖',icon:'糖',color:'#f2b440',group:'food',desc:'5% 葡萄糖溶液，会在培养液中慢慢扩散'},
+  amino:{name:'氨基酸',icon:'氨',color:'#e07bd6',group:'food',desc:'氨基酸营养液，会扩散'},
+  bacteria:{name:'枯草杆菌',icon:'菌',color:'#a9c24a',group:'food',desc:'一滴枯草杆菌悬液（用稻草浸出液培养），是草履虫等原生动物的天然食物'},
+  algae:{name:'小球藻',icon:'藻',color:'#3ccf6e',group:'food',desc:'单细胞绿藻颗粒，可被吞食'},
+  carmine:{name:'胭脂红颗粒',icon:'红',color:'#e0203a',group:'food',desc:'不能被消化的红色染料颗粒，用来观察食物泡的形成和移动'},
+  light:{name:'强光照射',icon:'光',color:'#fff27a',group:'stim',desc:'聚光灯照亮一片区域，持续 30 秒'},
+  salt:{name:'浓盐水',icon:'盐',color:'#dfe9ee',group:'stim',desc:'10% NaCl 高渗溶液'},
+  water:{name:'蒸馏水',icon:'水',color:'#5fb8ff',group:'stim',desc:'低渗溶液，会稀释周围的液体'},
+  acid:{name:'醋酸',icon:'酸',color:'#ff7a59',group:'stim',desc:'稀醋酸，使局部 pH 下降'},
+  ethanol:{name:'酒精',icon:'醇',color:'#c7a8ff',group:'stim',desc:'乙醇溶液：中心浓度高，会慢慢扩散变稀'},
+  iodine:{name:'碘液',icon:'碘',color:'#c27a1a',group:'stim',desc:'稀碘液：显微观察常用的染色剂，会使细胞着色并固定'},
+  heat:{name:'加热探针',icon:'热',color:'#ff4d4d',group:'stim',desc:'中心约 50℃，向外逐渐降温，持续 30 秒'},
+  cold:{name:'冰块',icon:'冰',color:'#8fd3ff',group:'stim',desc:'中心约 3℃，持续 30 秒'},
+  electric:{name:'电刺激',icon:'电',color:'#ffd23f',group:'stim',desc:'电极（阴极）每秒发放一次电脉冲，持续 8 秒'},
+  touch:{name:'玻璃针触碰',icon:'触',color:'#bfefff',group:'stim',desc:'用细玻璃针轻轻点触三下（机械刺激）'},
+  antibiotic:{name:'氨苄青霉素',icon:'抗',color:'#7cf0d0',group:'stim',desc:'抗生素：抑制细菌细胞壁的合成'}
+};
+const STIM_ORDER=Object.keys(STIM);
+const SRC_CFG={
+  glucose:{mode:'diffuse',amp:1.5,sig0:2.6,D:0.25,tau:80},
+  amino:{mode:'diffuse',amp:1.5,sig0:2.6,D:0.25,tau:80},
+  bacteria:{mode:'diffuse',amp:0.75,sig0:2.2,D:0.18,tau:60,particles:26},
+  algae:{mode:'diffuse',amp:0.6,sig0:2.2,D:0.18,tau:60,particles:16},
+  carmine:{mode:'diffuse',amp:0.55,sig0:2.2,D:0.16,tau:60,particles:22},
+  salt:{mode:'diffuse',amp:1.6,sig0:3,D:0.25,tau:90},
+  water:{mode:'diffuse',amp:1.6,sig0:3,D:0.25,tau:90},
+  acid:{mode:'diffuse',amp:1.4,sig0:2.6,D:0.25,tau:70},
+  ethanol:{mode:'diffuse',amp:1.5,sig0:2.8,D:0.3,tau:80},
+  iodine:{mode:'diffuse',amp:1.4,sig0:2.6,D:0.22,tau:90},
+  antibiotic:{mode:'diffuse',amp:1.25,sig0:3,D:0.25,tau:120},
+  light:{mode:'device',amp:1,sig:4.5,life:30},
+  heat:{mode:'device',amp:25,sig:3.5,life:30},
+  cold:{mode:'device',amp:22,sig:3.5,life:30},
+  electric:{mode:'device',amp:1,sig:2.6,life:8.6},
+  touch:{mode:'device',amp:1,sig:1.6,life:3.6}
+};
+const DETECT={
+  glucose:e=>e.glucose>0.1, amino:e=>e.amino>0.1, bacteria:e=>e.bacteria>0.1, algae:e=>e.algae>0.1, carmine:e=>e.carmine>0.1,
+  light:e=>e.light>0.3, salt:e=>e.salt-e.water>0.2, water:e=>e.water-e.salt>0.2, acid:e=>e.acid>0.2, ethanol:e=>e.ethanol>0.2, iodine:e=>e.iodine>0.15,
+  heat:e=>e.temp>33, cold:e=>e.temp<15, electric:e=>e.electric>0.2, touch:e=>e.touch>0.2, antibiotic:e=>e.antibiotic>0.15
+};
+const PREY_COL={bacteria:'#a9c24a',algae:'#3ccf6e',ecoli:'#f08ab0',carmine:'#e0203a'};
+const ETOH_LOW='低浓度酒精会干扰细胞膜和酶的功能，细胞活动受到抑制；浓度高时会导致细胞死亡。';
+const ETOH_DEATH='高浓度酒精会溶解细胞膜中的脂质、使蛋白质变性凝固，细胞死亡。75% 酒精能消毒就是这个原理。';
+const IODINE_TEXT='碘液能使细胞着色（黄褐色），细胞核着色更深、更容易看清；同时碘会杀死并固定细胞。显微观察时常用碘液染色。';
+const CARMINE_PARA='胭脂红颗粒被纤毛扫进口沟，形成红色的食物泡。食物泡随细胞质沿固定路线流动（胞质环流）；胭脂红不能被消化，最后从胞肛排出——用它可以清楚地看到食物泡的形成和移动路线。';
+const CARMINE_AMOEBA='变形虫用伪足把胭脂红颗粒包进细胞，形成红色食物泡。颗粒不能被消化，最后会随食物泡移到细胞表面排出（胞吐）。';
+const CARMINE_MACRO='巨噬细胞会吞噬进入体内的颗粒物（如墨汁、胭脂红、灰尘）。这些颗粒无法被消化，会长期储存在细胞里——纹身能长久保留，就和巨噬细胞吞下色素有关。';
+const WARM_TEXT='温度在一定范围内升高，酶的活性增强，细胞活动加快；但超过约 45℃ 就会造成损伤。';
+const COLD_TEXT='低温使酶的活性降低，细胞代谢和运动都变慢；温度回升后可以恢复。';
+const HEAT_TEXT='温度过高使蛋白质（包括各种酶）变性失活，细胞死亡。死亡的细胞不再对刺激产生反应。';
+const CV_TEXT='在低渗的蒸馏水中，水不断渗入细胞。伸缩泡收缩得更频繁，把多余的水排出体外，维持细胞内外的水分平衡，所以不会涨破。';
+const EUK_ABX='它是真核生物，没有肽聚糖构成的细胞壁，氨苄青霉素对它不起作用。';
+
+/* ================= three setup ================= */
+const canvas=$('#cv'), stage=$('#stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+const PR_MAX=Math.min(window.devicePixelRatio||1,2);
+let pr=PR_MAX;renderer.setPixelRatio(pr);
+renderer.setClearColor(0x000000,0);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:grid;place-items:center;background:#050a0bd8;z-index:20"><button class="btn pri" onclick="location.reload()">显卡资源被系统回收了，点此重新加载</button></div>');});
+let scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.05,400);
+scene.add(new THREE.HemisphereLight(0xd8f3ff,0x0a1416,0.85));
+const dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(10,25,12);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0x7fe0ff,0.3);dl2.position.set(-12,8,-10);scene.add(dl2);
+
+const G={sph:new THREE.SphereGeometry(1,32,20),sphLo:new THREE.SphereGeometry(1,12,8),cyl:new THREE.CylinderGeometry(1,1,1,14,1),plane2:new THREE.PlaneGeometry(2,2),ring:new THREE.RingGeometry(0.9,1,64)};
+function M(color,o){return new THREE.MeshStandardMaterial(Object.assign({color,roughness:0.5,metalness:0},o||{}));}
+/* rim-lit membrane material: makes cell outlines glow like under a dark-field microscope */
+function rimHook(shader){const u=this.userData.rim;shader.uniforms.rimColor=u.rimColor;shader.uniforms.rimStr=u.rimStr;shader.uniforms.rimAlpha=u.rimAlpha;shader.uniforms.rimPow=u.rimPow;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 rimColor;\nuniform float rimStr;\nuniform float rimAlpha;\nuniform float rimPow;')
+  .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float rimF=pow(1.0-abs(dot(normal,normalize(vViewPosition))),rimPow);\n\tgl_FragColor=vec4(outgoingLight+rimColor*rimF*rimStr,clamp(diffuseColor.a+rimF*rimAlpha,0.0,1.0));');}
+function RM(color,opacity,o){o=o||{};const tr=opacity<1;
+  const m=new THREE.MeshStandardMaterial({color,roughness:o.rough!=null?o.rough:0.35,metalness:0,transparent:tr,opacity,depthWrite:!tr,emissive:o.emissive||'#000000',emissiveIntensity:o.ei!=null?o.ei:0.5,vertexColors:!!o.vc,side:o.side||THREE.FrontSide});
+  m.userData={rim:{rimColor:{value:new THREE.Color(o.rim||color)},rimStr:{value:o.rimStr!=null?o.rimStr:0.6},rimAlpha:{value:o.rimAlpha!=null?o.rimAlpha:(tr?0.45:0)},rimPow:{value:o.rimPow||2.2}}};m.onBeforeCompile=rimHook;return m;}
+function ell(geo,mat,sx,sy,sz,x,y,z){const m=new THREE.Mesh(geo,mat);m.scale.set(sx,sy,sz);m.position.set(x||0,y||0,z||0);return m;}
+function mk(parent,x,y,z){const o=new THREE.Object3D();o.position.set(x,y,z);parent.add(o);return o;}
+function mat4(x,y,z,sx,sy,sz,rx,ry,rz){return new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx,sy,sz));}
+function mergeGeos(list){const P=[],N=[];let tot=0;for(const [g,m] of list){const ng=g.index?g.toNonIndexed():g.clone();if(m)ng.applyMatrix4(m);P.push(ng.attributes.position.array);N.push(ng.attributes.normal.array);tot+=ng.attributes.position.array.length;ng.dispose();}
+  const pa=new Float32Array(tot),na=new Float32Array(tot);let o=0;P.forEach((a,i)=>{pa.set(a,o);na.set(N[i],o);o+=a.length;});
+  const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.BufferAttribute(pa,3));out.setAttribute('normal',new THREE.BufferAttribute(na,3));return out;}
+function pointsGeo(n,fn){const a=new Float32Array(n*3);for(let i=0;i<n;i++){const p=fn(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2];}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));return g;}
+function taperTube(curve,segs,r0,r1,radial){const g=new THREE.TubeGeometry(curve,segs,1,radial,false);const p=g.attributes.position,P=new THREE.Vector3();
+  for(let i=0;i<=segs;i++){curve.getPointAt(i/segs,P);const r=lerp(r0,r1,i/segs);for(let j=0;j<=radial;j++){const k=i*(radial+1)+j;p.setXYZ(k,P.x+(p.getX(k)-P.x)*r,P.y+(p.getY(k)-P.y)*r,P.z+(p.getZ(k)-P.z)*r);}}return g;}
+const DEAD_COL=new THREE.Color('#77706a'), BROWN=new THREE.Color('#8a6a3a');
+const dummy=new THREE.Object3D();
+
+function makeGradTex(){const n=128,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');const img=g.createImageData(n,n);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=Math.hypot(x-n/2+0.5,y-n/2+0.5)/(n/2);const a=r>=1?0:Math.exp(-Math.pow(r*2.6,2)/2)*(1-Math.pow(r,8));const i=(y*n+x)*4;img.data[i]=img.data[i+1]=img.data[i+2]=255;img.data[i+3]=a*255;}
+  g.putImageData(img,0,0);return new THREE.CanvasTexture(cv);}
+const GRAD_TEX=makeGradTex();
+function makeDishTex(){const n=1024,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
+  const rg=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);rg.addColorStop(0,'#1b4448');rg.addColorStop(0.7,'#12302f');rg.addColorStop(1,'#0a1d1e');g.fillStyle=rg;g.fillRect(0,0,n,n);
+  g.strokeStyle='rgba(160,230,220,0.06)';g.lineWidth=2;for(let r=64;r<n/2;r+=64){g.beginPath();g.arc(n/2,n/2,r,0,TAU);g.stroke();}
+  g.strokeStyle='rgba(160,230,220,0.05)';g.beginPath();g.moveTo(n/2,0);g.lineTo(n/2,n);g.moveTo(0,n/2);g.lineTo(n,n/2);g.stroke();
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(200,240,230,${Math.random()*0.08})`;g.beginPath();g.arc(Math.random()*n,Math.random()*n,Math.random()*2.2,0,TAU);g.fill();}
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;}
+(function buildDish(){
+  const bottom=new THREE.Mesh(new THREE.CircleGeometry(R_DISH,128),new THREE.MeshStandardMaterial({map:makeDishTex(),roughness:0.9,emissive:0x0b2224,emissiveIntensity:0.6}));
+  bottom.rotation.x=-Math.PI/2;scene.add(bottom);
+  const wall=new THREE.Mesh(new THREE.CylinderGeometry(R_DISH,R_DISH,1.8,128,1,true),new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false,roughness:0.1}));
+  wall.position.y=0.9;scene.add(wall);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R_DISH,0.09,8,160),new THREE.MeshStandardMaterial({color:0xd6f3ff,transparent:true,opacity:0.55,roughness:0.2}));
+  rim.rotation.x=Math.PI/2;rim.position.y=1.8;scene.add(rim);
+  const surf=new THREE.Mesh(new THREE.CircleGeometry(R_DISH-0.05,128),new THREE.MeshStandardMaterial({color:0x8fe0d4,transparent:true,opacity:0.045,depthWrite:false,roughness:0.05}));
+  surf.rotation.x=-Math.PI/2;surf.position.y=1.25;scene.add(surf);
+})();
+
+/* ================= world state ================= */
+let cells=[],foods=[],sources=[],fx=[];
+let simTime=0,paused=false,speedMul=1,cellSeq=0,srcSeq=0,frameNo=0;
+let selected=null,following=null,armed=null,closeup=null;
+const discovered={};const STORE_KEY='cellLab.discovered.v1';
+function loadDisc(){try{const o=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');for(const k in o){discovered[k]={};for(const st in o[k])if(STIM[st])discovered[k][st]=new Set(o[k][st]);}}catch(e){}}
+function writeDisc(){saveT=0;try{const o={};for(const k in discovered){o[k]={};for(const st in discovered[k])o[k][st]=[...discovered[k][st]];}localStorage.setItem(STORE_KEY,JSON.stringify(o));}catch(e){}}
+let saveT=0;function saveDisc(){if(!saveT)saveT=setTimeout(writeDisc,600);}
+window.addEventListener('pagehide',writeDisc);
+const lastLog={};
+let pending=[];
+
+/* ================= field sampling (each source = several drifting puffs) ================= */
+function srcVal(s,x,z){const s2=2*s.sig*s.sig;let v=0;for(const p of s.puffs){const dx=x-s.x-p.dx,dz=z-s.z-p.dz;v+=p.w*Math.exp(-(dx*dx+dz*dz)/s2);}return s.amp*v;}
+function sampleEnv(x,z){
+  const e={glucose:0,amino:0,bacteria:0,algae:0,carmine:0,salt:0,water:0,acid:0,ethanol:0,iodine:0,antibiotic:0,light:0,temp:25,electric:0,touch:0};
+  for(const s of sources){if(s.amp<=0)continue;const v=srcVal(s,x,z);
+    if(s.type==='heat')e.temp+=v;else if(s.type==='cold')e.temp-=v;else if(s.type==='electric'||s.type==='touch'){if(s.pulseOn)e[s.type]+=v;}else e[s.type]+=v;}
+  return e;
+}
+function fieldDev(type,x,z){let t=0;for(const s of sources)if(s.type===type&&s.amp>0)t+=srcVal(s,x,z);return t;}
+function grad(x,z,w){let gx=0,gz=0;for(const s of sources){const k=w[s.type];if(!k||s.amp<=0)continue;const s2=s.sig*s.sig;
+  for(const p of s.puffs){const dx=x-s.x-p.dx,dz=z-s.z-p.dz;const v=s.amp*p.w*Math.exp(-(dx*dx+dz*dz)/(2*s2));gx+=k*(-v*dx/s2);gz+=k*(-v*dz/s2);}}return {x:gx,z:gz};}
+function tempFactor(T){if(T<25)return clamp(0.15+0.85*(T-5)/20,0.12,1);if(T<=38)return 1+0.35*(T-25)/13;return Math.max(0.3,1.35-(T-38)*0.12);}
+function actK(e){return tempFactor(e['temp'])*(1-clamp((e.ethanol-0.2)*0.8,0,0.6));}
+
+/* ================= helpers for cells ================= */
+function turnToward(c,ang,rate,dt){c.heading+=clamp(wrapA(ang-c.heading),-rate*dt,rate*dt);}
+function moveForward(c,dt){c.pos.x+=Math.cos(c.heading)*c.speed*dt;c.pos.z+=Math.sin(c.heading)*c.speed*dt;}
+function approachSpeed(c,target,dt,rate){c.speed+=(target-c.speed)*damp(rate||6,dt);}
+/* smooth random wandering (Ornstein–Uhlenbeck on turn rate) instead of per-frame jitter */
+function wander(c,dt,amt){const S=c.state;S.tv=(S.tv||0)*Math.exp(-dt*1.5)+rand(-1,1)*Math.sqrt(dt)*(amt||1.2);c.heading+=S.tv*dt;}
+function keepInDish(c,dt){const r=Math.hypot(c.pos.x,c.pos.z),lim=R_SAFE-c.radius*0.6;if(r>lim){c.pos.x*=lim/r;c.pos.z*=lim/r;const inward=Math.atan2(-c.pos.z,-c.pos.x)+rand(-0.6,0.6);
+  if(c.state.lobes){c.state.lobes[0].a=inward;c.state.wander=inward;}else{c.state.wallTurn=inward;}}
+  if(c.state.wallTurn!=null){turnToward(c,c.state.wallTurn,4,dt);if(Math.abs(wrapA(c.state.wallTurn-c.heading))<0.2)c.state.wallTurn=null;}}
+function countKind(k){let n=0;for(const c of cells)if(c.kind===k&&!c.removed)n++;return n;}
+function findPrey(c,range,types){
+  let best=null,bd=range*range,isCell=false;
+  for(const f of foods){if(f.held||f.waste||f.noEat>simTime||!types.includes(f.type))continue;const dx=f.pos.x-c.pos.x,dz=f.pos.z-c.pos.z,d=dx*dx+dz*dz;if(d<bd){bd=d;best=f;isCell=false;}}
+  if(types.includes('ecoli'))for(const o of cells){if(o.kind!=='ecoli'||o.held||o.removed||o===c)continue;const dx=o.pos.x-c.pos.x,dz=o.pos.z-c.pos.z,d=dx*dx+dz*dz;if(d<bd){bd=d;best=o;isCell=true;}}
+  return best?{obj:best,isCell,pos:best.pos,type:isCell?'ecoli':best.type}:null;
+}
+function consume(p){if(p.isCell)removeCell(p.obj);else removeFood(p.obj);}
+function addVacuole(c,color,r,indig){const m=new THREE.Mesh(G.sphLo,RM(color,0.9,{emissive:color,ei:0.3,rim:'#ffffff',rimStr:0.4}));const lf=indig?(c.def.expelLabel?16:60):14;const v={mesh:m,life:lf,max:lf,r:r||0.17,a:rand(0,TAU),rr:rand(0.15,0.55),indig:!!indig};m.scale.setScalar(v.r);c.root.add(m);(c.parts.vac=c.parts.vac||[]).push(v);}
+const tmpW=new THREE.Vector3();
+function updateVacuoles(c,dt,place){const V=c.parts.vac;if(!V)return;for(let i=V.length-1;i>=0;i--){const v=V[i];v.life-=dt;v.a+=dt*0.45;const k=Math.max(0,v.life/v.max);
+  v.mesh.scale.setScalar(v.indig?v.r:v.r*(0.35+0.65*k));if(!v.indig)v.mesh.material.color.lerp(BROWN,Math.min(1,dt*0.12));place(v);
+  if(v.life<=0){if(v.indig){v.mesh.getWorldPosition(tmpW);const f=new Food('carmine',tmpW.x,tmpW.z);f.waste=true;f.age=FOOD_LIFE-25;let ex=tmpW.x-c.pos.x,ez=tmpW.z-c.pos.z,el=Math.hypot(ex,ez);if(el<0.05){const a=rand(0,TAU);ex=Math.cos(a);ez=Math.sin(a);el=1;}f.vel.set(ex/el*0.9,0,ez/el*0.9);foods.push(f);if(c.def.expelLabel)react(c,'expel','carmine',c.def.expelLabel,c.def.expelText);}else c.energy+=0.25;
+    c.root.remove(v.mesh);v.mesh.material.dispose();V.splice(i,1);}}}
+function fibSphere(n){const pts=[],ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<n;i++){const y=1-2*(i+0.5)/n,r=Math.sqrt(1-y*y),th=ga*i;pts.push([Math.cos(th)*r,y,Math.sin(th)*r]);}return pts;}
+function makeLine(n,color,opacity,segments){const arr=new Float32Array(n*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(arr,3));geo.userData.own=true;
+  const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity:opacity||0.8});const l=segments?new THREE.LineSegments(geo,mat):new THREE.Line(geo,mat);l.frustumCulled=false;return {line:l,arr,n};}
+/* LOD: skip some cosmetic updates for small/far cells (not for the one in close-up) */
+function lodSkip(c,every){if(c===closeup||c===selected)return false;const d=camera.position.distanceTo(c.group.position);if(d<16)return false;return (frameNo+c.id)%(d>40?every+1:every)!==0;}
+
+/* ---- blob (amoeba / macrophage) ---- */
+function buildBlob(c,o){
+  const geo=new THREE.SphereGeometry(1,44,22);geo.userData.own=true;
+  const base=Float32Array.from(geo.attributes.position.array);
+  const mesh=new THREE.Mesh(geo,RM(o.color,o.opacity,{emissive:o.emissive,ei:0.55,rim:o.rim,rimStr:0.75,rimAlpha:0.55,rough:0.3}));mesh.frustumCulled=false;c.root.add(mesh);
+  c.parts.blob={geo,base,mesh,R:o.R,flat:o.flat,ruffle:o.ruffle};
+  const S=c.state;S.lobes=[];for(let i=0;i<4;i++)S.lobes.push({a:i===0?c.heading:rand(0,TAU),amp:i===0?0.6:rand(0,0.3),target:i===0?0.8:rand(0,0.3)});S.vol=1;
+  const pg=pointsGeo(110,()=>{const r=Math.sqrt(Math.random())*o.R*0.72,a=rand(0,TAU);return [Math.cos(a)*r,rand(-0.5,0.5)*o.R*o.flat,Math.sin(a)*r];});pg.userData.own=true;
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:o.gran,size:0.06,transparent:true,opacity:0.85,depthWrite:false}));c.root.add(pts);c.parts.gran=pts;
+  c.parts.mPseudo=mk(c.root,o.R,0,0);
+}
+function deformBlob(c,t){
+  const b=c.parts.blob,arr=b.geo.attributes.position.array,base=b.base,L=c.state.lobes,R=b.R*(c.state.vol||1),ru=b.ruffle,id=c.id;
+  const lc=L.map(l=>[Math.cos(l.a),Math.sin(l.a),l.amp]);
+  for(let i=0;i<arr.length;i+=3){const x=base[i],y=base[i+1],z=base[i+2];
+    let r=1+ru*Math.sin(t*2.3+x*6+z*5+id)*Math.cos(t*1.7+z*7-x*3);
+    for(let k=0;k<lc.length;k++){const d=x*lc[k][0]+z*lc[k][1];if(d>0){const d2=d*d;r+=lc[k][2]*d2*d2*d2;}}
+    arr[i]=x*r*R;arr[i+1]=y*R*b.flat*Math.max(0.5,1-0.22*(r-1));arr[i+2]=z*r*R;}
+  b.geo.attributes.position.needsUpdate=true;b.geo.computeVertexNormals();
+  const m=L[0];c.parts.gran.position.set(Math.cos(m.a)*m.amp*R*0.4,0,Math.sin(m.a)*m.amp*R*0.4);
+  c.parts.mPseudo.position.set(Math.cos(m.a)*R*(1+m.amp*0.85),0,Math.sin(m.a)*R*(1+m.amp*0.85));
+  const F=c.parts.filo;if(F){const A=F.arr;c.parts.filoS.forEach((q,i)=>{const x=Math.cos(q.a),z=Math.sin(q.a);let r=1+ru*Math.sin(t*2.3+x*6+z*5+id)*Math.cos(t*1.7+z*7-x*3);
+    for(let k=0;k<lc.length;k++){const d=x*lc[k][0]+z*lc[k][1];if(d>0){const d2=d*d;r+=lc[k][2]*d2*d2*d2;}}const r0=r*R*0.97,r1=r0+q.l*(0.6+0.4*Math.sin(t*1.3+q.ph))*(c.alive?1:0.3),w=0.04*Math.sin(t*3+q.ph);
+    A[i*6]=x*r0;A[i*6+1]=0;A[i*6+2]=z*r0;A[i*6+3]=x*r1-z*w;A[i*6+4]=0.02;A[i*6+5]=z*r1+x*w;if(i===0)c.parts.mFilo.position.set(x*r1,0,z*r1);});F.line.geometry.attributes.position.needsUpdate=true;}
+}
+function blobUpdate(c,dt,e,t,cfg){
+  const S=c.state,L=S.lobes,main=L[0],tf=actK(e),R=c.parts.blob.R;
+  S.mode=S.mode||'crawl';S.timer=(S.timer||0)-dt;S.wt=(S.wt||0)-dt;
+  const nx=cfg.nox?cfg.nox(e):null;
+  if(S.mode==='crawl'&&nx&&nx.lvl>0.2){S.mode='round';S.timer=2.2;react(c,'nox-'+nx.stim,nx.stim,nx.label,nx.text);}
+  if(S.mode==='round'){
+    for(const l of L)l.target=0.02;approachSpeed(c,0,dt,5);
+    if(S.timer<=0){S.mode='crawl';const g=grad(c.pos.x,c.pos.z,cfg.repel||{});const away=Math.hypot(g.x,g.z)>1e-5?Math.atan2(-g.z,-g.x):rand(0,TAU);main.a=away;S.wander=away;S.wt=4;S.flee=3;}
+  }else if(S.mode==='engulf'){
+    const p=S.prey;const ok=p.isCell?(!p.obj.removed):foods.includes(p.obj);approachSpeed(c,0,dt,5);
+    if(!ok){S.mode='crawl';S.prey=null;}
+    else{const ang=Math.atan2(p.pos.z-c.pos.z,p.pos.x-c.pos.x);
+      main.a=ang;main.target=0.35;L[1].a=ang+0.7;L[1].target=1.05;L[2].a=ang-0.7;L[2].target=1.05;L[3].target=0.05;
+      const k=Math.min(1,dt*1.1);p.pos.x+=(c.pos.x-p.pos.x)*k;p.pos.z+=(c.pos.z-p.pos.z)*k;
+      if(S.timer<=0){consume(p);addVacuole(c,PREY_COL[p.type],0.17,p.type==='carmine');c.energy+=p.type==='carmine'?0:0.2;S.mode='crawl';S.prey=null;
+        const st=p.type==='ecoli'?'bacteria':p.type;react(c,'eat-'+st,st,cfg.eatLabel(st),cfg.eatText(st));}}
+  }else{
+    let desired=null;S.flee=Math.max(0,(S.flee||0)-dt);
+    const prey=(S.flee>0||(c.parts.vac&&c.parts.vac.length>=5))?null:findPrey(c,cfg.range,cfg.prey);
+    if(prey){const dx=prey.pos.x-c.pos.x,dz=prey.pos.z-c.pos.z;desired=Math.atan2(dz,dx);if(Math.hypot(dx,dz)<R*1.4){S.mode='engulf';S.timer=1.8;S.prey=prey;prey.obj.held=true;}}
+    if(desired===null&&S.flee<=0){const g=grad(c.pos.x,c.pos.z,cfg.attract);if(Math.hypot(g.x,g.z)>0.015)desired=Math.atan2(g.z,g.x);}
+    if(desired===null){if(S.wt<=0){S.wander=(S.wander!=null?S.wander:main.a)+rand(-1.2,1.2);S.wt=rand(3,5);}desired=S.wander;}
+    main.a+=clamp(wrapA(desired-main.a),-0.9*dt,0.9*dt);main.target=0.85;
+    for(let i=1;i<L.length;i++){const l=L[i];if(Math.random()<dt*0.3){l.a=main.a+rand(-2,2);l.target=rand(0,0.35);}}
+    approachSpeed(c,cfg.speed*tf*(0.3+main.amp),dt,3);
+    c.pos.x+=Math.cos(main.a)*c.speed*dt;c.pos.z+=Math.sin(main.a)*c.speed*dt;c.heading=main.a;
+  }
+  for(const l of L)l.amp+=(l.target-l.amp)*Math.min(1,dt*1.6);
+  if(cfg.extra)cfg.extra(c,dt,e,t);
+  if(!c.removed)updateVacuoles(c,dt,v=>v.mesh.position.set(Math.cos(v.a)*v.rr*R,0.02,Math.sin(v.a)*v.rr*R));
+}
+function blobPose(c,t){if(!c.alive&&c.state.frozen)return;if(!c.alive)c.state.frozen=true;else if(lodSkip(c,2))return;deformBlob(c,t);}
+
+/* ================= cell definitions ================= */
+const CELL_DEFS={};
+
+/* ---- 草履虫: slipper-shaped body with oral groove and twist ---- */
+function paraShape(x,y,z){const u=x,k=1-0.2*u-0.1*u*u;let X=x*1.55,Y=y*0.5*k,Z=z*0.62*k;
+  const g=Math.exp(-Math.pow((u-0.2)/0.34,2))*Math.max(0,z);Z-=0.24*g;
+  const tw=0.38*u,cy=Math.cos(tw),sy=Math.sin(tw);return [X,Y*cy-Z*sy,Y*sy+Z*cy];}
+const PARA_GEO=(function(){const g=new THREE.SphereGeometry(1,56,32);const p=g.attributes.position;for(let i=0;i<p.count;i++){const r=paraShape(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,r[0],r[1],r[2]);}g.computeVertexNormals();return g;})();
+const PARA_CANALS=(function(){const L=[];for(const x of [0.95,-0.95])for(let k=0;k<7;k++){const a=k/7*TAU;L.push([G.sphLo,mat4(x+Math.cos(a)*0.2,0.2,Math.sin(a)*0.2,0.2,0.022,0.022,0,-a,0)]);}return mergeGeos(L);})();
+function makeCilia(n,len){
+  const pts=fibSphere(n).map(p=>{const b=paraShape(p[0],p[1],p[2]),q=paraShape(p[0]*1.02,p[1]*1.02,p[2]*1.02);let nx=q[0]-b[0],ny=q[1]-b[1],nz=q[2]-b[2];
+    const k=1-0.2*p[0]-0.1*p[0]*p[0];nx/=1.55*1.55;ny/=0.25*k*k;nz/=0.38*k*k;const l=Math.hypot(nx,ny,nz)||1;const og=Math.exp(-Math.pow((p[0]-0.2)/0.3,2))*Math.max(0,p[2]);return {bx:b[0],by:b[1],bz:b[2],nx:nx/l,ny:ny/l,nz:nz/l,len:len*(1+1.8*og)};});
+  const L=makeLine(n*2,'#d6f5e4',0.55,true);return Object.assign(L,{pts,len});}
+function animCilia(ci,t,beat,active){const {pts,arr,len}=ci;const b=Math.abs(beat||1),sg=beat<0?-1:1;for(let i=0;i<pts.length;i++){const p=pts[i];const sw=active?Math.sin(t*15*b+p.bx*3.5)*0.55*sg:0;
+  const tx=-1+p.nx*p.nx,ty=p.nx*p.ny,tz=p.nx*p.nz,o=i*6,ln=p.len;arr[o]=p.bx;arr[o+1]=p.by;arr[o+2]=p.bz;
+  arr[o+3]=p.bx+p.nx*ln+tx*ln*sw;arr[o+4]=p.by+p.ny*ln+ty*ln*sw;arr[o+5]=p.bz+p.nz*ln+tz*ln*sw;}
+  ci.line.geometry.attributes.position.needsUpdate=true;}
+const PARA_TRICHO=(function(){const tq=new THREE.Quaternion(),Y1=new THREE.Vector3(0,1,0);return mergeGeos(fibSphere(120).map(p=>{const b=paraShape(p[0]*0.95,p[1]*0.95,p[2]*0.95);const n=new THREE.Vector3(b[0]/2.4,b[1]/0.25,b[2]/0.38).normalize();tq.setFromUnitVectors(Y1,n);return [G.sphLo,new THREE.Matrix4().compose(new THREE.Vector3(b[0],b[1],b[2]),tq,new THREE.Vector3(0.012,0.05,0.012))];}));})();
+function paraNox(e){return {salt:Math.max(0,(e.salt-e.water)-0.22)*2,acid:Math.max(0,e.acid-0.32)*2,heat:Math.max(0,e.temp-35)/8,touch:e.touch*2,ethanol:Math.max(0,e.ethanol-0.55)*1.5};}
+const PARA_AVOID={
+  salt:['回避反应','草履虫前端一碰到高浓度盐水，纤毛就立刻反向摆动，身体后退，转一个角度后再向前游，直到避开为止。这种“试探—后退—转向”的行为叫回避反应，是单细胞生物应激性的典型表现。'],
+  acid:['回避强酸','强酸刺激使草履虫的细胞膜去极化，Ca²⁺ 进入细胞，导致纤毛反向摆动——于是草履虫后退、转向，避开有害环境。'],
+  heat:['回避高温','草履虫偏好约 24–28℃ 的水温，遇到过热的区域会做出回避反应，游向温度适宜的地方。'],
+  touch:['触碰后后退','草履虫前端被玻璃针碰到时，细胞膜去极化、Ca²⁺ 内流，纤毛反向摆动使身体后退；如果碰到的是后端，它反而会加速向前游。这是对机械刺激的应激反应。'],
+  ethanol:['回避高浓度酒精','高浓度酒精刺激细胞膜，草履虫做出回避反应，掉头离开。']
+};
+CELL_DEFS.paramecium={
+  name:'草履虫',latin:'Paramecium caudatum',cat:'原生生物',tags:['单细胞','真核','异养'],size:'约 180–300 µm',radius:1.4,focus:9,closeDist:5.2,
+  desc:'生活在池塘等淡水中的单细胞生物，形状像一只倒放的草鞋。全身布满纤毛，靠纤毛摆动在水中旋转前进，是观察单细胞生物“趋利避害”的经典材料。',
+  structs:[['纤毛','运动和摄食'],['口沟','把食物送入细胞'],['食物泡','消化食物'],['伸缩泡','排出多余的水'],['大核 / 小核','大核管代谢，小核管生殖'],['表膜','保护，进行气体交换']],
+  noEffect:{glucose:'草履虫主要吞食细菌等固体颗粒，对溶解的葡萄糖没有明显的趋向反应。',amino:'对氨基酸溶液没有明显的趋向反应。',light:'草履虫没有感光结构（眼点），对光照几乎没有反应。',antibiotic:'草履虫'+EUK_ABX},
+  warmLabel:'游得更快',coldLabel:'纤毛摆动减慢',etohLabel:'游动变慢、方向紊乱',etohText:'低浓度酒精会干扰细胞膜和纤毛的功能，草履虫游动变慢、方向紊乱；浓度高时会死亡。',
+  iodineLabel:'被固定，纤毛和核清晰可见',iodineText:'碘液会杀死并固定草履虫，同时把细胞染成黄褐色，大核着色更深。观察草履虫的纤毛和细胞核时，常滴一滴碘液让它停下来。',
+  nucParts:c=>[c.parts.macro,c.parts.micro],expelLabel:'从胞肛排出残渣',expelText:'胭脂红不能被消化。食物泡在细胞内沿固定路线绕行一周后，移到后端的胞肛，把残渣排出体外。',
+  build(c){const P=c.parts;
+    P.body=new THREE.Mesh(PARA_GEO,RM('#d7efdc',0.34,{emissive:'#173a2a',ei:0.7,rim:'#c9ffe6',rimStr:0.85,rimAlpha:0.55,rough:0.25}));
+    P.macro=ell(G.sph,RM('#9b7fe0',1,{emissive:'#3a2380',rim:'#d8c8ff',rimStr:0.5}),0.42,0.19,0.23,0.02,0,-0.04);
+    P.micro=ell(G.sphLo,M('#e0c8ff',{emissive:'#4a2a80'}),0.08,0.08,0.08,0.24,0.06,0.12);
+    P.gullet=ell(G.sph,M('#3f7f59',{transparent:true,opacity:0.75,emissive:'#123a22'}),0.3,0.08,0.09,0.25,-0.06,0.26);P.gullet.rotation.y=0.5;
+    P.canals=new THREE.Mesh(PARA_CANALS,M('#a6d8ff',{transparent:true,opacity:0.65,emissive:'#24527a'}));
+    P.cvs=[0.95,-0.95].map(x=>({core:ell(G.sphLo,RM('#bfe7ff',0.9,{emissive:'#2a6a99',rim:'#ffffff',rimStr:0.6}),0.12,0.12,0.12,x,0.2,0)}));
+    const gp=pointsGeo(90,()=>{const r=paraShape(rand(-0.85,0.85),rand(-0.6,0.6),rand(-0.6,0.6));return [r[0]*0.85,r[1]*0.7,r[2]*0.7];});gp.userData.own=true;
+    P.gran=new THREE.Points(gp,new THREE.PointsMaterial({color:'#f0fff5',size:0.045,transparent:true,opacity:0.7,depthWrite:false}));
+    c.root.add(P.macro,P.micro,P.gullet,P.canals,P.cvs[0].core,P.cvs[1].core,P.gran,P.body);
+    P.tricho=new THREE.Mesh(PARA_TRICHO,M('#eafff2',{transparent:true,opacity:0.5,emissive:'#2a5a40'}));c.root.add(P.tricho);
+    P.cilia=makeCilia(340,0.15);c.root.add(P.cilia.line);P.mProct=mk(c.root,...paraShape(-0.62,-0.45,0.55));P.mTri=mk(c.root,...paraShape(0.45,0.7,-0.5));P.vac=[];c.state.cv=[0,0.5];c.state.beat=1;
+    P.mCil=mk(c.root,...paraShape(-0.3,0.95,0.2));P.mGroove=mk(c.root,0.32,-0.04,0.36);},
+  callouts(c){const P=c.parts;return [['纤毛',P.mCil],['大核',P.macro],['小核',P.micro],['口沟 / 胞咽',P.mGroove],['伸缩泡',P.cvs[0].core],['刺丝泡',P.mTri],['胞肛',P.mProct],['食物泡',P.vac[0]&&P.vac[0].mesh]];},
+  pose(c,t){if(lodSkip(c,2))return;animCilia(c.parts.cilia,t,c.state.beat,c.alive);},
+  status(c){const S=c.state;const m={swim:'游动中',back:'后退（回避反应）',turn:'转向中'}[S.mode||'swim'];return m+(c.parts.vac.length?` · 食物泡 ${c.parts.vac.length} 个`:'');},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,tf=actK(e);S.mode=S.mode||'swim';
+    const hypo=e.water-e.salt,period=hypo>0.2?1.4:5;
+    if(hypo>0.2)react(c,'cv','water','伸缩泡加速排水',CV_TEXT);
+    S.cv=S.cv.map(v=>(v+dt/period)%1);P.cvs.forEach((o,i)=>{const f=S.cv[i];o.core.scale.setScalar(f<0.85?0.04+0.13*f/0.85:0.17*(1-(f-0.85)/0.15)+0.02);});
+    const fx=Math.cos(c.heading),fz=Math.sin(c.heading);
+    if(S.mode==='swim'){
+      const eF=sampleEnv(c.pos.x+fx*1.9,c.pos.z+fz*1.9),nF=paraNox(eF),nH=paraNox(e);
+      const sum=o=>o.salt+o.acid+o.heat+o.touch+o.ethanol,sF=sum(nF),sH=sum(nH);
+      if((sF>0.1&&sF>sH+0.02)||(sH>0.45&&Math.random()<dt*1.2)||nF.touch+nH.touch>0.3){
+        S.mode='back';S.timer=0.7;S.turnSign=Math.random()<0.5?-1:1;
+        const src=sF>sH?nF:nH;const w=Object.keys(src).reduce((a,b)=>src[a]>=src[b]?a:b);
+        react(c,'avoid-'+w,w,PARA_AVOID[w][0],PARA_AVOID[w][1]);}
+    }
+    if(S.mode==='back'){approachSpeed(c,-2.2*tf,dt,10);S.beat=-1;S.timer-=dt;if(S.timer<=0){S.mode='turn';S.timer=0.75;}}
+    else if(S.mode==='turn'){approachSpeed(c,0.4,dt,8);S.beat=0.6;c.heading+=S.turnSign*2.4*dt;S.timer-=dt;if(S.timer<=0)S.mode='swim';}
+    else{
+      S.beat=1;let vt=2.4*tf;
+      const prey=P.vac.length>=6?null:findPrey(c,9,['bacteria','algae','ecoli','carmine']);
+      if(prey){turnToward(c,Math.atan2(prey.pos.z-c.pos.z,prey.pos.x-c.pos.x),2.2,dt);vt=1.7*tf;
+        if(Math.hypot(prey.pos.x-(c.pos.x+fx*0.95),prey.pos.z-(c.pos.z+fz*0.95))<0.8){consume(prey);addVacuole(c,PREY_COL[prey.type],0.17,prey.type==='carmine');c.energy+=prey.type==='carmine'?0:0.15;if(prey.type==='carmine')react(c,'eat-carmine','carmine','形成红色食物泡',CARMINE_PARA);else{
+          const st=prey.type==='algae'?'algae':'bacteria';react(c,'eat-'+st,st,'摄食，形成食物泡','口沟周围的纤毛摆动形成水流，把'+(st==='algae'?'小球藻':'细菌')+'扫进口沟，在细胞内形成食物泡。食物泡随细胞质流动，边移动边被消化，不能消化的残渣从胞肛排出。');}}}
+      else{const w={bacteria:1.2,algae:1,electric:3};if(e.acid<0.28)w.acid=0.8;
+        const g=grad(c.pos.x,c.pos.z,w);if(Math.hypot(g.x,g.z)>0.01)turnToward(c,Math.atan2(g.z,g.x),1.3,dt);else wander(c,dt,1.4);}
+      approachSpeed(c,vt,dt,4);
+      if(fieldDev('electric',c.pos.x,c.pos.z)>0.12)react(c,'galv','electric','游向电极（趋电性）','草履虫会朝电极（阴极）方向游动，这叫趋电性。电场改变了细胞膜两侧的电位，从而影响纤毛摆动的方向。');
+      if(e.acid>0.08&&e.acid<0.3)react(c,'acidweak','acid','聚集在弱酸处','草履虫常常聚集在弱酸性的区域——细菌呼吸产生的 CO₂ 会让水变成弱酸性，这往往意味着附近有食物。但如果酸太强，它就会回避。');
+    }
+    moveForward(c,dt);c.root.rotation.x+=dt*2.0*(c.speed<0?-1:1);
+    updateVacuoles(c,dt,v=>v.mesh.position.set(Math.cos(v.a)*0.85,-0.05,Math.sin(v.a)*0.26));
+  }
+};
+
+/* ---- 变形虫 ---- */
+const AMOEBA_CRYST=mergeGeos(Array.from({length:16},()=>{const a=rand(0,TAU),r=Math.sqrt(Math.random())*0.9;return [new THREE.OctahedronGeometry(1,0),mat4(Math.cos(a)*r,rand(-0.12,0.12),Math.sin(a)*r,0.03,0.045,0.03,rand(0,3),rand(0,3),0)];}));
+const AMOEBA_CFG={
+  speed:0.75,range:7,prey:['bacteria','algae','ecoli','carmine'],attract:{bacteria:1,algae:1,carmine:0.6,light:-2.5,ethanol:-1},repel:{salt:1,acid:1,heat:0.05,light:1,electric:1,ethanol:1},
+  nox(e){const s=Math.max(0,(e.salt-e.water)-0.22)*2,a=Math.max(0,e.acid-0.3)*2,h=Math.max(0,e.temp-37)/8,el=e.electric>0.2?1:0;
+    const tc=e.touch>0.2?1.2:0,et=Math.max(0,e.ethanol-0.4)*2;const m=Math.max(s,a,h,el,tc,et);if(m<=0.2)return null;
+    if(m===tc)return {lvl:m,stim:'touch',label:'伪足缩回、变圆',text:'被玻璃针碰到后，变形虫立刻缩回伪足、身体变圆，随后从另一侧伸出伪足离开——这是它对机械刺激的应激反应。'};
+    if(m===et)return {lvl:m,stim:'ethanol',label:'收缩变圆并离开',text:'较高浓度的酒精刺激使变形虫缩回伪足、身体变圆，然后向远离酒精的方向移动。'};
+    if(m===el)return {lvl:m,stim:'electric',label:'伪足缩回、变圆',text:'受到电刺激后，变形虫的伪足迅速缩回，细胞变圆；片刻后再重新伸出伪足——这是单细胞生物的应激性。'};
+    if(m===s)return {lvl:m,stim:'salt',label:'收缩变圆并离开',text:'遇到高浓度盐水，变形虫迅速缩回伪足、身体变圆，然后朝相反方向伸出新的伪足离开。'};
+    if(m===a)return {lvl:m,stim:'acid',label:'收缩变圆并离开',text:'酸的刺激使变形虫缩回伪足、身体变圆，随后向远离酸的方向移动。'};
+    return {lvl:m,stim:'heat',label:'收缩变圆并离开',text:'过热的区域会让变形虫缩回伪足、变圆，然后向温度较低的地方移动。'};},
+  eatLabel:st=>st==='carmine'?'吞入胭脂红颗粒':'伪足包围，吞噬食物',
+  eatText:st=>st==='carmine'?CARMINE_AMOEBA:'变形虫伸出两个伪足把'+(st==='algae'?'小球藻':'细菌')+'包围起来，细胞膜内陷把食物包进细胞，形成食物泡（吞噬作用）。这说明细胞膜具有一定的流动性。',
+  extra(c,dt,e){const P=c.parts,S=c.state;const hypo=e.water-e.salt;S.cvp=((S.cvp||0)+dt/(hypo>0.2?1.6:5))%1;const f=S.cvp;P.cv.scale.setScalar(f<0.85?0.06+0.16*f/0.85:0.22*(1-(f-0.85)/0.15)+0.02);
+    if(hypo>0.2)react(c,'cv','water','伸缩泡加速排水',CV_TEXT);
+    if(e.light>0.3)react(c,'light','light','避光移动','变形虫有负趋光性：遇到强光时，向光一侧的伪足缩回，细胞向较暗的地方移动。');}
+};
+CELL_DEFS.amoeba={
+  name:'变形虫',latin:'Amoeba proteus',cat:'原生生物',tags:['单细胞','真核','异养'],size:'约 250–750 µm',radius:1.5,focus:9,closeDist:6.5,noRotate:true,blob:true,
+  desc:'没有固定形状的单细胞生物，靠细胞质流动伸出“伪足”来运动和捕食。它的吞噬作用直观地展示了细胞膜的流动性。',
+  structs:[['伪足','运动、包围食物'],['细胞膜','控制物质进出，可变形'],['细胞核','控制生命活动'],['食物泡','消化食物'],['伸缩泡','排出多余的水'],['内质 / 外质','细胞质流动产生运动']],
+  noEffect:{glucose:'变形虫主要靠吞噬固体食物获取营养，对溶解的葡萄糖没有明显反应。',amino:'对氨基酸溶液没有明显反应。',antibiotic:'变形虫'+EUK_ABX},
+  warmLabel:'爬行加快',coldLabel:'伪足伸缩变慢',nucParts:c=>[c.parts.nuc],expelLabel:'排出不能消化的颗粒',expelText:'胭脂红不能被消化。变形虫最后把含有颗粒的食物泡移到细胞表面，通过胞吐把它排出体外。',
+  build(c){buildBlob(c,{R:1.4,flat:0.36,ruffle:0.04,color:'#cdd9ea',opacity:0.42,emissive:'#22324a',rim:'#dbe8ff',gran:'#e8f0ff'});
+    const P=c.parts;P.nuc=ell(G.sph,RM('#8c76d6',1,{emissive:'#2b1d66',rim:'#d8c8ff',rimStr:0.5}),0.32,0.12,0.3,0.1,0,-0.1);
+    P.cv=ell(G.sphLo,RM('#bfe7ff',0.9,{emissive:'#2a6a99',rim:'#ffffff'}),0.15,0.15,0.15,-0.5,0.05,0.3);c.root.add(P.nuc,P.cv);
+    P.endo=new THREE.Mesh(P.blob.geo,RM('#b7c4dc',0.2,{rimStr:0.3,rimAlpha:0.22}));P.endo.scale.set(0.72,0.85,0.72);P.endo.frustumCulled=false;c.root.add(P.endo);
+    P.cryst=new THREE.Mesh(AMOEBA_CRYST,M('#ffffff',{emissive:'#a0b8d0',emissiveIntensity:0.6,roughness:0.1,flatShading:true}));P.gran.add(P.cryst);},
+  callouts(c){const P=c.parts;return [['伪足',P.mPseudo],['细胞核',P.nuc],['伸缩泡',P.cv],['内质颗粒',P.gran],['晶体',P.cryst],['食物泡',P.vac&&P.vac[0]&&P.vac[0].mesh]];},
+  pose:blobPose,
+  status(c){const m=c.state.mode||'crawl';return {crawl:'伸出伪足爬行',round:'收缩变圆',engulf:'正在吞噬食物'}[m]+(c.parts.vac&&c.parts.vac.length?` · 食物泡 ${c.parts.vac.length}`:'');},
+  update(c,dt,e,t){blobUpdate(c,dt,e,t,AMOEBA_CFG);}
+};
+
+/* ---- 眼虫 ---- */
+function eugK(x){return x<0?Math.max(0.05,1+0.75*x):1-0.15*x*x;}
+const EUG_GEO=(function(){const g=new THREE.SphereGeometry(1,40,20);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),k=eugK(x);p.setXYZ(i,x*0.85,p.getY(i)*k*0.28,p.getZ(i)*k*0.3);}g.computeVertexNormals();return g;})();
+const EUG_STRIPES=(function(){const v=[];for(let s=0;s<8;s++){for(let i=0;i<30;i++){const x0=-1+i/30*2,x1=-1+(i+1)/30*2;const f=x=>{const a=s/8*TAU+x*3.2,k=eugK(x)*1.01;return [x*0.85,Math.cos(a)*0.28*k,Math.sin(a)*0.3*k];};v.push(...f(x0),...f(x1));}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g;})();
+CELL_DEFS.euglena={
+  name:'眼虫',latin:'Euglena gracilis',cat:'原生生物',tags:['单细胞','真核','兼性营养'],size:'约 35–60 µm',radius:0.9,focus:6,closeDist:3.6,
+  desc:'既有叶绿体能进行光合作用，又能像动物一样游动——是介于植物和动物之间的单细胞生物。前端的红色眼点帮助它感知光的方向。',
+  structs:[['鞭毛','摆动带动身体游动'],['眼点','遮光，帮助判断光的方向'],['叶绿体','进行光合作用'],['细胞核','控制生命活动'],['伸缩泡','排出多余的水'],['副淀粉粒','储存养料']],
+  noEffect:{bacteria:'眼虫一般不吞食细菌等固体颗粒。',carmine:'眼虫不吞食颗粒。',algae:'眼虫一般不吞食其他藻类。',electric:'短暂的电脉冲对眼虫没有明显影响。',antibiotic:'眼虫'+EUK_ABX},
+  warmLabel:'游得更快',coldLabel:'游动变慢',etohLabel:'回避并扭曲变形',nucParts:c=>[c.parts.nuc],
+  iodineLabel:'染成黄褐色，副淀粉粒不变蓝',iodineText:'碘液把眼虫染成黄褐色，细胞核更清楚。它储存的“副淀粉”是另一种多糖，遇碘不变蓝——说明它不是淀粉。',
+  build(c){const P=c.parts;
+    P.body=new THREE.Mesh(EUG_GEO,RM('#b9f0b0',0.36,{emissive:'#1d4a1a',ei:0.6,rim:'#d8ffd0',rimStr:0.8,rimAlpha:0.55,rough:0.3}));
+    P.stripes=new THREE.LineSegments(EUG_STRIPES,new THREE.LineBasicMaterial({color:'#d8ffd0',transparent:true,opacity:0.22}));P.body.add(P.stripes);
+    const L=[];for(let i=0;i<14;i++){const x=rand(-0.55,0.6),k=eugK(x/0.85);L.push([G.sphLo,mat4(x,rand(-0.12,0.12)*k,rand(-0.14,0.14)*k,0.11,0.04,0.065,rand(0,1),rand(0,TAU),0)]);}
+    const cg=mergeGeos(L);cg.userData.own=true;P.chl=new THREE.Mesh(cg,M('#2fa84a',{emissive:'#1aa83a',emissiveIntensity:0.3}));
+    const pg=pointsGeo(26,()=>{const x=rand(-0.6,0.5),k=eugK(x/0.85);return [x,rand(-0.15,0.15)*k,rand(-0.16,0.16)*k];});pg.userData.own=true;
+    P.para=new THREE.Points(pg,new THREE.PointsMaterial({color:'#ffffff',size:0.05,transparent:true,opacity:0.8,depthWrite:false}));
+    P.eye=ell(G.sphLo,M('#ff3b30',{emissive:'#ff2010',emissiveIntensity:0.8}),0.065,0.05,0.05,0.62,0.1,0.07);
+    P.nuc=ell(G.sphLo,RM('#a58cf0',1,{emissive:'#3a2a80',rim:'#e0d0ff',rimStr:0.4}),0.13,0.1,0.1,-0.05,0,0);
+    P.cv=ell(G.sphLo,RM('#bfe7ff',0.9,{emissive:'#2a6a99',rim:'#ffffff'}),0.07,0.07,0.07,0.68,-0.02,-0.05);
+    P.res=ell(G.sphLo,RM('#e8fff0',0.3,{rim:'#ffffff',rimStr:0.6,rimAlpha:0.4}),0.1,0.07,0.07,0.73,0,0);P.pfb=ell(G.sphLo,M('#fff0a0',{emissive:'#806010'}),0.035,0.035,0.035,0.7,0.07,0.02);
+    c.root.add(P.chl,P.para,P.eye,P.pfb,P.nuc,P.cv,P.res,P.body);P.fl=makeLine(26,'#e6ffe0',0.85);c.root.add(P.fl.line);
+    P.mFl=mk(c.root,1.6,0,0);P.mChl=mk(c.root,-0.3,0.05,0.1);},
+  callouts(c){const P=c.parts;return [['鞭毛',P.mFl],['眼点',P.eye],['叶绿体',P.mChl],['细胞核',P.nuc],['伸缩泡',P.cv],['储蓄泡',P.res],['副淀粉粒',P.para]];},
+  pose(c,t){if(lodSkip(c,2))return;const f=c.parts.fl,a=f.arr,on=c.alive?1:0;for(let i=0;i<f.n;i++){const s=i/(f.n-1);a[i*3]=0.8+s*1.5;a[i*3+1]=0.06*s*Math.cos(t*16*on-s*9);a[i*3+2]=0.22*s*Math.sin(t*16*on-s*9)+0.02;}f.line.geometry.attributes.position.needsUpdate=true;
+    c.parts.mFl.position.set(2.3,a[(f.n-1)*3+1],a[(f.n-1)*3+2]);},
+  status(c){const S=c.state;if(S.meta>0)return '变形运动（眼虫式运动）';if(c.env&&c.env.light>0.25)return '光合作用中 · 游动';return '游动中';},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,tf=actK(e);S.meta=Math.max(0,(S.meta||0)-dt);
+    const ns=Math.max(0,(e.salt-e.water)-0.2)*2,na=Math.max(0,e.acid-0.25)*2;
+    if(ns+na>0.15&&S.meta<=0){S.meta=2.5;const w=ns>=na?'salt':'acid';react(c,'avoid-'+w,w,'扭曲变形并回避','眼虫遇到高浓度的'+(w==='salt'?'盐':'酸')+'时，会扭曲身体做“眼虫式运动”（伸缩变形），并改变游动方向离开。');}
+    if(e.touch>0.2&&S.meta<=0){S.meta=2.5;react(c,'touch','touch','扭曲身体（眼虫式运动）','被玻璃针碰到后，眼虫表膜下的蛋白质条带相互滑动，使身体伸缩扭曲（眼虫式运动），随后改变方向游走。');}
+    const w={light:e.light<0.6?2.5:-2.5,salt:-2,acid:-2,heat:-0.05,ethanol:-1.5};if(e.light<0.15){w.glucose=0.5;w.amino=0.5;}
+    const g=grad(c.pos.x,c.pos.z,w);if(Math.hypot(g.x,g.z)>0.01)turnToward(c,Math.atan2(g.z,g.x),1.5,dt);else wander(c,dt,1.3);
+    approachSpeed(c,(S.meta>0?0.7:2.0)*tf,dt,4);
+    if(e.light>0.25){if(e.light>0.6)react(c,'light-hi','light','强光下回避','眼虫在适宜光强下向光游（正趋光性），光太强时反而避开（负趋光性），所以它们常聚集在光圈边缘——那里既适合光合作用，又不至于被强光伤害。');
+      else react(c,'light','light','趋光：向光游动','眼虫前端的红色眼点会遮挡一侧的光，配合鞭毛基部的感光器就能判断光的方向，再通过鞭毛调整方向向光游去（趋光性）。到达有光的地方后，叶绿体进行光合作用。');c.energy+=dt*0.04;}
+    P.chl.material.emissiveIntensity=0.25+Math.min(1,e.light)*1.4;
+    if(e.light<0.15&&(e.glucose>0.1||e.amino>0.1)){const st=e.glucose>=e.amino?'glucose':'amino';c.energy+=dt*0.03;react(c,'hetero-'+st,st,'吸收有机物（异养）','眼虫是“兼性营养”：有光时进行光合作用（自养）；在黑暗中可以通过细胞膜吸收'+(st==='glucose'?'葡萄糖':'氨基酸')+'等有机物（异养）。');}
+    if(e.water-e.salt>0.2)react(c,'cv','water','伸缩泡加速排水',CV_TEXT);
+    S.cvp=((S.cvp||0)+dt/(e.water-e.salt>0.2?1.3:4))%1;P.cv.scale.setScalar(0.03+0.07*S.cvp);
+    S.mk=lerp(S.mk||0,S.meta>0?1:0,damp(4,dt));const k=Math.sin(t*7)*0.35*S.mk;P.body.scale.set(1-k*0.5,1+k,1+k);
+    moveForward(c,dt);c.root.rotation.x+=dt*3.2;
+  }
+};
+
+/* ---- 酵母菌 ---- */
+CELL_DEFS.yeast={
+  name:'酵母菌',latin:'Saccharomyces cerevisiae',cat:'真菌',tags:['单细胞','真核','兼性厌氧'],size:'约 5–10 µm',radius:0.5,focus:4.5,closeDist:2.6,noRotate:true,
+  desc:'单细胞真菌，人类用它发面、酿酒已有数千年。有氧时进行有氧呼吸，缺氧时进行酒精发酵；营养充足时以出芽方式繁殖。',
+  structs:[['细胞壁','保护细胞、维持形状'],['细胞膜','控制物质进出'],['细胞核','控制生命活动'],['液泡','储存物质'],['芽体','出芽生殖形成的新个体'],['芽痕','出芽后留在母细胞上的环状痕迹']],
+  noEffect:{amino:'氨基酸可以作为酵母菌的氮源，但单独提供时看不到发酵现象。',bacteria:'细菌和酵母菌之间没有直接的反应。',algae:'无明显反应。',light:'酵母菌不进行光合作用，对光没有反应。',acid:'酵母菌比较耐酸（适宜 pH 约 4–6），稀醋酸对它影响不大。',electric:'短暂电脉冲对酵母菌没有明显影响。',carmine:'酵母菌不吞食颗粒。',touch:'酵母菌没有运动和感觉结构，轻触对它没有明显影响。',antibiotic:'酵母菌是真菌，细胞壁主要由几丁质和葡聚糖构成，不含肽聚糖，所以青霉素类抗生素对它无效。'},
+  warmLabel:'发酵加快',warmText:'温度升高到 30–40℃ 时，酵母菌的酶活性增强，有葡萄糖时发酵明显加快；超过约 45℃ 就会被杀死。',
+  coldLabel:'休眠，发酵停止',coldText:'低温下酵母菌的酶几乎不工作，发酵停止，进入休眠状态；回温后可以恢复（所以酵母可以冷藏保存）。',
+  etohLabel:'发酵受到抑制',etohText:'酒精本身就是酵母菌发酵的产物。酒精浓度升高到一定程度会抑制酵母菌的生命活动，所以天然发酵酒的酒精度一般不超过约 15%。',
+  iodineLabel:'染成黄褐色（糖原呈红褐色）',iodineText:'碘液使酵母菌着色，细胞核和液泡的轮廓更清楚。酵母菌储存的糖原遇碘呈红褐色，而不是淀粉那样的蓝色。',nucParts:c=>[c.parts.nuc],
+  build(c){const P=c.parts;
+    P.wall=ell(G.sph,RM('#f1e4b9',0.45,{emissive:'#4a3a12',ei:0.4,rim:'#fff3cc',rimStr:0.8,rimAlpha:0.5}),0.45,0.38,0.4);
+    P.cyto=ell(G.sph,RM('#f6efd8',0.55,{emissive:'#3a2e10',ei:0.3,rimStr:0.2,rimAlpha:0.2}),0.4,0.33,0.35);
+    P.vacu=ell(G.sphLo,RM('#b8d7ff',0.9,{emissive:'#24476e',rim:'#ffffff',rimStr:0.5}),0.17,0.15,0.17,-0.08,0.04,0.04);
+    P.nuc=ell(G.sphLo,RM('#a58cf0',1,{emissive:'#3a2a80',rim:'#e0d0ff',rimStr:0.4}),0.09,0.09,0.09,0.13,0,-0.09);
+    const lg=mergeGeos([0,1,2,3,4].map(()=>[G.sphLo,mat4(rand(-0.2,0.2),rand(-0.15,0.15),rand(-0.2,0.2),0.03,0.03,0.03)]));lg.userData.own=true;
+    P.lip=new THREE.Mesh(lg,M('#ffe08a',{emissive:'#6a4a10'}));const mg=mergeGeos([0,1,2,3,4,5].map(()=>[G.sphLo,mat4(rand(-0.22,0.22),rand(-0.14,0.14),rand(-0.22,0.22),0.055,0.018,0.018,0,rand(0,TAU),rand(0,1))]));mg.userData.own=true;P.mito=new THREE.Mesh(mg,M('#e08a4a',{emissive:'#5a2a10'}));
+    P.scar=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.015,6,20),M('#c9b27a'));P.scar.geometry.userData.own=true;P.scar.position.set(-0.2,0.33,0.06);P.scar.rotation.x=Math.PI/2-0.5;
+    P.bud=ell(G.sph,RM('#f1e4b9',0.6,{emissive:'#4a3a12',ei:0.4,rim:'#fff3cc',rimStr:0.8,rimAlpha:0.5}),0,0,0);P.bud.visible=false;
+    c.root.add(P.vacu,P.nuc,P.lip,P.mito,P.cyto,P.scar,P.wall,P.bud);c.state.sh=0;c.state.bud=0;P.mWall=mk(c.root,0.3,0.25,0.2);},
+  callouts(c){const P=c.parts;return [['细胞壁',P.mWall],['细胞核',P.nuc],['液泡',P.vacu],['芽痕',P.scar],['脂滴',P.lip],['线粒体',P.mito],c.state.bud>0.2?['芽体',P.bud]:null];},
+  status(c){const S=c.state;if(S.bud>0)return '出芽中';if(S.ferm>0.05)return '发酵中（产生 CO₂）';return '静止';},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,tf=actK(e),ton=e.salt-e.water;
+    S.vx=((S.vx||0)+rand(-1,1)*dt*0.4)*Math.pow(0.4,dt);S.vz=((S.vz||0)+rand(-1,1)*dt*0.4)*Math.pow(0.4,dt);c.pos.x+=S.vx*dt;c.pos.z+=S.vz*dt;
+    c.root.rotation.y+=dt*0.15;
+    const shT=ton>0.2?clamp((ton-0.2)*0.4,0,0.18):0;S.sh=lerp(S.sh,shT,Math.min(1,dt*1.5));P.cyto.scale.set(0.4*(1-S.sh*1.6),0.33*(1-S.sh*1.8),0.35*(1-S.sh*1.6));P.wall.scale.set(0.45*(1-S.sh*0.3),0.38*(1-S.sh*0.4),0.4*(1-S.sh*0.3));
+    if(ton>0.2)react(c,'salt','salt','失水皱缩，代谢减慢','在高渗溶液中酵母菌失水，细胞质收缩，代谢和发酵速度下降。用盐、糖腌制食物能防腐，就是因为微生物会失水。');
+    if(ton<-0.2)react(c,'water','water','细胞壁保护，不涨破','酵母菌有坚韧的细胞壁，在蒸馏水中吸水后，细胞壁会抵抗膨胀，所以不会涨破。');
+    S.ferm=0;
+    if(e.glucose>0.08&&e.temp>12){const rate=e.glucose*tf*(1-S.sh*3)*(1-clamp(e.ethanol*0.8,0,0.9));S.ferm=rate;c.energy+=rate*dt*0.22;
+      if(Math.random()<rate*dt*3)spawnBubble(c.pos);
+      react(c,'ferm','glucose','发酵：冒出 CO₂ 气泡','酵母菌把葡萄糖分解为酒精和二氧化碳：C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + 少量能量。所以能看到气泡不断冒出。培养液里氧气较少时，以这种无氧呼吸（酒精发酵）为主。');}
+    if(c.energy>1&&S.bud<0.8&&countKind('yeast')<30&&cells.length<(mode==='spec'?4:MAX_CELLS)){if(S.budDir==null)S.budDir=rand(0,TAU);S.bud+=dt*0.17*tf;}
+    if(S.bud>0){P.bud.visible=true;const k=S.bud;P.bud.scale.set(0.42*k,0.36*k,0.38*k);const d=0.4+k*0.3;P.bud.position.set(Math.cos(S.budDir)*d,0,Math.sin(S.budDir)*d);}
+    if(S.bud>=0.8){const d=0.85,a=S.budDir-c.root.rotation.y;const nc=spawnCell('yeast',c.pos.x+Math.cos(a)*d,c.pos.z+Math.sin(a)*d,{energy:0.3});
+      if(!nc){S.bud=0.8;return;}c.energy-=0.6;S.bud=0;S.budDir=null;P.bud.visible=false;
+      react(c,'bud','glucose','出芽生殖','营养充足时，酵母菌表面长出一个小突起（芽体），细胞核分裂后一个进入芽体，芽体长大后脱离母细胞成为新个体——这叫出芽生殖。');}
+  }
+};
+
+/* ---- 大肠杆菌: capsule body, merged flagella, pili ---- */
+const ECOLI_GEO=(function(){const pts=[],r=0.15,h=0.25;for(let i=0;i<=10;i++){const a=-Math.PI/2+i/10*Math.PI/2;pts.push(new THREE.Vector2(Math.max(0.0001,r*Math.cos(a)),-h+r*Math.sin(a)));}
+  for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;pts.push(new THREE.Vector2(Math.max(0.0001,r*Math.cos(a)),h+r*Math.sin(a)));}
+  const g=new THREE.LatheGeometry(pts,24);g.rotateZ(-Math.PI/2);g.computeVertexNormals();return g;})();
+const ECOLI_PILI=(function(){const v=[];for(let i=0;i<34;i++){const x=rand(-0.3,0.3),a=rand(0,TAU),r=0.15;const y=Math.cos(a)*r,z=Math.sin(a)*r,l=rand(0.07,0.13);v.push(x,y,z,x+rand(-0.02,0.02),y+Math.cos(a)*l,z+Math.sin(a)*l);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g;})();
+CELL_DEFS.ecoli={
+  name:'大肠杆菌',latin:'Escherichia coli',cat:'细菌',tags:['单细胞','原核','革兰氏阴性'],size:'长约 2 µm',radius:0.42,focus:3.6,closeDist:2.6,calloutR:0.8,
+  desc:'生活在人和动物肠道中的杆状细菌，没有成形的细胞核（原核细胞）。靠周身的鞭毛游动，能感知化学物质浓度的变化；营养充足时约 20 分钟分裂一次。',
+  structs:[['细胞壁','含肽聚糖，维持形状、防止涨破'],['细胞膜','控制物质进出'],['拟核','环状 DNA，没有核膜'],['鞭毛','旋转推动细菌游动'],['菌毛','帮助附着'],['核糖体','合成蛋白质']],
+  noEffect:{bacteria:'枯草杆菌和大肠杆菌都是细菌，彼此之间没有吞食关系。',carmine:'细菌不能吞食颗粒。',touch:'细菌太小，玻璃针的轻触对它没有明显影响。',algae:'无明显反应。',light:'大肠杆菌对可见光没有趋性。',electric:'短暂电脉冲对细菌没有明显影响。'},
+  etohLabel:'运动减慢',etohDeathText:'酒精使细菌的蛋白质变性凝固，细菌死亡——这就是用 75% 酒精消毒的原理。',
+  iodineLabel:'被碘杀死（消毒原理）',iodineText:'碘能氧化细菌的蛋白质和酶，使细菌死亡，碘伏消毒就是利用这一原理。在革兰氏染色中，碘液也用作“媒染剂”。',
+  warmLabel:'游动、生长加快',warmText:'大肠杆菌最适生长温度约 37℃（人的体温），温度适度升高时游动和繁殖都会加快。',coldLabel:'运动迟缓',
+  build(c){const P=c.parts;P.body=new THREE.Mesh(ECOLI_GEO,RM('#f08ab0',0.82,{emissive:'#5a1a34',ei:0.6,rim:'#ffd6e6',rimStr:0.8,rimAlpha:0.4,rough:0.35}));
+    const nl=makeLine(40,'#fff0f6',0.9);for(let i=0;i<40;i++){const s=i/39;nl.arr[i*3]=-0.18+s*0.36;nl.arr[i*3+1]=Math.sin(s*23)*0.05;nl.arr[i*3+2]=Math.cos(s*17)*0.05;}P.nucl=nl.line;
+    const rg=pointsGeo(40,()=>[rand(-0.32,0.32),rand(-0.1,0.1),rand(-0.1,0.1)]);rg.userData.own=true;P.ribo=new THREE.Points(rg,new THREE.PointsMaterial({color:'#ffd0e0',size:0.02,transparent:true,opacity:0.8,depthWrite:false}));
+    P.om=new THREE.Mesh(ECOLI_GEO,RM('#ffd6e6',0.08,{rim:'#ffe6f0',rimStr:0.7,rimAlpha:0.32}));P.om.scale.set(1.05,1.2,1.2);P.body.add(P.om);
+    P.plasmid=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.008,6,16),M('#fff0f6',{emissive:'#6a3a4a'}));P.plasmid.geometry.userData.own=true;P.plasmid.position.set(0.2,0.03,0.04);P.plasmid.rotation.x=1;
+    P.pili=new THREE.LineSegments(ECOLI_PILI,new THREE.LineBasicMaterial({color:'#ffd6e6',transparent:true,opacity:0.45}));P.body.add(P.pili);
+    c.root.add(P.nucl,P.ribo,P.plasmid,P.body);
+    P.fl=makeLine(4*13*2,'#ffd6e6',0.7,true);P.flb=[0,1,2,3].map(k=>{const ph=k/4*TAU+0.4;return {bx:rand(-0.25,0.2),ny:Math.cos(ph),nz:Math.sin(ph),k};});c.root.add(P.fl.line);c.state.splay=0;
+    P.mFl=mk(c.root,-1.1,0,0);P.mWall=mk(c.root,0.1,0.15,0.02);P.mPili=mk(c.root,0.2,0.0,0.24);},
+  callouts(c){const P=c.parts;return [['外膜 / 细胞壁',P.mWall],['质粒',P.plasmid],['拟核（DNA）',P.nucl],['核糖体',P.ribo],['鞭毛',P.mFl],['菌毛',P.mPili]];},
+  pose(c,t){if(lodSkip(c,2))return;const S=c.state,on=c.alive?1:0,sp=S.splay||0,A=c.parts.fl.arr,N=13;let o=0;for(const L of c.parts.flb){
+      let dx=-1+0.3*sp,dy=L.ny*sp*1.2,dz=L.nz*sp*1.2;const l=Math.hypot(dx,dy,dz);dx/=l;dy/=l;dz/=l;
+      let p1x=-dz,p1z=dx;const pl=Math.hypot(p1x,p1z)||1;p1x/=pl;p1z/=pl;const p2y=dz*p1x-dx*p1z,p2z=-dy*p1x;
+      const bx=L.bx,by=L.ny*0.15,bz=L.nz*0.15;let px,py,pz;
+      for(let i=0;i<=N;i++){const s=i/N,ph=t*40*on-s*12+L.k,conv=(1-sp)*s*0.9;
+        const x=bx+dx*s+p1x*0.05*Math.sin(ph),y=by*(1-conv)+dy*s+p2y*0.05*Math.cos(ph),z=bz*(1-conv)+dz*s+p1z*0.05*Math.sin(ph)+p2z*0.05*Math.cos(ph);
+        if(i>0){A[o++]=px;A[o++]=py;A[o++]=pz;A[o++]=x;A[o++]=y;A[o++]=z;}px=x;py=y;pz=z;}}
+    c.parts.fl.line.geometry.attributes.position.needsUpdate=true;},
+  status(c){const S=c.state;if(S.dmg>0.1)return '细胞壁受损，膨大中';if(S.div)return '分裂中';return S.mode==='tumble'?'翻滚（tumble）':'游动（run）';},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,tf=actK(e),ton=e.salt-e.water;S.mode=S.mode||'run';
+    const a=e.glucose+e.amino-e.acid*1.5-Math.max(0,ton-0.2)*1.2;
+    if(S.pa===undefined)S.pa=a;const da=(a-S.pa)/Math.max(dt,1e-3);S.pa=a;S.da=lerp(S.da||0,da,Math.min(1,dt*6));
+    if(S.mode==='run'){approachSpeed(c,3.2*tf*(ton>0.25?0.5:1),dt,8);let rate=1.1;if(S.da>0.004)rate=0.25;else if(S.da<-0.004)rate=2.4;
+      if(Math.random()<rate*dt){S.mode='tumble';S.timer=0.28;S.tumbleTo=c.heading+(Math.random()<0.5?-1:1)*rand(0.6,2.2);}S.splay=Math.max(0,S.splay-dt*5);wander(c,dt,0.6);}
+    else{approachSpeed(c,0.15,dt,14);S.splay=Math.min(1,S.splay+dt*6);turnToward(c,S.tumbleTo,9,dt);S.timer-=dt;if(S.timer<=0)S.mode='run';}
+    if(e.glucose+e.amino>0.1&&S.da>0){const st=e.glucose>=e.amino?'glucose':'amino';react(c,'chemo-'+st,st,'趋化：游向营养','大肠杆菌的游动由“直线游动（run）”和“原地翻滚（tumble）”交替组成。当它感到营养浓度在升高时，就减少翻滚、游得更久，于是整体偏向营养丰富的地方——这叫趋化性。');}
+    if(e.acid>0.2)react(c,'acid','acid','负趋化：远离酸','对有害物质，大肠杆菌的策略正好相反：浓度升高时翻滚更频繁，于是逐渐远离（负趋化性）。');
+    if(ton>0.2)react(c,'salt','salt','失水，运动减慢','高渗溶液使细菌失水，原生质体收缩（细菌的质壁分离），运动变慢。这就是盐腌食物能防腐的原因。');
+    if(ton<-0.2)react(c,'water','water','细胞壁保护，不涨破','细菌有细胞壁保护，放在蒸馏水中也不会涨破。');
+    const food=e.glucose+e.amino,growing=food>0.1&&e.temp>12;if(growing)c.energy+=food*dt*0.16*tf;
+    if(c.energy>1.2&&!S.div&&countKind('ecoli')<45&&cells.length<(mode==='spec'?4:MAX_CELLS))S.div=0.001;
+    if(S.div){S.div+=dt/2.2;P.body.scale.x=1+S.div*0.9;
+      if(S.div>=1){S.div=0;P.body.scale.x=1;c.energy=0.5;const fx=Math.cos(c.heading),fz=Math.sin(c.heading);
+        spawnCell('ecoli',c.pos.x-fx*0.5,c.pos.z-fz*0.5,{heading:c.heading+Math.PI+rand(-0.5,0.5),energy:0.5});c.pos.x+=fx*0.3;c.pos.z+=fz*0.3;
+        react(c,'div','glucose','二分裂繁殖','营养充足时，大肠杆菌复制 DNA、细胞伸长，然后从中间一分为二（二分裂）。条件适宜时约 20 分钟分裂一次（模拟中加快了）。');}}
+    if(e.antibiotic>0.12){S.dmg=(S.dmg||0)+e.antibiotic*dt*(growing?0.45:0.12);react(c,'abx','antibiotic','细胞壁受损，膨大','氨苄青霉素抑制细菌细胞壁中肽聚糖的合成。正在生长的细菌细胞壁出现缺口，在内部渗透压作用下开始膨大；不生长的细菌受影响较小。');}
+    const sw=1+(S.dmg||0)*1.3;P.body.scale.y=sw;P.body.scale.z=sw;
+    if(S.dmg>1){react(c,'lysis','antibiotic','膨大破裂（溶菌）','细胞壁无法承受内部压力，细菌膨大破裂而死（溶菌）。人体细胞没有细胞壁，所以青霉素类药物对人体细胞几乎无害。');burstFx(c.pos,'#f08ab0',12,0.5);removeCell(c);return;}
+    moveForward(c,dt);c.root.rotation.x+=dt*6;
+  }
+};
+
+/* ---- 红细胞: biconcave disc with central pallor (vertex colours) ---- */
+const RBC_DEEP=new THREE.Color('#c81e1e'),RBC_PALE=new THREE.Color('#ff9a90');
+function morphRBC(c){
+  const S=c.state,P=c.parts,arr=P.geo.attributes.position.array,col=P.geo.attributes.color.array,b=P.base;const s=Math.min(1,S.swell),k=S.cren,sr=0.78+Math.max(0,S.swell-1)*0.6;
+  for(let i=0;i<arr.length;i+=3){const x=b[i],y=b[i+1],z=b[i+2];const r2=Math.min(1,x*x+z*z);
+    const hy=Math.sign(y)*0.5*Math.sqrt(Math.max(0,1-r2))*(0.207+2.003*r2-1.123*r2*r2);
+    let px=lerp(x,x*sr,s),py=lerp(hy,y*sr,s),pz=lerp(z,z*sr,s);
+    if(k>0){const f=Math.sin(9*x)*Math.sin(9*y+1)*Math.sin(9*z+2);const sp=f>0?f*f*2:0;const m=(1-0.14*k)*(1+k*0.28*sp);px*=m;py*=m;pz*=m;}
+    arr[i]=px;arr[i+1]=py;arr[i+2]=pz;
+    const w=(1-Math.min(1,s*1.5))*Math.exp(-r2/0.16)*0.75;col[i]=lerp(RBC_DEEP.r,RBC_PALE.r,w);col[i+1]=lerp(RBC_DEEP.g,RBC_PALE.g,w);col[i+2]=lerp(RBC_DEEP.b,RBC_PALE.b,w);}
+  P.geo.attributes.position.needsUpdate=true;P.geo.attributes.color.needsUpdate=true;P.geo.computeVertexNormals();S.ms=S.swell;S.mk=S.cren;
+}
+function lyseRBC(c){const S=c.state,P=c.parts;S.lysed=true;const m=P.mesh.material;m.color.set('#ffd0d0');if(m.userData.c0)m.userData.c0.set('#ffd0d0');m.emissive.set('#200404');m.transparent=true;m.opacity=0.12;m.depthWrite=false;m.userData.rim.rimAlpha.value=0.35;m.needsUpdate=true;hbCloud(c.pos);}
+CELL_DEFS.rbc={
+  name:'红细胞',latin:'Erythrocyte（人）',cat:'动物细胞',tags:['无细胞核','无细胞壁','运输氧气'],size:'直径约 7–8 µm',radius:0.85,focus:5,closeDist:3.2,noRotate:true,noEnergy:true,
+  desc:'人体数量最多的细胞，呈两面凹的圆盘状。成熟红细胞没有细胞核，里面充满血红蛋白，负责运输氧气。它没有细胞壁，对外界溶液的浓度非常敏感。',
+  structs:[['细胞膜','选择透过性，水可自由进出'],['血红蛋白','结合并运输氧气'],['膜骨架','维持两面凹的形状'],['（无细胞核）','为血红蛋白腾出空间']],
+  noEffect:{carmine:'红细胞不能吞噬颗粒。',touch:'红细胞很有弹性，受压变形后能迅速恢复原状——这让它能挤过比自己还细的毛细血管。',glucose:'红细胞通过细胞膜上的载体蛋白（GLUT1）以协助扩散吸收葡萄糖，形态不会改变。',amino:'无明显变化。',bacteria:'红细胞不能吞噬细菌——那是白细胞（如巨噬细胞）的工作。',algae:'无明显变化。',light:'红细胞对光照没有反应。',acid:'pH 下降时血红蛋白与氧的结合能力降低（波尔效应），但形态变化不明显。',electric:'短暂的电脉冲对红细胞形态没有明显影响。',antibiotic:'红细胞没有细胞壁，氨苄青霉素对它无作用。'},
+  warmLabel:'无明显变化',warmText:'温度适度升高时红细胞形态没有明显变化；但超过约 45℃ 时膜骨架蛋白会变性。',
+  coldLabel:'无明显变化',coldText:'低温下红细胞形态没有明显变化——献血得到的血液就是在约 4℃ 冷藏保存的。',
+  etohLabel:'低浓度时变化不明显',etohText:'低浓度酒精短时间内对红细胞形态影响不明显；浓度很高时会溶解细胞膜。',etohDeathLabel:'溶血（膜被溶解）',etohDeathText:'高浓度酒精会溶解红细胞膜上的脂质，细胞膜破损，血红蛋白流出（溶血）。',onEtohDeath:c=>{if(!c.state.lysed)lyseRBC(c);},
+  iodineLabel:'染成黄褐色（看不到细胞核）',iodineText:'红细胞被碘液染成黄褐色。成熟的红细胞没有细胞核，所以看不到被染深的核——这是它和其他细胞的明显区别。',
+  onStain:(c,k)=>{const m=c.parts.mesh.material;m.color.setRGB(1,1-0.25*k,1-0.6*k);m.emissive.setRGB(0.32*k,0.18*k,0.02*k);},
+  heatLabel:'变形、破碎',heatText:'高温使红细胞的膜骨架蛋白变性，红细胞失去两面凹形态、变成球形甚至碎裂。',
+  build(c){const P=c.parts;P.geo=new THREE.SphereGeometry(1,48,32);P.geo.userData.own=true;P.base=Float32Array.from(P.geo.attributes.position.array);
+    P.geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(P.base.length),3));
+    P.mesh=new THREE.Mesh(P.geo,RM('#ffffff',1,{vc:true,emissive:'#3a0505',ei:0.7,rim:'#ffb0a8',rimStr:0.45,rough:0.4}));P.mesh.scale.setScalar(0.85);P.mesh.frustumCulled=false;c.root.add(P.mesh);
+    const S=c.state;S.swell=0;S.cren=0;S.maxS=0;S.maxC=0;morphRBC(c);c.root.rotation.x=rand(-0.6,0.6);
+    P.mEdge=mk(P.mesh,0.97,0.05,0);P.mCenter=mk(P.mesh,0,0.12,0);P.mHb=mk(P.mesh,-0.55,0.25,0.3);},
+  callouts(c){const P=c.parts;return [['细胞膜',P.mEdge],['中央凹陷（较薄）',P.mCenter],['血红蛋白',P.mHb]];},
+  status(c){const S=c.state;if(S.lysed)return '已溶血（只剩“血影”）';if(S.swell>0.3)return '吸水膨胀';if(S.cren>0.3)return '失水皱缩';return '正常（两面凹圆盘）';},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,ton=e.salt-e.water;
+    S.vx=((S.vx||0)+rand(-1,1)*dt*0.5)*Math.pow(0.4,dt);S.vz=((S.vz||0)+rand(-1,1)*dt*0.5)*Math.pow(0.4,dt);c.pos.x+=S.vx*dt;c.pos.z+=S.vz*dt;
+    c.root.rotation.y+=dt*0.25;c.root.rotation.x=0.5*Math.sin(t*0.3+c.id);
+    if(S.lysed)return;
+    if(ton<-0.18){S.swell+=(-ton)*dt*0.35;S.cren=Math.max(0,S.cren-dt*0.5);if(S.swell>0.35)react(c,'swell','water','吸水膨胀成球形','蒸馏水是低渗溶液，水分子通过渗透作用进入红细胞，红细胞由两面凹的圆盘逐渐膨胀成球形。');}
+    else if(ton>0.18){S.cren=Math.min(1,S.cren+ton*dt*0.4);S.swell=Math.max(0,S.swell-dt*0.4);if(S.cren>0.3)react(c,'cren','salt','失水皱缩（锯齿状）','浓盐水是高渗溶液，红细胞内的水分渗出，细胞皱缩，表面出现许多突起（锯齿状）。如果及时放回等渗溶液（如 0.9% 生理盐水），还可以恢复。');}
+    else{const was=Math.max(S.swell,S.cren);S.swell=Math.max(0,S.swell-dt*0.1);S.cren=Math.max(0,S.cren-dt*0.1);
+      if(was>0.3&&Math.max(S.swell,S.cren)<0.12&&S.maxS<1.1)react(c,'recover',S.maxC>S.maxS?'salt':'water','回到等渗后恢复','回到等渗环境后，水分进出达到平衡，红细胞逐渐恢复成两面凹的圆盘形。');}
+    S.maxS=Math.max(S.maxS,S.swell);S.maxC=Math.max(S.maxC,S.cren);
+    if(S.swell>=1.12){lyseRBC(c);
+      react(c,'lysis','water','溶血（细胞涨破）','吸水过多超过了细胞膜能承受的限度，红细胞破裂，血红蛋白流出——这就是溶血。剩下的空壳叫“血影”。动物细胞没有细胞壁保护，所以在低渗溶液中会涨破。');c.die('溶血，只剩“血影”',true);}
+    if((Math.abs(S.swell-S.ms)>0.004||Math.abs(S.cren-S.mk)>0.004)&&(c===closeup||(frameNo+c.id)%2===0))morphRBC(c);
+  }
+};
+
+/* ---- 黑藻叶片细胞 ---- */
+function superGeo(hx,hy,hz,n,seg){const g=new THREE.SphereGeometry(1,seg||36,Math.round((seg||36)*0.55));const p=g.attributes.position,ex=2/n,f=v=>Math.sign(v)*Math.pow(Math.abs(v),ex);for(let i=0;i<p.count;i++)p.setXYZ(i,hx*f(p.getX(i)),hy*f(p.getY(i)),hz*f(p.getZ(i)));g.computeVertexNormals();return g;}
+const PLANT_WALL=superGeo(1.3,0.5,0.75,12,48),PLANT_WALL2=superGeo(1.23,0.46,0.69,12,48);
+function morphProto(c){const S=c.state,P=c.parts,p=S.p,n=10-7.5*p,ex=2/n;
+  const hx=1.2*(1-0.42*p),hy=0.42*(1-0.3*p),hz=0.66*(1-0.42*p);S.h=[hx,hy,hz,n];
+  const arr=P.geo.attributes.position.array,b=P.base;const f=v=>Math.sign(v)*Math.pow(Math.abs(v),ex);
+  for(let i=0;i<arr.length;i+=3){arr[i]=hx*f(b[i]);arr[i+1]=hy*f(b[i+1]);arr[i+2]=hz*f(b[i+2]);}
+  P.geo.attributes.position.needsUpdate=true;P.geo.computeVertexNormals();S.mp=p;P.mProto.position.set(-hx*0.7,hy*0.6,hz*0.6);}
+CELL_DEFS.plant={
+  name:'黑藻叶片细胞',latin:'Hydrilla verticillata',cat:'植物细胞',tags:['有细胞壁','有叶绿体','有大液泡'],size:'约 50–100 µm',radius:1.4,focus:7,closeDist:5.4,static:true,noEnergy:true,
+  desc:'黑藻叶片只有一层细胞，叶绿体大而清晰，是观察叶绿体、胞质环流和质壁分离的常用材料。',
+  structs:[['细胞壁','支持和保护，全透性'],['细胞膜','选择透过性'],['液泡','含细胞液，调节渗透压'],['叶绿体','光合作用的场所'],['细胞核','控制生命活动'],['细胞质','不断流动（胞质环流）']],
+  noEffect:{glucose:'植物细胞自己通过光合作用制造有机物，短时间内看不到对葡萄糖的反应。',amino:'无明显变化。',bacteria:'有细胞壁保护，细菌不会对它产生明显影响。',algae:'无明显变化。',acid:'短时间内看不到明显变化。',electric:'植物也有电信号（例如含羞草叶片合拢），但黑藻叶片细胞在这里看不到明显变化。',carmine:'植物细胞不能吞食颗粒。',touch:'有细胞壁支撑，轻触对黑藻叶片细胞没有明显影响。',antibiotic:'植物细胞壁的主要成分是纤维素，不含肽聚糖，氨苄青霉素对它无作用。'},
+  warmLabel:'胞质环流加快',warmText:'在适宜范围内升高温度，细胞代谢加快，胞质环流速度明显加快。',
+  coldLabel:'胞质环流变慢',coldText:'低温使细胞代谢变慢，胞质环流明显减慢。',
+  etohLabel:'短时间内变化不明显',etohText:'低浓度酒精短时间内对黑藻细胞影响不明显；浓度很高时细胞膜被破坏，细胞死亡。',etohDeathText:'高浓度酒精破坏细胞膜，细胞死亡。死细胞的原生质层失去选择透过性，不会再发生质壁分离。',
+  iodineLabel:'叶绿体中的淀粉变蓝黑色',iodineText:'碘遇淀粉变蓝。黑藻光合作用制造的淀粉储存在叶绿体中，所以加碘液后叶绿体变成蓝黑色——这是检验光合作用产生淀粉的方法。',
+  nucParts:c=>[c.parts.nuc],onStain:(c,k)=>{const m=c.parts.chl.material;if(m.userData.c0)m.color.copy(m.userData.c0).lerp(STARCH,Math.min(1,k*1.3));m.emissive.setRGB(0.02,0.02,0.06);},
+  heatText:'高温使蛋白质变性，细胞死亡：胞质环流停止，叶绿体变褐。死细胞的原生质层失去选择透过性，不会再发生质壁分离。',
+  build(c){const P=c.parts;
+    P.wall=new THREE.Mesh(PLANT_WALL,RM('#bff5c8',0.05,{emissive:'#1a4a24',ei:0.3,rim:'#b8ffc4',rimStr:0.9,rimAlpha:0.7,rimPow:3}));
+    P.geo=new THREE.SphereGeometry(1,40,22);P.geo.userData.own=true;P.base=Float32Array.from(P.geo.attributes.position.array);
+    P.proto=new THREE.Mesh(P.geo,RM('#5cc27a',0.22,{emissive:'#164a24',ei:0.6,rim:'#9fffb8',rimStr:0.7,rimAlpha:0.45}));P.proto.frustumCulled=false;
+    P.vacu=new THREE.Mesh(P.geo,RM('#e6f7ff',0.06,{rim:'#e6f7ff',rimStr:0.3,rimAlpha:0.2}));P.vacu.scale.setScalar(0.82);P.vacu.frustumCulled=false;
+    P.nuc=ell(G.sph,RM('#c7b8ff',1,{emissive:'#3a2a80',rim:'#ffffff',rimStr:0.4}),0.16,0.14,0.16,0.7,0,0.35);
+    P.nucl=ell(G.sphLo,M('#6a4ad0'),0.05,0.05,0.05,0.72,0.06,0.42);
+    P.chl=new THREE.InstancedMesh(G.sphLo,M('#2f9e44',{emissive:'#1a8a30',emissiveIntensity:0.35}),18);P.chl.frustumCulled=false;
+    P.chlS=[];for(let i=0;i<18;i++)P.chlS.push({s:i/18+rand(-0.02,0.02),y:(i%2?1:-1)*rand(0.08,0.2),r:rand(0,1)});
+    P.wall2=new THREE.Mesh(PLANT_WALL2,RM('#c8f7d0',0.03,{rim:'#b8ffc4',rimStr:0.5,rimAlpha:0.35,rimPow:3}));
+    P.granS=[];for(let i=0;i<70;i++)P.granS.push({s:Math.random(),y:rand(-0.3,0.3),in:rand(0.02,0.25),v:rand(0.7,1.4)});const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(210),3));gg.userData.own=true;
+    P.gran=new THREE.Points(gg,new THREE.PointsMaterial({color:'#eaffea',size:0.035,transparent:true,opacity:0.7,depthWrite:false}));P.gran.frustumCulled=false;
+    c.root.add(P.nuc,P.nucl,P.chl,P.gran,P.vacu,P.proto,P.wall2,P.wall);
+    P.mWall=mk(c.root,1.28,0.2,0.5);P.mProto=mk(c.root,-0.8,0.25,0.4);P.mChl=mk(c.root,0,0,0);
+    c.state.p=0;morphProto(c);CELL_DEFS.plant.placeChl(c);},
+  callouts(c){const P=c.parts;return [['细胞壁',P.mWall],['原生质层',P.mProto],['细胞质颗粒（环流）',P.gran],['液泡',P.vacu],['叶绿体',P.mChl],['细胞核',P.nuc]];},
+  placeChl(c){const S=c.state,P=c.parts,hy=S.h[1],ax=S.h[0]-0.15,az=S.h[2]-0.13,pl=S.p;
+    const path=(s,inset,out)=>{const a2=ax-inset,b2=az-inset,per=4*(a2+b2);let d=(((s%1)+1)%1)*per,rx,rz,ang;
+      if(d<2*a2){rx=-a2+d;rz=-b2;ang=0;}else if((d-=2*a2)<2*b2){rx=a2;rz=-b2+d;ang=Math.PI/2;}else if((d-=2*b2)<2*a2){rx=a2-d;rz=b2;ang=Math.PI;}else{d-=2*a2;rx=-a2;rz=b2-d;ang=-Math.PI/2;}
+      const th=s*TAU-Math.PI*0.75;out[0]=lerp(rx,Math.cos(th)*a2,pl);out[1]=lerp(rz,Math.sin(th)*b2,pl);out[2]=ang;return out;};
+    const o=[0,0,0];
+    for(let i=0;i<P.chlS.length;i++){const q=P.chlS[i];path(q.s,0,o);dummy.position.set(o[0],q.y*hy/0.42,o[1]);dummy.rotation.set(q.r*0.4,-o[2],0);dummy.scale.set(0.11,0.055,0.08);dummy.updateMatrix();P.chl.setMatrixAt(i,dummy.matrix);if(i===0)P.mChl.position.copy(dummy.position);}
+    P.chl.instanceMatrix.needsUpdate=true;
+    if(P.gran){const ga=P.gran.geometry.attributes.position;for(let i=0;i<P.granS.length;i++){const q=P.granS[i];path(q.s,q.in,o);ga.setXYZ(i,o[0],q.y*hy/0.42,o[1]);}ga.needsUpdate=true;}},
+  status(c){const p=c.state.p;if(p>0.5)return '质壁分离';if(p>0.1)return '轻度质壁分离';return '正常（原生质层贴紧细胞壁）';},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,ton=e.salt-e.water,tf=actK(e);
+    if(ton>0.15){S.p=Math.min(1,S.p+ton*dt*0.3);S.maxP=Math.max(S.maxP||0,S.p);
+      if(S.p>0.3)react(c,'plasmo','salt','质壁分离','外界浓盐水的浓度高于细胞液浓度，细胞失水。由于原生质层（细胞膜、液泡膜和两者之间的细胞质）比细胞壁的伸缩性大，原生质层逐渐收缩并与细胞壁分离——这就是质壁分离。');}
+    else if(ton<0.05&&S.p>0){S.p=Math.max(0,S.p-dt*(0.1+Math.max(0,-ton)*0.4));
+      if((S.maxP||0)>0.4&&S.p<S.maxP-0.25){react(c,'deplasmo','water','质壁分离复原','外界溶液浓度低于细胞液浓度时，细胞吸水，原生质层逐渐恢复原状、重新贴紧细胞壁——这就是质壁分离复原。它说明这个细胞是活的。');if(S.p<0.05)S.maxP=0;}}
+    if(ton<-0.2&&S.p<0.05)react(c,'turgor','water','吸水，但不会涨破','在蒸馏水中植物细胞吸水膨胀，但细胞壁的支撑使它不会涨破，细胞保持坚挺（膨压）。这也是植物能挺立的原因之一。');
+    if(Math.abs(S.p-S.mp)>0.003&&(c===closeup||(frameNo+c.id)%2===0))morphProto(c);
+    const lightK=e.light>0.3?1.8:1;if(e.light>0.3)react(c,'light','light','胞质环流加快','光照增强时光合作用加强，细胞质流动（胞质环流）加快，可以看到叶绿体沿细胞边缘绕圈运动得更快。');
+    const sp=0.035*tf*lightK;for(const q of P.chlS)q.s=(q.s+sp*dt)%1;for(const q of P.granS)q.s=(q.s+sp*q.v*dt)%1;P.chl.material.emissiveIntensity=0.3+Math.min(1,e.light)*1.1;
+    CELL_DEFS.plant.placeChl(c);
+  }
+};
+
+/* ---- 巨噬细胞 ---- */
+const MACRO_CFG={
+  speed:1.1,range:11,prey:['bacteria','ecoli','algae','carmine'],attract:{bacteria:2.5,carmine:1},repel:{},
+  eatLabel:st=>st==='carmine'?'吞噬颗粒（不能消化）':st==='algae'?'吞噬异物':'吞噬并消化细菌',
+  eatText:st=>st==='carmine'?CARMINE_MACRO:st==='algae'?'巨噬细胞不仅吞噬细菌，也会吞噬进入体内的异物颗粒和衰老死亡的细胞。':'巨噬细胞识别细菌后伸出伪足把它包裹吞入，形成吞噬体；溶酶体（橙色小点）随后与吞噬体融合，用其中的水解酶把细菌消化掉。',
+  extra(c,dt,e,t){const S=c.state,P=c.parts,ton=e.salt-e.water;
+    if(ton>0.2){S.vol=Math.max(0.78,S.vol-ton*dt*0.15);react(c,'salt','salt','失水皱缩','高渗溶液使细胞失水皱缩，活动能力下降。');}
+    else if(ton<-0.2){S.vol+=(-ton)*dt*0.09;if(S.vol>1.12)react(c,'swell','water','吸水膨胀','低渗溶液中水进入细胞，细胞膨胀。');
+      if(S.vol>1.4){react(c,'burst','water','吸水涨破','动物细胞没有细胞壁，吸水过多就会涨破。');burstFx(c.pos,'#c9b6ff',16,1.2);removeCell(c);return;}}
+    else S.vol+=(1-S.vol)*Math.min(1,dt*0.3);
+    const V=P.vac||[];P.lysoS.forEach((q,i)=>{let tx=q.hx,tz=q.hz;if(V.length){const v=V[i%V.length];tx=v.mesh.position.x+Math.cos(i)*0.12;tz=v.mesh.position.z+Math.sin(i)*0.12;}
+      q.x+=(tx-q.x)*Math.min(1,dt*1.5);q.z+=(tz-q.z)*Math.min(1,dt*1.5);dummy.position.set(q.x,q.y,q.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(0.07);dummy.updateMatrix();P.lyso.setMatrixAt(i,dummy.matrix);
+      if(i===0)P.mLyso.position.set(q.x,q.y,q.z);});
+    P.lyso.instanceMatrix.needsUpdate=true;}
+};
+CELL_DEFS.macrophage={
+  name:'巨噬细胞',latin:'Macrophage（人）',cat:'免疫细胞',tags:['动物细胞','白细胞','吞噬作用'],size:'约 20–80 µm',radius:1.15,focus:8,closeDist:5,noRotate:true,blob:true,
+  desc:'免疫系统的“清道夫”。它能变形运动，追踪病原体释放的化学信号并将其吞噬，再利用溶酶体中的水解酶把病原体消化掉。',
+  structs:[['伪足','运动、包围病原体'],['细胞膜受体','识别病原体'],['溶酶体','含多种水解酶'],['吞噬体','包裹被吞入的病原体'],['细胞核','肾形，控制生命活动']],
+  noEffect:{glucose:'葡萄糖为细胞提供能量，但外观上变化不明显。',amino:'无明显变化。',touch:'轻触对巨噬细胞没有明显影响。',light:'巨噬细胞对光照没有反应。',acid:'短时间内看不到明显变化。',electric:'短暂电脉冲对巨噬细胞没有明显影响。',antibiotic:'巨噬细胞是人体细胞，没有细胞壁，氨苄青霉素对它没有影响——这正是抗生素能安全治疗细菌感染的原因。'},
+  etohLabel:'活动受抑制',etohText:'酒精会抑制免疫细胞的移动和吞噬能力，这也是过量饮酒会降低免疫力的原因之一。',nucParts:c=>[c.parts.nuc],
+  warmLabel:'更加活跃（发热）',warmText:'体温适度升高（发热）时，吞噬细胞的移动和吞噬更加活跃，这是机体抵抗感染的一种方式。',coldLabel:'活动变慢',
+  build(c){buildBlob(c,{R:1.0,flat:0.45,ruffle:0.09,color:'#d9c9f2',opacity:0.4,emissive:'#3a2a5a',rim:'#efe4ff',gran:'#f3eaff'});
+    const P=c.parts;const ng=mergeGeos([[G.sph,mat4(-0.1,0,0.05,0.26,0.16,0.18,0,0.4,0)],[G.sph,mat4(0.12,0,-0.08,0.22,0.15,0.17,0,-0.5,0)]]);ng.userData.own=true;
+    P.nuc=new THREE.Mesh(ng,RM('#7b5cd6',1,{emissive:'#2b1d66',rim:'#e0d0ff',rimStr:0.45}));c.root.add(P.nuc);
+    P.lyso=new THREE.InstancedMesh(G.sphLo,M('#ffa64d',{emissive:'#ff7a1a',emissiveIntensity:0.6}),10);P.lyso.frustumCulled=false;c.root.add(P.lyso);
+    P.lysoS=[];for(let i=0;i<10;i++){const a=rand(0,TAU),r=rand(0.3,0.65);const q={hx:Math.cos(a)*r,hz:Math.sin(a)*r,y:rand(-0.08,0.08)};q.x=q.hx;q.z=q.hz;P.lysoS.push(q);dummy.position.set(q.x,q.y,q.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(0.07);dummy.updateMatrix();P.lyso.setMatrixAt(i,dummy.matrix);}
+    P.mLyso=mk(c.root,P.lysoS[0].x,0,P.lysoS[0].z);
+    P.filo=makeLine(20*2,'#efe4ff',0.65,true);P.filoS=Array.from({length:20},(_,i)=>({a:i/20*TAU+rand(-0.15,0.15),l:rand(0.15,0.4),ph:rand(0,TAU)}));c.root.add(P.filo.line);P.mFilo=mk(c.root,1.2,0,0);},
+  callouts(c){const P=c.parts;return [['伪足',P.mPseudo],['丝状伪足',P.mFilo],['细胞核（肾形）',P.nuc],['溶酶体',P.mLyso],['吞噬体',P.vac&&P.vac[0]&&P.vac[0].mesh]];},
+  pose:blobPose,
+  status(c){const m=c.state.mode||'crawl';return {crawl:'变形运动，搜寻病原体',round:'收缩',engulf:'正在吞噬'}[m]+(c.parts.vac&&c.parts.vac.length?` · 吞噬体 ${c.parts.vac.length}`:'');},
+  update(c,dt,e,t){blobUpdate(c,dt,e,t,MACRO_CFG);}
+};
+
+/* ---- 神经元 ---- */
+const SCHWANN_MAT=M('#b9a6e8',{emissive:'#2b1d66'});
+CELL_DEFS.neuron={
+  name:'神经元',latin:'Neuron',cat:'动物细胞',tags:['神经细胞','可兴奋','有髓鞘'],size:'胞体约 4–100 µm，轴突可长达 1 m',radius:0.7,focus:13,closeDist:14,span:7.4,noEnergy:true,static:true,noCollide:true,centerOffset:3,pickR:3.6,labelH:1.6,calloutR:4.2,
+  desc:'神经系统的基本单位，能接受刺激、产生并传导兴奋。树突接收信号，轴突把动作电位传向末梢；髓鞘使兴奋“跳跃式”快速传导。',
+  structs:[['树突','接收信号'],['胞体','含细胞核，整合信号'],['轴丘','动作电位的起始部位'],['轴突','传导动作电位'],['髓鞘','绝缘，加快传导'],['郎飞结','髓鞘间隙，兴奋在此“跳跃”'],['突触小体','释放神经递质']],
+  noEffect:{carmine:'神经元不吞噬颗粒。',touch:'普通神经元的胞体对轻触不敏感；皮肤里的触觉感受器才负责把触碰转换成神经冲动。',glucose:'神经元几乎完全依赖葡萄糖供能，但短时间内外观无变化。',amino:'普通的氨基酸营养液不会直接引起神经元兴奋。',bacteria:'无明显反应。',algae:'无明显反应。',light:'普通神经元不感光。科学家用“光遗传学”给神经元装上感光的离子通道后，才能用光控制它们放电。',acid:'短时间内无明显变化。',antibiotic:'神经元没有细胞壁，氨苄青霉素对它无作用。'},
+  etohLabel:'兴奋性降低',etohText:'酒精会增强抑制性神经递质（GABA）的作用、抑制兴奋，神经元更难产生动作电位——这就是饮酒后反应变慢的原因。（模拟中表现为阈值升高）',nucParts:c=>[c.parts.nuc],
+  trace:{title:'膜电位',lo:-90,hi:50,ref:[[-70,'-70mV 静息','#5c7470'],[-55,'阈值 -55','#ff8a65aa']],color:'#ffd23f'},
+  warmLabel:'传导加快',warmText:'温度升高时离子通道开关更快，动作电位传导速度加快（在一定范围内）。',
+  coldLabel:'传导变慢',coldText:'低温使离子通道开关变慢，动作电位传导变慢甚至被阻断——这也是冰敷能减轻疼痛的原因之一。',
+  build(c){const P=c.parts,V=THREE.Vector3;
+    const sg=new THREE.SphereGeometry(1,32,20);{const p=sg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const k=1+0.12*Math.sin(x*4+1)*Math.cos(z*3)+(x>0.6?(x-0.6)*0.6:0);p.setXYZ(i,x*0.62*k,y*0.45,z*0.6*(1+0.1*Math.sin(x*5)));}sg.computeVertexNormals();sg.userData.own=true;}
+    P.soma=new THREE.Mesh(sg,RM('#ffb3c7',0.82,{emissive:'#5a1030',ei:0.7,rim:'#ffd6e2',rimStr:0.7,rimAlpha:0.3}));
+    P.nuc=ell(G.sph,RM('#7a4fd0',1,{emissive:'#2b1d66',rim:'#e0d0ff',rimStr:0.4}),0.24,0.2,0.24,-0.05,0.04,0);P.nucl=ell(G.sphLo,M('#3a1d80'),0.07,0.07,0.07,-0.02,0.12,0.05);
+    const nl=pointsGeo(60,()=>{const a=rand(0,TAU),r=rand(0.28,0.5);return [Math.cos(a)*r*0.95,rand(-0.25,0.25),Math.sin(a)*r];});nl.userData.own=true;P.nissl=new THREE.Points(nl,new THREE.PointsMaterial({color:'#7a3ad0',size:0.06,transparent:true,opacity:0.85,depthWrite:false}));
+    c.root.add(P.nuc,P.nucl,P.nissl,P.soma);
+    P.dmat=RM('#ffb3c7',1,{emissive:'#5a1030',ei:0.5,rim:'#ffd6e2',rimStr:0.5});P.tips=[];const dl=[];const spines=[];
+    for(let i=0;i<6;i++){const a=Math.PI*0.5+i*(Math.PI/5)+rand(-0.15,0.15),L=rand(1.6,2.4),d=new V(Math.cos(a),0,Math.sin(a)),pp=new V(-d.z,0,d.x);
+      const p0=d.clone().multiplyScalar(0.45),p1=d.clone().multiplyScalar(0.5+L*0.5).addScaledVector(pp,rand(-0.3,0.3)).setY(rand(-0.1,0.1)),p2=d.clone().multiplyScalar(0.5+L).addScaledVector(pp,rand(-0.4,0.4));
+      const cv=new THREE.CatmullRomCurve3([p0,p1,p2]);dl.push([taperTube(cv,18,0.13,0.03,7)]);
+      const sa=a+(Math.random()<0.5?0.6:-0.6),s2=p1.clone().add(new V(Math.cos(sa),0,Math.sin(sa)).multiplyScalar(0.9));
+      const cv2=new THREE.CatmullRomCurve3([p1,p1.clone().lerp(s2,0.5).setY(0.08),s2]);dl.push([taperTube(cv2,10,0.06,0.02,6)]);P.tips.push(p2,s2);
+      for(let k=0;k<10;k++){const q=cv.getPointAt(rand(0.2,1));spines.push(q.x+rand(-0.08,0.08),q.y+rand(-0.06,0.06),q.z+rand(-0.08,0.08));}}
+    dl.push([new THREE.CylinderGeometry(0.06,0.22,0.45,12),mat4(0.7,0,0,1,1,1,0,0,Math.PI/2)]);
+    const dg=mergeGeos(dl);dg.userData.own=true;P.dend=new THREE.Mesh(dg,P.dmat);c.root.add(P.dend);
+    const spg=new THREE.BufferGeometry();spg.setAttribute('position',new THREE.Float32BufferAttribute(spines,3));spg.userData.own=true;c.root.add(new THREE.Points(spg,new THREE.PointsMaterial({color:'#ffd6e2',size:0.06,transparent:true,opacity:0.9,depthWrite:false})));
+    P.axon=new THREE.CatmullRomCurve3([new V(0.85,0,0),new V(2,0.1,0.3),new V(3.5,0,-0.2),new V(5,-0.05,0.25),new V(6.5,0,0)]);
+    const ag=taperTube(P.axon,64,0.07,0.05,8);ag.userData.own=true;c.root.add(new THREE.Mesh(ag,RM('#ffc6d5',1,{emissive:'#5a1030',ei:0.4,rimStr:0.4})));
+    P.myelin=[];P.nodes=[0.06];const yv=new V(0,1,0);
+    for(let u=0.16;u<0.88;u+=0.088){const m=new THREE.Mesh(G.sph,RM('#f4ead5',1,{emissive:'#000000',rough:0.6,rim:'#fff8e0',rimStr:0.5}));m.position.copy(P.axon.getPointAt(u));m.quaternion.setFromUnitVectors(yv,P.axon.getTangentAt(u));m.scale.set(0.15,0.33,0.15);m.add(ell(G.sphLo,SCHWANN_MAT,0.45,0.14,0.35,0.85,0,0));c.root.add(m);P.myelin.push(m);P.nodes.push(u+0.044);}
+    P.nodes.push(0.99);
+    P.tmat=RM('#ffb3c7',1,{emissive:'#5a1030',ei:0.5,rim:'#ffd6e2',rimStr:0.5});P.knobs=[];const end=new V(6.5,0,0);const tl=[];
+    [[0.8,0.6],[0.9,0.2],[0.85,-0.25],[0.7,-0.6]].forEach(([dx,dz])=>{const t=end.clone().add(new V(dx,0,dz));tl.push([taperTube(new THREE.CatmullRomCurve3([end,end.clone().lerp(t,0.5).setY(0.05),t]),8,0.045,0.035,6)]);tl.push([G.sphLo,mat4(t.x,t.y,t.z,0.14,0.11,0.14)]);P.knobs.push(t);});
+    const tg=mergeGeos(tl);tg.userData.own=true;P.term=new THREE.Mesh(tg,P.tmat);c.root.add(P.term);
+    P.ap=new THREE.Mesh(G.sphLo,new THREE.MeshBasicMaterial({color:'#fff27a'}));P.ap.scale.setScalar(0.24);P.ap.visible=false;c.root.add(P.ap);
+    P.mDend=mk(c.root,P.tips[0].x*0.6,0.05,P.tips[0].z*0.6);P.mHill=mk(c.root,0.75,0.1,0);P.mNode=mk(c.root,0,0,0);P.mNode.position.copy(P.axon.getPointAt(P.nodes[3]));P.mKnob=mk(c.root,P.knobs[1].x,0.1,P.knobs[1].z);
+    const S=c.state;S.vm=-70;S.hist=new Array(170).fill(-70);S.ht=0;S.ref=0;},
+  callouts(c){const P=c.parts;return [['树突',P.mDend],['胞体',P.soma],['细胞核',P.nuc],['尼氏体',P.nissl],['轴丘',P.mHill],['髓鞘',P.myelin[1]],['郎飞结',P.mNode],['突触小体',P.mKnob]];},
+  status(c){const S=c.state;return S.firing?'⚡ 动作电位！':`静息 · 膜电位 ${S.vm.toFixed(0)} mV`;},
+  update(c,dt,e,t){
+    const S=c.state,P=c.parts,tf=actK(e);
+    if(!P.tipsW){c.group.updateMatrixWorld(true);P.tipsW=[new THREE.Vector3(0,0,0),...P.tips].map(p=>c.group.localToWorld(p.clone()));}
+    S.ref=Math.max(0,S.ref-dt);let stim=0;
+    if(sources.some(s=>s.type==='electric'&&s.pulseOn))for(const p of P.tipsW){const v=sampleEnv(p.x,p.z).electric;if(v>stim)stim=v;}
+    const rising=stim>0.04&&!(S.prev>0.04);S.prev=stim;
+    const ton=clamp(e.salt-e.water,-1,1);S.peak=35+15*ton;
+    if(ton>0.2)react(c,'salt','salt','动作电位峰值升高','细胞外 Na⁺ 浓度升高，Na⁺ 内流的动力更大，动作电位的峰值升高。（双击神经元，在特写面板里看膜电位曲线）');
+    if(ton<-0.2){react(c,'water','water','峰值降低，轻微肿胀','细胞外液被稀释，Na⁺ 浓度降低，动作电位的峰值降低；同时细胞吸水，轻微肿胀。');P.soma.scale.setScalar(1.08);}else P.soma.scale.setScalar(1);
+    if(rising){S.dfl=1;if(S.ref<=0&&!S.firing){S.vm+=stim*35;
+      if(S.vm>=-55+12*clamp(e.ethanol,0,1)){S.firing=true;S.apT=0;S.ap=0;S.ref=0.6;S.sfl=1;react(c,'ap','electric','产生动作电位','电刺激使膜电位去极化，达到阈电位（约 -55 mV）后，电压门控 Na⁺ 通道大量开放，Na⁺ 内流形成动作电位（膜电位变为外负内正）。在有髓神经纤维上，动作电位从一个郎飞结“跳”到下一个郎飞结（跳跃式传导），速度很快。动作电位遵循“全或无”：刺激再强，峰值也不会更高。');}
+      else react(c,'sub','electric','阈下刺激：无动作电位','刺激引起的膜电位变化没有达到阈电位（约 -55 mV），不能产生动作电位，只产生很快消退的局部电位。这体现了动作电位的“全或无”。');}}
+    if(S.firing){S.apT+=dt;const a=S.apT;
+      S.vm=a<0.06?lerp(-55,S.peak,a/0.06):a<0.16?lerp(S.peak,-82,(a-0.06)/0.1):lerp(-82,-70,1-Math.exp(-(a-0.16)/0.08));if(a>0.5)S.firing=false;}
+    else S.vm+=(-70-S.vm)*Math.min(1,dt/0.3);
+    if(S.ap!=null){S.ap+=dt*0.45*tf;const N=P.nodes.length,k=Math.min(N-1,Math.floor(S.ap*N));P.ap.visible=true;P.ap.position.copy(P.axon.getPointAt(P.nodes[k]));
+      if(k>0&&k-1<P.myelin.length){P.myelin[k-1].material.emissive.set('#ffd23f');}
+      if(S.ap>=1){S.ap=null;P.ap.visible=false;S.tfl=1;c.group.updateMatrixWorld(true);for(const kb of P.knobs)vesicleFx(c.group.localToWorld(kb.clone()));}}
+    for(const m of P.myelin)m.material.emissive.multiplyScalar(Math.pow(0.08,dt));
+    S.sfl=Math.max(0,(S.sfl||0)-dt*2.5);S.dfl=Math.max(0,(S.dfl||0)-dt*2.5);S.tfl=Math.max(0,(S.tfl||0)-dt*1.5);
+    P.soma.material.emissive.setRGB(0.35+S.sfl*0.65,0.06+S.sfl*0.8,0.19);P.dmat.emissive.setRGB(0.35+S.dfl*0.6,0.06+S.dfl*0.6,0.19);P.tmat.emissive.setRGB(0.35+S.tfl*0.65,0.06+S.tfl*0.75,0.19);
+    S.ht+=dt;while(S.ht>1/40){S.ht-=1/40;S.hist.push(S.vm);S.hist.shift();}
+  }
+};
+
+/* ---- 钟形虫: bell on a spring-like stalk ---- */
+const VORT_TXT={touch:'被玻璃针碰到后，',salt:'遇到高浓度盐水，',acid:'遇到酸的刺激，',electric:'受到电刺激后，',ethanol:'受到酒精刺激后，',heat:'遇到过高的温度，'};
+const VORT_BASE='柄里的收缩丝在 Ca²⁺ 的作用下几毫秒内就缩短，柄卷成弹簧状，把虫体拉向底部躲避危险——这是已知最快的细胞运动之一。几秒后柄会慢慢重新伸直。';
+const VORT_BELL=(function(){const pts=[[0.05,0],[0.1,0.04],[0.19,0.13],[0.27,0.26],[0.33,0.38],[0.37,0.47],[0.4,0.53],[0.42,0.56],[0.37,0.59],[0.22,0.61],[0.08,0.64],[0.001,0.65]].map(p=>new THREE.Vector2(p[0],p[1]));const g=new THREE.LatheGeometry(pts,44);g.computeVertexNormals();return g;})();
+const VORT_MAC=new THREE.TorusGeometry(0.17,0.045,8,28,Math.PI*1.4);
+function vortPath(ext,s,out){const H=0.14+0.82*ext,turns=6.5*(1-ext)+0.12,rc=0.15*(1-ext)+0.01,a=s*turns*TAU,ramp=Math.min(1,s*8);
+  out[0]=Math.cos(a)*rc*ramp+ext*0.06*Math.sin(s*3);out[1]=s*H;out[2]=Math.sin(a)*rc*ramp;return out;}
+CELL_DEFS.vorticella={
+  name:'钟形虫',latin:'Vorticella',cat:'原生生物',tags:['单细胞','纤毛虫','固着生活'],size:'虫体约 50–150 µm',radius:0.75,focus:5,closeDist:3.6,static:true,noRotate:true,groundY:0,labelH:1.8,calloutR:0.75,
+  desc:'形状像一个倒挂的小钟，用一根细长的柄固着在水底的物体上。钟口一圈纤毛不停摆动，形成小旋涡把细菌卷进口里；一受到刺激，柄会在一瞬间缩成弹簧状。',
+  structs:[['口围纤毛','摆动形成旋涡，卷入食物'],['口围','钟口边缘'],['柄','固着在物体上'],['收缩丝','柄中的“弹簧”，能瞬间收缩'],['大核','呈 C 形'],['伸缩泡','排出多余的水'],['食物泡','消化食物']],
+  noEffect:{glucose:'钟形虫靠吞食细菌等颗粒为生，对溶解的葡萄糖没有明显反应。',amino:'对氨基酸溶液没有明显反应。',light:'钟形虫没有感光结构，对光照没有明显反应。',antibiotic:'钟形虫'+EUK_ABX},
+  warmLabel:'纤毛摆动加快',coldLabel:'纤毛摆动减慢',etohLabel:'柄收缩，活动受抑制',
+  iodineLabel:'被固定，C 形大核清晰可见',iodineText:'碘液杀死并固定钟形虫，把细胞染成黄褐色，C 形的大核着色最深、最容易看清。',
+  nucParts:c=>[c.parts.mac],
+  expelLabel:'排出食物残渣',expelText:'胭脂红颗粒不能被消化，食物泡在细胞内转一圈后，残渣会从胞肛排出。',
+  build(c){const P=c.parts,S=c.state;S.ext=1;S.cvp=0;S.lastExt=-1;
+    P.hold=ell(G.sph,RM('#cfe8de',0.75,{rimStr:0.5,emissive:'#1e3a30'}),0.16,0.05,0.16,0,0.03,0);
+    P.stalk=new THREE.InstancedMesh(G.sphLo,RM('#d8efe6',0.65,{emissive:'#1e3a30',ei:0.5,rim:'#eafff6',rimStr:0.7,rimAlpha:0.35}),44);P.stalk.frustumCulled=false;
+    P.spasm=makeLine(44,'#7fe0b8',0.95);
+    P.zooid=new THREE.Group();
+    P.bell=new THREE.Mesh(VORT_BELL,RM('#d7efdc',0.36,{emissive:'#173a2a',ei:0.6,rim:'#d0ffe8',rimStr:0.85,rimAlpha:0.55,side:THREE.DoubleSide}));
+    P.mac=new THREE.Mesh(VORT_MAC,RM('#9b7fe0',1,{emissive:'#3a2380',rim:'#d8c8ff',rimStr:0.5}));P.mac.position.y=0.3;P.mac.rotation.set(Math.PI/2.3,0,0.5);
+    P.cvo=ell(G.sphLo,RM('#bfe7ff',0.9,{emissive:'#2a6a99',rim:'#ffffff'}),0.06,0.06,0.06,0.13,0.5,0.08);
+    const gp=pointsGeo(40,()=>{const a=rand(0,TAU),y=rand(0.08,0.5),r=(0.08+y*0.55)*rand(0.2,0.85);return [Math.cos(a)*r,y,Math.sin(a)*r];});gp.userData.own=true;
+    P.gran=new THREE.Points(gp,new THREE.PointsMaterial({color:'#f0fff5',size:0.03,transparent:true,opacity:0.7,depthWrite:false}));
+    P.cil=makeLine(60*2,'#d6f5e4',0.7,true);
+    P.zooid.add(P.mac,P.cvo,P.gran,P.bell,P.cil.line);
+    const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(36*3),3));fg.userData.own=true;
+    P.flow=new THREE.Points(fg,new THREE.PointsMaterial({color:'#bfefff',size:0.035,transparent:true,opacity:0.6,depthWrite:false}));P.flow.frustumCulled=false;
+    P.flowS=[];for(let i=0;i<36;i++)P.flowS.push({u:Math.random(),a:rand(0,TAU),v:rand(0.18,0.3)});
+    c.root.add(P.hold,P.stalk,P.spasm.line,P.zooid,P.flow);P.vac=[];
+    P.mCil=mk(P.zooid,0.42,0.68,0);P.mPeri=mk(P.zooid,-0.32,0.6,0.22);P.mStalk=mk(c.root,0,0.4,0);P.mSpasm=mk(c.root,0,0.6,0);
+    CELL_DEFS.vorticella.pose(c,0);},
+  callouts(c){const P=c.parts;return [['口围纤毛',P.mCil],['口围',P.mPeri],['大核（C 形）',P.mac],['伸缩泡',P.cvo],['柄',P.mStalk],['收缩丝',P.mSpasm],['食物泡',P.vac[0]&&P.vac[0].mesh]];},
+  status(c){const S=c.state;return S.ext<0.6?'收缩（柄卷成弹簧状）':'张开 · 纤毛摆动取食'+(c.parts.vac.length?` · 食物泡 ${c.parts.vac.length}`:'');},
+  pose(c,t){const P=c.parts,S=c.state,ext=S.ext,o=[0,0,0],o2=[0,0,0];
+    if(Math.abs(ext-S.lastExt)>0.001){S.lastExt=ext;const N=44,arr=P.spasm.arr,tv=new THREE.Vector3(),Y1=new THREE.Vector3(0,1,0);
+      for(let i=0;i<N;i++){const s=i/(N-1);vortPath(ext,s,o);vortPath(ext,Math.min(1,s+1/N),o2);tv.set(o2[0]-o[0],o2[1]-o[1],o2[2]-o[2]);const L=tv.length()||1e-3;tv.divideScalar(L);
+        dummy.position.set(o[0],o[1],o[2]);dummy.quaternion.setFromUnitVectors(Y1,tv);dummy.scale.set(0.032,Math.max(0.014,L*0.8),0.032);dummy.updateMatrix();P.stalk.setMatrixAt(i,dummy.matrix);
+        arr[i*3]=o[0]*0.4;arr[i*3+1]=o[1];arr[i*3+2]=o[2]*0.4;}
+      P.stalk.instanceMatrix.needsUpdate=true;P.spasm.line.geometry.attributes.position.needsUpdate=true;
+      vortPath(ext,1,o);P.zooid.position.set(o[0],o[1],o[2]);P.zooid.scale.set(1+0.08*(1-ext),0.7+0.3*ext,1+0.08*(1-ext));
+      vortPath(ext,0.5,o);P.mStalk.position.set(o[0],o[1],o[2]);vortPath(ext,0.3,o);P.mSpasm.position.set(o[0]*0.4,o[1],o[2]*0.4);}
+    if(c.alive)P.zooid.rotation.z=0.07*Math.sin(t*0.7+c.id)*ext;
+    if(lodSkip(c,2))return;
+    const A=P.cil.arr,n=60,L=c.alive?Math.max(0,(ext-0.45)/0.55):0,sp=S.beatK||1;
+    for(let i=0;i<n;i++){const th=i/n*TAU,ca=Math.cos(th),sa=Math.sin(th),bx=ca*0.41,bz=sa*0.41,by=0.575;const f=0.5+0.5*Math.sin(t*18*sp-th*5);
+      const ox=ca*(0.04+0.1*f),oz=sa*(0.04+0.1*f),oy=0.15*(1-0.6*f),q=i*6;A[q]=bx;A[q+1]=by;A[q+2]=bz;A[q+3]=bx+ox*L;A[q+4]=by+oy*L;A[q+5]=bz+oz*L;}
+    P.cil.line.geometry.attributes.position.needsUpdate=true;
+    const fa=P.flow.geometry.attributes.position,top=P.zooid.position;P.flow.material.opacity=c.alive?0.55*Math.max(0,(ext-0.7)/0.3):0;
+    for(let i=0;i<P.flowS.length;i++){const q=P.flowS[i],u=q.u,r=lerp(1.6,0.25,u),a=q.a+u*7,y=lerp(0.2,top.y+0.6,u*u);fa.setXYZ(i,Math.cos(a)*r,y,Math.sin(a)*r);}
+    fa.needsUpdate=true;},
+  update(c,dt,e,t){const S=c.state,P=c.parts,tf=actK(e),ton=e.salt-e.water;S.beatK=tf;
+    const lv={touch:e.touch*2,salt:Math.max(0,ton-0.25)*2,acid:Math.max(0,e.acid-0.35)*2,electric:e.electric>0.2?1:0,ethanol:Math.max(0,e.ethanol-0.35)*2,heat:Math.max(0,e.temp-38)/5};
+    let w='touch';for(const k in lv)if(lv[k]>lv[w])w=k;
+    S.cd=Math.max(0,(S.cd||0)-dt);
+    if(lv[w]>0.25&&S.cd<=0){S.cd=0.5;if(S.ext>0.5)react(c,'contract-'+w,w,'柄瞬间收缩成弹簧状',VORT_TXT[w]+VORT_BASE);S.hold=2.2;}
+    if(S.hold>0){S.hold-=dt;S.ext=Math.max(0,S.ext-dt*12);}else S.ext=Math.min(1,S.ext+dt*0.32*tf);
+    const hypo=e.water-e.salt;S.cvp=(S.cvp+dt/(hypo>0.2?1.3:4.5))%1;P.cvo.scale.setScalar(0.02+0.06*S.cvp);if(hypo>0.2)react(c,'cv','water','伸缩泡加速排水',CV_TEXT);
+    if(S.ext>0.7)for(const q of P.flowS)q.u=(q.u+dt*q.v*tf)%1;
+    if(S.ext>0.85&&P.vac.length<6){let pulled=null;
+      for(let i=foods.length-1;i>=0;i--){const f=foods[i];if(f.held||f.waste||f.noEat>simTime||(f.type!=='bacteria'&&f.type!=='carmine'&&f.type!=='algae'))continue;
+        const dx=c.pos.x-f.pos.x,dz=c.pos.z-f.pos.z,d=Math.hypot(dx,dz);if(d>4.5||d<1e-4)continue;
+        const sp=(0.9*(1-d/4.5)+0.08)*tf;f.pos.x+=(dx/d*sp-dz/d*sp*0.9)*dt;f.pos.z+=(dz/d*sp+dx/d*sp*0.9)*dt;if(d<2.5)pulled=f.type;
+        if(d<0.35){removeFood(f);addVacuole(c,PREY_COL[f.type],0.07,f.type==='carmine');c.energy+=f.type==='carmine'?0:0.12;
+          react(c,'eat-'+f.type,f.type,f.type==='carmine'?'卷入胭脂红，形成红色食物泡':'形成食物泡',f.type==='carmine'?'胭脂红颗粒被旋涡卷进口沟，形成红色的食物泡；它不能被消化，最后会被排出。':'被卷进口沟的'+(f.type==='algae'?'小球藻':'细菌')+'在胞咽底部形成食物泡，在细胞内边移动边被消化。');break;}}
+      if(pulled)react(c,'vortex',pulled,'纤毛旋涡卷入食物','钟形虫口围的纤毛有节奏地摆动，在水中形成一个小旋涡，把附近的细菌等颗粒卷向口部——它不用移动，就能“守株待兔”地取食。');}
+    const zy=P.zooid.position.y;updateVacuoles(c,dt,v=>v.mesh.position.set(Math.cos(v.a)*0.24*v.rr,zy+0.25+Math.sin(v.a*1.3)*0.08,Math.sin(v.a)*0.24*v.rr));
+  }
+};
+
+/* ---- 心肌细胞: striated, branched, beats on its own ---- */
+const CARDIO=(function(){const hx=1.35,hy=0.27,hz=0.36,n=3.4;const main=superGeo(hx,hy,hz,n,48);
+  const b1=superGeo(0.42,0.2,0.24,3,24),b2=superGeo(0.38,0.18,0.22,3,24),b3=superGeo(0.4,0.19,0.23,3,24);
+  const geo=mergeGeos([[main],[b1,mat4(1.45,0,0.22,1,1,1,0,-0.55,0)],[b2,mat4(1.42,0,-0.2,1,1,1,0,0.5,0)],[b3,mat4(-1.5,0,0.05,1,1,1,0,0.25,0)]]);
+  const prof=x=>Math.pow(Math.max(0,1-Math.pow(Math.abs(x/hx),n)),1/n);
+  const cs=(x,a,k)=>{const ca=Math.cos(a),sa=Math.sin(a);return [x,Math.sign(ca)*Math.pow(Math.abs(ca),2/n)*hy*k,Math.sign(sa)*Math.pow(Math.abs(sa),2/n)*hz*k];};
+  const st=[];for(let x=-1.22;x<=1.22;x+=0.072){const k=prof(x)*1.01;for(let j=0;j<28;j++)st.push(...cs(x,j/28*TAU,k),...cs(x,(j+1)/28*TAU,k));}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(st,3));
+  const ds=[];for(const x0 of [-1.12,1.12]){const k=prof(x0)*1.02;for(let j=0;j<24;j++){const a=cs(x0+(j%2?0.02:-0.02),j/24*TAU,k),b=cs(x0+(j%2?-0.02:0.02),(j+1)/24*TAU,k);ds.push(...a,...b);}}
+  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(ds,3));
+  const ml=[];for(let i=0;i<50;i++){const x=rand(-1.15,1.15),k=prof(x)*0.8,a=rand(0,TAU);ml.push([G.sphLo,mat4(x,Math.cos(a)*hy*k*rand(0.2,0.9),Math.sin(a)*hz*k*rand(0.2,0.9),0.05,0.016,0.018)]);}
+  return {geo,sg,dg,mito:mergeGeos(ml),hx,hy,hz};})();
+CELL_DEFS.cardio={
+  name:'心肌细胞',latin:'Cardiomyocyte（培养）',cat:'动物细胞',tags:['肌肉细胞','有横纹','自动节律'],size:'长约 50–120 µm',radius:1.4,focus:7,closeDist:5,static:true,calloutR:1.5,noEnergy:true,
+  desc:'构成心脏的肌肉细胞，有明暗相间的横纹，细胞之间通过“闰盘”相连。在培养皿中，心肌细胞不需要神经指挥也会自动、有节律地收缩——这就是心脏能自己跳动的基础。',
+  structs:[['肌原纤维 / 横纹','由肌节重复排列，负责收缩'],['细胞核','1–2 个，位于中央'],['线粒体','数量很多，提供大量能量'],['闰盘','连接相邻心肌细胞，传递兴奋'],['肌浆网','储存并释放 Ca²⁺']],
+  noEffect:{glucose:'葡萄糖为心肌细胞提供能量，但短时间内心率没有明显变化。',amino:'无明显变化。',bacteria:'心肌细胞不吞噬细菌。',algae:'无明显变化。',carmine:'心肌细胞不吞噬颗粒。',light:'普通心肌细胞不感光（科学家可以用光遗传学让它随着闪光跳动）。',antibiotic:'心肌细胞没有细胞壁，氨苄青霉素对它无作用。'},
+  warmLabel:'心率加快',warmText:'温度升高时，心肌细胞的离子通道开关加快，自动节律变快——发烧时心跳会加快。',
+  coldLabel:'心率减慢',coldText:'低温使离子通道活动变慢，心肌细胞搏动明显减慢——心脏手术中的低温保护就是利用这一点降低心脏的耗氧量。',
+  etohLabel:'心率减慢、收缩减弱',etohText:'酒精会抑制心肌细胞的离子通道，使收缩力减弱、节律变慢；长期大量饮酒可能导致酒精性心肌病。',
+  nucParts:c=>[c.parts.nuc],
+  trace:{title:'收缩强度（Ca²⁺ 信号）',lo:-0.15,hi:1.15,ref:[[0,'舒张','#5c7470']],color:'#ff7a9a'},
+  build(c){const P=c.parts,S=c.state;
+    P.body=new THREE.Mesh(CARDIO.geo,RM('#e8788a',0.55,{emissive:'#4a0a18',ei:0.6,rim:'#ffc0cc',rimStr:0.7,rimAlpha:0.4}));
+    P.stri=new THREE.LineSegments(CARDIO.sg,new THREE.LineBasicMaterial({color:'#5a0c1e',transparent:true,opacity:0.45}));
+    P.disc=new THREE.LineSegments(CARDIO.dg,new THREE.LineBasicMaterial({color:'#3a0814',transparent:true,opacity:0.6}));
+    P.mito=new THREE.Mesh(CARDIO.mito,M('#d0603a',{emissive:'#5a1a08'}));
+    const ng=mergeGeos([[G.sph,mat4(-0.18,0,0,0.2,0.1,0.13)],[G.sph,mat4(0.22,0,0.02,0.18,0.1,0.12)]]);ng.userData.own=true;
+    P.nuc=new THREE.Mesh(ng,RM('#8a5ad6',1,{emissive:'#2b1d66',rim:'#e0d0ff',rimStr:0.4}));
+    c.root.add(P.nuc,P.mito,P.stri,P.disc,P.body);
+    S.phase=Math.random();S.bt=9;S.since=9;S.amp=1;S.bpm=60;S.hist=new Array(170).fill(0);S.ht=0;S.k=0;
+    P.mStri=mk(c.root,0.6,CARDIO.hy*0.95,0.1);P.mDisc=mk(c.root,1.12,0.1,0.2);P.mMito=mk(c.root,-0.7,0.05,0.12);P.mMem=mk(c.root,-0.3,0.05,CARDIO.hz*0.98);},
+  callouts(c){const P=c.parts;return [['横纹（肌节）',P.mStri],['细胞核',P.nuc],['闰盘',P.mDisc],['线粒体',P.mMito],['细胞膜',P.mMem]];},
+  status(c){return `自动节律搏动 · 心率 ${Math.round(c.state.bpm)} 次/分`;},
+  pose(c,t){const k=c.state.k||0;c.root.scale.set(1-0.11*k,1+0.07*k,1+0.07*k);},
+  update(c,dt,e,t){const S=c.state,P=c.parts,ton=e.salt-e.water;
+    let bpm=60*Math.pow(2,(e.temp-25)/10),amp=1;
+    if(e.acid>0.25){bpm*=0.7;amp*=0.6;react(c,'acid','acid','收缩减弱、心率减慢','H⁺ 增多时会与 Ca²⁺ 竞争结合位点，心肌收缩力减弱、心率减慢——这就是酸中毒会影响心脏功能的原因。');}
+    if(e.ethanol>0.2){bpm*=1-clamp((e.ethanol-0.2)*0.6,0,0.5);amp*=0.7;}
+    if(ton>0.25){bpm*=0.85;amp*=0.7;react(c,'salt','salt','失水皱缩，搏动减弱','高渗溶液使心肌细胞失水皱缩，收缩变弱。');}
+    if(ton<-0.25){amp*=0.8;S.phase+=rand(-0.3,0.3)*dt;react(c,'water','water','吸水肿胀，搏动变弱','低渗溶液使心肌细胞吸水肿胀，收缩力下降，节律也变得不太规则。');}
+    S.bpm=clamp(bpm,4,220);S.amp=amp;S.since+=dt;
+    const rising=(v,key)=>{const r=v>0.2&&!(S[key]>0.2);S[key]=v;return r;};
+    const beat=()=>{if(S.since<0.3)return false;S.bt=0;S.since=0;S.phase=0;return true;};
+    if(rising(e.electric,'pe')&&beat())react(c,'pace','electric','电刺激引起收缩（起搏）','外加的电脉冲使心肌细胞去极化，提前产生动作电位并收缩。心脏起搏器就是用有节律的电脉冲带动心脏跳动。');
+    if(rising(e.touch,'pt')&&beat())react(c,'touch','touch','触碰引起一次额外收缩','机械牵拉会打开心肌细胞膜上的牵张敏感通道，引发一次提前的收缩（期前收缩）。');
+    S.phase+=dt*S.bpm/60;if(S.phase>=1){S.phase-=1;S.bt=0;S.since=0;}
+    S.bt+=dt;const dur=0.42;S.k=S.bt<dur?Math.sin(Math.PI*S.bt/dur)*S.amp:0;
+    P.body.material.emissive.setRGB(0.29+S.k*0.55,0.04+S.k*0.12,0.09+S.k*0.2);
+    S.ht+=dt;while(S.ht>1/40){S.ht-=1/40;S.hist.push(S.k);S.hist.shift();}
+  }
+};
+
+/* ---- 硅藻（舟形藻）: glass box with fine striae ---- */
+const DIA={hx:1.0,hy:0.17,hz:0.3};
+function diaWT(x){const q=Math.max(0,1-x*x);return [Math.pow(q,0.7),Math.pow(q,0.3)];}
+const DIA_GEO=(function(){const g=new THREE.SphereGeometry(1,72,28),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(y,z);const [w,th]=diaWT(x);let Y=0,Z=0;
+  if(r>1e-5){const cy=y/r,cz=z/r;Y=Math.sign(cy)*Math.pow(Math.abs(cy),0.5)*DIA.hy*th;Z=Math.sign(cz)*Math.pow(Math.abs(cz),0.5)*DIA.hz*w;}p.setXYZ(i,x*DIA.hx,Y,Z);}g.computeVertexNormals();return g;})();
+const DIA_LINES=(function(){const top=(x,z,s)=>{const [w,th]=diaWT(x);const zn=Math.min(1,Math.abs(z)/(DIA.hz*w+1e-6));return s*(DIA.hy*th*Math.pow(Math.max(0,1-Math.pow(zn,4)),0.25)+0.004);};
+  const v=[];for(const s of [1,-1])for(let x=-0.9;x<=0.9;x+=0.038){const w=diaWT(x)[0]*DIA.hz*0.93;if(w<0.03)continue;for(const sd of [1,-1]){const z0=0.05*sd,z1=w*sd;for(let k=0;k<3;k++){const za=lerp(z0,z1,k/3),zb=lerp(z0,z1,(k+1)/3);v.push(x*DIA.hx,top(x,za,s),za,x*DIA.hx,top(x,zb,s),zb);}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  const r=[];for(const s of [1,-1])for(const [a,b] of [[-0.88,-0.06],[0.06,0.88]])for(let k=0;k<10;k++){const xa=lerp(a,b,k/10),xb=lerp(a,b,(k+1)/10),wob=q=>0.012*Math.sin(q*9);r.push(xa*DIA.hx,top(xa,0,s)+0.002*s,wob(xa),xb*DIA.hx,top(xb,0,s)+0.002*s,wob(xb));}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(r,3));
+  const o=[];for(let i=0;i<80;i++){const x0=-1+i/80*2,x1=-1+(i+1)/80*2;for(const sd of [1,-1])for(const yy of [0.025,-0.025])o.push(x0*DIA.hx,yy,sd*DIA.hz*diaWT(x0)[0],x1*DIA.hx,yy,sd*DIA.hz*diaWT(x1)[0]);}
+  const og=new THREE.BufferGeometry();og.setAttribute('position',new THREE.Float32BufferAttribute(o,3));
+  return {striae:g,raphe:rg,girdle:og};})();
+const DIA_NOD=mergeGeos([[G.sphLo,mat4(0,DIA.hy*0.98,0,0.035,0.012,0.035)],[G.sphLo,mat4(0,-DIA.hy*0.98,0,0.035,0.012,0.035)],[G.sphLo,mat4(0.9,0.02,0,0.02,0.01,0.02)],[G.sphLo,mat4(-0.9,0.02,0,0.02,0.01,0.02)]]);
+CELL_DEFS.diatom={
+  name:'硅藻',latin:'Navicula（舟形藻）',cat:'藻类',tags:['单细胞','真核','硅质外壳'],size:'长约 20–80 µm',radius:0.9,focus:5.5,closeDist:3.2,calloutR:1.15,
+  desc:'住在“玻璃房子”里的单细胞藻类：细胞外面包着一层二氧化硅外壳，上面布满整齐的细孔花纹。舟形藻能通过壳缝分泌黏液，在物体表面前后滑行。硅藻产生的氧气约占地球总量的五分之一。',
+  structs:[['硅质外壳','两半套合，像带盖的盒子'],['壳缝','分泌黏液，帮助滑行'],['线纹','排列整齐的细孔'],['色素体','金褐色，进行光合作用'],['细胞核','位于中央'],['油滴','储存养料']],
+  noEffect:{glucose:'硅藻自己进行光合作用，对葡萄糖没有明显反应。',amino:'无明显反应。',bacteria:'硅藻不吞食细菌。',algae:'无明显反应。',carmine:'硅藻不吞食颗粒。',electric:'短暂电脉冲对硅藻没有明显影响。',antibiotic:'硅藻'+EUK_ABX},
+  warmLabel:'滑行加快',coldLabel:'滑行变慢',etohLabel:'滑行变慢',
+  iodineLabel:'染成黄褐色（不含淀粉）',iodineText:'碘液使硅藻的原生质着色。硅藻储存的养料是油滴和金藻昆布糖，不是淀粉，所以遇碘不会变蓝。',
+  nucParts:c=>[c.parts.nuc],
+  build(c){const P=c.parts,S=c.state;
+    P.shell=new THREE.Mesh(DIA_GEO,RM('#e6f4ff',0.16,{rim:'#ffffff',rimStr:1.1,rimAlpha:0.6,rough:0.05,emissive:'#1a2a3a',ei:0.4}));
+    const lm=(col,op)=>new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op});
+    P.striae=new THREE.LineSegments(DIA_LINES.striae,lm('#d8ecff',0.35));P.raphe=new THREE.LineSegments(DIA_LINES.raphe,lm('#ffffff',0.85));P.girdle=new THREE.LineSegments(DIA_LINES.girdle,lm('#cfe6ff',0.6));
+    P.nod=new THREE.Mesh(DIA_NOD,M('#ffffff',{emissive:'#88aabb'}));
+    P.proto=new THREE.Group();
+    const cm=()=>RM('#b8862a',1,{emissive:'#6a4410',ei:0.4,rim:'#ffd27a',rimStr:0.4});
+    P.chl1=ell(G.sph,cm(),0.72,0.11,0.05,0,0,0.17);P.chl2=ell(G.sph,cm(),0.72,0.11,0.05,0,0,-0.17);
+    P.nuc=ell(G.sphLo,RM('#a58cf0',1,{emissive:'#3a2a80',rim:'#e0d0ff',rimStr:0.4}),0.08,0.07,0.1,0,0,0);
+    const og=mergeGeos([[G.sphLo,mat4(0.42,0,0.04,0.045,0.045,0.045)],[G.sphLo,mat4(-0.4,0.01,-0.03,0.05,0.05,0.05)],[G.sphLo,mat4(0.62,0,-0.02,0.03,0.03,0.03)],[G.sphLo,mat4(-0.6,0,0.02,0.035,0.035,0.035)]]);og.userData.own=true;
+    P.oil=new THREE.Mesh(og,RM('#ffe07a',0.9,{emissive:'#6a5010',rim:'#ffffff',rimStr:0.6}));
+    P.proto.add(P.chl1,P.chl2,P.nuc,P.oil);
+    c.root.add(P.proto,P.nod,P.striae,P.raphe,P.girdle,P.shell);
+    S.dir=Math.random()<0.5?1:-1;S.rev=rand(3,7);S.sh=0;
+    P.mShell=mk(c.root,-0.55,0.05,0.24);P.mRaphe=mk(c.root,0.4,DIA.hy,0);P.mStr=mk(c.root,-0.3,DIA.hy*0.9,-0.16);},
+  callouts(c){const P=c.parts;return [['硅质外壳',P.mShell],['壳缝',P.mRaphe],['线纹（细孔）',P.mStr],['色素体',P.chl1],['细胞核',P.nuc],['油滴',P.oil]];},
+  status(c){return (Math.abs(c.speed)<0.06?'停顿，准备换向':'沿长轴滑行')+(c.env&&c.env.light>0.25?' · 光合作用中':'');},
+  update(c,dt,e,t){const S=c.state,P=c.parts,tf=actK(e),ton=e.salt-e.water;
+    S.rev-=dt;if(S.rev<=0){S.dir*=-1;S.rev=rand(4,8);}
+    if(e.touch>0.2&&!(S.pt>0.2)){S.dir*=-1;S.rev=rand(4,8);react(c,'touch','touch','碰到后反向滑行','硅藻碰到障碍物或被触碰时，会停下来，然后沿相反方向滑行。');}S.pt=e.touch;
+    let vt=0.55*tf*S.dir;
+    if(e.acid>0.25){vt*=0.5;react(c,'acid','acid','外壳不受影响，活动减慢','硅藻的外壳由二氧化硅（玻璃的主要成分）构成，不溶于酸——科学家甚至用强酸清洗硅藻来观察外壳上的花纹。不过酸会使细胞活动减慢。');}
+    const shT=ton>0.2?clamp((ton-0.2)*0.5,0,0.3):0;S.sh=lerp(S.sh,shT,damp(1.5,dt));P.proto.scale.set(1-S.sh*0.6,1-S.sh,1-S.sh*1.4);if(S.sh>0.08)vt*=0.5;
+    if(ton>0.2)react(c,'salt','salt','原生质体在壳内收缩','高渗溶液使硅藻失水，原生质体收缩，但坚硬的硅质外壳形状不变——这和植物细胞的质壁分离类似。');
+    if(ton<-0.2)react(c,'water','water','硅质外壳保护，不涨破','硅藻坚硬的外壳能承受吸水产生的压力，所以在低渗溶液中不会涨破。');
+    approachSpeed(c,vt,dt,2.5);
+    if(e.light>0.05){const g=grad(c.pos.x,c.pos.z,{light:e.light<0.75?1:-1});if(Math.hypot(g.x,g.z)>0.005){const flip=S.dir<0?Math.PI:0;let m=c.heading+flip;m+=clamp(wrapA(Math.atan2(g.z,g.x)-m),-0.5*dt,0.5*dt);c.heading=m-flip;}}
+    else wander(c,dt,0.3);
+    if(e.light>0.25){react(c,'light','light','向光滑行 · 光合作用','硅藻会向适宜的光照方向滑行。它的金褐色色素体含有叶绿素和岩藻黄素，能吸收光能进行光合作用。');c.energy+=dt*0.03;}
+    const gl=0.3+Math.min(1,e.light)*1.2;P.chl1.material.emissiveIntensity=gl;P.chl2.material.emissiveIntensity=gl;
+    moveForward(c,dt);
+  }
+};
+
+const KIND_ORDER=['paramecium','amoeba','euglena','yeast','ecoli','rbc','plant','macrophage','neuron','vorticella','cardio','diatom'];
+
+/* ================= Cell class ================= */
+class Cell{
+  constructor(kind,x,z,opts){opts=opts||{};
+    this.id=++cellSeq;this.kind=kind;this.def=CELL_DEFS[kind];this.pos=new THREE.Vector3(x,Y_CELL,z);
+    this.heading=opts.heading!=null?opts.heading:rand(0,TAU);this.speed=0;this.alive=true;this.energy=opts.energy!=null?opts.energy:0.5;this.age=0;
+    this.state={};this.cool={};this.parts={};this.radius=this.def.radius;this.held=false;this.removed=false;this.reacts=[];
+    this.vis={x,z,h:this.heading};
+    this.group=new THREE.Group();this.root=new THREE.Group();this.group.add(this.root);
+    this.def.build(this);if(this.def.pose)this.def.pose(this,0);
+    this.group.position.set(x,Y_CELL,z);if(!this.def.noRotate)this.group.rotation.y=-this.heading;
+    if(!opts.preview)scene.add(this.group);}
+  center(out){out=out||new THREE.Vector3();const o=this.def.centerOffset||0;return out.set(this.pos.x+Math.cos(this.heading)*o,Y_CELL,this.pos.z+Math.sin(this.heading)*o);}
+  visCenter(out){out=out||new THREE.Vector3();const o=this.def.centerOffset||0;return out.set(this.vis.x+Math.cos(this.vis.h)*o,Y_CELL,this.vis.z+Math.sin(this.vis.h)*o);}
+  die(reason,keep){if(!this.alive)return;this.alive=false;this.deathReason=reason;this.speed=0;
+    if(this.state.prey&&this.state.prey.obj)this.state.prey.obj.held=false;
+    if(!keep)this.group.traverse(o=>{const m=o.material;if(!m||Array.isArray(m))return;if(m.color)m.color.lerp(DEAD_COL,0.7);if(m.emissive)m.emissive.setRGB(0.02,0.02,0.02);if(m.userData&&m.userData.rim)m.userData.rim.rimColor.value.lerp(DEAD_COL,0.7);});}
+}
+function spawnCell(kind,x,z,opts){if(cells.length>=(mode==='spec'?4:MAX_CELLS))return null;opts=opts||{};const r=Math.hypot(x,z);if(r>R_SAFE-1){x*=(R_SAFE-1)/r;z*=(R_SAFE-1)/r;}
+  const span=CELL_DEFS[kind].span;if(span){if(opts.heading==null)opts.heading=Math.hypot(x,z)>3?Math.atan2(-z,-x)+rand(-0.5,0.5):rand(0,TAU);
+    for(let k=0;k<20;k++){const ex=x+Math.cos(opts.heading)*span,ez=z+Math.sin(opts.heading)*span;if(Math.hypot(ex,ez)<R_SAFE-0.5&&Math.hypot(x-Math.cos(opts.heading)*2.6,z-Math.sin(opts.heading)*2.6)<R_SAFE)break;x*=0.9;z*=0.9;}}const c=new Cell(kind,x,z,opts);cells.push(c);if(mode==='spec')c.pin={x:c.pos.x,z:c.pos.z,h:c.heading,rot:c.root.rotation.clone()};return c;}
+function disposeObj(o){o.traverse(n=>{if(n.isInstancedMesh&&n.dispose&&!n.userData.shared)n.dispose();if(n.geometry&&n.geometry.userData.own)n.geometry.dispose();const m=n.material;if(m&&!Array.isArray(m)&&m.dispose)m.dispose();});}
+function removeCell(c){if(c.removed)return;c.removed=true;scene.remove(c.group);disposeObj(c.group);const i=cells.indexOf(c);if(i>=0)cells.splice(i,1);
+  if(c.state.prey&&c.state.prey.obj)c.state.prey.obj.held=false;
+  if(selected===c)select(null);if(following===c&&closeup!==c)following=null;}
+
+/* ================= foods (instanced: one draw call per food type) ================= */
+const FOOD_MAT={carmine:M('#d0182e',{emissive:'#5a0010',emissiveIntensity:0.5,roughness:0.3,flatShading:true}),bacteria:M('#a9c24a',{emissive:'#3a4a10',emissiveIntensity:0.6}),algae:RM('#3ccf6e',1,{emissive:'#127a30',ei:0.6,rim:'#c8ffd8',rimStr:0.6})};
+const FOOD_CAP={bacteria:900,algae:600,carmine:700};const FOOD_GEO={bacteria:G.sphLo,algae:G.sphLo,carmine:new THREE.IcosahedronGeometry(1,0)};
+const FOOD_IM={};for(const k of ['bacteria','algae','carmine']){const im=new THREE.InstancedMesh(FOOD_GEO[k],FOOD_MAT[k],FOOD_CAP[k]);im.count=0;im.frustumCulled=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);FOOD_IM[k]=im;}
+class Food{constructor(type,x,z){this.type=type;this.pos=new THREE.Vector3(x,Y_CELL-0.1,z);this.y=Y_CELL-0.1+rand(-0.15,0.15);this.vel=new THREE.Vector3();this.held=false;this.rot=rand(0,TAU);this.spin=rand(-2,2);this.sc=rand(0.7,1.3);this.age=0;}}
+const FOOD_LIFE=200;
+function trimFoods(type){let n=0;for(const f of foods)if(f.type===type)n++;for(let i=0;i<foods.length&&n>MAX_FOOD;i++){const f=foods[i];if(f.type===type&&!f.held){foods.splice(i,1);i--;n--;}}}
+function removeFood(f){const i=foods.indexOf(f);if(i>=0)foods.splice(i,1);}
+function updateFoods(dt){for(let i=foods.length-1;i>=0;i--){const f=foods[i];f.age+=dt;if(f.age>FOOD_LIFE&&!f.held){foods.splice(i,1);continue;}if(f.held)continue;
+  f.vel.x+=rand(-1,1)*dt*1.2;f.vel.z+=rand(-1,1)*dt*1.2;f.vel.multiplyScalar(Math.pow(0.3,dt));f.pos.addScaledVector(f.vel,dt);if(mode==='spec')specFoodPull(f,dt);
+  const r=Math.hypot(f.pos.x,f.pos.z);if(r>R_SAFE){f.pos.x*=R_SAFE/r;f.pos.z*=R_SAFE/r;}if(f.type!=='algae')f.rot+=f.spin*dt*(f.type==='carmine'?0.3:1);}}
+function renderFoods(){const n={bacteria:0,algae:0,carmine:0};for(const f of foods){const im=FOOD_IM[f.type];const i=n[f.type];if(i>=FOOD_CAP[f.type])continue;
+  dummy.position.set(f.pos.x,f.y,f.pos.z);if(f.type==='carmine'){dummy.rotation.set(f.rot,f.rot*0.7,0);dummy.scale.setScalar(0.075*f.sc*(f.waste?0.8:1));}else{dummy.rotation.set(0,f.rot,0);if(f.type==='bacteria')dummy.scale.set(0.17,0.05,0.05);else dummy.scale.setScalar(0.14);}if(f.age>FOOD_LIFE-4)dummy.scale.multiplyScalar(Math.max(0.01,(FOOD_LIFE-f.age)/4));dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);n[f.type]++;}
+  for(const k in FOOD_IM){FOOD_IM[k].count=n[k];FOOD_IM[k].instanceMatrix.needsUpdate=true;}}
+
+/* ================= effects ================= */
+function addFx(obj,life,upd){scene.add(obj);fx.push({obj,t:0,life,upd});}
+function updateFx(dt){for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;const k=Math.min(1,f.t/f.life);f.upd(f.obj,k,dt);if(k>=1){scene.remove(f.obj);disposeObj(f.obj);fx.splice(i,1);}}}
+function ringFx(x,z,color,maxR,life,y){const m=new THREE.Mesh(G.ring,new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.8,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,y||0.2,z);
+  addFx(m,life,(o,k)=>{o.scale.setScalar(0.3+k*maxR);o.material.opacity=0.8*(1-k);});}
+function spawnBubble(p){if(fx.length>160)return;const m=new THREE.Mesh(G.sphLo,RM('#e8fbff',0.25,{emissive:'#3a6a7a',rim:'#ffffff',rimStr:0.9,rimAlpha:0.7,rough:0.05}));
+  const s=rand(0.06,0.11);m.scale.setScalar(s);m.position.set(p.x+rand(-0.3,0.3),Y_CELL+0.3,p.z+rand(-0.3,0.3));const vx=rand(-0.2,0.2),vz=rand(-0.2,0.2);
+  addFx(m,rand(1.6,2.4),(o,k,dt)=>{o.position.y+=dt*(0.8+k);o.position.x+=vx*dt;o.position.z+=vz*dt;if(k>0.85){o.scale.setScalar(s*(1+(k-0.85)*8));o.material.opacity=0.25*(1-k)/0.15;o.material.userData.rim.rimAlpha.value=0.7*(1-k)/0.15;}});}
+function burstFx(p,color,n,sz,life){const g=new THREE.Group();for(let i=0;i<n;i++){const m=new THREE.Mesh(G.sphLo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.9}));m.scale.setScalar(rand(0.03,0.07)*(sz||1)*2);const a=rand(0,TAU);m.userData.v=[Math.cos(a)*rand(0.5,1.5)*(sz||1),rand(-0.2,0.4),Math.sin(a)*rand(0.5,1.5)*(sz||1)];g.add(m);}
+  g.position.set(p.x,Y_CELL,p.z);addFx(g,life||1.6,(o,k,dt)=>{o.children.forEach(m=>{m.position.x+=m.userData.v[0]*dt;m.position.y+=m.userData.v[1]*dt;m.position.z+=m.userData.v[2]*dt;m.material.opacity=0.9*(1-k);});});}
+function hbCloud(p){const m=new THREE.Mesh(G.plane2,new THREE.MeshBasicMaterial({map:GRAD_TEX,color:'#e0302a',transparent:true,opacity:0.6,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(p.x,Y_CELL-0.15,p.z);
+  addFx(m,5,(o,k)=>{o.scale.setScalar(0.8+k*2.6);o.material.opacity=0.6*(1-k);});}
+function vesicleFx(w){for(let i=0;i<4;i++){const m=new THREE.Mesh(G.sphLo,new THREE.MeshBasicMaterial({color:'#9ff5ff',transparent:true}));m.scale.setScalar(0.05);m.position.copy(w);const v=[rand(0.1,0.6),rand(-0.1,0.2),rand(-0.4,0.4)];
+  addFx(m,1.2,(o,k,dt)=>{o.position.x+=v[0]*dt;o.position.y+=v[1]*dt;o.position.z+=v[2]*dt;o.material.opacity=1-k;});}}
+
+/* ================= sources: soft, irregular plumes (no hard circles) ================= */
+const ADDITIVE={light:1,heat:1,cold:1,electric:1,touch:1};
+const NOISE_AMT={light:0.3,heat:0.55,cold:0.55,electric:0.6,touch:0.4};
+const OPA={salt:[0.6,0.5],water:[0.8,0.6],ethanol:[0.9,0.7],iodine:[0.75,0.5],bacteria:[0.7,0.55],algae:[0.7,0.55],carmine:[0.9,0.7]};
+const NOISE_GLSL=`float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y);}
+float fbm(vec2 p){float s=0.0,a=0.5;for(int i=0;i<4;i++){s+=a*vnoise(p);p=p*2.03+vec2(1.7,9.2);a*=0.5;}return s;}`;
+const CLOUD_VS=`varying vec2 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const CLOUD_FS=`uniform vec3 color;uniform float opacity;uniform float sigma;uniform float time;uniform float noiseAmt;uniform float seed;uniform vec4 puffs[6];uniform int nP;varying vec2 vW;
+${NOISE_GLSL}
+void main(){
+  vec2 p=vW/sigma;
+  vec2 q=vec2(fbm(p*1.1+seed+time*0.05),fbm(p*1.1+seed+vec2(5.2,1.3)-time*0.04));
+  vec2 pw=vW+(q-0.5)*noiseAmt*sigma*1.4;
+  float d=0.0;
+  for(int i=0;i<6;i++){if(i>=nP)break;vec2 dd=pw-puffs[i].xy;d+=puffs[i].z*exp(-dot(dd,dd)/(2.0*sigma*sigma));}
+  float n=fbm(vW/sigma*2.4+seed*1.7+vec2(time*0.07,-time*0.05));
+  float a=d*mix(1.0,0.3+1.4*n,noiseAmt);
+  gl_FragColor=vec4(color,clamp(a*opacity,0.0,1.0));
+}`;
+function cloudMat(color,additive,noise){const P=[];for(let i=0;i<6;i++)P.push(new THREE.Vector4());
+  return new THREE.ShaderMaterial({uniforms:{color:{value:new THREE.Color(color)},opacity:{value:0},sigma:{value:2},puffs:{value:P},nP:{value:1},time:{value:0},noiseAmt:{value:noise},seed:{value:Math.random()*50}},
+    vertexShader:CLOUD_VS,fragmentShader:CLOUD_FS,transparent:true,depthWrite:false,blending:additive?THREE.AdditiveBlending:THREE.NormalBlending});}
+function makePuffs(s){const c=s.cfg;if(c.mode==='device'){s.puffs=[{dx:0,dz:0,w:1,vx:0,vz:0}];return;}
+  const P=[{dx:0,dz:0,w:0.34,vx:rand(-0.02,0.02),vz:rand(-0.02,0.02)}],n=5,a0=rand(0,TAU);
+  for(let k=0;k<n;k++){const a=a0+k/n*TAU+rand(-0.5,0.5),r=rand(0.2,0.65)*c.sig0,v=rand(0.03,0.1);
+    P.push({dx:Math.cos(a)*r,dz:Math.sin(a)*r,w:rand(0.08,0.2),vx:Math.cos(a)*v+rand(-0.03,0.03),vz:Math.sin(a)*v+rand(-0.03,0.03)});}
+  const sw=P.reduce((a,p)=>a+p.w,0);P.forEach(p=>p.w/=sw);s.puffs=P;}
+
+/* dye particles: thousands of tiny specks doing a random walk = visible diffusion */
+const DYE_CAP=4500;const dyeGeo=new THREE.BufferGeometry();
+const dyePos=new Float32Array(DYE_CAP*3),dyeCol=new Float32Array(DYE_CAP*3),dyeA=new Float32Array(DYE_CAP),dyeS=new Float32Array(DYE_CAP);
+[['position',dyePos,3],['aColor',dyeCol,3],['aAlpha',dyeA,1],['aSize',dyeS,1]].forEach(([n,a,k])=>{const b=new THREE.BufferAttribute(a,k);b.setUsage(THREE.DynamicDrawUsage);dyeGeo.setAttribute(n,b);});
+dyeGeo.setDrawRange(0,0);
+const dyeMat=new THREE.ShaderMaterial({uniforms:{uPR:{value:1}},
+  vertexShader:`attribute vec3 aColor;attribute float aAlpha;attribute float aSize;uniform float uPR;varying vec3 vC;varying float vA;void main(){vC=aColor;vA=aAlpha;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=aSize*uPR*(320.0/-mv.z);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-0.5;float d=dot(c,c);if(d>0.25)discard;gl_FragColor=vec4(vC,vA*(1.0-d*4.0));}`,transparent:true,depthWrite:false});
+const dyePts=new THREE.Points(dyeGeo,dyeMat);dyePts.frustumCulled=false;dyePts.renderOrder=2;scene.add(dyePts);
+let dye=[];
+const DYE_N={glucose:110,amino:110,salt:70,water:60,acid:110,ethanol:100,iodine:160,antibiotic:100,bacteria:30,algae:20,carmine:50};
+function spawnDye(s){const n=DYE_N[s.type]||70;if(dye.length+n>DYE_CAP)dye.splice(0,dye.length+n-DYE_CAP);const col=new THREE.Color(STIM[s.type].color);const dim=s.type==='salt'?0.45:s.type==='water'?0.6:1;
+  for(let i=0;i<n;i++){const p=s.puffs[i%s.puffs.length];dye.push({x:s.x+p.dx+gauss()*s.cfg.sig0*0.28,y:rand(0.12,1.15),z:s.z+p.dz+gauss()*s.cfg.sig0*0.28,r:col.r,g:col.g,b:col.b,D:s.cfg.D*rand(0.6,1.5),age:0,life:rand(25,55),a0:rand(0.25,0.6)*dim,sz:rand(0.05,0.12),src:s,p});}}
+function updateDye(dt){for(let i=dye.length-1;i>=0;i--){const d=dye[i];d.age+=dt;if(d.age>d.life){dye[i]=dye[dye.length-1];dye.pop();continue;}
+  const a=Math.sqrt(6*d.D*dt);d.x+=(Math.random()-0.5)*2*a+d.p.vx*dt;d.z+=(Math.random()-0.5)*2*a+d.p.vz*dt;d.y=clamp(d.y+(Math.random()-0.5)*a*0.3,0.08,1.2);
+  const r=Math.hypot(d.x,d.z);if(r>R_DISH-0.4){d.x*=(R_DISH-0.4)/r;d.z*=(R_DISH-0.4)/r;}}}
+let dyeLastN=0;
+function renderDye(){if(!dye.length&&!dyeLastN)return;let n=0;for(const d of dye){if(n>=DYE_CAP)break;const k=n*3;dyePos[k]=d.x;dyePos[k+1]=d.y;dyePos[k+2]=d.z;dyeCol[k]=d.r;dyeCol[k+1]=d.g;dyeCol[k+2]=d.b;
+  dyeA[n]=d.a0*Math.min(1,d.age/0.8)*(1-d.age/d.life)*(d.src.removed?0.5:1);dyeS[n]=d.sz;n++;}
+  for(const k of ['position','aColor','aAlpha','aSize'])dyeGeo.attributes[k].needsUpdate=true;dyeGeo.setDrawRange(0,n);dyeLastN=n;dyeMat.uniforms.uPR.value=pr;}
+
+/* dropper pipette */
+const PIP_TIP=new THREE.CylinderGeometry(0.16,0.035,0.6,18);
+function makePipette(color,ghost){const g=new THREE.Group();const glass=RM('#e6f6ff',ghost?0.15:0.28,{rim:'#ffffff',rimStr:0.9,rimAlpha:ghost?0.3:0.5,rough:0.05});
+  const tube=new THREE.Mesh(G.cyl,glass);tube.scale.set(0.16,2.2,0.16);tube.position.y=2.7;
+  const tip=new THREE.Mesh(PIP_TIP,glass);tip.position.y=1.3;
+  const bulb=ell(G.sph,M('#c0392b',{roughness:0.6,transparent:true,opacity:ghost?0.35:1}),0.24,0.42,0.24,0,4.15,0);
+  const liq=new THREE.Mesh(G.cyl,M(color,{transparent:true,opacity:ghost?0.4:0.85,emissive:color,emissiveIntensity:0.3}));liq.scale.set(0.12,1.1,0.12);liq.position.y=1.95;
+  const drop=ell(G.sph,M(color,{transparent:true,opacity:0.9,emissive:color,emissiveIntensity:0.4}),0,0,0,0,1.0,0);
+  g.add(liq,tube,tip,bulb,drop);g.userData={liq,drop,bulb};return g;}
+function pipetteFx(x,z,color){const g=makePipette(color,false),U=g.userData;g.position.set(x,7,z);
+  const mats=[];g.traverse(o=>{if(o.material){o.material.transparent=true;mats.push([o.material,o.material.opacity]);}});
+  addFx(g,1.5,(o,k)=>{o.position.y=k<0.28?lerp(7,0.55,ease(k/0.28)):k<0.62?0.55:lerp(0.55,7,ease((k-0.62)/0.38));
+    const sq=k>0.28&&k<0.45?Math.sin((k-0.28)/0.17*Math.PI):0;U.bulb.scale.set(0.24*(1+sq*0.15),0.42*(1-sq*0.25),0.24*(1+sq*0.15));
+    if(k<0.28)U.drop.scale.setScalar(0);else if(k<0.37){const s=(k-0.28)/0.09;U.drop.scale.set(0.09*s,0.11*s,0.09*s);U.drop.position.y=1.0-0.05*s;}
+    else if(k<0.47){const s=(k-0.37)/0.1;U.drop.position.y=lerp(0.95,0.35,s*s);U.drop.material.opacity=0.9*(1-s*0.6);}else U.drop.scale.setScalar(0);
+    const f=k>0.7?1-(k-0.7)/0.3:1;for(const [m,o0] of mats)m.opacity=o0*f;});}
+/* hover preview: a ghost dropper and a soft spot — never a hard ring */
+const ghostSpot=new THREE.Mesh(G.plane2,cloudMat('#ffffff',false,1));ghostSpot.rotation.x=-Math.PI/2;ghostSpot.visible=false;ghostSpot.frustumCulled=false;scene.add(ghostSpot);
+const ghostPip=makePipette('#ffffff',true);ghostPip.visible=false;scene.add(ghostPip);
+function showGhost(p){if(!p||!armed){ghostSpot.visible=false;ghostPip.visible=false;return;}const cfg=SRC_CFG[armed],col=STIM[armed].color,u=ghostSpot.material.uniforms,sg=(cfg.sig0||cfg.sig)*0.85;
+  ghostSpot.visible=true;u.color.value.set(col);u.sigma.value=sg;u.nP.value=1;u.puffs.value[0].set(p.x,p.z,1,0);u.opacity.value=ADDITIVE[armed]?0.35:0.45;u.time.value=performance.now()/1000;
+  ghostSpot.position.set(p.x,0.07,p.z);ghostSpot.scale.setScalar(sg*3.4);
+  if(cfg.mode!=='device'){ghostPip.visible=true;ghostPip.position.set(p.x,0.9+Math.sin(performance.now()/300)*0.08,p.z);ghostPip.userData.liq.material.color.set(col);}else ghostPip.visible=false;}
+
+function addSource(type,x,z){
+  const cfg=SRC_CFG[type];const s={id:++srcSeq,type,x,z,age:0,cfg,amp:0,sig:cfg.sig0||cfg.sig,objs:[],pulseOn:false,spawned:cfg.mode==='device'};
+  makePuffs(s);
+  const disc=new THREE.Mesh(G.plane2,cloudMat(STIM[type].color,!!ADDITIVE[type],NOISE_AMT[type]!=null?NOISE_AMT[type]:1));
+  disc.rotation.x=-Math.PI/2;disc.position.set(x,0.06+(s.id%25)*0.006,z);disc.renderOrder=1;disc.frustumCulled=false;scene.add(disc);s.disc=disc;
+  if(type==='light'){const cone=new THREE.Mesh(new THREE.CylinderGeometry(0.4,cfg.sig*1.5,16,40,1,true),new THREE.MeshBasicMaterial({color:'#fff6c0',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    cone.geometry.userData.own=true;cone.position.set(x,8,z);const lamp=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.45,0.9,20),M('#c9ced2',{metalness:0.6,roughness:0.3,emissive:'#fff6c0',emissiveIntensity:0.5}));lamp.geometry.userData.own=true;lamp.position.set(x,22,z);
+    scene.add(cone,lamp);s.objs.push(cone,lamp);s.cone=cone;s.lamp=lamp;}
+  if(type==='heat'){const probe=new THREE.Group();const rod=new THREE.Mesh(G.cyl,M('#9aa3a8',{metalness:0.7,roughness:0.3}));rod.material.transparent=true;rod.scale.set(0.16,3.2,0.16);rod.position.y=2.2;s.rods=[rod.material];const tip=ell(G.sph,M('#ff5a3a',{emissive:'#ff3010',emissiveIntensity:0.8}),0.22,0.22,0.22,0,0.6,0);probe.add(rod,tip);probe.position.set(x,5,z);scene.add(probe);s.objs.push(probe);s.tip=tip;s.dev=probe;}
+  if(type==='cold'){const ice=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.2,1.6),RM('#d8f3ff',0.55,{rough:0.05,emissive:'#3a7a9a',ei:0.4,rim:'#ffffff',rimStr:0.8,rimAlpha:0.4}));ice.geometry.userData.own=true;ice.position.set(x,5,z);ice.rotation.set(0.2,rand(0,TAU),0.1);scene.add(ice);s.objs.push(ice);s.ice=ice;}
+  if(type==='electric'){const g=new THREE.Group();const rod=new THREE.Mesh(G.cyl,M('#d9b44a',{metalness:0.8,roughness:0.25}));rod.material.transparent=true;rod.scale.set(0.06,3.2,0.06);rod.position.y=2.2;s.rods=[rod.material];const tip=ell(G.sphLo,M('#ffe27a',{emissive:'#ffd23f',emissiveIntensity:0.3}),0.1,0.1,0.1,0,0.6,0);g.add(rod,tip);g.position.set(x,5,z);scene.add(g);s.objs.push(g);s.tip=tip;s.dev=g;}
+  if(type==='touch'){const g=new THREE.Group();const gl=RM('#e8f8ff',0.45,{rim:'#ffffff',rimStr:1,rimAlpha:0.5,rough:0.05});const rod=new THREE.Mesh(G.cyl,RM('#e8f8ff',0.45,{rim:'#ffffff',rimStr:1,rimAlpha:0.5,rough:0.05}));rod.scale.set(0.05,3.2,0.05);rod.position.y=2.2;const tip=ell(G.sphLo,gl,0.06,0.06,0.06,0,0.6,0);
+    const hd=new THREE.Mesh(G.cyl,M('#7a8a90',{metalness:0.5,transparent:true}));hd.scale.set(0.14,1,0.14);hd.position.y=4.1;g.add(rod,tip,hd);s.rods=[rod.material,hd.material];g.position.set(x,5,z);scene.add(g);s.objs.push(g);s.dev=g;}
+  if(cfg.mode!=='device')pipetteFx(x,z,STIM[type].color);
+  sources.push(s);
+  if(sources.length>MAX_SRC){const k=sources.findIndex(q=>q.cfg.mode!=='device');removeSourceAt(k>=0?k:0);}
+  return s;
+}
+function fadeDevices(dt){const close=!!closeup||mode==='spec';for(const s of sources){if(!s.rods)continue;const d=camera.position.distanceTo(s.disc.position);const t=(close||d<16)?0.15:1;
+  for(const m of s.rods){if(m.o0==null)m.o0=m.opacity;m.opacity+=(t*m.o0-m.opacity)*damp(6,dt);m.depthWrite=m.opacity>0.9;}}}
+function removeSourceAt(i){const s=sources[i];s.removed=true;scene.remove(s.disc);s.disc.material.dispose();for(const o of s.objs){scene.remove(o);disposeObj(o);}sources.splice(i,1);}
+function updateSources(dt){
+  for(let i=sources.length-1;i>=0;i--){const s=sources[i],c=s.cfg;s.age+=dt;
+    if(c.mode==='device'){const fin=Math.min(1,s.age/1.2),fout=clamp((c.life-s.age)/2,0,1);s.amp=c.amp*fin*fout;s.sig=c.sig;
+      if(s.type==='electric'){const on=(s.age%1.0)<0.15&&s.age<c.life-0.2&&s.age>0.8;if(on&&!s.pulseOn)burstFx({x:s.x,z:s.z},'#ffe680',7,0.35,0.5);s.pulseOn=on;}
+      if(s.type==='touch'){let on=false;for(const tp of [0.8,1.7,2.6])if(s.age>tp&&s.age<tp+0.18)on=true;s.pulseOn=on;}
+      const k=ease(Math.min(1,s.age/0.7));
+      if(s.dev)s.dev.position.y=lerp(5,0,k)+(s.type==='touch'&&s.pulseOn?-0.22:0);
+      if(s.lamp)s.lamp.position.y=lerp(22,16.4,k);
+      if(s.ice){const m=1-s.age/c.life,dk=Math.min(1,s.age/0.5);s.ice.scale.setScalar(0.35+0.65*m);s.ice.position.y=lerp(5,0.4+0.6*m,dk*dk);}
+      if(s.age>=c.life){removeSourceAt(i);continue;}}
+    else{if(!s.spawned&&s.age>=0.6){s.spawned=true;spawnDye(s);if(c.particles)for(let k=0;k<c.particles;k++){const p=s.puffs[k%s.puffs.length];foods.push(new Food(s.type,s.x+p.dx+gauss()*0.9,s.z+p.dz+gauss()*0.9));}trimFoods(s.type);}
+      const t=Math.max(0,s.age-0.6);s.sig=Math.sqrt(c.sig0*c.sig0+2*c.D*t);s.amp=s.spawned?c.amp*(c.sig0*c.sig0)/(s.sig*s.sig)*Math.exp(-t/c.tau)*Math.min(1,t/0.8+0.15):0;
+      for(const p of s.puffs){p.dx+=p.vx*dt;p.dz+=p.vz*dt;const f=Math.exp(-dt*0.03);p.vx*=f;p.vz*=f;const wx=s.x+p.dx,wz=s.z+p.dz,r=Math.hypot(wx,wz);if(r>R_DISH-2.5){p.vx-=wx/r*0.03;p.vz-=wz/r*0.03;}}
+      if(s.spawned&&t>2&&s.amp<0.03){removeSourceAt(i);continue;}}
+    const u=s.disc.material.uniforms;u.sigma.value=s.sig;u.time.value=simTime;u.nP.value=s.puffs.length;let ext=0;
+    s.puffs.forEach((p,k)=>{u.puffs.value[k].set(s.x+p.dx,s.z+p.dz,p.w,0);ext=Math.max(ext,Math.hypot(p.dx,p.dz));});
+    s.disc.scale.setScalar(s.sig*3.4+ext);let op;
+    switch(s.type){case 'light':op=s.amp*0.5;s.cone.material.opacity=s.amp*(closeup||mode==='spec'?0.015:0.07);break;case 'heat':op=s.amp/25*0.6;s.tip.material.emissiveIntensity=0.4+s.amp/25;break;
+      case 'cold':op=s.amp/22*0.55;break;case 'electric':op=(s.pulseOn?0.7:0.08)*s.amp;s.tip.material.emissiveIntensity=s.pulseOn?2:0.3;break;
+      case 'touch':op=(s.pulseOn?0.45:0.04)*s.amp;break;
+      default:{const o=OPA[s.type]||[1.4,1.1];op=Math.min(o[1],s.amp*o[0]);}}
+    u.opacity.value=mode==='spec'?op*0.45:op;}
+}
+/* ================= reactions / logging ================= */
+function react(c,key,stim,label,text){
+  if(!c.alive||c.removed)return;
+  if(c.cool[key]!=null&&simTime-c.cool[key]<9)return;c.cool[key]=simTime;
+  if(c.preview)return;
+  const d=discovered[c.kind]||(discovered[c.kind]={});const isNew=!d[stim]||!d[stim].has(label);(d[stim]||(d[stim]=new Set())).add(label);
+  if(isNew){toast(`图鉴新发现：${c.def.name} × ${STIM[stim].name} → ${label}`);refreshCatalogProgress();if(detailKind===c.kind)renderDetail(c.kind);saveDisc();}
+  c.reacts.unshift({label,stim,text,t:simTime});if(c.reacts.length>6)c.reacts.pop();if(c===closeup)hudDirty=true;
+  showLabel(c,label,stim);
+  const lk=c.kind+'|'+key;if(lastLog[lk]==null||simTime-lastLog[lk]>15){lastLog[lk]=simTime;addLog(c,stim,label,text);}
+}
+/* ---- chemical effects shared by all cells: ethanol & iodine staining ---- */
+const STAIN_COL=new THREE.Color('#b07a2a'),NUC_STAIN=new THREE.Color('#3a1f08'),STARCH=new THREE.Color('#1c1c44');
+function applyStain(c){const k=c.state.stain,nuc=new Set(c.def.nucParts?c.def.nucParts(c).filter(Boolean):[]);
+  c.group.traverse(o=>{const m=o.material;if(!m||Array.isArray(m)||!m.color)return;if(!m.userData.c0)m.userData.c0=m.color.clone();const isN=nuc.has(o);
+    m.color.copy(m.userData.c0).lerp(isN?NUC_STAIN:STAIN_COL,isN?k*0.95:k*0.55);
+    if(m.emissive){if(!m.userData.e0)m.userData.e0=m.emissive.clone();m.emissive.copy(m.userData.e0).multiplyScalar(1-k*0.6);}});
+  if(c.def.onStain)c.def.onStain(c,k);}
+function chem(c,e,dt){const S=c.state,d=c.def;
+  if(e.ethanol>0.2)react(c,'etoh','ethanol',d.etohLabel||'活动受到抑制',d.etohText||ETOH_LOW);
+  if(e.ethanol>0.75){S.etoh=(S.etoh||0)+dt*(e.ethanol-0.6);if(S.etoh>2.5){react(c,'etohdeath','ethanol',d.etohDeathLabel||'酒精致死',d.etohDeathText||ETOH_DEATH);if(d.onEtohDeath)d.onEtohDeath(c);c.die('酒精',!!d.onEtohDeath);return false;}}
+  else S.etoh=Math.max(0,(S.etoh||0)-dt*0.3);
+  if(e.iodine>0.15){S.stain=Math.min(1,(S.stain||0)+e.iodine*dt*0.3);if((frameNo+c.id)%3===0||c===closeup||S.stain>0.69)applyStain(c);
+    if(S.stain>0.25)react(c,'iodine','iodine',d.iodineLabel||'被染成黄褐色',d.iodineText||IODINE_TEXT);
+    if(S.stain>0.7){applyStain(c);c.die('碘液固定',true);return false;}}
+  return true;}
+function thermal(c,e,dt){const S=c.state;
+  if(e.temp>44){S.heatDose=(S.heatDose||0)+dt*(e.temp-43)/3;if(S.heatDose>2){react(c,'heatdeath','heat',c.def.heatLabel||'高温致死',c.def.heatText||HEAT_TEXT);c.die('高温');return false;}}
+  else{S.heatDose=Math.max(0,(S.heatDose||0)-dt*0.5);if(e.temp>33)react(c,'warm','heat',c.def.warmLabel||'活动加快',c.def.warmText||WARM_TEXT);}
+  return true;}
+
+/* ================= separation ================= */
+function separate(){const n=cells.length;for(let i=0;i<n;i++){const a=cells[i];if(a.held||a.def.noCollide)continue;
+  for(let j=i+1;j<n;j++){const b=cells[j];if(b.held||b.def.noCollide)continue;if((a.def.static||a.pin)&&(b.def.static||b.pin))continue;
+    const dx=b.pos.x-a.pos.x,dz=b.pos.z-a.pos.z,md=(a.radius+b.radius)*0.75,d2=dx*dx+dz*dz;
+    if(d2<md*md&&d2>1e-6){const d=Math.sqrt(d2),push=(md-d)*0.5,ux=dx/d,uz=dz/d;const wa=(a.def.static||a.pin)?0:((b.def.static||b.pin)?1:0.5),wb=(b.def.static||b.pin)?0:((a.def.static||a.pin)?1:0.5);
+      a.pos.x-=ux*push*wa;a.pos.z-=uz*push*wa;b.pos.x+=ux*push*wb;b.pos.z+=uz*push*wb;}}}}
+
+/* ================= camera / controls ================= */
+const orbit={theta:Math.PI/2,phi:0.92,dist:46,tTheta:Math.PI/2,tPhi:0.92,tDist:46,target:new THREE.Vector3(),tTarget:new THREE.Vector3()};
+let camTween=null,orbitHold=0,autoSpin=false,lastOx='',lastOy='';const viewOff={x:0,y:0};const HUD_EL=$('#hud');
+function flyTo(o,dur){camTween={t:0,dur:dur||1.1,from:{t:orbit.target.clone(),dist:orbit.dist,phi:orbit.phi,theta:orbit.theta},to:o};}
+function resetView(){if(mode==='spec'){if(specCell&&!specCell.removed)enterCloseup(specCell);return;}if(closeup)exitCloseup(true);following=null;flyTo({target:new THREE.Vector3(0,0,0),dist:46,phi:0.92,theta:Math.PI/2},1.0);updateSelCard(true);}
+const goalV=new THREE.Vector3();
+function updateCamera(dt){
+  if(following&&!following.removed){following.visCenter(goalV);orbit.tTarget.copy(goalV);}
+  if(camTween){const T=camTween;T.t+=dt;const k=ease(Math.min(1,T.t/T.dur));const tg=following&&!following.removed?goalV:(T.to.target||T.from.t);
+    orbit.target.set(lerp(T.from.t.x,tg.x,k),lerp(T.from.t.y,tg.y,k),lerp(T.from.t.z,tg.z,k));
+    orbit.dist=T.from.dist*Math.pow(T.to.dist/T.from.dist,k);orbit.phi=lerp(T.from.phi,T.to.phi,k);orbit.theta=T.from.theta+wrapA(T.to.theta-T.from.theta)*k;
+    orbit.tDist=orbit.dist;orbit.tPhi=orbit.phi;orbit.tTheta=orbit.theta;orbit.tTarget.copy(orbit.target);
+    if(T.t>=T.dur){camTween=null;if(T.onDone)T.onDone();}}
+  else{
+    if(closeup&&autoSpin){orbitHold-=dt;if(orbitHold<=0)orbit.tTheta+=dt*0.08;}
+    orbit.target.lerp(orbit.tTarget,damp(following?9:10,dt));
+    orbit.dist+=(orbit.tDist-orbit.dist)*damp(9,dt);
+    orbit.theta+=(orbit.tTheta-orbit.theta)*damp(14,dt);orbit.phi+=(orbit.tPhi-orbit.phi)*damp(14,dt);}
+  const {theta,phi,dist,target}=orbit;camera.position.set(target.x+dist*Math.sin(phi)*Math.cos(theta),target.y+dist*Math.cos(phi),target.z+dist*Math.sin(phi)*Math.sin(theta));camera.lookAt(target);
+  // shift the projection centre so the close-up subject sits in the free area beside the HUD
+  const w=canvas.clientWidth,h=canvas.clientHeight,hud=HUD_EL;let tx=0,ty=0;
+  if(closeup){if(w>640)tx=(hud.offsetWidth+16)/2;else ty=(hud.offsetHeight+12)/2;}
+  viewOff.x+=(tx-viewOff.x)*damp(6,dt);viewOff.y+=(ty-viewOff.y)*damp(6,dt);
+  if(Math.abs(viewOff.x)>0.5||Math.abs(viewOff.y)>0.5)camera.setViewOffset(w,h,viewOff.x,viewOff.y,w,h);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();
+  const ox=viewOff.x.toFixed(0),oy=viewOff.y.toFixed(0);if(ox!==lastOx||oy!==lastOy){lastOx=ox;lastOy=oy;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--oy',oy+'px');}
+}
+const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-Y_CELL);
+function planeHit(cx,cy){const r=canvas.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);raycaster.setFromCamera(ndc,camera);const p=new THREE.Vector3();return raycaster.ray.intersectPlane(plane,p)?p:null;}
+function pickCell(p){let best=null,bd=1e9;const v=new THREE.Vector3();for(const c of cells){c.visCenter(v);const d=Math.hypot(v.x-p.x,v.z-p.z),lim=Math.max(c.def.pickR||c.radius+0.6,orbit.dist*0.032);if(d<lim&&d<bd){bd=d;best=c;}}return best;}
+
+const selRing=(function(){const n=128,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d'),img=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=Math.hypot(x-n/2+0.5,y-n/2+0.5)/(n/2);const a=r>=1?0:Math.exp(-Math.pow((r-0.72)/0.14,2))*0.85+Math.exp(-Math.pow(r/0.55,2))*0.1;const i=(y*n+x)*4;img.data[i]=123;img.data[i+1]=224;img.data[i+2]=176;img.data[i+3]=Math.min(255,a*255);}g.putImageData(img,0,0);
+  const m=new THREE.Mesh(G.plane2,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);return m;})();
+
+const ptrs=new Map();let drag=null,pinch=null;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)drag={x0:e.clientX,y0:e.clientY,moved:0,pan:e.button===2||e.shiftKey};
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};if(drag)drag.moved=999;}});
+function panBy(dx,dy){if(closeup)return;const k=orbit.dist*0.0016,th=orbit.theta;const rx=Math.sin(th),rz=-Math.cos(th),fx=-Math.cos(th),fz=-Math.sin(th);
+  orbit.tTarget.x+=-rx*dx*k+fx*dy*k;orbit.tTarget.z+=-rz*dx*k+fz*dy*k;const r=Math.hypot(orbit.tTarget.x,orbit.tTarget.z);if(r>22){orbit.tTarget.x*=22/r;orbit.tTarget.z*=22/r;}following=null;camTween=null;}
+canvas.addEventListener('pointermove',e=>{
+  if(armed){const p=planeHit(e.clientX,e.clientY);showGhost(p&&Math.hypot(p.x,p.z)<R_DISH-0.4?p:null);}
+  if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    orbit.tDist=clamp(orbit.tDist*pinch.d/Math.max(d,1),closeup?1.5:3,90);panBy(mx-pinch.mx,my-pinch.my);pinch={d,mx,my};orbitHold=4;return;}
+  if(drag){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
+    if(drag.moved>5){camTween=null;orbitHold=4;if(drag.pan||e.shiftKey)panBy(dx,dy);else{const rk=Math.PI*1.1/Math.max(500,canvas.clientWidth);orbit.tTheta+=dx*rk;orbit.tPhi=clamp(orbit.tPhi-dy*rk*0.8,0.18,1.38);}}}});
+function endPtr(e){const wasClick=drag&&ptrs.size===1&&drag.moved<6;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(wasClick&&e.type==='pointerup')handleClick(e.clientX,e.clientY);if(ptrs.size===0)drag=null;}
+canvas.addEventListener('pointerup',endPtr);canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('pointerleave',()=>{showGhost(null);});
+canvas.addEventListener('wheel',e=>{e.preventDefault();camTween=null;orbitHold=4;const old=orbit.tDist;const f=Math.exp(clamp(e.deltaY,-120,120)*0.0018);
+  orbit.tDist=clamp(old*f,closeup?1.5:3,90);
+  if(!following&&!closeup&&f<1){const p=planeHit(e.clientX,e.clientY);if(p&&Math.hypot(p.x,p.z)<R_DISH+2){const k=1-orbit.tDist/old;orbit.tTarget.x+=(p.x-orbit.tTarget.x)*k;orbit.tTarget.z+=(p.z-orbit.tTarget.z)*k;}}},{passive:false});
+let lastClick={t:0,x:0,y:0,cell:null};
+function handleClick(cx,cy){const p=planeHit(cx,cy);if(!p)return;
+  if(armed){if(Math.hypot(p.x,p.z)<R_DISH-0.5){const t=armed;addSource(t,p.x,p.z);toast('已投放：'+STIM[t].name,true);setArmed(null);}return;}
+  const c=pickCell(p);const now=performance.now();const dbl=now-lastClick.t<380&&Math.hypot(cx-lastClick.x,cy-lastClick.y)<28;
+  const prevCell=lastClick.cell;lastClick={t:dbl?0:now,x:cx,y:cy,cell:c};
+  if(dbl&&mode==='spec')return;
+  if(dbl){const target=c||prevCell;if(target)enterCloseup(target);else if(closeup)exitCloseup();return;}
+  if(closeup)return;
+  select(c);}
+function dropAt(cx,cy,payload){if(mode==='spec'){if(payload.cell)specLoad(payload.cell);else if(payload.stim)specApply(payload.stim);return;}const p=planeHit(cx,cy);if(!p||Math.hypot(p.x,p.z)>R_DISH-0.8){toast('请放到培养皿里',true);return;}
+  if(payload.cell){const c=spawnCell(payload.cell,p.x,p.z);if(c){select(c);toast('已放入：'+c.def.name+'（双击可特写）',true);}else toast('培养皿里的细胞太多了，先清空一些吧',true);}
+  else if(payload.stim){addSource(payload.stim,p.x,p.z);toast('已投放：'+STIM[payload.stim].name,true);setArmed(null);}}
+
+/* ================= close-up mode ================= */
+let hudDirty=false,cuSlow=false,savedSpeed=1,showCallouts=true;
+function enterCloseup(c){if(!c||c.removed)return;if(mode==='spec'&&c!==specCell)return;setArmed(null);
+  const first=!closeup;closeup=c;selected=c;following=c;stage.classList.add('closeup');
+  c.visCenter(goalV);flyTo({dist:(c.def.closeDist||c.def.focus*0.6)*(mode==='spec'?1.12:1),phi:c.kind==='neuron'?0.62:0.78,theta:orbit.theta+(first?0.35:0)},first?1.2:0.9);
+  orbitHold=1.6;$('#callouts').classList.remove('show');setTimeout(()=>{if(closeup===c&&showCallouts)$('#callouts').classList.add('show');},first?1000:700);
+  buildHUD(c);updateSelCard(true);}
+function exitCloseup(silent){if(mode==='spec'){if(!silent)leaveSpecimen();return;}if(!closeup)return;const c=closeup;closeup=null;stage.classList.remove('closeup');$('#callouts').classList.remove('show');
+  if(cuSlow){setSpeed(savedSpeed);cuSlow=false;}
+  if(!silent){following=c.removed?null:c;flyTo({dist:Math.max(orbit.dist*2.8,24),phi:0.88,theta:orbit.theta},1.0);camTween.onDone=()=>{following=null;};}
+  updateSelCard(true);}
+function buildHUD(c){const d=c.def,h=$('#hud'),SP=mode==='spec',disc=discovered[c.kind]||{};
+  h.innerHTML=`<div class="ht"><img alt="" src="${thumbs[c.kind]||''}"><div><div class="hn">${d.name} <small>#${c.id}</small></div><div class="hl">${d.latin}</div></div><div class="mag" id="hMag"></div></div>
+    ${SP?`<div class="tags"><span class="tag cat">${d.cat}</span>${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">${d.size}</span></div><p class="hdesc">${d.desc}</p>`:''}
+    <div class="hs" id="hSt"></div>
+    ${curTip&&!SP?`<div class="htip"><b>实验提示</b>${curTip}</div>`:''}<div class="hg">${d.noEnergy?'':'<div class="wide"><label>能量</label><div class="bar"><i id="hEn"></i></div></div>'}<div><label>温度</label><b id="hT"></b></div><div><label>渗透环境</label><b id="hO"></b></div><div><label>运动</label><b id="hV"></b></div><div><label>观察时长</label><b id="hA"></b></div></div>
+    ${c.def.trace?`<h4>${c.def.trace.title}</h4><canvas class="vtrace" width="540" height="160"></canvas>`:''}
+    ${SP?`<h4>反应演示 · 点一种试剂加到样本旁</h4><div class="schips">${STIM_ORDER.map(s=>`<button class="schip${disc[s]?' found':''}${specLast&&specLast.stim===s?' on':''}" data-s="${s}" style="--c:${STIM[s].color}"><span class="ic" style="--c:${STIM[s].color}">${STIM[s].icon}</span>${STIM[s].name}</button>`).join('')}</div><div id="hWait"></div>`:''}
+    <h4>周围环境</h4><div id="hEnv"></div>
+    <h4>这个细胞的反应</h4><div id="hRx"></div>
+    ${SP?`<h4>主要结构</h4><div class="structs">${d.structs.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`:''}
+    <div class="btn-row"><button class="btn ${showCallouts?'on':''}" id="hCo">结构标注</button><button class="btn ${cuSlow?'on':''}" id="hSlow">慢动作</button><button class="btn ${autoSpin?'on':''}" id="hSpin">自动旋转</button></div>
+    <div class="btn-row" style="margin-top:0">${SP?'<button class="btn" id="hReset">复原样本</button>':'<button class="btn" id="hInfo">查看图鉴</button>'}<button class="btn pri" id="hExit">${SP?'返回实验区':'退出特写'}</button></div>`;
+  if(SP){h.querySelectorAll('.schip').forEach(b=>b.onclick=()=>{specApply(b.dataset.s);h.querySelectorAll('.schip').forEach(x=>x.classList.toggle('on',x===b));});$('#hReset').onclick=()=>specLoad(c.kind);}
+  $('#hCo').onclick=()=>{showCallouts=!showCallouts;$('#hCo').classList.toggle('on',showCallouts);$('#callouts').classList.toggle('show',showCallouts);};
+  $('#hSpin').onclick=()=>{autoSpin=!autoSpin;orbitHold=0;$('#hSpin').classList.toggle('on',autoSpin);};
+  $('#hSlow').onclick=()=>{cuSlow=!cuSlow;if(cuSlow){savedSpeed=speedMul;setSpeed(0.25);}else setSpeed(savedSpeed);$('#hSlow').classList.toggle('on',cuSlow);};
+  const hi=$('#hInfo');if(hi)hi.onclick=()=>openDetail(c.kind);$('#hExit').onclick=()=>SP?leaveSpecimen():exitCloseup();
+  hudDirty=true;updateHUD();}
+const SPEED_TXT=v=>v<0.05?'静止':v<0.8?'缓慢':v<2.2?'中等':'快速';
+function updateHUD(){const c=closeup;if(!c)return;const e=c.env||sampleEnv(c.pos.x,c.pos.z),ton=e.salt-e.water;
+  const st=$('#hSt');if(c.alive){st.className='hs';st.textContent=c.def.status?c.def.status(c):'正常';}else{st.className='hs dead';st.textContent='已死亡（'+(c.deathReason||'')+'）';}
+  const he=$('#hEn');if(he)he.style.width=clamp(c.energy/1.2*100,0,100)+'%';$('#hT').textContent=e.temp.toFixed(1)+'℃';$('#hO').textContent=ton>0.15?'高渗':ton<-0.15?'低渗':'等渗';
+  $('#hV').textContent=c.def.static?'固定':SPEED_TXT(Math.abs(c.speed));$('#hA').textContent=c.age.toFixed(0)+' s';$('#hMag').textContent='放大 ×'+Math.round(4600/orbit.dist/10)*10;
+  const rows=[];for(const s of ['glucose','amino','bacteria','algae','salt','water','acid','antibiotic','light']){const v=e[s];if(v>0.03)rows.push([s,v]);}
+  if(e.temp>30)rows.push(['heat',(e.temp-25)/25]);if(e.temp<20)rows.push(['cold',(25-e.temp)/22]);const ev=fieldDev('electric',c.pos.x,c.pos.z);if(ev>0.03)rows.push(['electric',ev]);
+  const envH=rows.length?rows.map(([s,v])=>`<div class="envrow" style="--c:${STIM[s].color}"><span class="ic" style="--c:${STIM[s].color}">${STIM[s].icon}</span><span class="nm2">${STIM[s].name}</span><span class="eb"><i style="width:${clamp(v*85,2,100)}%"></i></span><span class="pc">${Math.round(v*100)}%</span></div>`).join(''):'<div class="none">普通培养液，没有检测到刺激。可以从右侧投放试剂试试。</div>';
+  const he2=$('#hEnv');if(he2.dataset.h!==envH){he2.dataset.h=envH;he2.innerHTML=envH;}
+  const hw=$('#hWait');if(hw){let t='';if(!c.alive)t=`<div class="wait">样本已死亡（${c.deathReason||''}），不会再对刺激产生反应。点「复原样本」换一个新的样本。</div>`;else if(specLast){const L=specLast,got=c.reacts.some(r=>r.stim===L.stim&&r.t>=L.t-0.01);
+    if(!got){const nm=STIM[L.stim].name;if(simTime-L.t<6)t=`<div class="wait">⏳ 已加入「${nm}」，正在观察……</div>`;else{const ne=c.def.noEffect&&c.def.noEffect[L.stim];t=`<div class="wait">「${nm}」：${ne?'无明显反应。'+ne:'暂时没有出现明显变化。有些反应要靠细胞移动才看得出来（例如趋向或回避），可以到实验区里观察。'}</div>`;}}}
+    if(hw.dataset.t!==t){hw.dataset.t=t;hw.innerHTML=t;}}
+  if(hudDirty){hudDirty=false;const cs=document.querySelectorAll('#hud .schip');const dd=discovered[c.kind]||{};cs.forEach(b=>b.classList.toggle('found',!!dd[b.dataset.s]));$('#hRx').innerHTML=c.reacts.length?c.reacts.map((r,i)=>`<div class="hrx"><span class="ic" style="--c:${STIM[r.stim].color}">${STIM[r.stim].icon}</span><div><b>${r.label}</b><span class="tm">t=${r.t.toFixed(0)}s</span>${i===0?`<p>${r.text}</p>`:''}</div></div>`).join(''):'<div class="none">还没有反应记录。</div>';}}
+/* structure callouts: project anchors and lay labels out in two columns beside the cell */
+const coEl=$('#callouts'),coSvg=coEl.querySelector('svg');const coPool=[];const cv1=new THREE.Vector3(),cv2=new THREE.Vector3();
+function updateCallouts(){if(!closeup||!showCallouts){return;}const c=closeup;const list=(c.def.callouts?c.def.callouts(c):[]).filter(x=>x&&x[1]);
+  const W=canvas.clientWidth,H=canvas.clientHeight;c.visCenter(cv1);cv1.y+=0.1;const ctr=cv1.clone().project(camera);const cx=(ctr.x*0.5+0.5)*W,cy=(-ctr.y*0.5+0.5)*H;
+  const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);cv2.copy(cv1).addScaledVector(right,c.def.calloutR||c.radius*1.25).project(camera);const Rpx=Math.max(40,Math.abs((cv2.x*0.5+0.5)*W-cx));
+  const items=list.map(([name,obj])=>{obj.getWorldPosition(cv2);cv2.project(camera);return {name,x:(cv2.x*0.5+0.5)*W,y:(-cv2.y*0.5+0.5)*H,ok:cv2.z<1};}).filter(i=>i.ok);
+  const L=items.filter(i=>i.x<cx).sort((a,b)=>a.y-b.y),R=items.filter(i=>i.x>=cx).sort((a,b)=>a.y-b.y);
+  const hudW=W>640?HUD_EL.offsetWidth+24:0,hudH=W>640?0:HUD_EL.offsetHeight+16;
+  const topL=W>640?20:62;const place=(arr,side)=>{let last=-1e9;for(const it of arr){it.ly=Math.max(it.y,last+26,topL);last=it.ly;}const over=last-(H-20-hudH);if(over>0)for(const it of arr)it.ly-=over;
+    for(const it of arr){it.lx=side<0?Math.max(90,cx-Rpx-50):Math.min(W-hudW-90,cx+Rpx+50);it.side=side;}};
+  place(L,-1);place(R,1);const all=L.concat(R);
+  while(coPool.length<all.length){const el=document.createElement('div');el.className='co';el.innerHTML='<span></span>';coEl.appendChild(el);const ln=document.createElementNS('http://www.w3.org/2000/svg','path');ln.setAttribute('fill','none');ln.setAttribute('stroke','#7be0b0');ln.setAttribute('stroke-width','1.2');ln.setAttribute('stroke-opacity','0.75');
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','3');dot.setAttribute('fill','#c9ffe6');coSvg.appendChild(ln);coSvg.appendChild(dot);coPool.push({el,ln,dot});}
+  coPool.forEach((p,i)=>{const it=all[i];if(!it){p.el.style.display='none';p.ln.style.display='none';p.dot.style.display='none';return;}
+    p.el.style.display='';p.ln.style.display='';p.dot.style.display='';p.el.className='co '+(it.side<0?'l':'r');if(p.el.firstChild.textContent!==it.name)p.el.firstChild.textContent=it.name;
+    const ex=it.lx+(it.side<0?-4:4);p.el.style.transform=`translate3d(${ex.toFixed(1)}px,${it.ly.toFixed(1)}px,0)`;
+    const kx=it.lx-it.side*24;p.ln.setAttribute('d',`M${it.x.toFixed(1)},${it.y.toFixed(1)} L${kx.toFixed(1)},${it.ly.toFixed(1)} L${it.lx.toFixed(1)},${it.ly.toFixed(1)}`);p.dot.setAttribute('cx',it.x.toFixed(1));p.dot.setAttribute('cy',it.y.toFixed(1));});}
+
+/* ================= DOM labels ================= */
+const labelsEl=$('#labels');let labels=[];
+function showLabel(c,text,stim){if(closeup&&c!==closeup)return;if(labels.length>8)return;if(labels.some(l=>l.text===text&&l.t<1.6))return;for(const l of labels)if(l.c===c){l.el.remove();l.dead=true;}labels=labels.filter(l=>!l.dead);
+  const el=document.createElement('div');el.className='lbl';el.style.setProperty('--c',STIM[stim].color);el.innerHTML='<span></span>';el.firstChild.textContent=text;labelsEl.appendChild(el);labels.push({el,c,t:0,text});}
+const tmpV=new THREE.Vector3();
+function updateLabels(dtReal){const w=canvas.clientWidth,h=canvas.clientHeight;
+  labels=labels.filter(l=>{l.t+=dtReal;if(l.t>2.8||l.c.removed){l.el.remove();return false;}if(l.t>2.3)l.el.style.opacity=0;
+    l.c.visCenter(tmpV);tmpV.y+=(l.c.def.labelH||1.1)*(closeup===l.c?0.6:1);tmpV.project(camera);if(tmpV.z>1){l.el.style.display='none';return true;}
+    l.el.style.display='';l.el.style.transform=`translate3d(${((tmpV.x*0.5+0.5)*w).toFixed(1)}px,${((-tmpV.y*0.5+0.5)*h).toFixed(1)}px,0)`;return true;});}
+
+/* ================= UI: toast, log ================= */
+function toast(msg,small){const el=document.createElement('div');el.className='tst';if(small){el.style.background='#162226ee';el.style.borderColor='#2c4a4a';}el.textContent=msg;$('#toast').appendChild(el);
+  while($('#toast').children.length>3)$('#toast').firstChild.remove();setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.remove(),500);},small?1500:3000);}
+function addLog(c,stim,label,text){const list=$('#logList');const em=list.querySelector('.empty');if(em)em.remove();
+  const el=document.createElement('div');el.className='le';
+  el.innerHTML=`<div class="ic" style="--c:${STIM[stim].color}">${STIM[stim].icon}</div><div><div class="t1">${c.def.name} · <b>${label}</b><span class="tm">${STIM[stim].name} · t=${simTime.toFixed(0)}s</span></div><div class="t2">${text}</div></div>`;
+  list.prepend(el);while(list.children.length>40)list.lastChild.remove();}
+$('#logClear').onclick=()=>{$('#logList').innerHTML='<div class="empty">记录已清空。</div>';};
+
+/* ================= UI: catalog / detail ================= */
+const thumbs={};
+function makeThumbs(){
+  let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});}catch(err){return;}
+  r.setPixelRatio(1);r.setSize(240,180);r.setClearColor(0x000000,0);
+  const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xd8f3ff,0x0a1416,0.95));const l=new THREE.DirectionalLight(0xffffff,0.9);l.position.set(5,10,6);sc.add(l);
+  const cam=new THREE.PerspectiveCamera(32,4/3,0.05,200);
+  for(const k of KIND_ORDER){const c=new Cell(k,0,0,{preview:true,heading:k==='neuron'?0:-0.35});c.preview=true;
+    if(k==='plant'){c.root.rotation.y=0.3;}
+    c.group.position.set(0,0,0);sc.add(c.group);c.group.updateMatrixWorld(true);
+    const box=new THREE.Box3().setFromObject(c.group),ctr=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
+    const md=Math.max(sz.x,sz.z*1.25,sz.y),dist=md/(2*Math.tan(16*Math.PI/180))*1.05;
+    cam.position.set(ctr.x+dist*0.08,ctr.y+dist*0.82,ctr.z+dist*0.57);cam.lookAt(ctr);r.render(sc,cam);
+    thumbs[k]=r.domElement.toDataURL();sc.remove(c.group);disposeObj(c.group);}
+  r.dispose();if(r.forceContextLoss)r.forceContextLoss();
+}
+let detailKind=null;
+function discCount(k){const d=discovered[k];return d?Object.keys(d).length:0;}
+function renderCatalog(){const el=$('#catalog');el.innerHTML='';
+  for(const k of KIND_ORDER){const d=CELL_DEFS[k];const b=document.createElement('button');b.className='card';b.dataset.kind=k;
+    b.innerHTML=`<img alt="" src="${thumbs[k]||''}"><div class="nm">${d.name}</div><div class="lt">${d.latin}</div><div class="prog"><i></i></div>`;
+    bindDraggable(b,{cell:k},()=>mode==='spec'?specLoad(k):openDetail(k),()=>`<img src="${thumbs[k]||''}">${d.name}`);el.appendChild(b);}
+  refreshCatalogProgress();}
+function refreshCatalogProgress(){let tot=0;document.querySelectorAll('#catalog .card').forEach(b=>{const n=discCount(b.dataset.kind);tot+=n;b.querySelector('.prog i').style.width=(n/STIM_ORDER.length*100)+'%';b.title=`已发现 ${n}/${STIM_ORDER.length} 种反应`;});
+  $('#discTotal').textContent=`已发现 ${tot}/${KIND_ORDER.length*STIM_ORDER.length}`;}
+function openDetail(k){detailKind=k;$('#catalogView').hidden=true;$('#detail').hidden=false;renderDetail(k);$('#left').scrollTop=0;}
+function closeDetail(){detailKind=null;$('#catalogView').hidden=false;$('#detail').hidden=true;}
+function renderDetail(k){const d=CELL_DEFS[k],disc=discovered[k]||{};const el=$('#detail');
+  const rows=STIM_ORDER.map(s=>{const f=disc[s];return `<div class="row ${f?'found':''}" data-s="${s}" title="点击选择「${STIM[s].name}」投放"><div class="ic ${f?'':'off'}" style="--c:${STIM[s].color}">${STIM[s].icon}</div><div class="sn">${STIM[s].name}</div><div class="tx">${f?[...f].join('、'):'？ 还没观察到'}</div></div>`;}).join('');
+  el.innerHTML=`<button class="back">← 返回图鉴</button>
+    <div class="hero"><img alt="" src="${thumbs[k]||''}"></div>
+    <h2>${d.name}</h2><div class="latin">${d.latin}</div>
+    <div class="tags"><span class="tag cat">${d.cat}</span>${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">${d.size}</span></div>
+    <p class="desc">${d.desc}</p>
+    <div class="btn-row"><button class="btn pri" data-add="1">＋ 放入培养皿</button><button class="btn" data-add="5">×5</button></div>
+    <div class="btn-row" style="margin-top:0"><button class="btn" data-spec="1">🔬 标本观察（固定不动，看科普和反应）</button></div>
+    <div class="sec">主要结构</div><div class="structs">${d.structs.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>
+    <div class="sec">反应图鉴 <small>${discCount(k)}/${STIM_ORDER.length}</small></div><div class="disc">${rows}</div>`;
+  el.querySelector('.back').onclick=closeDetail;
+  el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const n=+b.dataset.add;let last=null;for(let i=0;i<n;i++){const p=freeSpot(CELL_DEFS[k].radius);const c=spawnCell(k,p.x,p.z);if(c)last=c;}
+    if(last){if(n===1&&!closeup)select(last);toast(`已放入 ${n} 个${d.name}（双击可特写）`,true);}else toast('培养皿里的细胞太多了，先清空一些吧',true);});
+  el.querySelectorAll('.row').forEach(r=>r.onclick=()=>mode==='spec'?specApply(r.dataset.s):setArmed(r.dataset.s));
+  el.querySelector('[data-spec]').onclick=()=>enterSpecimen(k);}
+function freeSpot(rad){for(let i=0;i<30;i++){const a=rand(0,TAU),r=Math.sqrt(Math.random())*13;const x=Math.cos(a)*r,z=Math.sin(a)*r;if(cells.every(c=>Math.hypot(c.pos.x-x,c.pos.z-z)>c.radius+rad+0.5))return {x,z};}const a=rand(0,TAU);return {x:Math.cos(a)*rand(0,13),z:Math.sin(a)*rand(0,13)};}
+
+function bindDraggable(el,payload,onClick,ghostHTML){
+  el.addEventListener('pointerdown',e=>{if(e.button!==0)return;const start={x:e.clientX,y:e.clientY};let ghost=null;const touch=e.pointerType==='touch';
+    const move=ev=>{if(touch)return;if(!ghost&&Math.hypot(ev.clientX-start.x,ev.clientY-start.y)>8){ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=ghostHTML();document.body.appendChild(ghost);}
+      if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';}};
+    const cancel=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);if(ghost)ghost.remove();};
+    const up=ev=>{cancel();
+      if(ghost){const r=canvas.getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)dropAt(ev.clientX,ev.clientY,payload);}
+      else if(Math.hypot(ev.clientX-start.x,ev.clientY-start.y)<10)onClick();};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',cancel);});
+  el.addEventListener('click',e=>{e.preventDefault();if(e.detail===0)onClick();});}
+
+function renderReagents(){for(const s of STIM_ORDER){const d=STIM[s];const b=document.createElement('button');b.className='rg';b.dataset.s=s;b.style.setProperty('--c',d.color);b.title=d.desc;
+  b.innerHTML=`<span class="ic" style="--c:${d.color}">${d.icon}</span><span>${d.name}</span>`;
+  bindDraggable(b,{stim:s},()=>mode==='spec'?specApply(s):setArmed(armed===s?null:s),()=>`<span class="ic" style="--c:${d.color}">${d.icon}</span>${d.name}`);
+  $(d.group==='food'?'#foods':'#stims').appendChild(b);}}
+function setArmed(s){armed=s;document.querySelectorAll('.rg').forEach(b=>b.classList.toggle('armed',b.dataset.s===s));stage.classList.toggle('armed',!!s);
+  const h=$('#armHint');if(s){h.hidden=false;h.style.setProperty('--c',STIM[s].color);h.innerHTML=`<span class="ic" style="--c:${STIM[s].color}">${STIM[s].icon}</span><span>点击培养皿投放「${STIM[s].name}」· ${STIM[s].desc}</span><button class="btn" style="padding:2px 8px">取消</button>`;h.querySelector('button').onclick=()=>setArmed(null);}
+  else{h.hidden=true;showGhost(null);}}
+
+/* ================= selection card ================= */
+let selTick=0;
+function select(c){selected=c;if(!c&&following&&!closeup)following=null;updateSelCard(true);}
+function updateSelCard(rebuild){const el=$('#selCard');const c=selected;if(!c||c.removed||closeup){el.hidden=true;return;}
+  el.hidden=false;
+  if(rebuild||el.dataset.id!=String(c.id)){el.dataset.id=c.id;
+    el.innerHTML=`<h3><span class="ic" style="--c:#7be0b0;width:10px;height:10px"></span>${c.def.name} <small style="color:var(--faint);font-weight:400">#${c.id}</small></h3>
+      <div class="st"></div>${c.def.noEnergy?'':'<div class="bar"><i></i></div><div style="font-size:11px;color:var(--faint)">能量</div>'}<div class="envl"></div>
+      <div class="btn-row"><button class="btn pri" data-a="cu">🔬 特写</button><button class="btn" data-a="follow">${following===c?'取消跟随':'跟随'}</button><button class="btn" data-a="rm">移除</button></div><div class="btn-row" style="margin-top:0"><button class="btn" data-a="spec">🔬 作为标本观察</button></div>`;
+    el.querySelector('[data-a=cu]').onclick=()=>enterCloseup(c);
+    el.querySelector('[data-a=follow]').onclick=()=>{if(following===c){following=null;orbit.tDist=Math.max(orbit.tDist,30);}else{following=c;camTween=null;orbit.tDist=c.def.focus;}updateSelCard(true);};
+    el.querySelector('[data-a=rm]').onclick=()=>removeCell(c);el.querySelector('[data-a=spec]').onclick=()=>enterSpecimen(c.kind);}
+  const st=el.querySelector('.st');if(c.alive){st.className='st';st.textContent=c.def.status?c.def.status(c):'正常';}else{st.className='st dead';st.textContent='已死亡（'+(c.deathReason||'')+'）';}
+  const bi=el.querySelector('.bar i');if(bi)bi.style.width=clamp(c.energy/1.2*100,0,100)+'%';
+  const e=c.env||sampleEnv(c.pos.x,c.pos.z);const ton=e.salt-e.water;
+  const items=[`温度 ${e.temp.toFixed(1)}℃`,`渗透 ${ton>0.15?'高渗':ton<-0.15?'低渗':'等渗'}`];
+  for(const s of ['glucose','amino','acid','antibiotic','light'])if(e[s]>0.05)items.push(`${STIM[s].name} ${(e[s]*100).toFixed(0)}%`);
+  el.querySelector('.envl').textContent=items.join(' · ');}
+function drawTrace(){const c=closeup;if(!c||!c.def.trace)return;const cv=$('#hud canvas.vtrace');if(!cv)return;const T=c.def.trace,g=cv.getContext('2d'),W=cv.width,H=cv.height,h=c.state.hist;if(!h)return;
+  const y=v=>H-12-(v-T.lo)/(T.hi-T.lo)*(H-24);g.clearRect(0,0,W,H);g.font='18px JetBrains Mono, monospace';
+  T.ref.forEach(([v,lab,col],i)=>{g.strokeStyle=col;g.lineWidth=2;g.setLineDash(i?[6,6]:[]);g.beginPath();g.moveTo(0,y(v));g.lineTo(W,y(v));g.stroke();g.setLineDash([]);g.fillStyle=col;g.fillText(lab,i?W-130:6,y(v)-6);});
+  g.strokeStyle=T.color;g.lineWidth=3;g.beginPath();h.forEach((v,i)=>{const x=i/(h.length-1)*W;i?g.lineTo(x,y(v)):g.moveTo(x,y(v));});g.stroke();}
+
+/* ================= toolbar ================= */
+$('#bPause').onclick=togglePause;
+document.querySelectorAll('#modeTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='spec')enterSpecimen(detailKind||(selected&&!selected.removed&&selected.kind)||specKind);else leaveSpecimen();});
+function togglePause(){paused=!paused;$('#bPause').textContent=paused?'▶ 继续':'⏸ 暂停';}
+function setSpeed(v){speedMul=v;$('#speeds').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.s===v));}
+$('#speeds').querySelectorAll('button').forEach(b=>b.onclick=()=>{setSpeed(+b.dataset.s);if(cuSlow){cuSlow=false;const hs=$('#hSlow');if(hs)hs.classList.remove('on');}});
+$('#bView').onclick=resetView;
+$('#bFull').onclick=()=>{const d=document,el=$('#app');try{if(d.fullscreenElement){d.exitFullscreen();return;}const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f){toast('当前环境不支持全屏，可以在新标签页中打开后再试',true);return;}const r=f.call(el);if(r&&r.catch)r.catch(()=>toast('当前环境不支持全屏，可以在新标签页中打开后再试',true));}catch(e){toast('当前环境不支持全屏',true);}};
+document.addEventListener('fullscreenchange',()=>{$('#bFull').textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏';});
+function washAll(){let n=0;specLast=null;for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);dye.length=0;for(let i=foods.length-1;i>=0;i--)if(!foods[i].held){foods.splice(i,1);n++;}
+  for(let i=fx.length-1;i>=0;i--){scene.remove(fx[i].obj);disposeObj(fx[i].obj);}fx.length=0;
+  const m=new THREE.Mesh(G.plane2,cloudMat('#7fd8ff',false,1));m.rotation.x=-Math.PI/2;m.position.set(0,0.3,0);m.frustumCulled=false;const u=m.material.uniforms;u.nP.value=1;u.puffs.value[0].set(0,0,1,0);u.sigma.value=mode==='spec'?4:9;m.scale.setScalar(mode==='spec'?14:R_DISH);
+  addFx(m,1.1,(o,k)=>{u.opacity.value=0.5*Math.sin(Math.PI*k);u.time.value=k*4;});
+  toast('已换液：溶液、刺激装置'+(n?'和 '+n+' 个颗粒':'')+'都已清除',true);}
+$('#bWash').onclick=washAll;
+$('#bClear').onclick=()=>{clearAll();toast('培养皿已清空',true);};
+function clearAll(){if(closeup)exitCloseup(true);for(const c of cells.slice())removeCell(c);foods.length=0;dye.length=0;for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);
+  for(const f of fx){scene.remove(f.obj);disposeObj(f.obj);}fx=[];pending=[];endExp();select(null);following=null;}
+window.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='Escape'){if(armed)setArmed(null);else if(mode==='spec')leaveSpecimen();else if(closeup)exitCloseup();}
+  if(e.code==='Space'&&document.activeElement!==document.body&&document.activeElement!==canvas)return;if(e.code==='Space'){e.preventDefault();togglePause();}});
+
+/* ================= experiments ================= */
+function cluster(kind,n,cx,cz,spread,opts){const out=[];for(let i=0;i<n;i++){const a=rand(0,TAU),r=Math.sqrt(Math.random())*spread;const c=spawnCell(kind,cx+Math.cos(a)*r,cz+Math.sin(a)*r,opts);if(c)out.push(c);}return out;}
+function camTo(dist,phi,target){flyTo({target:target||new THREE.Vector3(0,0,0),dist,phi:phi||0.92,theta:Math.PI/2},1.0);}
+const EXPS=[
+  {t:'红细胞的渗透作用',s:'蒸馏水 vs 浓盐水',tip:'左边滴<b>蒸馏水</b>（低渗），右边滴<b>浓盐水</b>（高渗）。比较两边红细胞的形态：哪边膨胀破裂（溶血）？哪边皱缩？双击任一红细胞可以特写观察。',
+    run(){cluster('rbc',6,-8,0,2.6);cluster('rbc',6,8,0,2.6);cluster('rbc',3,0,7,1.5);camTo(34);},steps:[[1.5,()=>addSource('water',-8,0)],[1.5,()=>addSource('salt',8,0)]]},
+  {t:'质壁分离与复原',s:'黑藻叶片细胞',tip:'先滴<b>浓盐水</b>，观察绿色的原生质层与细胞壁分离；约 15 秒后会自动滴入<b>蒸馏水</b>，观察复原。',
+    run(){spawnCell('plant',-2.2,-1.4,{heading:0.1});spawnCell('plant',2.2,-1.2,{heading:-0.1});spawnCell('plant',0,2,{heading:0.05});camTo(16,0.75);},steps:[[1.5,()=>addSource('salt',0,0)],[15,()=>{addSource('water',0,0);toast('已滴入蒸馏水，观察质壁分离复原');}]]},
+  {t:'草履虫的回避反应',s:'弱酸聚集，强酸回避',tip:'中央滴入<b>醋酸</b>，右侧放入<b>枯草杆菌</b>。双击一只草履虫进入特写，看它碰到强酸时如何“后退—转向—前进”，又如何找到食物、形成食物泡。',
+    run(){const cs=cluster('paramecium',7,0,0,11);if(cs[0])select(cs[0]);camTo(40);},steps:[[1,()=>addSource('acid',0,0)],[2,()=>addSource('bacteria',10,-6)]]},
+  {t:'眼虫的趋光性',s:'向光，但回避强光',tip:'在右侧打开<b>强光</b>。眼虫会游向光，但在光最强的中心又会回避——最后它们聚在光圈边缘。',
+    run(){cluster('euglena',10,-7,0,4);camTo(36);},steps:[[1,()=>addSource('light',6,0)]]},
+  {t:'变形虫的吞噬作用',s:'伪足包围食物',tip:'放入<b>小球藻</b>后，在特写里观察伪足包围食物、形成食物泡的过程。',
+    run(){const a=spawnCell('amoeba',-3,1);spawnCell('amoeba',4,3);if(a)setTimeout(()=>enterCloseup(a),300);},steps:[[1,()=>addSource('algae',0,-2)]]},
+  {t:'细菌的趋化性与抗生素',s:'大肠杆菌 + 葡萄糖 + 青霉素',tip:'大肠杆菌“游动—翻滚”随机游走，却会逐渐聚到<b>葡萄糖</b>附近并分裂繁殖。约 20 秒后加入<b>氨苄青霉素</b>，观察正在生长的细菌膨大破裂。',
+    run(){cluster('ecoli',16,-4,0,9);camTo(30);},steps:[[1,()=>addSource('glucose',6,0)],[20,()=>{addSource('antibiotic',6,0);toast('已加入氨苄青霉素');}]]},
+  {t:'酵母菌发酵与出芽',s:'葡萄糖 → CO₂ 气泡',tip:'加入<b>葡萄糖</b>后，酵母菌开始发酵冒出 CO₂ 气泡，并通过出芽生殖产生新个体。也可以再加一个<b>加热探针</b>比较温度的影响。',
+    run(){cluster('yeast',6,0,0,2.2);camTo(16,0.8);},steps:[[1,()=>addSource('glucose',0,0)]]},
+  {t:'神经元的动作电位',s:'阈刺激 vs 阈下刺激',tip:'先在胞体附近<b>电刺激</b>：达到阈值后产生动作电位，沿轴突跳跃式传导（黄色光点）。10 秒后在远处再刺激——太弱，没有动作电位（全或无）。',
+    run(){const n=spawnCell('neuron',-3,0,{heading:0});if(n)setTimeout(()=>enterCloseup(n),300);},steps:[[1.5,()=>addSource('electric',-4.1,0.7)],[11,()=>{addSource('electric',-3,6.5);toast('在远处施加电刺激（阈下）');}]]},
+  {t:'巨噬细胞吞噬细菌',s:'免疫细胞的“清道夫”',tip:'巨噬细胞会追踪并吞噬大肠杆菌，吞噬体与溶酶体（橙色小点）融合后把细菌消化。可以再放一个<b>加热探针</b>模拟发热。',
+    run(){const m=spawnCell('macrophage',-4,-2);spawnCell('macrophage',3,-5);cluster('ecoli',12,4,4,4);if(m)setTimeout(()=>enterCloseup(m),300);},steps:[]},
+  {t:'钟形虫的收缩反应',s:'纤毛旋涡 · 玻璃针触碰',tip:'先放入<b>枯草杆菌</b>，观察钟形虫的纤毛旋涡把细菌卷进口里；几秒后用<b>玻璃针</b>触碰，看柄如何在一瞬间缩成弹簧。',
+    run(){const v=cluster('vorticella',4,0,0,2.5);if(v[0])setTimeout(()=>enterCloseup(v[0]),300);},steps:[[1,()=>addSource('bacteria',1.5,1.5)],[9,()=>{const v=cells.find(c=>c.kind==='vorticella');if(v){addSource('touch',v.pos.x+0.3,v.pos.z);toast('玻璃针触碰');}}]]},
+  {t:'心肌细胞的自动节律',s:'温度对心率的影响',tip:'心肌细胞会自动、有节律地收缩。左边放<b>加热探针</b>，右边放<b>冰块</b>，比较三个细胞的心率。双击细胞可以看收缩曲线。',
+    run(){spawnCell('cardio',-6,0,{heading:0.2});spawnCell('cardio',0,0,{heading:-0.1});spawnCell('cardio',6,0,{heading:0.1});camTo(26,0.8);},steps:[[3,()=>addSource('heat',-6,2.4)],[3,()=>addSource('cold',6,2.4)]]},
+  {t:'碘液染色',s:'谁含有淀粉？',tip:'滴入<b>碘液</b>后，细胞被染成黄褐色，细胞核更清楚。只有黑藻叶绿体里的淀粉会变成<b>蓝黑色</b>；眼虫的副淀粉、酵母的糖原、硅藻的油滴都不变蓝。',
+    run(){spawnCell('plant',-2.5,-1.5,{heading:0.1});cluster('yeast',3,2.6,-2,0.8);cluster('euglena',2,-2.5,2.5,1);spawnCell('diatom',2.5,2.5);spawnCell('rbc',0.3,3.8);camTo(20,0.8);},steps:[[2,()=>addSource('iodine',0,0)]]},
+  {t:'胭脂红与食物泡',s:'食物泡的形成与移动',tip:'放入<b>胭脂红颗粒</b>，草履虫会把它们扫进口沟，形成<b>红色食物泡</b>。食物泡在细胞内沿固定路线流动，最后残渣从胞肛排出。',
+    run(){const p=cluster('paramecium',4,-2,0,5);if(p[0])setTimeout(()=>enterCloseup(p[0]),300);},steps:[[1,()=>addSource('carmine',0,0)],[3,()=>addSource('carmine',-5,3)]]},
+  {t:'硅藻的滑行与趋光',s:'住在玻璃房子里的藻类',tip:'硅藻沿长轴前后滑行，并会向适宜的光照移动。打开<b>强光</b>，过一会儿再滴<b>醋酸</b>——它的玻璃外壳不怕酸。',
+    run(){cluster('diatom',9,-6,0,4);camTo(30);},steps:[[1,()=>addSource('light',6,0)],[12,()=>addSource('acid',-6,0)]]}
+];
+function renderExps(){const el=$('#exps');EXPS.forEach((x,i)=>{const b=document.createElement('button');b.className='exp';b.innerHTML=`<b>${i+1}. ${x.t}</b><span>${x.s}</span>`;b.onclick=()=>startExp(i);el.appendChild(b);});}
+let curTip='';
+function startExp(i){if(mode==='spec')leaveSpecimen();const x=EXPS[i];clearAll();setArmed(null);if(paused)togglePause();curTip=x.tip;x.run();
+  for(const [at,fn] of x.steps)pending.push({t:simTime+at,fn});
+  const g=$('#guide');g.hidden=false;g.innerHTML=`<button class="btn gx">结束</button><b>实验：${x.t}</b><p>${x.tip}</p>`;g.querySelector('.gx').onclick=()=>endExp();
+  toast('实验已布置：'+x.t,true);}
+function endExp(){$('#guide').hidden=true;curTip='';pending.length=0;const t=document.querySelector('#hud .htip');if(t)t.remove();}
+
+/* ================= specimen viewer: one fixed cell on a slide, separate from the dish ================= */
+let mode='lab',specCell=null,specKind='paramecium',specLast=null;
+const specScene=new THREE.Scene();
+(function buildSlide(){specScene.add(new THREE.HemisphereLight(0xd8f3ff,0x0a1416,0.9));
+  const a=new THREE.DirectionalLight(0xffffff,0.85);a.position.set(10,25,12);specScene.add(a);const b=new THREE.DirectionalLight(0x7fe0ff,0.3);b.position.set(-12,8,-10);specScene.add(b);
+  const slide=new THREE.Mesh(new THREE.BoxGeometry(30,0.12,11),new THREE.MeshStandardMaterial({color:0xcfe9ff,transparent:true,opacity:0.1,roughness:0.1,depthWrite:false}));slide.position.y=-0.08;specScene.add(slide);
+  const field=new THREE.Mesh(G.plane2,new THREE.MeshBasicMaterial({map:GRAD_TEX,color:0x3fb8aa,transparent:true,opacity:0.45,depthWrite:false,blending:THREE.AdditiveBlending}));field.rotation.x=-Math.PI/2;field.scale.setScalar(11);field.position.y=-0.12;specScene.add(field);
+  const grid=new THREE.GridHelper(12,24,0x7be0b0,0x2a5a55);grid.material.transparent=true;grid.material.opacity=0.16;grid.material.depthWrite=false;grid.position.y=0.005;specScene.add(grid);
+  const cs=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(12,0.02,8)),new THREE.LineBasicMaterial({color:0xbfefff,transparent:true,opacity:0.22}));cs.position.y=1.5;specScene.add(cs);})();
+const WORLDS={lab:{scene},spec:{scene:specScene,cells:[],foods:[],sources:[],fx:[],dye:[],simTime:0,pending:[],orbit:null,selected:null,following:null}};
+const SHARED=()=>[...Object.values(FOOD_IM),dyePts,ghostSpot,ghostPip,selRing];
+function snapOrbit(){return {theta:orbit.theta,phi:orbit.phi,dist:orbit.dist,tTheta:orbit.tTheta,tPhi:orbit.tPhi,tDist:orbit.tDist,target:orbit.target.clone(),tTarget:orbit.tTarget.clone()};}
+function saveWorld(w){Object.assign(w,{cells,foods,sources,fx,dye,simTime,pending,selected,following,orbit:snapOrbit()});}
+function loadWorld(w){cells=w.cells;foods=w.foods;sources=w.sources;fx=w.fx;dye=w.dye;simTime=w.simTime;pending=w.pending;selected=w.selected;following=w.following;scene=w.scene;
+  if(w.orbit){const o=w.orbit;Object.assign(orbit,{theta:o.theta,phi:o.phi,dist:o.dist,tTheta:o.tTheta,tPhi:o.tPhi,tDist:o.tDist});orbit.target.copy(o.target);orbit.tTarget.copy(o.tTarget);}
+  camTween=null;for(const o of SHARED())scene.add(o);labels.forEach(l=>l.el.remove());labels=[];showGhost(null);}
+function setModeUI(){stage.classList.toggle('spec',mode==='spec');document.querySelectorAll('#modeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  $('#bClear').hidden=mode==='spec';$('#rgHint').textContent=mode==='spec'?'标本模式：点一下试剂，就会自动加到样本旁边；再点另一种会先把上一种清掉。':'点一下试剂卡片，再点击培养皿中的位置投放；溶液会慢慢扩散，颜色深浅代表浓度。';$('#cuPill').textContent=mode==='spec'?'🔬 标本观察 · 样本固定不动 · 点右侧试剂或面板里的按钮观察反应 · Esc 返回实验区':'🔬 特写观察 · 拖动旋转 · 滚轮缩放 · 双击空白处或按 Esc 退出';}
+function enterSpecimen(kind){kind=kind||specKind;
+  if(mode!=='spec'){if(closeup)exitCloseup(true);setArmed(null);saveWorld(WORLDS.lab);if(!WORLDS.spec.orbit)WORLDS.spec.orbit=snapOrbit();loadWorld(WORLDS.spec);mode='spec';setModeUI();}
+  specLoad(kind);}
+function specClear(){closeup=null;for(const c of cells.slice())removeCell(c);foods.length=0;dye.length=0;for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);for(const f of fx){scene.remove(f.obj);disposeObj(f.obj);}fx.length=0;specCell=null;}
+function specLoad(kind){if(mode!=='spec'){enterSpecimen(kind);return;}specKind=kind;specClear();specLast=null;
+  const c=spawnCell(kind,kind==='neuron'?-3:0,0,{heading:0,energy:0.7});specCell=c;stage.classList.add('closeup');enterCloseup(c);}
+function leaveSpecimen(){if(mode!=='spec')return;closeup=null;stage.classList.remove('closeup');$('#callouts').classList.remove('show');if(cuSlow){setSpeed(savedSpeed);cuSlow=false;}
+  saveWorld(WORLDS.spec);loadWorld(WORLDS.lab);mode='lab';setModeUI();updateSelCard(true);}
+function specGone(){$('#callouts').classList.remove('show');const h=$('#hSt');if(h){h.className='hs dead';h.textContent='样本已经消失（被溶解或破裂），点「复原样本」重新开始';}stage.classList.add('closeup');}
+const SPEC_OFF={light:4.2,heat:3.0,cold:0.4,touch:0.3,electric:1.0,bacteria:1.6,algae:1.6,carmine:1.6};
+function specApply(st){const c=specCell;if(!c||c.removed){toast('样本已经不存在了，请点「复原样本」',true);return;}
+  if(!c.alive){toast('样本已经死亡（'+(c.deathReason||'')+'），不会再有反应。点「复原样本」换一个新的',true);return;}if(paused)togglePause();
+  for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);foods.length=0;dye.length=0;
+  let x,z;if(c.kind==='neuron'){x=c.pos.x-1.0;z=c.pos.z+0.7;if(st==='light'||st==='heat'){x=c.pos.x+1.5;z=c.pos.z+2.6;}}
+  else{c.center(tmpV);const o=SPEC_OFF[st]!=null?SPEC_OFF[st]:1.1;x=tmpV.x+Math.cos(c.heading)*o;z=tmpV.z+Math.sin(c.heading)*o;}
+  c.cool={};addSource(st,x,z);specLast={stim:st,t:simTime};hudDirty=true;updateHUD();toast('已加入「'+STIM[st].name+'」，观察样本的反应',true);}
+/* food drifts toward the fixed specimen so feeding can be seen without the cell moving */
+const SPEC_EAT={paramecium:c=>[c.pos.x+Math.cos(c.heading)*0.95,c.pos.z+Math.sin(c.heading)*0.95],amoeba:c=>[c.pos.x,c.pos.z],macrophage:c=>[c.pos.x,c.pos.z],vorticella:c=>[c.pos.x,c.pos.z]};
+function specFoodPull(f,dt){const c=specCell;if(!c||c.removed)return;if(f.waste){c.center(tmpV);const dx=f.pos.x-tmpV.x,dz=f.pos.z-tmpV.z,d=Math.hypot(dx,dz)||1;if(d<7){f.pos.x+=dx/d*0.35*dt;f.pos.z+=dz/d*0.35*dt;}return;}if(!c.alive)return;const fn=SPEC_EAT[c.kind];if(!fn)return;const t=fn(c),dx=t[0]-f.pos.x,dz=t[1]-f.pos.z,d=Math.hypot(dx,dz);if(d<0.05||d>9)return;
+  const sp=0.55*Math.min(1,d/1.5+0.3);f.pos.x+=dx/d*sp*dt;f.pos.z+=dz/d*sp*dt;}
+
+/* ================= main loop ================= */
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);resize();
+/* adaptive resolution: drop pixel ratio when frames get slow, raise it back when there is headroom */
+let ftAvg=16.7,prTimer=0,prCool=0;
+function adaptRes(dtReal){ftAvg=lerp(ftAvg,dtReal*1000,0.05);prTimer+=dtReal;prCool-=dtReal;if(prTimer<1)return;prTimer=0;
+  if(ftAvg>24&&pr>0.75){pr=Math.max(0.75,pr-0.25);renderer.setPixelRatio(pr);resize();prCool=6;}
+  else if(ftAvg<17.6&&pr<PR_MAX&&prCool<=0){pr=Math.min(PR_MAX,pr+0.25);renderer.setPixelRatio(pr);resize();prCool=4;}}
+let last=performance.now(),hudTick=0;
+function tick(now){const rawDt=(now-last)/1000;const dtReal=Math.min(0.05,Math.max(0.001,rawDt));last=now;frameNo++;const dt=paused?0:dtReal*speedMul;
+  if(dt>0){const steps=Math.ceil(dt/0.034),h=dt/steps;for(let s=0;s<steps;s++)stepSim(h);}
+  if(closeup&&closeup.removed){const n=closeup.def.name;if(mode==='spec'){closeup=null;specGone();}else{exitCloseup();toast('特写中的'+n+'已经消失了');}}
+  const kp=damp(14*Math.max(1,speedMul*0.75),dtReal),kh=damp(10*Math.max(1,speedMul*0.75),dtReal);
+  for(const c of cells){const v=c.vis;v.x+=(c.pos.x-v.x)*kp;v.z+=(c.pos.z-v.z)*kp;v.h+=wrapA(c.heading-v.h)*kh;
+    c.group.position.set(v.x,c.def.groundY!=null?c.def.groundY:Y_CELL+(c.def.static?0:Math.sin(simTime*1.3+c.id)*0.05),v.z);if(!c.def.noRotate)c.group.rotation.y=-v.h;if(c.def.pose)c.def.pose(c,simTime);}
+  renderFoods();renderDye();
+  if(selected&&!selected.removed&&!closeup){selected.visCenter(tmpV);selRing.visible=true;selRing.position.set(tmpV.x,0.18,tmpV.z);selRing.scale.setScalar((selected.def.pickR||selected.radius*1.25)*1.45*(1+Math.sin(now/300)*0.04));}else selRing.visible=false;
+  updateCamera(dtReal);fadeDevices(dtReal);renderer.render(scene,camera);updateLabels(dtReal);updateCallouts();
+  selTick+=dtReal;if(selTick>0.2){selTick=0;updateSelCard(false);$('#count').textContent=`细胞 ${cells.length} · 试剂 ${sources.length} · t=${simTime.toFixed(0)}s`;}
+  hudTick+=dtReal;if(closeup&&(hudTick>0.25||hudDirty)){hudTick=0;updateHUD();}
+  if(frameNo%2===0)drawTrace();
+  if(rawDt<0.25)adaptRes(dtReal);
+  requestAnimationFrame(tick);}
+function stepSim(dt){simTime+=dt;
+  for(let i=pending.length-1;i>=0;i--)if(pending[i].t<=simTime){const p=pending[i];pending.splice(i,1);p.fn();}
+  updateSources(dt);updateFoods(dt);updateDye(dt);
+  for(const c of cells.slice()){if(c.removed)continue;c.age+=dt;if(!c.alive||c.held)continue;
+    const e=sampleEnv(c.pos.x,c.pos.z);c.env=e;if(!thermal(c,e,dt)||!chem(c,e,dt))continue;
+    c.def.update(c,dt,e,simTime);if(c.pin&&!c.removed){c.pos.x=c.pin.x;c.pos.z=c.pin.z;c.heading=c.pin.h;c.root.rotation.copy(c.pin.rot);}if(c.removed||!c.alive)continue;
+    if(e.temp<15)react(c,'cold','cold',c.def.coldLabel||'活动变慢',c.def.coldText||COLD_TEXT);
+    for(const s in c.def.noEffect)if(DETECT[s](e))react(c,'none-'+s,s,'无明显反应',c.def.noEffect[s]);
+    if(!c.def.static&&!c.pin)keepInDish(c,dt);c.energy=Math.max(0,c.energy-dt*0.004);}
+  separate();updateFx(dt);}
+
+/* ================= init ================= */
+loadDisc();makeThumbs();renderCatalog();
+$('#discReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='再点一次确认重置';setTimeout(()=>{delete b.dataset.arm;b.textContent='重置图鉴进度';},3000);return;}
+  for(const k in discovered)delete discovered[k];saveDisc();refreshCatalogProgress();if(detailKind)renderDetail(detailKind);delete b.dataset.arm;b.textContent='重置图鉴进度';toast('图鉴进度已重置',true);};renderReagents();renderExps();
+cluster('paramecium',3,-6,-3,4);cluster('euglena',3,6,3,4);spawnCell('amoeba',2,-7);
+function hideIntro(){$('#intro').hidden=true;try{localStorage.setItem('cellLab.introSeen','1');}catch(e){}}
+$('#introFree').onclick=hideIntro;
+$('#introExp').onclick=()=>{hideIntro();startExp(0);};
+$('#bHelp').onclick=()=>{$('#intro').hidden=false;};
+try{if(localStorage.getItem('cellLab.introSeen'))$('#intro').hidden=true;}catch(e){}
+requestAnimationFrame(tick);
+window.__lab={get cells(){return cells;},enterSpecimen,specApply,leaveSpecimen,get mode(){return mode;},get specCell(){return specCell;},get sources(){return sources;},startExp,addSource,spawnCell,select,openDetail,enterCloseup,exitCloseup,discovered,get simTime(){return simTime;},setSpeed,get pr(){return pr;},renderer,camera};
+})();
+</script>
+</body>
+</html>
