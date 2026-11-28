@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="明明的游戏">
+<title>明明的游戏</title>
+<style>
+  :root{--bg:#0b1d2e;--card:#13304a;--line:#24517a;--txt:#eaf4ff;--sub:#9fbdd8;--accent:#ffd166}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{background:radial-gradient(ellipse at top,#16426b 0%,var(--bg) 60%) fixed;color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       padding:calc(env(safe-area-inset-top) + 40px) 20px calc(env(safe-area-inset-bottom) + 32px)}
+  header{text-align:center;margin-bottom:32px}
+  h1{font-size:30px;letter-spacing:4px;image-rendering:pixelated}
+  header p{color:var(--sub);margin-top:8px;font-size:14px}
+  .grid{display:grid;gap:16px;max-width:720px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  a.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);
+         border:2px solid var(--line);border-radius:14px;padding:18px;transition:transform .12s,border-color .12s}
+  a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
+  a.card:active{transform:scale(.98)}
+  .icon{flex:none;width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px}
+  .sea{background:linear-gradient(160deg,#2a9df4,#0d4f8b)}
+  .mom{background:linear-gradient(160deg,#ff8fab,#c9184a)}
+  .info h2{font-size:20px;margin-bottom:4px}
+  .info p{color:var(--sub);font-size:13px;line-height:1.5}
+  .tag{display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:999px;background:#0b1d2e;color:var(--accent);border:1px solid var(--line)}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 明明的游戏</h1>
+  <p>选一个开始玩吧</p>
+</header>
+<main class="grid">
+  <a class="card" href="./%E8%BF%B7%E8%8C%AB%E8%93%9D%E6%B5%B7.html">
+    <div class="icon sea">🌊</div>
+    <div class="info">
+      <h2>迷茫蓝海</h2>
+      <p>无边大陆上的像素生存冒险，河流与大海之间采集、建造、活下去。</p>
+      <span class="tag">建议电脑 · 键盘+鼠标</span>
+    </div>
+  </a>
+  <a class="card" href="./%E5%A4%A7%E6%88%98%E5%A6%88%E5%A6%88.html">
+    <div class="icon mom">👩</div>
+    <div class="info">
+      <h2>大战妈妈</h2>
+      <p>和妈妈的趣味大作战！</p>
+      <span class="tag">手机 / 电脑都能玩</span>
+    </div>
+  </a>
+</main>
+<footer>提示：在手机浏览器里选择“添加到主屏幕”，下次一点就能打开。</footer>
+</body>
+</html>
