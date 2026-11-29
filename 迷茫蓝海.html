@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d1b2a">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>迷茫蓝海</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
@@ -123,6 +124,8 @@ html.mob #chars,html.mob #mp{gap:8px;padding-top:6px}html.mob #chars .ttl,html.m
 #chatIn{pointer-events:auto;width:min(380px,70vw);text-align:left}
 html.mob #chat{left:50%;transform:translateX(-50%);top:6px;bottom:auto;align-items:center}
 #ttop #tChat{display:none}html.net #ttop #tChat{display:block}
+html.mob #pause{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px 14px;overflow-y:auto;padding:10px 18px}html.mob #pause .ttl{width:100%;font-size:30px;margin:0;text-align:center}html.mob #pause .mpmsg{width:100%;text-align:center}html.mob #pause button{min-width:176px;min-height:40px;font-size:16px;letter-spacing:2px}
+.mobonly{display:none}html.mob .mobonly{display:inline-block}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tc" class="hide"><div id="joy"><div id="knob"></div></div>
@@ -183,7 +186,7 @@ html.mob #chat{left:50%;transform:translateX(-50%);top:6px;bottom:auto;align-ite
  <h1 class="ttl">暂停</h1>
  <p id="pRoom" class="mpmsg hide"></p>
  <button id="pRes" class="prim">继续</button><button id="pSave">保存游戏</button>
- <button id="pGuide" class="sec">操作指南</button><button id="pSnd" class="sec">音效：开</button><button id="pMus" class="sec">音乐：开</button><button id="pCam" class="sec">视角偏移：中</button><button id="pMenu" class="sec">保存并返回主菜单</button>
+ <button id="pGuide" class="sec">操作指南</button><button id="pSnd" class="sec">音效：开</button><button id="pMus" class="sec">音乐：开</button><button id="pFS" class="sec mobonly">全屏：关</button><button id="pCam" class="sec">视角偏移：中</button><button id="pMenu" class="sec">保存并返回主菜单</button>
 </div>
 <div id="guide" class="hide" role="dialog" aria-label="操作指南">
  <div class="gbox">
@@ -199,7 +202,7 @@ html.mob #chat{left:50%;transform:translateX(-50%);top:6px;bottom:auto;align-ite
 <script>
 {
 'use strict';
-let LOWQ=false;const NET={on:false,role:null,c:null,hc:null,peer:null,code:'',rp:null,mid:0,did:0,rx:false,mq:[],sm:new Map(),acc:0,swN:0,ps:0,parts:{},joinCb:null,jt:0};
+let LOWQ=false,GUESTS=new Map();const NET={on:false,role:null,c:null,hc:null,peer:null,code:'',rp:null,mid:0,did:0,rx:false,mq:[],sm:new Map(),acc:0,swN:0,ps:0,parts:{},joinCb:null,jt:0};
 // ============ 基础 ============
 let SCALE=2;const TS=16,CH=32,REACH=46,KEY='mimang_lanhai_save_v1';
 const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
@@ -1052,7 +1055,7 @@ function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Arr
 let cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
-function initWorld(seed){projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
+function initWorld(seed){GUESTS=new Map();projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
 function newGame(seed){initWorld(seed);const [sx,sy]=findSpawn();P=newPlayer(sx,sy);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(objAt(sx+dx,sy+dy))setObj(sx+dx,sy+dy,0);
  inv=new Array(36).fill(null);equip=newEquip();sel=0;time=.05;day=1;cam.x=P.x;cam.y=P.y;helpT=0;}
 function newEquip(){return {head:null,body:null,legs:null,acc:[null,null,null,null,null]};}
@@ -1208,7 +1211,7 @@ function pushDrop(d){if(NET.role==='guest'&&netLive()){netSend({t:'dp',d:{id:d.i
 function dropSel(){const s=inv[sel];if(!s)return;const m=mWorld(),a=Math.atan2(m.y-P.y,m.x-P.x);const n=keys.ControlLeft?s.n:1;s.n-=n;pushDrop({id:s.id,n,u:s.u,x:P.x+Math.cos(a)*6,y:P.y+Math.sin(a)*6,vx:Math.cos(a)*90,vy:Math.sin(a)*90,z:6,vz:30,t:0,pick:1.2});if(!s.n)inv[sel]=null;}
 
 // ============ 怪物生成 ============
-function trySpawn(){const cap=isNight()?14:6;let nm=0;for(const e of mobs)if(!MD[e.type].animal&&!e.home)nm++;if(nm>=cap)return;const a=rnd(0,Math.PI*2),d=rnd(20,32)*TS;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);
+function trySpawn(){const cap=Math.round((isNight()?14:6)*(netGhost()?1.7:1));let nm=0;for(const e of mobs)if(!MD[e.type].animal&&!e.home)nm++;if(nm>=cap)return;const a=rnd(0,Math.PI*2),d=rnd(20,32)*TS;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);
  const t=tileAt(tx,ty),w=isWater(tx,ty),dist=Math.hypot(tx,ty);const night=isNight();
  const cand=[];let wk=null;for(const k in MD){const D=MD[k];if(D.animal)continue;if(!D.bi.includes(t)&&!(D.anyNight&&night&&!w&&t!==2))continue;if(D.night&&!night)continue;if(D.far&&dist<D.far)continue;if(!!D.water!==w)continue;if((D.sea||D.fresh)&&(wk||(wk=waterKind(tx,ty)))!==(D.sea?'sea':'fresh'))continue;if(D.minLD&&landDistC(tx,ty)<D.minLD)continue;for(let i=0;i<D.w;i++)cand.push(k);}
  if(!cand.length)return;if(!w&&objAt(tx,ty)&&OB[objAt(tx,ty)].solid)return;const type=cand[(Math.random()*cand.length)|0],D=MD[type];const sc=1+dist/3500;
@@ -1457,7 +1460,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
   else if(it.k===1){const d=it.d,ic=ICON[d.id];const bob=d.z>0?0:Math.round(Math.sin(now*3+d.x)*1);const inw=isWater(Math.floor(d.x/TS),Math.floor(d.y/TS));
    b.fillStyle='rgba(0,0,0,.2)';b.fillRect(Math.round(d.x-3-cx0),Math.round(d.y-cy0),6,1);b.drawImage(ic,0,0,16,16,Math.round(d.x-5-cx0),Math.round(d.y-10-d.z+bob-cy0),10,10);if(inw){b.fillStyle='rgba(58,134,195,.55)';b.fillRect(Math.round(d.x-5-cx0),Math.round(d.y-3-cy0),10,3);}}
   else if(it.k===2){const e=it.e,D=MD[e.type],c=mobSpr(e.type,e.f,e.dir<0,e.hurt>0);const mvg=(e.mv||0)>3,ph=now*9+(e.x*.13)%7;let yb=0;if(!D.water&&!D.fly&&mvg){yb=e.type==='rabbit'?Math.round(Math.abs(Math.sin(e.hop*1.6))*5):Math.round(Math.abs(Math.sin(ph))*1.6);}
-   if(e.pdir!==undefined&&e.pdir!==e.dir)e.turnT=now+.14;e.pdir=e.dir;const turnK=e.turnT>now?.5+.5*(1-(e.turnT-now)/.14):1;
+   if(e.pdir!==undefined&&e.pdir!==e.dir)e.turnT=now+.14;e.pdir=e.dir;const turnK=e.turnT>now?clamp(.5+.5*(1-(e.turnT-now)/.14),.5,1):1;
    const trl=D.boss&&(e.st==='dash'||e.st==='ram'||e.trailOn)||e.type==='swordfish'&&Math.hypot(e.vx||0,e.vy||0)>70||(e.lunge>0&&c.width>14);if(trl){(e.trail||(e.trail=[])).push({x:e.x,y:e.y,z:e.z||0,t:now});}if(e.trail){while(e.trail.length&&(now-e.trail[0].t>.22||e.trail.length>7))e.trail.shift();if(!trl&&!e.trail.length)e.trail=null;}
    const lg=e.lunge>0?Math.sin((.2-e.lunge)/.2*Math.PI)*4:0,lx=lg*(e.ldx||0),ly=lg*(e.ldy||0);
    const ez=Math.round(e.z||0);if(D.fly&&e.dying==null&&ez>=0)softShadow(e.x-cx0,e.y-cy0+1,c.width*.36,.32);
@@ -1673,9 +1676,9 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!=='play')return;if(invOpen){rcScroll+=e.deltaY>0?1:-1;return;}sel=(sel+(e.deltaY>0?1:-1)+9)%9;},{passive:false});
 
 // ============ 存档 ============
-function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
+function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,guests:[...GUESTS],popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
-function loadGame(o){initWorld(o.seed);FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;
+function loadGame(o){initWorld(o.seed);try{GUESTS=new Map((o.guests||[]).filter(g=>Array.isArray(g)&&typeof g[0]==='string'));}catch(e){GUESTS=new Map();}FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;
  for(const q of (o.mobs||[])){if(!MD[q.t])continue;const m=newMob(q.t,q.x,q.y,1);m.max=q.mx||m.max;m.hp=Math.min(q.hp,m.max);if(q.home)m.home=q.home;if(q.an)m.anchor=q.an;mobs.push(m);}}
 // ============ 性能：缓存贴图 ============
 const SHC=new Map();
@@ -1694,7 +1697,7 @@ let BGW=null,bgLast=0;
 function bgTicker(){const need=document.hidden&&NET.role==='host'&&netLive();if(need&&!BGW){try{BGW=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'],{type:'text/javascript'})));bgLast=performance.now();BGW.onmessage=()=>{if(!document.hidden||!netLive()){bgTicker();return;}const t=performance.now();let dt=Math.min(.25,(t-bgLast)/1000);bgLast=t;try{while(dt>1e-4){const s=Math.min(.05,dt);if(HITSTOP>0)HITSTOP-=s;else update(s);dt-=s;}}catch(e){console.error(e);}};}catch(e){}}else if(!need&&BGW){BGW.terminate();BGW=null;}}
 document.addEventListener('visibilitychange',bgTicker);
 // ============ 双人联机 ============
-const MSK=new Set(['tgt','fleeSrc','follow','trail','acc','rx','ry']);
+const MSK=new Set(['tgt','fleeSrc','follow','trail','acc','rx','ry','turnT','pdir','snt']);
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100;
 function ser(o,skip){const r={};for(const k in o){if(skip&&skip.has(k))continue;const v=o[k],t=typeof v;if(t==='number')r[k]=Number.isFinite(v)?Math.round(v*100)/100:0;else if(t==='string'||t==='boolean')r[k]=v;else if(Array.isArray(v)){if(v.length<=8&&v.every(x=>typeof x==='number'))r[k]=v.map(r2);}else if(v&&t==='object'&&Object.getPrototypeOf(v)===Object.prototype){const q={};let ok=true;for(const kk in v){const vv=v[kk],tt=typeof vv;if(tt==='number'||tt==='string'||tt==='boolean')q[kk]=vv;else{ok=false;break;}}if(ok)r[k]=q;}}return r;}
 const netLive=()=>!!(NET.c&&NET.c.ok);
@@ -1715,11 +1718,11 @@ function netHost(cb){netStop();NET.role='host';
   peer.on('connection',dc=>{if(NET.c&&NET.c.ok){dc.on('open',()=>{try{dc.send(JSON.stringify({t:'full'}));}catch(e){}setTimeout(()=>{try{dc.close();}catch(e){}},400);});return;}const C=peerConn(dc);C.onopen=()=>{if(NET.c&&NET.c.ok){C.close();return;}NET.c=C;NET.on=true;};});
   peer.on('disconnected',()=>{try{if(NET.peer===peer&&!peer.destroyed)peer.reconnect();}catch(e){}});};go();}).catch(()=>{cb(false,'联机组件加载失败，请检查网络');netStop();});}
 function netJoin(code,cb){netStop();NET.role='guest';NET.joinCb=cb;NET.code=code;
- if(useBC()){bcConn(code,'g',C=>{NET.c=C;NET.on=true;netSend({t:'hello',ch:CHAR,v:1});});return;}
+ if(useBC()){bcConn(code,'g',C=>{NET.c=C;NET.on=true;netSend({t:'hello',ch:CHAR,v:1,pid:myPid()});});return;}
  loadPeer().then(()=>{const peer=new Peer(Object.assign({debug:0},window.__PEERCFG||{}));NET.peer=peer;NET.jt=setTimeout(()=>{if(NET.role==='guest'&&state!=='play')netFail('连接超时，请确认房间号和网络');},20000);
-  peer.on('open',()=>{const dc=peer.connect('mmlh-'+code,{reliable:true,serialization:'raw'}),C=peerConn(dc);C.onopen=()=>{NET.c=C;NET.on=true;netSend({t:'hello',ch:CHAR,v:1});};});
+  peer.on('open',()=>{const dc=peer.connect('mmlh-'+code,{reliable:true,serialization:'raw'}),C=peerConn(dc);C.onopen=()=>{NET.c=C;NET.on=true;netSend({t:'hello',ch:CHAR,v:1,pid:myPid()});};});
   peer.on('error',e=>{if(NET.peer!==peer)return;if(state==='play'){netLost();return;}netFail(e.type==='peer-unavailable'?'找不到这个房间，请确认房间号':'连接失败（'+(e.type||'网络错误')+'）');});}).catch(()=>netFail('联机组件加载失败，请检查网络'));}
-function netStop(){if(NET.c){try{NET.c.close();}catch(e){}}if(NET.hc&&NET.hc!==NET.c){try{NET.hc.close();}catch(e){}}if(NET.peer){try{NET.peer.destroy();}catch(e){}}clearTimeout(NET.jt);Object.assign(NET,{on:false,role:null,c:null,hc:null,peer:null,code:'',rp:null,mq:[],parts:{},joinCb:null});NET.sm.clear();netClass();bgTicker();chatClose();}
+function netStop(){if(NET.c){try{NET.c.close();}catch(e){}}if(NET.hc&&NET.hc!==NET.c){try{NET.hc.close();}catch(e){}}if(NET.peer){try{NET.peer.destroy();}catch(e){}}clearTimeout(NET.jt);Object.assign(NET,{rtt:0,on:false,role:null,c:null,hc:null,peer:null,code:'',rp:null,mq:[],parts:{},joinCb:null});NET.sm.clear();netClass();bgTicker();chatClose();}
 function netFail(msg){const cb=NET.joinCb;netStop();if(cb)cb(false,msg);else mpMsg(msg,true);}
 function netLost(){if(NET.role==='guest'){NET.c=null;NET.on=false;toastMsg('与主机的连接断开了',3);setTimeout(()=>{if(NET.role==='guest'){netStop();hide('pause');hide('dead');invOpen=false;container=null;trader=null;menuWorld();show('menu');refreshMenu();}},1600);}
  else if(NET.role==='host'){const n=NET.rp?NET.rp.ch.name:'好友';NET.c=null;NET.on=false;NET.rp=null;NET.mq=[];toastMsg(n+' 离开了房间',3);chatLog('系统',n+' 离开了房间','#ffe08a');netClass();bgTicker();if(NET.hc&&!NET.peer){const code=NET.code;try{NET.hc.close();}catch(e){}NET.hc=bcConn(code,'h',C=>{NET.c=C;NET.on=true;});}}}
@@ -1733,11 +1736,16 @@ function netAt(fn){const G=NET.rp&&netLive()&&NET.role==='host'&&NET.rp.p;if(G&&
 const netGhost=()=>NET.role==='host'&&NET.rp&&netLive()?NET.rp.p:null;
 function updMobN(e,dt){const G=netGhost();if(G&&!G.dead&&(P.dead||Math.hypot(G.x-e.x,G.y-e.y)<Math.hypot(P.x-e.x,P.y-e.y))){const s=P;P=G;try{updMob(e,dt);}finally{P=s;}}else updMob(e,dt);}
 function nearD(e){const G=netGhost();let d=Math.abs(e.x-P.x)+Math.abs(e.y-P.y);if(G)d=Math.min(d,Math.abs(e.x-G.x)+Math.abs(e.y-G.y));return d;}
-function netGuestInit(o){initWorld(o.seed);FORCED=o.forced||[];TESTZ=o.testz||null;NET.rx=true;mods=new MMap(o.mods||[]);floors=new MMap(o.floors||[]);NET.rx=false;chests=new Map(o.chests||[]);boats=(o.boats||[]).map(x=>({x:+x.x,y:+x.y,dir:x.dir||1,bid:x.bid}));P=newPlayer(o.sx,o.sy);P.x=o.hx+14;P.y=o.hy+4;inv=new Array(36).fill(null);equip=newEquip();sel=0;time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;helpT=0;mobs=[];drops=[];
- NET.rp=mkRemote(o.ch,o.hx,o.hy);hide('mp');hide('menu');hide('chars');state='play';mpLabels();netClass();toastMsg('已加入 '+NET.rp.ch.name+' 的世界 · 按回车键聊天',4);}
+function myPid(){let id='';try{id=localStorage.getItem('mimang_pid')||'';if(!id){id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('mimang_pid',id);}}catch(e){id='p'+Math.random().toString(36).slice(2,10);}return id;}
+function guestState(){const cl=a=>a.map(s=>s&&IT[s.id]?{id:s.id,n:s.n,u:s.u}:null);return {inv:cl(inv),equip:JSON.parse(JSON.stringify(equip||newEquip())),hp:Math.ceil(P.hp),food:r1(P.food),water:r1(P.water),x:r1(P.x),y:r1(P.y),sx:P.sx,sy:P.sy,dead:P.dead?1:0,sel};}
+function restoreGuest(g){if(!g||!Array.isArray(g.inv))return false;try{inv=g.inv.slice(0,36).map(s=>s&&IT[s.id]&&s.n>0?{id:s.id,n:Math.min(999,s.n|0),u:s.u}:null);while(inv.length<36)inv.push(null);const e=g.equip||{},ok=v=>v&&IT[v.id]?v:null;equip={head:ok(e.head),body:ok(e.body),legs:ok(e.legs),acc:[0,1,2,3,4].map(i=>ok((e.acc||[])[i]))};
+ if(typeof g.sx==='number'){P.sx=g.sx;P.sy=g.sy;}if(g.dead){P.x=P.sx*TS+8;P.y=P.sy*TS+12;P.hp=100;P.food=Math.max(60,+g.food||60);P.water=Math.max(60,+g.water||60);}else{P.x=+g.x||P.x;P.y=+g.y||P.y;P.hp=clamp(+g.hp||100,1,999);P.food=clamp(+g.food,0,100);P.water=clamp(+g.water,0,100);}sel=clamp(g.sel|0,0,8);ST=calcStats();return true;}catch(err){inv=new Array(36).fill(null);equip=newEquip();return false;}}
+function netSaveGuest(leave){if(NET.role==='guest'&&netLive()&&P)netSend({t:'gs',g:guestState(),leave:leave?1:0});}
+function netGuestInit(o){initWorld(o.seed);FORCED=o.forced||[];TESTZ=o.testz||null;NET.rx=true;mods=new MMap(o.mods||[]);floors=new MMap(o.floors||[]);NET.rx=false;chests=new Map(o.chests||[]);boats=(o.boats||[]).map(x=>({x:+x.x,y:+x.y,dir:x.dir||1,bid:x.bid}));P=newPlayer(o.sx,o.sy);P.x=o.hx+14;P.y=o.hy+4;inv=new Array(36).fill(null);equip=newEquip();sel=0;time=o.time;day=o.day;helpT=0;mobs=[];drops=[];const back=restoreGuest(o.me);cam.x=P.x;cam.y=P.y;
+ NET.rp=mkRemote(o.ch,o.hx,o.hy);hide('mp');hide('menu');hide('chars');state='play';mpLabels();netClass();toastMsg((back?'欢迎回到 ':'已加入 ')+NET.rp.ch.name+' 的世界'+(MOBILE?'':' · 按回车键聊天'),4);}
 function netRecv(o){const H=NET.role==='host';
  switch(o.t){
- case 'hello':if(!H)return;NET.rp=mkRemote(o.ch,P.x+14,P.y+4);NET.swN++;NET.sm.clear();for(const bt of boats)if(!bt.bid)bt.bid='b'+(++NET.mid);netSend({t:'init',boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],time,day,sx:P.sx,sy:P.sy,hx:P.x,hy:P.y,ch:CHAR});toastMsg(NET.rp.ch.name+' 加入了房间',3);chatLog('系统',NET.rp.ch.name+' 加入了房间','#ffe08a');sfx('ui');netClass();bgTicker();break;
+ case 'hello':if(!H)return;NET.rp=mkRemote(o.ch,P.x+14,P.y+4);NET.rp.pid=typeof o.pid==='string'?o.pid.slice(0,40):'';NET.swN++;NET.sm.clear();for(const bt of boats)if(!bt.bid)bt.bid='b'+(++NET.mid);netSend({t:'init',me:NET.rp.pid&&GUESTS.get(NET.rp.pid)||null,boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],time,day,sx:P.sx,sy:P.sy,hx:P.x,hy:P.y,ch:CHAR});toastMsg(NET.rp.ch.name+' 加入了房间',3);chatLog('系统',NET.rp.ch.name+' 加入了房间','#ffe08a');sfx('ui');netClass();bgTicker();break;
  case 'init':if(H)return;if(NET.joinCb)NET.joinCb(true);NET.joinCb=null;clearTimeout(NET.jt);netGuestInit(o);break;
  case 'full':netFail('房间已满（最多2人）');break;
  case 'ps':if(H&&NET.rp){applyP(NET.rp,o.p);if(o.hold){const e=mobs.find(m=>m.nid===o.hold);if(e){e.vx=e.vy=0;e.tt=Math.max(e.tt||0,.6);}}}break;
@@ -1762,6 +1770,9 @@ function netRecv(o){const H=NET.role==='host';
   mobs=nm;const od=new Map(drops.map(d=>[d.did,d]));drops=(o.d||[]).map(s=>{const d=od.get(s.did);if(d){Object.assign(d,s);return d;}return Object.assign({vx:0,vy:0,vz:0},s);});
   projs=projs.filter(p=>!p.mir).concat((o.pr||[]).map(p=>Object.assign(p,{mir:1})));}break;
  case 'rs':if(H)NET.sm.clear();break;
+ case 'pi':netSend({t:'po',ts:o.ts});break;
+ case 'po':if(typeof o.ts==='number'){const r=performance.now()-o.ts;NET.rtt=NET.rtt?NET.rtt*.6+r*.4:r;}break;
+ case 'gs':if(H&&NET.rp&&NET.rp.pid&&o.g&&Array.isArray(o.g.inv)){GUESTS.set(NET.rp.pid,o.g);if(o.leave)save(true);}break;
  case 'pj':if(H&&o.p)projs.push(Object.assign(o.p,{mir:1}));break;
  case 'bt':if(o.op==='add'&&o.b&&!boats.some(x=>x.bid===o.b.bid))boats.push({x:+o.b.x,y:+o.b.y,dir:o.b.dir||1,bid:o.b.bid});else if(o.op==='del'){const i=boats.findIndex(x=>x.bid===o.bid);if(i>=0&&boats[i]!==P.boat)boats.splice(i,1);}break;
  case 'chat':if(NET.rp&&typeof o.s==='string'){const t=o.s.slice(0,40);NET.rp.bub={s:t,t:5};chatLog(NET.rp.ch.name,t,'#bfe6ff');sfx('ui');}break;
@@ -1776,14 +1787,16 @@ function netTick(dt){if(!netLive())return;if(P.swing>NET.ps+.01)NET.swN++;NET.ps
  if(NET.mq.length){netSend({t:'mod',a:NET.mq});NET.mq=[];}
  const R=NET.rp;if(R){const p=R.p,k=Math.min(1,dt*14);if(R.tx!=null){p.x+=(R.tx-p.x)*k;p.y+=(R.ty-p.y)*k;}p.swing-=dt;p.iv-=dt;}
  if(NET.role==='guest'){for(const e of mobs)if(e.rx!=null){const k2=Math.min(1,dt*12);e.x+=(e.rx-e.x)*k2;e.y+=(e.ry-e.y)*k2;}}
+ if((NET.piT=(NET.piT||0)-dt)<=0){NET.piT=2;netSend({t:'pi',ts:performance.now()});}
  NET.acc+=dt;if(NET.acc<1/15)return;NET.acc=0;
+ if(NET.role==='guest'&&(NET.gsT=(NET.gsT||0)-1/15)<=0){NET.gsT=5;netSaveGuest(0);}
  if(NET.role==='guest')netSend({t:'ps',p:pst(),hold:trader&&trader.e&&trader.e.nid||0});
  else if(R){const g=R.p,near=(x,y)=>Math.abs(x-g.x)<560&&Math.abs(y-g.y)<440;
-  netSend({t:'st',p:pst(),tm:time,dy:day,m:mobDelta(near),d:drops.filter(d=>!d.gone&&near(d.x,d.y)).map(d=>({did:d.did,id:d.id,n:d.n,u:d.u,x:r1(d.x),y:r1(d.y),z:r1(d.z),t:r1(d.t),pick:r1(d.pick)})),pr:projs.filter(p=>!p.done&&!p.mir&&near(p.x,p.y)).map(p=>ser(p))});}}
+  netSend({t:'st',p:pst(),tm:time,dy:day,m:mobDelta(near),d:drops.filter(d=>!d.gone&&near(d.x,d.y)).map(d=>({did:d.did,id:d.id,n:d.n,u:d.u,x:r1(d.x),y:r1(d.y),z:r1(d.z),t:r1(d.t),pick:r1(d.pick)})),pr:projs.filter(p=>!p.done&&!p.mir&&near(p.x,p.y)).map(p=>ser(p,MSK))});}}
 let RAIM=null;
 function drawRemote(cx0,cy0,now){const R=NET.rp;if(!R)return;const s=[P,inv,sel,equip,CHAR];P=R.p;inv=[R.held?{id:R.held,n:1}:null];sel=0;equip=R.eq;CHAR=R.ch;RAIM=R.a;try{drawPlayer(cx0,cy0,now);}finally{P=s[0];inv=s[1];sel=s[2];equip=s[3];CHAR=s[4];RAIM=null;}}
 function drawNetUI(cx0,cy0){if(NET.role==='host'&&!netLive()&&NET.code){const s='房间号 '+NET.code+' · 等待好友加入';tag(s,W/2,mobs.some(m=>MD[m.type].boss&&m.dying==null)?78:22,'#ffe08a',12);}
- if(!netLive()||!NET.rp)return;const R=NET.rp;if(!R.p.dead){const sx=(R.p.x-cx0)*SCALE,sy=(R.p.y-(R.p.boat?30:36)-cy0)*SCALE;tag(R.ch.name,sx,sy,'#bfe6ff',11);const w=34,hp=clamp(R.p.hp/100,0,1);ctx.fillStyle='#0b121c';ctx.fillRect(Math.round(sx-w/2)-1,Math.round(sy+11),w+2,5);ctx.fillStyle='#d8383e';ctx.fillRect(Math.round(sx-w/2),Math.round(sy+12),Math.round(w*hp),3);}
+ if(!netLive()||!NET.rp)return;const R=NET.rp;if(NET.rtt){const ms=Math.round(NET.rtt),c=ms<120?'#8fe88f':ms<300?'#ffe08a':'#ff8a7a';T('延迟 '+ms+'ms',W-(MOBILE?150:160),MOBILE?172:182,c,11,'center');}if(!R.p.dead){const sx=(R.p.x-cx0)*SCALE,sy=(R.p.y-(R.p.boat?30:36)-cy0)*SCALE;tag(R.ch.name,sx,sy,'#bfe6ff',11);const w=34,hp=clamp(R.p.hp/100,0,1);ctx.fillStyle='#0b121c';ctx.fillRect(Math.round(sx-w/2)-1,Math.round(sy+11),w+2,5);ctx.fillStyle='#d8383e';ctx.fillRect(Math.round(sx-w/2),Math.round(sy+12),Math.round(w*hp),3);}
  if(!P.dead)tag(CHAR.name,(P.x-cx0)*SCALE,(P.y-(P.boat?30:36)-cy0)*SCALE,'#ffe08a',11);
  const bub=(o,x,y)=>{if(o&&o.bub){ctx.globalAlpha=Math.min(1,o.bub.t*2);tag(o.bub.s,x,y,'#ffffff',12);ctx.globalAlpha=1;}};
  if(!R.p.dead)bub(R,(R.p.x-cx0)*SCALE,(R.p.y-(R.p.boat?30:36)-cy0)*SCALE-28);if(!P.dead)bub(P,(P.x-cx0)*SCALE,(P.y-(P.boat?30:36)-cy0)*SCALE-26);
@@ -1797,13 +1810,21 @@ function chatClose(){const i=document.getElementById('chatIn');if(!i)return;i.cl
 function chatSend(){const i=document.getElementById('chatIn'),t=i.value.trim().slice(0,40);if(t&&netLive()){netSend({t:'chat',s:t});P.bub={s:t,t:5};chatLog(CHAR.name,t,'#ffe08a');}chatClose();}
 document.getElementById('chatIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();chatSend();}else if(e.key==='Escape'){e.preventDefault();chatClose();}});
 document.getElementById('chatIn').addEventListener('blur',()=>setTimeout(chatClose,150));
-function show(id){document.getElementById(id).classList.remove('hide');if(id==='pause')mpLabels();}function hide(id){document.getElementById(id).classList.add('hide');}
+// ---- 手机全屏 ----
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function goFS(force){if(!MOBILE&&!force)return;const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq||fsEl())return fsLabel();try{const p=rq.call(el,{navigationUI:'hide'});const lock=()=>{try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{});}catch(e){}setTimeout(resize,200);fsLabel();};if(p&&p.then)p.then(lock).catch(()=>{});else lock();}catch(e){}}
+function exitFS(){const ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex&&fsEl()){try{const p=ex.call(document);if(p&&p.catch)p.catch(()=>{});}catch(e){}}setTimeout(()=>{resize();fsLabel();},200);}
+function fsLabel(){const b2=document.getElementById('pFS');if(b2){const can=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);b2.textContent=can?'全屏：'+(fsEl()?'开':'关'):'全屏：请用“添加到主屏幕”';}}
+document.getElementById('pFS').onclick=()=>{fsEl()?exitFS():goFS(true);};
+document.addEventListener('fullscreenchange',()=>{resize();fsLabel();});document.addEventListener('webkitfullscreenchange',()=>{resize();fsLabel();});
+for(const id of ['bNew','bCont','mpUseSave','mpNewW','mpJoin','dRes'])document.getElementById(id).addEventListener('click',()=>goFS());
+function show(id){document.getElementById(id).classList.remove('hide');if(id==='pause'){mpLabels();fsLabel();}}function hide(id){document.getElementById(id).classList.add('hide');}
 function seedFrom(s){s=(s||'').trim();if(!s)return (Math.random()*1e9)|0;if(/^-?\d+$/.test(s))return +s|0;let h=7;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h|0;}
 const bCont=document.getElementById('bCont');function refreshMenu(){bCont.classList.toggle('hide',!loadSave());}
 bCont.onclick=()=>{const o=loadSave();if(!o)return;loadGame(o);hide('menu');state='play';toastMsg('欢迎回来');};
 const pSnd=document.getElementById('pSnd'),pMus=document.getElementById('pMus');function audioLabels(){pSnd.textContent='音效：'+(SFX.on?'开':'关');pMus.textContent='音乐：'+(SFX.music?'开':'关');}setTimeout(audioLabels,0);
 pSnd.onclick=()=>{SFX.on=!SFX.on;audioSave();audioLabels();audioInit();sfx('ui');};pMus.onclick=()=>{SFX.music=!SFX.music;audioSave();audioLabels();};
-addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
+addEventListener('pagehide',()=>{netSaveGuest(1);if(NET.role==='host')save(true);});addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 document.getElementById('bNew').onclick=()=>{const v=document.getElementById('seed').value,tst=/^(test|测试)$/i.test(v.trim());newGame(tst?777:v.trim()?seedFrom(v):menuSeed);if(tst)testSetup();hide('menu');state='play';};
 function placeTestRuins(sx,sy){const types=Object.keys(RUINS).filter(k=>!RUINS[k].dup),rects=[[sx-4,sy-4,9,9]];FORCED=[];TESTZ={x:sx,y:sy,R:90};
  const ok=(t,x0,y0)=>{const tpl=RTPL[RUINS[t].tpl||t],h=tpl.length,w=tpl[0].length;for(const [rx,ry,rw,rh] of rects)if(x0<rx+rw+3&&x0+w+3>rx&&y0<ry+rh+3&&y0+h+3>ry)return null;let chx=0,chy=0;
@@ -1852,9 +1873,9 @@ document.getElementById('mpCode').onkeydown=e=>{if(e.key==='Enter')document.getE
 document.getElementById('mpCancel').onclick=()=>{netStop();mpView('mpHome');mpMsg('');};
 document.getElementById('bHelp').onclick=()=>openGuide('menu');
 document.getElementById('pRes').onclick=()=>{state='play';hide('pause');};
-document.getElementById('pSave').onclick=()=>{state='play';save();state='pause';};
+document.getElementById('pSave').onclick=()=>{if(NET.role==='guest'){netSaveGuest(1);toastMsg('已保存：下次加入这个房主的世界会恢复你的物品和位置',3.5);return;}state='play';save();state='pause';};
 const pCam=document.getElementById('pCam');pCam.onclick=()=>{camMode=(camMode+1)%3;pCam.textContent='视角偏移：'+CAMN[camMode];};
-document.getElementById('pMenu').onclick=()=>{if(NET.role==='guest'){netSend({t:'bye'});netStop();}else{save(true);if(NET.role){netSend({t:'bye'});netStop();}}mpLabels();hide('pause');menuWorld();show('menu');refreshMenu();};
+document.getElementById('pMenu').onclick=()=>{if(NET.role==='guest'){netSaveGuest(1);const c=NET.c;setTimeout(()=>{try{c&&c.send(JSON.stringify({t:'bye'}));}catch(e){}netStop();},250);NET.role='leaving';}else{save(true);if(NET.role){netSend({t:'bye'});netStop();}}mpLabels();hide('pause');menuWorld();show('menu');refreshMenu();};
 document.getElementById('dRes').onclick=respawn;
 
 // ============ 像素标题 ============
