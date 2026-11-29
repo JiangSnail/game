@@ -392,7 +392,14 @@ ic('mackerel',fishIc(['#1a3a4a','#2a6a7a','#9ac0c8','#eef4f4'],{stripe:'#0e2a34'
 ic('tuna',fishIc(['#0e1e3a','#22406e','#5a7aa8','#d8e0ea'],{rx:6,ry:3.4,cx:8}));
 ic('puffer',fishIc(['#6a5020','#c8a040','#e8cc70','#fff4d0'],{rx:4,ry:3.8,cx:9,spike:1,spot:'#6a5020'}));
 ic('swordfish',fishIc(['#121e34','#23406a','#5a82b8','#d8e4ee'],{rx:4.5,ry:2.6,cx:7,bill:1,sail:1}));
-ic('crossbow',g=>{ln(g,3,13,12,4,'#5a3a1e');ln(g,4,13,13,4,'#a87244');ln(g,2,7,7,2,'#8a8a96');ln(g,9,14,14,9,'#8a8a96');R(g,7,2,1,1,'#c8c8d4');R(g,14,9,1,1,'#c8c8d4');ln(g,3,7,10,14,'#e8e0c8');R(g,4,11,2,2,'#3a2410');});
+ic('crossbow',g=>{const P={};const put=(x,y,c,z=0)=>{x=Math.round(x);y=Math.round(y);if(x<1||y<1||x>14||y>14)return;const k=x+','+y;if(!P[k]||P[k].z<=z)P[k]={c,z};};
+ const d=[Math.SQRT1_2,-Math.SQRT1_2],n=[Math.SQRT1_2,Math.SQRT1_2],A=[2.2,13.8],B=[11.4,4.6],F=[B[0]+d[0]*.6,B[1]+d[1]*.6],bendK=.16,lim=s2=>[F[0]+n[0]*s2-d[0]*bendK*s2*s2,F[1]+n[1]*s2-d[1]*bendK*s2*s2],nut=[A[0]+(B[0]-A[0])*.52,A[1]+(B[1]-A[1])*.52];
+ for(const sg of [-1,1]){const T=lim(sg*5.4);for(let t=0;t<=1;t+=.07)put(T[0]+(nut[0]-T[0])*t,T[1]+(nut[1]-T[1])*t,'#d8cba8',0);}
+ for(let t=0;t<=1;t+=.035){const x=A[0]+(B[0]-A[0])*t,y=A[1]+(B[1]-A[1])*t,end=t<.16;for(let w=-1.1;w<=1.1;w+=.55){const c=w<-.5?(end?'#a87244':'#d8a468'):w>.5?'#5a3a1e':(end?'#6a4628':'#8a5a32');put(x+n[0]*w,y+n[1]*w,c,2);}}
+ for(let s2=-5.4;s2<=5.4;s2+=.2){const [x,y]=lim(s2),edge=Math.abs(s2)>4.6;put(x,y,edge?'#e8ecf4':'#a8aebb',4);if(!edge)put(x+d[0]*.9,y+d[1]*.9,'#6a6e7a',3);}
+ put(F[0]+d[0]*1.6,F[1]+d[1]*1.6,'#e8ecf4',5);put(nut[0]-n[0]*1.1,nut[1]-n[1]*1.1,'#3a2410',3);
+ const keys=Object.keys(P);for(const k of keys){const [x,y]=k.split(',').map(Number);for(const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k2=(x+ox)+','+(y+oy);if(!P[k2])P[k2]={c:'#1e130a',z:-1};}}
+ for(const k in P){const [x,y]=k.split(',').map(Number);if(x<0||y<0||x>15||y>15)continue;R(g,x,y,1,1,P[k].c);}});
 ic('bolt',g=>{ln(g,3,13,12,4,'#a87244');R(g,12,3,2,2,'#c8c8d4');R(g,13,2,1,1,'#ffffff');R(g,2,12,2,1,'#e8e8e8');R(g,3,14,1,1,'#e8e8e8');R(g,2,13,1,1,'#c83a3a');});
 ic('rod',g=>{ln(g,2,14,13,2,'#5a3a1e');ln(g,3,14,14,2,'#a87244');R(g,4,10,3,3,'#3a3a40');R(g,5,11,1,1,'#c8c8d0');ln(g,14,2,14,10,'#e8e8e8');R(g,13,10,3,2,'#e03a2a');R(g,13,12,3,2,'#ffffff');});
 ic('gold_rod',g=>{ln(g,2,14,13,2,'#5a5a66');ln(g,3,14,14,2,'#c8c8d4');R(g,4,10,3,3,'#d4a31c');R(g,5,11,1,1,'#ffe066');ln(g,14,2,14,10,'#e8e8e8');R(g,13,10,3,2,'#e03a2a');R(g,13,12,3,2,'#ffffff');});
