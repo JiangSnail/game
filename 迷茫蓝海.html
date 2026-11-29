@@ -1109,7 +1109,7 @@ function updWhale(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*2;e.stT-=dt;e.ft+=dt;if(
   if(e.stT<=0){if(e.leave){e.dead=true;return;}let ok=false;for(let k=0;k<16&&!ok;k++){const a=rnd(0,6.28),d=rnd(30,90),sx=P.x+Math.cos(a)*d,sy=P.y+Math.sin(a)*d*.6;if(waterAt(sx,sy)&&waterAt(sx+64,sy)&&waterAt(sx-64,sy)){e.x=sx;e.y=sy;ok=true;}}
    e.st='rise';e.stT=1.1;e.breach=1;e.dir=dx>0?1:-1;quake=1;sfx('splash',e.x,e.y);for(let i=0;i<4;i++)ripples.push({x:e.x+rnd(-30,30),y:e.y,t:-i*.1});whaleSpout(e,14);}}
  wMove(e,e.vx*dt,e.vy*dt);if(Math.hypot(e.vx,e.vy)>30&&Math.random()<dt*6)ripples.push({x:e.x-e.dir*82,y:e.y+rnd(-3,3),t:0});e.mv=0;}
-function seaTick(dt){if(!P||P.dead)return;P.seaT=(P.seaT||0)-dt;if(P.seaT>0)return;P.seaT=6;
+function seaTick(dt){if(!P||P.dead)return;if(P.testWhale){P.twT=(P.twT||0)-dt;if(P.twT<=0){P.twT=.5;const tx=Math.floor(P.x/TS),ty=Math.floor(P.y/TS);if(isWater(tx,ty)&&landDist(tx,ty,8)>=4&&!mobs.some(m=>MD[m.type].boss&&m.dying==null)&&spawnWhale(P.x,P.y))P.testWhale=0;}}P.seaT=(P.seaT||0)-dt;if(P.seaT>0)return;P.seaT=6;
  if(!P.boat||mobs.some(m=>MD[m.type].boss&&m.dying==null))return;const ld=landDistC(Math.floor(P.x/TS),Math.floor(P.y/TS));if(ld>=36&&Math.random()<.04)spawnWhale(P.x,P.y);}
 function mobTarget(e,D,ag,hostile,dist,dt){const ok=m=>m&&!m.dead&&m.dying==null&&mobs.includes(m);
  if(e.tgt&&(!ok(e.tgt)||Math.hypot(e.tgt.x-e.x,e.tgt.y-e.y)>Math.max(ag,120)*1.5))e.tgt=null;
@@ -1458,7 +1458,8 @@ bCont.onclick=()=>{const o=loadSave();if(!o)return;loadGame(o);hide('menu');stat
 const pSnd=document.getElementById('pSnd'),pMus=document.getElementById('pMus');function audioLabels(){pSnd.textContent='音效：'+(SFX.on?'开':'关');pMus.textContent='音乐：'+(SFX.music?'开':'关');}setTimeout(audioLabels,0);
 pSnd.onclick=()=>{SFX.on=!SFX.on;audioSave();audioLabels();audioInit();sfx('ui');};pMus.onclick=()=>{SFX.music=!SFX.music;audioSave();audioLabels();};
 addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
-document.getElementById('bNew').onclick=()=>{const v=document.getElementById('seed').value;newGame(v.trim()?seedFrom(v):menuSeed);hide('menu');state='play';};
+document.getElementById('bNew').onclick=()=>{const v=document.getElementById('seed').value,tst=/^(test|测试)$/i.test(v.trim());newGame(tst?777:v.trim()?seedFrom(v):menuSeed);if(tst)testSetup();hide('menu');state='play';};
+function testSetup(){P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);spawnDrop('bandage',6,P.x,P.y+18,true,1);toastMsg('测试世界：仙人掌花、铁锭和绷带在脚边，往海里游一段会遇到蓝鲸',6);}
 document.getElementById('bHelp').onclick=()=>openGuide('menu');
 document.getElementById('pRes').onclick=()=>{state='play';hide('pause');};
 document.getElementById('pSave').onclick=()=>{state='play';save();state='pause';};
