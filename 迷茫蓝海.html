@@ -303,6 +303,9 @@ O_SPR[75]=spr(80,66,g=>{const L=['#4a2e16','#6a4628','#8a5a32','#a87244'];
  g.globalAlpha=.35;R(g,5,65,70,1,'#000');g.globalAlpha=1;});
 O_SPR[72]=spr(80,52,g=>{blob(g,40,36,37,28,['#7a9ab8','#c8dcee','#e6f0fa','#ffffff'],2);for(let y=14;y<52;y+=6){g.globalAlpha=.45;R(g,3,y,74,1,'#8aa8c4');g.globalAlpha=1;for(let x=(y%12?6:12);x<76;x+=12){g.globalAlpha=.45;R(g,x,y-6,1,6,'#8aa8c4');g.globalAlpha=1;}}g.clearRect(0,51,80,1);
  blob(g,40,44,12,9,['#7a9ab8','#c8dcee','#e6f0fa','#ffffff'],4);blob(g,40,47,7,7,['#2a3a4a','#1a2632','#22303e','#2e4050'],5);g.clearRect(30,51,20,1);R(g,30,40,20,2,'#e6f0fa');R(g,22,12,6,3,'#ffffff');R(g,57,22,3,2,'#ffffff');});
+O_SPR[76]=spr(22,46,g=>{g.globalAlpha=.55;R(g,2,42,18,3,'#6a5a44');g.globalAlpha=1;ln(g,4,43,8,41,'#3a2e22');ln(g,17,44,13,41,'#3a2e22');ln(g,11,45,11,42,'#3a2e22');R(g,3,41,2,2,'#8a8a90');R(g,17,40,2,2,'#7a7a80');R(g,7,44,2,1,'#9a9aa2');
+ R(g,9,12,4,30,'#c8d0dc');R(g,9,12,1,30,'#eef2f8');R(g,12,12,1,30,'#8a92a2');R(g,10,14,1,27,'#9aa2b2');R(g,8,12,6,1,'#22262e');R(g,8,12,1,30,'#22262e');R(g,13,12,1,30,'#22262e');
+ R(g,3,9,16,3,'#d4a31c');R(g,3,9,16,1,'#ffe066');R(g,3,11,16,1,'#8a6a10');R(g,2,9,1,3,'#3a2a08');R(g,19,9,1,3,'#3a2a08');R(g,9,1,4,8,'#5a3a1e');for(let y=2;y<8;y+=2)R(g,9,y,4,1,'#3a2410');blob(g,11,1.5,2.6,1.8,['#3a2a08','#b8860c','#e8b42a','#fff0a0'],2);});
 O_SPR[73]=spr(16,26,g=>{blob(g,8,20,5.5,5,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],1);blob(g,8,12,4.2,3.8,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],2);blob(g,8,6,3.2,3,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],3);R(g,6,5,1,1,'#1a1a1a');R(g,9,5,1,1,'#1a1a1a');R(g,8,6,3,1,'#f08a20');ln(g,3,11,0,8,'#6a4628');ln(g,13,11,16,8,'#6a4628');R(g,5,1,6,2,'#2a2a30');R(g,4,3,8,1,'#2a2a30');R(g,8,11,1,1,'#2a2a30');R(g,8,13,1,1,'#2a2a30');R(g,5,9,6,1,'#c83a3a');});
 function objSpr(o,tx,ty){if(WALLC[o])return wallSpr(o,wallMask(o,tx,ty));const s=O_SPR[o];return Array.isArray(s)?s[(hsh(tx,ty,17)*s.length)|0]:s;}
 function jit(o,tx,ty){return o>=1&&o<=5||o===13?Math.round((hsh(tx,ty,19)-.5)*6):(o>=6&&o<=12)||o===14||o===18||o===62||o===63||o===15||o===19?Math.round((hsh(tx,ty,21)-.5)*5):0;}
@@ -392,6 +395,7 @@ ic('mackerel',fishIc(['#1a3a4a','#2a6a7a','#9ac0c8','#eef4f4'],{stripe:'#0e2a34'
 ic('tuna',fishIc(['#0e1e3a','#22406e','#5a7aa8','#d8e0ea'],{rx:6,ry:3.4,cx:8}));
 ic('puffer',fishIc(['#6a5020','#c8a040','#e8cc70','#fff4d0'],{rx:4,ry:3.8,cx:9,spike:1,spot:'#6a5020'}));
 ic('swordfish',fishIc(['#121e34','#23406a','#5a82b8','#d8e4ee'],{rx:4.5,ry:2.6,cx:7,bill:1,sail:1}));
+ic('greatsword',g=>{ln(g,4,11,14,1,'#22262e');for(let i=0;i<10;i++){R(g,5+i,10-i,2,2,i>7?'#eef2f8':'#c8d0dc');R(g,5+i,11-i,1,1,'#8a92a2');}R(g,6,9,1,1,'#eef2f8');ln(g,2,8,7,13,'#d4a31c');ln(g,2,7,8,13,'#ffe066');R(g,2,13,3,1,'#5a3a1e');R(g,1,14,2,2,'#5a3a1e');R(g,0,15,2,1,'#d4a31c');});
 ic('crossbow',g=>{const P={};const put=(x,y,c,z=0)=>{x=Math.round(x);y=Math.round(y);if(x<1||y<1||x>14||y>14)return;const k=x+','+y;if(!P[k]||P[k].z<=z)P[k]={c,z};};
  const d=[Math.SQRT1_2,-Math.SQRT1_2],n=[Math.SQRT1_2,Math.SQRT1_2],A=[2.2,13.8],B=[11.4,4.6],F=[B[0]+d[0]*.6,B[1]+d[1]*.6],bendK=.16,lim=s2=>[F[0]+n[0]*s2-d[0]*bendK*s2*s2,F[1]+n[1]*s2-d[1]*bendK*s2*s2],nut=[A[0]+(B[0]-A[0])*.52,A[1]+(B[1]-A[1])*.52];
  for(const sg of [-1,1]){const T=lim(sg*5.4);for(let t=0;t<=1;t+=.07)put(T[0]+(nut[0]-T[0])*t,T[1]+(nut[1]-T[1])*t,'#d8cba8',0);}
@@ -510,7 +514,75 @@ function whaleArt(f,open){const W=128,H=60,cy=28;return spr(W,H,g=>{const C=['#1
  const cw=g.canvas.width,chh=g.canvas.height,wl=Math.round((cy+7+open*3.2)*SK),d=g.getImageData(0,0,cw,chh).data;g.globalCompositeOperation='source-atop';g.fillStyle='rgba(28,96,160,.58)';g.fillRect(0,wl,cw,chh-wl);g.globalCompositeOperation='source-over';
  for(let x=0;x<cw;x++)if(d[(wl*cw+x)*4+3]&&hsh(x,wl,3)<.8){g.fillStyle='#e8f4ff';g.fillRect(x,wl,1,1);if(hsh(x,1,5)<.4){g.fillStyle='rgba(232,244,255,.6)';g.fillRect(x,wl+1,1,1);}}});}
 function smallFish(C,o={}){return f=>spr(o.w||10,6,g=>{blob(g,(o.w||10)/2+.5,3,(o.w||10)/2-1.2,2,C,1);R(g,0,1+f,2,4-f,C[1]);if(o.stripe)for(let x=3;x<(o.w||10)-3;x+=2)R(g,x,1,1,2,o.stripe);R(g,(o.w||10)-3,2,1,1,'#111');});}
+// ============ 巨剑骑士 ============
+const KC={o:'#14161e',d:'#3a4252',m:'#6a7486',l:'#a8b2c4',h:'#e2e8f2',cape:['#4a1018','#6a1a22','#8a2a30'],pl:['#8a1a14','#c8302a','#ff6a50'],g:'#d4a31c',g2:'#ffe066'};
+function knightArt(f){return spr(26,36,g=>{const leg=[0,1,0,-1][f],cw=[0,1,2,1][f];
+ // 披风
+ for(let y=12;y<32;y++){const t=(y-12)/20,w=Math.round(4+t*3),x0=Math.round(9-t*3-(y>26?cw*.6:0));R(g,x0,y,w,1,y%4===0?KC.cape[0]:t>.6?KC.cape[1]:KC.cape[2]);R(g,x0,y,1,1,KC.o);}
+ R(g,4-cw,31,6,1,KC.cape[0]);
+ // 腿
+ const lg=(x,dy,c)=>{R(g,x,25+dy,4,6,c);R(g,x,25+dy,1,6,KC.o);R(g,x+3,25+dy,1,6,KC.o);R(g,x,30+dy,5,3,KC.d);R(g,x,33+dy-Math.max(0,dy),5,1,KC.o);R(g,x+1,27+dy,2,1,KC.l);};
+ lg(10+leg,leg<0?-1:0,KC.m);lg(14-leg,leg>0?-1:0,KC.l);
+ // 腰甲
+ R(g,9,21,10,5,KC.m);R(g,9,21,10,1,KC.g);R(g,9,25,10,1,KC.d);R(g,13,22,2,3,KC.d);R(g,8,21,1,5,KC.o);R(g,19,21,1,5,KC.o);
+ // 胸甲
+ blob(g,14,16,5.6,6.2,[KC.o,KC.d,KC.m,KC.l],3);R(g,11,13,3,4,KC.h);R(g,14,12,1,9,KC.g);R(g,12,16,5,1,KC.g);
+ // 后肩
+ blob(g,9.5,12.5,3,2.6,[KC.o,KC.d,KC.m,KC.l],4);
+ // 头盔
+ blob(g,14,7,4.6,5.2,[KC.o,KC.d,KC.m,KC.l],5);R(g,12,3,3,2,KC.h);R(g,14,7,5,2,KC.o);R(g,16,7,2,1,'#ffd27a');R(g,13,10,6,1,KC.d);for(let x=15;x<19;x+=2)R(g,x,10,1,1,KC.o);R(g,14,2,1,10,KC.g);
+ // 羽饰
+ for(let i=0;i<8;i++){const x=13-i,y=Math.round(1+i*.45+(i>4?(i-4)*.6:0)+(i>2?cw*.3:0));R(g,x,y,2,2,KC.pl[i%3]);R(g,x,y-1,1,1,KC.pl[2]);}
+ // 前肩与手臂
+ blob(g,18,12.5,3.4,3,[KC.o,KC.m,KC.l,KC.h],6);R(g,17,15,3,4,KC.m);R(g,17,15,1,4,KC.o);R(g,20,15,1,4,KC.o);R(g,16,18,5,3,KC.d);R(g,16,18,5,1,KC.l);});}
+let KSW=null;function kSword(){if(!KSW){SK=2;KSW=spr(9,46,g=>{R(g,3,2,3,31,'#c8d0dc');R(g,3,2,1,31,'#eef2f8');R(g,5,2,1,31,'#8a92a2');R(g,4,4,1,27,'#9aa2b2');R(g,4,0,1,2,'#eef2f8');R(g,3,1,3,1,'#c8d0dc');
+ R(g,0,33,9,2,KC.g);R(g,0,33,9,1,KC.g2);R(g,0,35,9,1,'#8a6a10');R(g,3,36,3,7,'#5a3a1e');for(let y=37;y<43;y+=2)R(g,3,y,3,1,'#3a2410');R(g,2,43,5,3,KC.g);R(g,3,43,2,1,KC.g2);
+ const d=g.getImageData(0,0,g.canvas.width,g.canvas.height);g.putImageData(d,0,0);});SK=1;}return KSW;}
+function summonKnight(h){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastMsg('还有别的强敌在附近');sfx('deny');return;}
+ setObj(h.tx,h.ty,0);const m=newMob('knight',h.tx*TS+8,h.ty*TS+12,1);m.st='drop';m.z=300;m.vz=0;m.stT=9;m.home={tx:h.tx,ty:h.ty};m.sa=0;m.ho=0;m.dir=P.x<m.x?-1:1;mobs.push(m);
+ toastMsg('巨剑消失了……天空传来金属的轰鸣！',3);sfx('roar');quake=.6;}
+function kDust(x,y,n,w=30){for(let i=0;i<n;i++){const a=rnd(0,6.283),r=rnd(0,w);parts.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.4,vx:Math.cos(a)*rnd(20,60),vy:Math.sin(a)*rnd(6,20),z:rnd(0,6),vz:rnd(8,30),t:0,life:rnd(.9,1.8),c:['200,188,160','170,158,135','225,215,190'][i%3],sm:1});}}
+function kVanish(e,restore){kDust(e.x,e.y,60,26);for(let i=0;i<30;i++)parts.push({x:e.x+rnd(-14,14),y:e.y-rnd(0,50),vx:rnd(-12,12),vy:0,z:0,vz:rnd(16,40),t:0,life:rnd(1,1.8),c:'210,210,220',sm:1});e.dead=true;if(restore&&e.home&&!objAt(e.home.tx,e.home.ty))setObj(e.home.tx,e.home.ty,76);}
+let DLG=null;
+function updKnight(e,D,dt){e.hurt-=dt;e.stT-=dt;e.cd-=dt;e.hop+=dt*3;const rage=e.hp<e.max*.4?1.3:1;
+ const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
+ if(e.st!=='defeat'&&(P.dead||dist>60*TS)){kVanish(e,true);return;}
+ let tA=.55+Math.sin(e.hop*1.3)*.06,tH=0,ka=14,mvx=0,mvy=0,sp=0;const face=()=>{if(Math.abs(dx)>3)e.dir=dx>0?1:-1;};
+ if(e.st==='drop'){e.vz-=900*dt;e.z+=e.vz*dt;tA=-.4;if(e.z<=0){e.z=0;e.st='land';e.stT=.7;quake=1.6;sfx('erupt',e.x,e.y);kDust(e.x,e.y,90,40);HFX.push({k:'r',x:e.x,y:e.y,t:0,life:.5,r0:6,r1:86,c:'#e8dcc0'});if(dist<56)hurtPlayer(20,e.x,e.y);}}
+ else if(e.st==='land'){tA=2.9;tH=4;if(e.stT<=0){e.st='chase';e.stT=rnd(.8,1.4);sfx('roar',e.x,e.y);}}
+ else if(e.st==='chase'){face();e.orb=(e.orb==null?Math.atan2(-dy,-dx):e.orb)+dt*(e.os||(e.os=Math.random()<.5?.9:-.9));const want=56,tx=P.x+Math.cos(e.orb)*want,ty=P.y+Math.sin(e.orb)*want*.7,ax=tx-e.x,ay=ty-e.y,al=Math.hypot(ax,ay)||1;mvx=ax/al;mvy=ay/al;sp=Math.min(1,al/20)*D.spd*rage;
+  if(P.swing>0&&dist<60&&e.cd<=0&&Math.random()<.5){e.st='dodge';e.stT=.28;const s=Math.random()<.5?1:-1;e.dx2=-uy*s*.7-ux*.7;e.dy2=ux*s*.7-uy*.7;e.cd=1.2;kDust(e.x,e.y,8,8);}
+  else if(e.stT<=0){const r=Math.random();if(dist<86&&r<.42){e.st='slashW';e.stT=.42/rage;}else if(r<.75){e.st='thrustW';e.stT=.48/rage;}else{e.st='smashW';e.stT=.35;}e.hitD=0;}}
+ else if(e.st==='dodge'){mvx=e.dx2;mvy=e.dy2;sp=260;tA=.9;if(e.stT<=0){e.st='chase';e.stT=rnd(.3,.7);}}
+ else if(e.st==='slashW'){face();tA=-1.5;ka=10;tH=-3;mvx=ux;mvy=uy;sp=30;if(e.stT<=0){e.st='slash';e.stT=.2;e.sa0=e.sa;sfx('swing',e.x,e.y);}}
+ else if(e.st==='slash'){const p=1-e.stT/.2;e.sa=-1.5+4.2*(1-Math.pow(1-p,2));ka=0;tH=5;mvx=e.dir;mvy=0;sp=120;
+  if(!e.hitD&&p>.35){const fx=e.dir;if(dist<78&&(dx*fx>-12||dist<26)){e.hitD=1;hurtPlayer(D.dmg,e.x,e.y);hitFx(P.x,P.y-10,'#ffe8a0',10,true);quake=.4;}}
+  if(e.stT<=0){e.st='rec';e.stT=.45/rage;}}
+ else if(e.st==='thrustW'){face();tA=Math.PI/2;tH=-9;ka=12;e.tx2=ux;e.ty2=uy;if(e.stT<=0){e.st='thrust';e.stT=.26;sfx('dash',e.x,e.y);}}
+ else if(e.st==='thrust'){tA=Math.PI/2;tH=12;ka=20;mvx=e.tx2;mvy=e.ty2;sp=330*rage;if(Math.random()<.6)kDust(e.x,e.y,1,4);if(!e.hitD&&dist<38){e.hitD=1;hurtPlayer(D.dmg+4,e.x,e.y);hitFx(P.x,P.y-10,'#ffe8a0',10,true);}if(e.stT<=0){e.st='rec';e.stT=.5/rage;}}
+ else if(e.st==='smashW'){face();tA=-2.5;ka=12;tH=-2;if(e.stT<=0){e.st='smash';e.stT=.62;e.vz=330;e.jx=P.x;e.jy=P.y;sfx('dash',e.x,e.y);kDust(e.x,e.y,14,10);}}
+ else if(e.st==='smash'){tA=-2.6;ka=10;e.vz-=1050*dt;e.z=Math.max(0,e.z+e.vz*dt);const ax=e.jx-e.x,ay=e.jy-e.y,al=Math.hypot(ax,ay)||1;mvx=ax/al;mvy=ay/al;sp=Math.min(260,al/Math.max(e.stT,.1));
+  if(e.z<=0&&e.vz<0){e.z=0;e.sa=3;quake=1.3;sfx('erupt',e.x,e.y);kDust(e.x+e.dir*20,e.y,50,30);HFX.push({k:'r',x:e.x+e.dir*20,y:e.y,t:0,life:.45,r0:6,r1:78,c:'#f0e4c8'});const sd=Math.hypot(P.x-(e.x+e.dir*20),P.y-e.y);if(sd<78)hurtPlayer(sd<36?30:20,e.x,e.y);e.st='rec';e.stT=.7/rage;}}
+ else if(e.st==='rec'){tA=e.sa>2?2.8:1.2;ka=5;tH=2;if(e.stT<=0){e.st='chase';e.stT=rnd(.7,1.3)/rage;}}
+ else if(e.st==='defeat'){tA=Math.PI;tH=6;ka=4;e.kneel=Math.min(1,(e.kneel||0)+dt*3);if(e.stT<=0){kVanish(e,false);const l=addItem('greatsword',1);if(l)spawnDrop('greatsword',1,P.x,P.y);toastMsg('获得了 骑士巨剑！',4);sfx('ruby');}}
+ if(e.st!=='slash'&&e.st!=='smash'&&e.st!=='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*ka);else if(e.st!=='slash'&&e.st!=='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*ka);else if(e.st==='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*4);
+ e.ho+=(tH-e.ho)*Math.min(1,dt*14);
+ const ac=Math.min(1,dt*10);e.vx+=(mvx*sp-e.vx)*ac;e.vy+=(mvy*sp-e.vy)*ac;const kx=e.kbx*dt,ky=e.kby*dt;e.kbx*=Math.pow(.002,dt);e.kby*=Math.pow(.002,dt);
+ const ox=e.x,oy=e.y;if(e.st!=='drop')moveEnt(e,e.vx*dt+kx,e.vy*dt+ky,D.r,'land');const mv=Math.hypot(e.x-ox,e.y-oy)/Math.max(dt,1e-4);e.mv=mv;if(mv>8){e.ft+=dt*Math.min(2.5,mv/40);if(e.ft>.12){e.ft=0;e.f=(e.f+1)%4;}}else e.f=0;
+ e.trailOn=e.st==='thrust'||e.st==='dodge'||(e.st==='smash'&&e.z>4);}
+function drawKnight(b,e,cx0,cy0,now){const D=MD[e.type],c=mobSpr('knight',e.f,e.dir<0,e.hurt>0||e.flash),ez=Math.round(e.z||0),kn=e.kneel||0,W2=c.width,H2=c.height;
+ softShadow(e.x-cx0,e.y-cy0+1,Math.max(6,W2*.4)*(1-Math.min(.6,ez/300)),.32);
+ const sx=Math.round(e.x-W2/2-cx0),sy=Math.round(e.y-H2+1-cy0)-ez+Math.round(kn*6),fl=e.dir<0,hx=sx+(fl?W2-37:37)+Math.round(e.ho*1.3*(fl?-1:1)),hy=sy+39;
+ const sw=kSword(),ang=fl?-e.sa:e.sa;
+ const drawSw=(a,al)=>{b.save();b.globalAlpha=al;b.translate(hx,hy);b.rotate(a);b.drawImage(sw,-sw.width/2,-sw.height+16);b.restore();};
+ if(e.st==='slash'||e.st==='smash'&&ez<6){const a0=e.sa0==null?-1.5:e.sa0;for(let k=1;k<=4;k++){const t=e.sa-(e.sa-a0)*k*.16;drawSw(fl?-t:t,.28-k*.05);}}
+ const behind=Math.cos(e.sa)>.2&&e.st!=='thrust'&&e.st!=='thrustW';if(behind)drawSw(ang,1);
+ b.save();b.translate(sx+W2/2,sy+H2);const br=e.mv>8?1:1+Math.sin(now*2.4)*.02;b.scale(1,br*(1-kn*.12));b.drawImage(c,-W2/2,-H2);
+ const hr=e.hp/e.max,st=hr<.8?Math.min(3,Math.floor((1-hr)*4.4)-0):-1;if(st>=0)b.drawImage(crackOf(c,900+e.f,Math.max(0,Math.min(3,st))),-W2/2,-H2);b.restore();
+ if(!behind)drawSw(ang,1);
+ if(e.st==='slashW'||e.st==='thrustW'||e.st==='smashW'){const pu=(Math.sin(now*30)+1)/2;b.fillStyle=`rgba(255,220,120,${.4+pu*.4})`;b.fillRect(hx-1,hy-1,3,3);}}
 const MOB_ART={
+ knight:f=>knightArt(f),
  shark:f=>sharkArt(f),swordfish:f=>swordArt(f),whale:f=>whaleArt(f,0),whaleO:f=>whaleArt(1,f+1),carpm:smallFish(['#7a3a10','#d07020','#f0a040','#ffe0a0']),crucm:smallFish(['#3a3a1a','#6a6a34','#9a9450','#d8d0a0']),mackm:smallFish(['#1a3a4a','#2a6a7a','#9ac0c8','#eef4f4'],{w:12,stripe:'#0e2a34'}),
  crab:f=>spr(14,10,g=>{[3,5,8,10].forEach((x,i)=>R(g,x,7+((i+f)%2),1,2,'#a8321e'));blob(g,7,5.5,5,3.2,['#6a1a0e','#c8442a','#e8643a','#ff9a6a'],1);R(g,0,3+f,3,2,'#c8442a');R(g,11,3-f+1,3,2,'#c8442a');R(g,5,2,1,2,'#fff');R(g,9,2,1,2,'#fff');R(g,5,2,1,1,'#111');R(g,9,2,1,1,'#111');}),
  rabbit:f=>spr(10,10,g=>{blob(g,4,6.5,3.6,2.8,['#6a5a4a','#a89888','#c8b8a8','#e8dcd0'],1);blob(g,7.5,4.5,2,2,['#6a5a4a','#a89888','#c8b8a8','#e8dcd0'],2);R(g,6,0+f,1,3,'#c8b8a8');R(g,8,0,1,3,'#a89888');R(g,8,4,1,1,'#111');R(g,0,6,1,1,'#fff');R(g,2,9,2,1,'#6a5a4a');R(g,6,9-f,2,1,'#6a5a4a');}),
@@ -564,8 +636,8 @@ const MOB_ART={
  jelly:f=>spr(10,11,g=>{for(let i=0;i<4;i++)ln(g,2+i*2,5,2+i*2+(f?1:-1)*(i%2?1:0),9+((i+f)%2),'#e0a0e8');blob(g,5,3.5,4.2,3,['#8a4a9a','#d090e0','#f0c0f8','#ffffff'],2);}),
 };
 const MSP={};
-const MSC={whale:1.8,whaleO:1.8,guard:1.2,cactusboss:2.5,merchant:1.2,pcamel:1.5,lavagolem:1.5,yeti:1.6,villager:1.2,deer:1.5,bison:1.55,moose:1.65,camel:1.5,bear:1.5,boar:1.2,wolf:1.2,goat:1.15,crocodile:1.35,turtle:1.15,monkey:1.1,penguin:1.2,slime:1.1,lavaslime:1.15,scorpion:1.1};
-const MFN={cactusboss:6,whale:4,whaleO:4};
+const MSC={knight:2.1,whale:1.8,whaleO:1.8,guard:1.2,cactusboss:2.5,merchant:1.2,pcamel:1.5,lavagolem:1.5,yeti:1.6,villager:1.2,deer:1.5,bison:1.55,moose:1.65,camel:1.5,bear:1.5,boar:1.2,wolf:1.2,goat:1.15,crocodile:1.35,turtle:1.15,monkey:1.1,penguin:1.2,slime:1.1,lavaslime:1.15,scorpion:1.1};
+const MFN={cactusboss:6,whale:4,whaleO:4,knight:4};
 function mobSpr(t,f,flip,wh){const k=t;if(!MSP[k]){SK=MSC[t]||1;const a=[];for(let i=0;i<(MFN[t]||2);i++)a.push(MOB_ART[t](i));SK=1;MSP[k]={n:a,fl:a.map(flipC),w:a.map(whiteC),wf:a.map(c=>whiteC(flipC(c)))};}const s=MSP[k];return wh?(flip?s.wf[f]:s.w[f]):(flip?s.fl[f]:s.n[f]);}
 // 玩家精灵 dir:0下 1上 2右；f 0..3
 const PC={hair:'#5a3622',hl:'#86553a',skin:'#f6cda6',sk2:'#e2a97c',eye:'#22202c',sh:'#3a8ad0',sh2:'#2a68a6',sh3:'#62aee8',belt:'#6a4a2a',pa:'#4a5a7c',pa2:'#3a4864',bo:'#3a2a20',mo:'#c47a6a'};
@@ -596,6 +668,7 @@ const IT={wood:{n:'木头'},stick:{n:'树枝'},fiber:{n:'纤维'},stone:{n:'石�
  jade_ring:{n:'翡翠戒指',slot:'acc',fx:{regen:.12},stack:1,rare:1},sun_pendant:{n:'太阳坠饰',slot:'acc',fx:{thirst:.88},stack:1,rare:1},clay_jar:{n:'陶罐护符',slot:'acc',fx:{hunger:.88},stack:1,rare:1},
  frog_charm:{n:'青蛙护符',slot:'acc',fx:{poisonImm:1},stack:1,rare:1},miner_lamp:{n:'矿工小灯',slot:'acc',fx:{light:1},stack:1,rare:1},old_pick:{n:'旧矿镐',tool:'pick',tier:2,pow:3,dmg:6,stack:1,rare:1},
  frost_ring:{n:'霜之戒',slot:'acc',fx:{coldImm:1},stack:1,rare:1},fur_charm:{n:'毛皮护身符',slot:'acc',fx:{maxhp:5,def:1},stack:1,rare:1},ember_charm:{n:'余烬护符',slot:'acc',fx:{atk:1,light:1},stack:1,rare:1},
+ greatsword:{n:'骑士巨剑',dmg:34,reach:56,arc:2.0,cd:.55,heavy:1,stack:1,wpn:1,kind:'sword',rare:1,desc:'巨剑骑士的佩剑。伤害高、范围大，但很沉，拿着走路变慢'},
  crossbow:{n:'弩',bow:1,wpn:1,dmg:4,stack:1,desc:'按住右键拉弦，松开发射弩箭（手机：按住攻击键并拖动瞄准，松手发射）'},bolt:{n:'弩箭'},
  rod:{n:'鱼竿',rod:1,pow:1,stack:1,desc:'左键把鱼钩抛进水里，浮漂往下沉、冒出“！”时立刻再点左键收竿'},gold_rod:{n:'精铁鱼竿',rod:1,pow:1.6,stack:1,desc:'咬钩更快、更容易钓到好东西'},
  crucian:{n:'鲫鱼',food:[8,2,-2]},carp:{n:'鲤鱼',food:[10,2,-2]},catfish:{n:'鲶鱼',food:[12,2,-3]},trout:{n:'虹鳟',food:[12,3,-2]},goldfish:{n:'金鱼',desc:'漂亮的小金鱼，舍不得吃'},
@@ -641,7 +714,7 @@ const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]]
  60:{n:'船骸',hp:8,tool:'axe',hand:1,solid:1,wall:1,d:[['plank',1,2]],pc:'#6a4628'},61:{n:'断桅',hp:10,tool:'axe',hand:1,solid:1,d:[['wood',2,3],['rope',0,1]],pc:'#6a4628'},
  62:{n:'碎石堆',hp:2,tool:'any',d:[['stone',1,2]],pc:'#8a8a8f'},63:{n:'银矿',hp:24,rare:[['ruby',0.1]],drip:[['agore',.7],['stone',.6]],tool:'pick',tier:3,solid:1,d:[['agore',1,2],['stone',1,2]],pc:'#c8d4e4'},
  64:{n:'古代雕像',hp:32,tool:'pick',tier:2,solid:1,d:[['stone',2,4],['au',0,1]],pc:'#a6a6ae'},65:{n:'砂岩雕像',hp:32,tool:'pick',tier:2,solid:1,d:[['stone',2,4],['au',0,2]],pc:'#e0bc80'},66:{n:'苔石雕像',hp:32,tool:'pick',tier:2,solid:1,d:[['stone',2,4],['herb',0,2]],pc:'#7e8e74'},67:{n:'冰雕',hp:30,tool:'pick',tier:2,solid:1,d:[['ice',2,4],['ag',0,1]],pc:'#c4e4f8'},68:{n:'黑曜石雕像',hp:40,tool:'pick',tier:3,solid:1,d:[['obsidian',2,3],['au',0,2]],pc:'#4a2e5e'},
- 70:{n:'火山口',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#4a3a3a'},71:{n:'火山岩',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#4a3a3a',hide:1},72:{n:'冰屋',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#c4e4f8'},75:{n:'木屋',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#8a5a32'},73:{n:'雪人',hp:6,tool:'any',solid:1,d:[['ice',1,2],['stick',1,2]],pc:'#ffffff'},
+ 70:{n:'火山口',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#4a3a3a'},71:{n:'火山岩',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#4a3a3a',hide:1},72:{n:'冰屋',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#c4e4f8'},75:{n:'木屋',hp:999,tool:'none',solid:1,wall:1,d:[],pc:'#8a5a32'},76:{n:'插在地上的巨剑',hp:999,tool:'none',solid:1,d:[],pc:'#c8d0dc',light:22},73:{n:'雪人',hp:6,tool:'any',solid:1,d:[['ice',1,2],['stick',1,2]],pc:'#ffffff'},
  24:{n:'沙堆',hp:2,tool:'any',d:[['sand',2,3]],pc:'#e0c890'},37:{n:'储物箱',hp:4,tool:'any',solid:1,d:[['chest',1,1]],pc:'#8a5a32',built:1,store:1},
  30:{n:'工作台',hp:5,tool:'any',solid:1,d:[['workbench',1,1]],pc:'#8a5a32',st:'bench',built:1},31:{n:'篝火',hp:3,tool:'any',solid:1,d:[['campfire',1,1]],pc:'#7a7a80',st:'fire',light:78,built:1},
  32:{n:'熔炉',hp:6,tool:'any',solid:1,d:[['furnace',1,1]],pc:'#5a5a60',st:'furnace',light:44,built:1},33:{n:'床',hp:4,tool:'any',solid:1,d:[['bed',1,1]],pc:'#b8343a',built:1},
@@ -700,6 +773,7 @@ const MD={crab:{n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[2],d:[[
  swordfish:{n:'剑鱼',hp:45,dmg:20,spd:92,r:8,aggro:170,hostile:1,water:1,bi:[0],sea:1,minLD:18,d:[['swordfish',1,1]],w:1},
  whale:{n:'蓝鲸',hp:1400,dmg:28,spd:46,r:34,aggro:999,hostile:1,boss:1,water:1,whale:1,bi:[],d:[['whalemeat',5,8],['bone',6,10],['pearl',2,4],['seaheart',1,1],['ruby',2,4]],w:0},
  carpm:{n:'鲤鱼',hp:5,spd:30,r:3,flee:1,water:1,bi:[0,1],fresh:1,d:[['carp',1,1]],w:3},crucm:{n:'鲫鱼',hp:4,spd:32,r:3,flee:1,water:1,bi:[0,1],fresh:1,d:[['crucian',1,1]],w:3},mackm:{n:'鲭鱼',hp:5,spd:40,r:3,flee:1,water:1,bi:[0,1],sea:1,grp:2,d:[['mackerel',1,1]],w:2},
+ knight:{n:'巨剑骑士',hp:900,dmg:22,spd:96,r:10,aggro:999,hostile:1,boss:1,knight:1,bi:[],d:[],w:0},
  jelly:{n:'水母',hp:8,dmg:5,spd:12,r:4,aggro:30,hostile:1,water:1,bi:[0,1],d:[['gel',1,1]],w:1}};
 for(const t in MSC)if(MD[t])MD[t].r=Math.round(MD[t].r*Math.sqrt(MSC[t])*1.1);
 
@@ -731,7 +805,7 @@ function genTileBase(x,y){const s=SEED;
  return bio;}
 function grove(x,y,s,sc){return fbm(x*sc,y*sc,SEED+s,3);}
 function bushC(x,y,th){const c=fbm(x*.11,y*.11,SEED+61,2);if(c<th)return false;return hsh(x,y,SEED+62)<Math.min(.42,(c-th)*3.2);}
-function genObj(x,y,t){const r=hsh(x,y,SEED+99),rt=hsh(x,y,SEED+97),d=Math.hypot(x,y);
+function genObj(x,y,t){const r=hsh(x,y,SEED+99),rt=hsh(x,y,SEED+97),d=Math.hypot(x,y);if(t>1&&t!==11&&d>30&&hsh(x,y,SEED+888)<.00009)return 76;
  switch(t){case 0:{if(r<.0007){const oc=fbm(x*.0011,y*.0011,SEED+12,4);if(oc<-.3&&r<.0007*clamp((-.3-oc)*14,.15,1))return 74;}return 0;}
  case 1:return r<.015?23:0;
  case 2:{const gv=grove(x,y,40,.05);if(rt<(gv>.12?.1+(gv-.12)*.5:.006))return 3;return r<.02?17:r<.032?18:r<.04?20:r<.05?14:r<.085?24:0;}
@@ -925,7 +999,7 @@ function mobileAim(){const it=curItem(),pc=pCenter(),fx=P.fdx||1,fy=P.fdy||0;
   const sc=d-((e.x-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(D.hostile&&weap?30:0)-(D.trader?5:0);if(sc<bs){bs=sc;best={k:'mob',e,cx:e.x,cy};}}
  for(const bt of boats){if(bt===P.boat)continue;const d=Math.hypot(bt.x-pc.x,bt.y-5-pc.y);if(d<=REACH&&d+4<bs){bs=d+4;best={k:'boat',bt,cx:bt.x,cy:bt.y-5};}}
  const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);
- for(let ty=pty-4;ty<=pty+3;ty++)for(let tx=ptx-4;tx<=ptx+4;tx++){const o=objAt(tx,ty);if(!o||o===71)continue;const d0=OB[o];if(!d0)continue;const usable=d0.store||d0.st||o===40||o===41;if(d0.tool==='none'&&!usable)continue;
+ for(let ty=pty-4;ty<=pty+3;ty++)for(let tx=ptx-4;tx<=ptx+4;tx++){const o=objAt(tx,ty);if(!o||o===71)continue;const d0=OB[o];if(!d0)continue;const usable=d0.store||d0.st||o===40||o===41||o===76;if(d0.tool==='none'&&!usable)continue;
   const cx=tx*TS+8,cy=ty*TS+10,d=Math.hypot(cx-pc.x,cy-pc.y);if(d>REACH)continue;const good=mineDmg(o,it)>(it&&it.pow?1:0);
   const sc=d-((cx-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(good?8:0);if(sc<bs){bs=sc;best={k:'obj',tx,ty,o,cx,cy,r:objRect(tx,ty,o)};}}
  if(best)return fin(best);
@@ -946,7 +1020,7 @@ function mineDmg(o,it){const d=OB[o];if(d.tool==='none')return 0;const mb=ST.min
  if(d.ham&&d.tool==='any')return 1+mb;if(d.tool==='any')return (it&&it.pow?it.pow:1)+mb;if(d.tool==='axe')return it&&it.tool==='axe'?it.pow+mb:(d.hand?1+mb:0);if(d.tool==='pick')return it&&it.tool==='pick'&&it.tier>=d.tier?it.pow+mb:0;return 1;}
 const TIERN=['','石镐','铜镐','铁镐','银镐'];
 function hitObj(h,it){const o=h.o,d=OB[o],dmg=mineDmg(o,it);const k=h.tx+','+h.ty;
- if(!dmg){sfx('deny');toastMsg(d.tool==='none'?(o===40||o===41?'右键或按 E 打开宝箱':'这个打不动'):(o===70||o===71||o===72||o===75?'无法破坏':'需要'+TIERN[d.tier]+'或更好的镐子'+(d.ham?'（锤子效果更好）':'')));chips(h.cx,h.cy,'#888',2);return;}
+ if(!dmg){sfx('deny');toastMsg(d.tool==='none'?(o===40||o===41?'右键或按 E 打开宝箱':o===76?'这把剑纹丝不动……靠近按 E 或右键试试':'这个打不动'):(o===70||o===71||o===72||o===75?'无法破坏':'需要'+TIERN[d.tier]+'或更好的镐子'+(d.ham?'（锤子效果更好）':'')));chips(h.cx,h.cy,'#888',2);return;}
  const mxh=maxHp(o,h.tx,h.ty),prev=objHp(h.tx,h.ty),hp=prev-dmg;chips(h.cx,h.cy,d.pc,4);hitFx(h.cx,h.cy,d.pc||'#fff',5);shake.set(k,.15);sfx(it&&it.tool==='hammer'&&d.ham?'hammer':d.tree||d.tool==='axe'?'chop':d.tool==='pick'?'mine':'dig');
  if(d.drip&&hp>0){const q0=Math.floor((1-prev/mxh)*4),q1=Math.floor((1-hp/mxh)*4);for(let q=q0;q<q1;q++)for(const [id,ch] of d.drip)if(Math.random()<ch)spawnDrop(id,1,h.cx+rnd(-4,4),h.cy+6);for(const [id,ch] of d.rare||[])if(Math.random()<ch*.3){spawnDrop(id,1,h.cx,h.cy+6);chips(h.cx,h.cy,'#ff4a5a',8);}}
  if(hp<=0){if(d.tree){fxs.push({c:objSpr(o,h.tx,h.ty),x:h.tx*TS+8+jit(o,h.tx,h.ty),y:h.ty*TS+16,t:0,dir:P.x<h.cx?1:-1});sfx('treefall');}else sfx('brk');mods.set(k,{o:0,hp:null});shake.delete(k);hover=null;dropStore(h.tx,h.ty);chips(h.cx,h.cy,d.pc,10);for(const [id,ch] of d.rare||[])if(Math.random()<ch){spawnDrop(id,1,h.cx,h.cy+4);chips(h.cx,h.cy,'#ff4a5a',10);toastMsg('挖到了红宝石！');sfx('ruby');}for(const [id,a,bb] of d.d){const n=ri(a,bb);if(n>0)spawnDrop(id,n,h.cx,h.cy+4);}}
@@ -964,14 +1038,15 @@ function drawAim(b,cx0,cy0){if(state!=='play'||!P||!P.draw)return;const m=mWorld
 function drawHFX(b,cx0,cy0){for(const f of HFX){const p=f.t/f.life;if(f.k==='r'){const rr=f.r0+(f.r1-f.r0)*Math.pow(p,.6);b.globalAlpha=(1-p)*.9;b.fillStyle=f.c;for(let i=0;i<20;i++){const a=i/20*6.283;b.fillRect(Math.round(f.x+Math.cos(a)*rr-cx0),Math.round(f.y+Math.sin(a)*rr*.7-cy0),1,1);}}
  else{b.globalAlpha=1-p;b.fillStyle=f.c;const lx=f.vx*.018,ly=f.vy*.018;b.fillRect(Math.round(f.x-cx0),Math.round(f.y-cy0),1,1);b.fillRect(Math.round(f.x-lx-cx0),Math.round(f.y-ly-cy0),1,1);}}b.globalAlpha=1;}
 function fireBolt(k){if(!count('bolt')){toastMsg('没有弩箭');return;}take('bolt',1);const m=mWorld(),pc=pCenter(),a=Math.atan2(m.y-pc.y,m.x-pc.x),v=220+200*k;projs.push({x:pc.x+Math.cos(a)*8,y:pc.y-2+Math.sin(a)*8,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.75+k*.35,dmg:Math.round(6+16*k)+ST.atk,pl:1,bolt:1});sfx('dart');P.swing=P.swDur=.12;P.swAng=a;P.swDir=1;P.kbx=-Math.cos(a)*30;P.kby=-Math.sin(a)*30;}
-function startSwing(){const it=curItem(),sword=it&&it.kind==='sword';if(it&&it.rod){if(mouse.lp)fishClick(it);return;}if(it&&it.throwW){if(P.cd>0)return;P.cd=.32;const m=mWorld(),pc=pCenter(),a=Math.atan2(m.y-pc.y,m.x-pc.x);projs.push({x:pc.x,y:pc.y,vx:Math.cos(a)*240,vy:Math.sin(a)*240,t:0,life:.9,dmg:it.dmg+ST.atk,pl:1,dart:1});const s2=inv[sel];s2.u=(s2.u!=null?s2.u:50)-1;if(s2.u<=0){s2.n--;s2.u=50;if(!s2.n){inv[sel]=null;toastMsg('仙人掌飞镖用坏了');sfx('deny');}}P.swing=P.swDur=.18;P.swAng=a;P.swDir=1;sfx('dart');return;}if(P.cd<=0)sfx('swing');const cdv=sword?.46:it&&it.cd?it.cd*1.4:it&&it.wpn?.55:it&&it.tool?.62:.5;if(P.cd>0)return;P.cd=cdv;P.swing=P.swDur=sword?.4:.3;P.swItem=it;P.swDir=sword?-(P.swDir||1):1;
+function startSwing(){const it=curItem(),sword=it&&it.kind==='sword';if(it&&it.rod){if(mouse.lp)fishClick(it);return;}if(it&&it.throwW){if(P.cd>0)return;P.cd=.32;const m=mWorld(),pc=pCenter(),a=Math.atan2(m.y-pc.y,m.x-pc.x);projs.push({x:pc.x,y:pc.y,vx:Math.cos(a)*240,vy:Math.sin(a)*240,t:0,life:.9,dmg:it.dmg+ST.atk,pl:1,dart:1});const s2=inv[sel];s2.u=(s2.u!=null?s2.u:50)-1;if(s2.u<=0){s2.n--;s2.u=50;if(!s2.n){inv[sel]=null;toastMsg('仙人掌飞镖用坏了');sfx('deny');}}P.swing=P.swDur=.18;P.swAng=a;P.swDir=1;sfx('dart');return;}if(P.cd<=0)sfx('swing');const cdv=it&&it.heavy?it.cd*1.4:sword?.46:it&&it.cd?it.cd*1.4:it&&it.wpn?.55:it&&it.tool?.62:.5;if(P.cd>0)return;P.cd=cdv;P.swing=P.swDur=sword?.4:.3;P.swItem=it;P.swDir=sword?-(P.swDir||1):1;
  const m=mWorld(),pc=pCenter();const ang=Math.atan2(m.y-pc.y,m.x-pc.x);P.swAng=ang;
- const reach=sword?38:(it&&it.reach)||(it&&it.wpn?26:21),arc=sword?1.65:(it&&it.arc)||.95,dmg=((it&&it.dmg)||2)+ST.atk;
+ const reach=(it&&it.reach)||(sword?38:it&&it.wpn?26:21),arc=(it&&it.arc)||(sword?1.65:.95),dmg=((it&&it.dmg)||2)+ST.atk;
  for(const e of mobs){if(e.dying!=null)continue;const dx=e.x-pc.x,dy=(e.y-4-(e.z||0)*.6)-pc.y,dd=Math.hypot(dx,dy);if(dd>reach+MD[e.type].r)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>arc&&dd>8)continue;
   const kb=sword?.15:.7;hurtMob(e,dmg,Math.cos(ang)*kb,Math.sin(ang)*kb);hitFx(e.x-Math.cos(ang)*4,e.y-6-(e.z||0),'#ffe8a0',sword?9:6,MD[e.type].boss);}
  const h=hover;if(h&&h.inRange&&h.k==='obj')hitObj(h,it);
  else if(h&&h.inRange&&h.k==='floor'&&h.fl<=2){const fl=h.fl;floors.delete(h.tx+','+h.ty);spawnDrop(FLN[fl][1],1,h.cx,h.cy);chips(h.cx,h.cy,'#a87244',8);}}
-function hurtMob(e,dmg,nx,ny,src){const D=MD[e.type];if(D.boss&&(e.st==='rise'||e.st==='dive'))return;if(src){if(e.dying!=null)return;e.tgt=src;e.fleeSrc=src;}else e.fleeSrc=null;sfx('hit',src?e.x:undefined,src?e.y:undefined);dmg=Math.round(dmg*rnd(.9,1.1));e.hp-=dmg;e.hurt=.14;const kbm=D.boss?.08:1;e.kbx=nx*150*kbm;e.kby=ny*150*kbm;e.fleeT=D.scared?4.5:0;if(!D.scared&&!src)e.angry=D.cs?10:8;if(!src&&D.npc&&e.anchor)for(const o of mobs)if(MD[o.type].guard&&o.dying==null&&Math.hypot(o.x-e.x,o.y-e.y)<260)o.angry=10;if(D.herd&&!src)for(const o of mobs)if(o!==e&&o.type===e.type&&Math.hypot(o.x-e.x,o.y-e.y)<110)o.angry=8;floatText('-'+dmg,e.x,e.y-14,'#fff');chips(e.x,e.y-4,'#c83030',4);if(!D.water||D.whale)bloodFx(e.x,e.y-6-(e.z||0),D.boss?16:8);
+function hurtMob(e,dmg,nx,ny,src){const D=MD[e.type];if(D.boss&&(e.st==='rise'||e.st==='dive'||e.st==='defeat'||e.st==='drop'))return;if(src){if(e.dying!=null)return;e.tgt=src;e.fleeSrc=src;}else e.fleeSrc=null;sfx('hit',src?e.x:undefined,src?e.y:undefined);dmg=Math.round(dmg*rnd(.9,1.1));e.hp-=dmg;e.hurt=.14;const kbm=D.boss?.08:1;e.kbx=nx*150*kbm;e.kby=ny*150*kbm;e.fleeT=D.scared?4.5:0;if(!D.scared&&!src)e.angry=D.cs?10:8;if(!src&&D.npc&&e.anchor)for(const o of mobs)if(MD[o.type].guard&&o.dying==null&&Math.hypot(o.x-e.x,o.y-e.y)<260)o.angry=10;if(D.herd&&!src)for(const o of mobs)if(o!==e&&o.type===e.type&&Math.hypot(o.x-e.x,o.y-e.y)<110)o.angry=8;floatText('-'+dmg,e.x,e.y-14,'#fff');chips(e.x,e.y-4,'#c83030',4);if(!D.water||D.whale)bloodFx(e.x,e.y-6-(e.z||0),D.boss?16:8);
+ if(e.hp<=0&&D.knight){e.hp=0;e.st='defeat';e.stT=3.4;e.vx=e.vy=0;e.z=0;DLG={who:D.n,s:'好吧···看来是你赢了',t:0,dur:3.4};sfx('erupt');quake=.8;return;}
  if(e.hp<=0&&D.boss){quake=1.5;toastMsg('击败了'+D.n+'！',4);sfx('erupt');for(let i=0;i<6;i++)chips(e.x+rnd(-20,20),e.y-rnd(10,40),D.whale?'#bfe2f8':'#4aa04a',12);}
  if(e.hp<=0){e.dying=D.boss?.9:.4;sfx('kill',src?e.x:undefined,src?e.y:undefined);chips(e.x,e.y-4,'#c83030',12);for(const [id,a,bb] of D.d){const n=ri(a,bb);if(n>0)spawnDrop(id,n,e.x,e.y-2);}}}
 function hurtPlayer(d,sx,sy,poison){if(P.iv>0||P.dead)return;const ar=ST.def;if(ST.poisonImm)poison=0;d=Math.max(1,Math.round(d-ar));P.hp-=d;P.iv=.6;P.dmgT=.35;sfx('hurt');const dx=P.x-sx,dy=P.y-sy,l=Math.hypot(dx,dy)||1;P.kbx=dx/l*160;P.kby=dy/l*160;floatText('-'+d,P.x,P.y-20,'#ff6a5a');bloodFx(P.x,P.y-10,10+Math.min(10,d));if(poison){P.poison=5;toastMsg('你中毒了');}if(P.hp<=0)die();}
@@ -979,7 +1054,7 @@ function die(){sfx('die');P.fish=null;container=null;trader=null;P.boat=null;P.d
 function respawn(){const sx=P.sx,sy=P.sy;P.x=sx*TS+8;P.y=sy*TS+12;if(objAt(sx,sy)===33)P.y+=16;P.hp=100;P.food=Math.max(P.food,60);P.water=Math.max(P.water,60);P.sta=100;P.dead=false;P.poison=0;P.iv=2;state='play';hide('dead');}
 function rightAction(){const it=curItem(),s=inv[sel],h=hover;if(P.rcd>0)return;P.rcd=.25;
  if(it&&it.summon){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastMsg(MD[it.summon].n+'已经醒着了');sfx('deny');return;}s.n--;if(!s.n)inv[sel]=null;const mw=mWorld();let ax=mw.x-P.x,ay=mw.y-P.y,al=Math.hypot(ax,ay)||1;const dd=clamp(al,48,70);const m=newMob(it.summon,P.x+ax/al*dd,P.y+ay/al*dd,1);m.z=-120;m.st='rise';m.stT=9;mobs.push(m);quake=2.6;toastMsg('地面在震动……仙人掌怪钻出来了！',3);sfx('roar');for(let i=0;i<24;i++)chips(m.x+rnd(-24,24),m.y+rnd(-4,4),i%2?'#8a6a3a':'#e8d49a',2);return;}
- if(h&&h.k==='obj'&&h.inRange&&(h.o===37||h.o===40||h.o===41)){interact(h);return;}
+ if(h&&h.k==='obj'&&h.inRange&&(h.o===37||h.o===40||h.o===41||h.o===76)){interact(h);return;}
  if(it&&it.boat){if(h&&h.k==='water'&&h.inRange){boats.push({x:h.cx,y:h.cy+3,dir:1});s.n--;if(!s.n)inv[sel]=null;for(let i=0;i<3;i++)ripples.push({x:h.cx+rnd(-6,6),y:h.cy+rnd(-2,4),t:-i*.12});}else toastMsg('小船要放在水面上');return;}
  if(h&&h.k==='boat'&&h.inRange&&!P.boat){boardBoat(h.bt);return;}
  if(h&&h.k==='mob'&&MD[h.e.type].trader&&h.inRange&&h.e.cv){openTrade(h.e);return;}
@@ -1004,6 +1079,7 @@ function interact(h){if(P.boat){leaveBoat();return;}if(h&&h.k==='mob'&&MD[h.e.ty
  if(h.k==='water'){toastMsg('需要容器才能舀水：拿着木碗或玻璃瓶右键水面');return;}
  if(h.k==='obj'&&h.o===37){openStore(h.tx,h.ty);return;}
  if(h.k==='obj'&&(h.o===40||h.o===41)){openChest(h);return;}
+ if(h.k==='obj'&&h.o===76){summonKnight(h);return;}
  if(h.k==='obj'&&h.o===33){P.sx=h.tx;P.sy=h.ty;toastMsg('已设置重生点');return;}
  if(h.k==='obj'&&OB[h.o].st){invOpen=true;rcCat='全部';return;}}
 function tryPlace(it,s){const m=mWorld(),tx=Math.floor(m.x/TS),ty=Math.floor(m.y/TS),pc=pCenter();
@@ -1069,7 +1145,7 @@ function updBoss(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*4;e.stT=(e.stT||0)-dt;e.f
  e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.st!=='rise')e.z=16+Math.sin(e.hop)*4;if(Math.abs(e.vx)>4)e.dir=e.vx>0?1:-1;e.mv=0;
  if(e.st!=='rise'&&dist<D.r+10&&e.cd<=0&&!P.dead){e.cd=e.st==='dash'?.4:.9;if(e.st!=='dash'||!e.hitD){e.hitD=1;hurtPlayer(e.st==='dash'?D.dmg:12,e.x,e.y);}}}
 function updProjs(dt){for(const p of projs){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t>p.life){p.done=1;continue;}
- if(p.pl){for(const e of mobs){if(e.dying!=null||e.type==='villager'||e.type==='guard'||e.type==='merchant'||e.type==='pcamel')continue;const D=MD[e.type],ez=e.z||0,cy=e.y-ez-(D.fly?18:4);let hit;if(D.fly){const sp=mobSpr(e.type,0,false,false);hit=Math.abs(p.x-e.x)<sp.width*.36&&p.y<e.y-ez-6&&p.y>e.y-ez-sp.height*.92;}else hit=Math.hypot(e.x-p.x,cy-p.y)<D.r+5;if(hit){if(e.type==='cactusboss'&&p.dart){if(!(e.z<0)){floatText('免疫',e.x,e.y-ez-60,'#c8c8c8');chips(p.x,p.y,'#4aa04a',3);p.done=1;break;}continue;}hurtMob(e,p.dmg,p.vx/240,p.vy/240);p.done=1;break;}}}
+ if(p.pl){for(const e of mobs){if(e.dying!=null||e.type==='villager'||e.type==='guard'||e.type==='merchant'||e.type==='pcamel')continue;const D=MD[e.type],ez=e.z||0,cy=e.y-ez-(D.fly?18:D.knight?32:4);let hit;if(D.fly){const sp=mobSpr(e.type,0,false,false);hit=Math.abs(p.x-e.x)<sp.width*.36&&p.y<e.y-ez-6&&p.y>e.y-ez-sp.height*.92;}else hit=Math.hypot(e.x-p.x,cy-p.y)<D.r+(D.knight?16:5);if(hit){if(e.type==='cactusboss'&&p.dart){if(!(e.z<0)){floatText('免疫',e.x,e.y-ez-60,'#c8c8c8');chips(p.x,p.y,'#4aa04a',3);p.done=1;break;}continue;}hurtMob(e,p.dmg,p.vx/240,p.vy/240);p.done=1;break;}}}
  else if(!P.dead&&Math.hypot(P.x-p.x,P.y-10-p.y)<8){hurtPlayer(p.dmg,p.x,p.y);p.done=1;}
  if(!p.done){const tx=Math.floor(p.x/TS),ty=Math.floor((p.y+(p.pl?6:14))/TS),o=objAt(tx,ty);if(p.pl&&o&&OB[o].solid&&!OB[o].hide&&p.t>.05){p.done=1;chips(p.x,p.y,'#4aa04a',3);}}}
  projs=projs.filter(p=>!p.done);}
@@ -1145,7 +1221,7 @@ function mobTarget(e,D,ag,hostile,dist,dt){const ok=m=>m&&!m.dead&&m.dying==null
   if(best)e.tgt=best;}
  if(e.tgt&&D.hostile&&!D.guard&&hostile&&dist<ag*.5&&dist<Math.hypot(e.tgt.x-e.x,e.tgt.y-e.y))return null;
  return e.tgt;}
-function updMob(e,dt){const D=MD[e.type];if(D.boss){(D.whale?updWhale:updBoss)(e,D,dt);return;}e.cd-=dt;e.hurt-=dt;e.tt-=dt;e.angry-=dt;e.hop+=dt*6;
+function updMob(e,dt){const D=MD[e.type];if(D.boss){(D.whale?updWhale:D.knight?updKnight:updBoss)(e,D,dt);return;}e.cd-=dt;e.hurt-=dt;e.tt-=dt;e.angry-=dt;e.hop+=dt*6;
  const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1;let mx=0,my=0,sp=D.spd;const pw=isWater(Math.floor(P.x/TS),Math.floor(P.y/TS));
  const hostile=(D.hostile||e.angry>0)&&!P.dead&&(D.water?pw:true);const ag=D.neutral&&(!D.npc||D.guard)&&e.angry>0?240:(D.aggro||0)*(isNight()?1.4:1)*(e.angry>0?2.5:1)*(D.animal||D.night?1.35:1);
  e.fleeT-=dt;const runP=(keys.ShiftLeft||keys.ShiftRight)&&P.moving;const T=mobTarget(e,D,ag,hostile,dist,dt);let fdx=dx,fdy=dy,fd=dist;if(e.fleeSrc&&e.fleeT>0&&!e.fleeSrc.dead){fdx=e.fleeSrc.x-e.x;fdy=e.fleeSrc.y-e.y;fd=Math.hypot(fdx,fdy)||1;}
@@ -1180,7 +1256,7 @@ function update(dt){menuT+=dt;
  const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS),pt=tileAt(ptx,pty),inW=isWater(ptx,pty)&&!P.boat,deep=inW&&pt===0;P.inW=inW;P.deep=deep;
  // 移动
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);mx+=JOY.x;my+=JOY.y;if(invOpen||mapOpen){mx=my=0;}
- const ml=Math.hypot(mx,my);P.moving=ml>0;let sp=62*ST.spd;const run=keys.ShiftLeft||keys.ShiftRight;
+ const ml=Math.hypot(mx,my);P.moving=ml>0;let sp=62*ST.spd*(curItem()&&curItem().heavy?.68:1);const run=keys.ShiftLeft||keys.ShiftRight;
  if(P.moving&&run)sp*=1.55;P.sta=100;
  const onLava=pt===11&&!P.boat&&floorAt(ptx,pty)===0;if(onLava){sp*=.6;P.lavaT=(P.lavaT||0)-dt;if(P.lavaT<=0){P.lavaT=.5;sfx('lava');hurtSelf(6);toastMsg('岩浆！快离开');chips(P.x,P.y-4,'#ffa632',6);}}
  if(inW)sp*=(deep?.55:.72)*ST.swimSpd;if(P.boat){sp=(run?112:84)*ST.spd;}if(floorAt(ptx,pty)===1)sp*=1.1;
@@ -1253,7 +1329,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
  // 排序绘制
  const list=[];
  for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const o=objAt(tx,ty);if(!o)continue;list.push({y:ty*TS+(OB[o].solid?13:6),k:0,tx,ty,o});if(OB[o].light)lights.push({x:tx*TS+8-cx0,y:ty*TS+8-cy0,r:OB[o].light});}
- for(const d of drops)list.push({y:d.y,k:1,d});for(const e of mobs)list.push({y:MD[e.type].fly&&!(e.z<0)?e.y+400:e.y,k:2,e});for(const bt of boats)if(bt!==P.boat)list.push({y:bt.y,k:4,bt});if(state!=='menu'&&!P.dead)list.push({y:P.y,k:3});
+ for(const d of drops)list.push({y:d.y,k:1,d});for(const e of mobs)list.push({y:MD[e.type].fly&&!(e.z<0)||(e.z||0)>30?e.y+400:e.y,k:2,e});for(const bt of boats)if(bt!==P.boat)list.push({y:bt.y,k:4,bt});if(state!=='menu'&&!P.dead)list.push({y:P.y,k:3});
  list.sort((a,c)=>a.y-c.y);
  for(const it of list){
   if(it.k===0){const c=objSpr(it.o,it.tx,it.ty);let sx=it.tx*TS+8-c.width/2-cx0+jit(it.o,it.tx,it.ty),sy=it.ty*TS+16-c.height-cy0;const sh=shake.get(it.tx+','+it.ty);if(sh)sx+=Math.round(Math.sin(sh*80));
@@ -1271,11 +1347,12 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
    b.fillStyle='rgba(0,0,0,.2)';b.fillRect(Math.round(d.x-3-cx0),Math.round(d.y-cy0),6,1);b.drawImage(ic,0,0,16,16,Math.round(d.x-5-cx0),Math.round(d.y-10-d.z+bob-cy0),10,10);if(inw){b.fillStyle='rgba(58,134,195,.55)';b.fillRect(Math.round(d.x-5-cx0),Math.round(d.y-3-cy0),10,3);}}
   else if(it.k===2){const e=it.e,D=MD[e.type],c=mobSpr(e.type,e.f,e.dir<0,e.hurt>0);const mvg=(e.mv||0)>3,ph=now*9+(e.x*.13)%7;let yb=0;if(!D.water&&!D.fly&&mvg){yb=e.type==='rabbit'?Math.round(Math.abs(Math.sin(e.hop*1.6))*5):Math.round(Math.abs(Math.sin(ph))*1.6);}
    if(e.pdir!==undefined&&e.pdir!==e.dir)e.turnT=now+.14;e.pdir=e.dir;const turnK=e.turnT>now?.5+.5*(1-(e.turnT-now)/.14):1;
-   const trl=D.boss&&(e.st==='dash'||e.st==='ram')||e.type==='swordfish'&&Math.hypot(e.vx||0,e.vy||0)>70||(e.lunge>0&&c.width>14);if(trl){(e.trail||(e.trail=[])).push({x:e.x,y:e.y,z:e.z||0,t:now});}if(e.trail){while(e.trail.length&&(now-e.trail[0].t>.22||e.trail.length>7))e.trail.shift();if(!trl&&!e.trail.length)e.trail=null;}
+   const trl=D.boss&&(e.st==='dash'||e.st==='ram'||e.trailOn)||e.type==='swordfish'&&Math.hypot(e.vx||0,e.vy||0)>70||(e.lunge>0&&c.width>14);if(trl){(e.trail||(e.trail=[])).push({x:e.x,y:e.y,z:e.z||0,t:now});}if(e.trail){while(e.trail.length&&(now-e.trail[0].t>.22||e.trail.length>7))e.trail.shift();if(!trl&&!e.trail.length)e.trail=null;}
    const lg=e.lunge>0?Math.sin((.2-e.lunge)/.2*Math.PI)*4:0,lx=lg*(e.ldx||0),ly=lg*(e.ldy||0);
    const ez=Math.round(e.z||0);if(D.fly&&e.dying==null&&ez>=0)softShadow(e.x-cx0,e.y-cy0+1,c.width*.36,.32);
    const sx=Math.round(e.x-c.width/2-cx0+lx+(e.hurt>0?Math.sin(now*60):0)),sy=Math.round(e.y-c.height+1-cy0+ly)-yb-ez;
    if(e.trail&&e.dying==null){const gs=D.whale&&e.open?mobSpr('whaleO',e.f,e.dir<0,false):c;for(let i=0;i<e.trail.length-1;i+=1){const g0=e.trail[i],k=1-(now-g0.t)/.22;b.globalAlpha=Math.max(0,k)*.28;b.drawImage(gs,Math.round(g0.x-gs.width/2-cx0),Math.round(g0.y-gs.height+1-cy0)-Math.round(g0.z));}b.globalAlpha=1;}
+   if(D.knight&&e.dying==null){drawKnight(b,e,cx0,cy0,now);continue;}
    if(e.dying!=null){const a=Math.max(0,e.dying/.4);b.save();b.globalAlpha=a;b.translate(Math.round(e.x-cx0),Math.round(e.y-cy0));b.scale(1+(1-a)*.35,Math.max(.1,a));b.drawImage(mobSpr(e.type,0,e.dir<0,a>.7),-c.width/2,-c.height+1);b.restore();}
    else if(D.whale){const al=e.al==null?1:e.al,sk=Math.round(e.sink||0),lvl=(e.oK||0)>.08?Math.max(0,Math.min(3,Math.round(e.oK*3+(e.open?Math.sin(now*7)*.7:0)))):-1,tf=Math.floor(now*5+e.hop)%4,fl=e.dir<0;
     const sp=e.flash?mobSpr('whale',tf,fl,true):lvl>=0?mobSpr('whaleO',lvl,fl,e.hurt>0):mobSpr('whale',tf,fl,e.hurt>0),bob=Math.round(Math.sin(now*1.6+e.hop)*2),off=11;
@@ -1336,7 +1413,7 @@ function drawPlayer(cx0,cy0,now){let c=pSpr(P.dir,P.f,P.dir===2&&P.flip);if(P.dm
  if(P.inW){const cut=P.deep?11:7;b.drawImage(c,0,0,14,24-cut,px,py+(P.deep?4:0),14,24-cut);b.fillStyle='rgba(225,245,255,.85)';const wy=py+24-cut+(P.deep?4:0);const ph=Math.floor(now*4)%2;b.fillRect(px+ph,wy,14-ph,1);}
  else{softShadow(P.x-cx0,P.y-cy0+1,7,.35);b.drawImage(c,px,py);}
  if(!handBehind)drawHeld(cx0,cy0,it,swinging);}
-function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.atan2(m.y-pc.y,m.x-pc.x);const sword=it&&it.kind==='sword';let reach=sword?38:it&&it.reach?it.reach:it&&it.wpn?26:21;let off=0,dist=5;
+function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.atan2(m.y-pc.y,m.x-pc.x);const sword=it&&it.kind==='sword';let reach=it&&it.reach?it.reach:sword?38:it&&it.wpn?26:21;let off=0,dist=5;
  if(sw){const p=1-P.swing/P.swDur;a=P.swAng;
   if(it&&it.kind==='spear'){dist=5+Math.sin(p*Math.PI)*12;}
   else{const A=sword?1.7:1.2,e=1-Math.pow(1-p,2.2),d=P.swDir||1;off=d*(-A+2*A*e);if(sword)dist=6+Math.sin(p*Math.PI)*3;
@@ -1344,8 +1421,8 @@ function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.
  const ang=a+off;const hx=pc.x+Math.cos(ang)*dist-cx0,hy=pc.y+2+Math.sin(ang)*dist-cy0;
  if(!it||(!it.tool&&!it.wpn&&!it.place&&!it.floor&&!it.food)){if(!it&&sw){b.fillStyle=PC.skin;b.fillRect(Math.round(hx+Math.cos(ang)*3)-1,Math.round(hy+Math.sin(ang)*3)-1,3,3);}if(it&&!it.tool){b.drawImage(ICON[inv[sel].id],0,0,16,16,Math.round(hx-4),Math.round(hy-4),8,8);}return;}
  if(!it.tool&&!it.wpn){b.drawImage(ICON[inv[sel].id],0,0,16,16,Math.round(hx-4),Math.round(hy-5),8,8);return;}
- if(sw&&it.kind!=='spear'){const p=1-P.swing/P.swDur,A=sword?1.7:1.2,e=1-Math.pow(1-p,2.2),d=P.swDir||1;for(let k=3;k>=1;k--){const t=e-k*.13;if(t<=0)continue;const ga=a+d*(-A+2*A*t),gx=pc.x+Math.cos(ga)*dist-cx0,gy=pc.y+2+Math.sin(ga)*dist-cy0;b.save();b.globalAlpha=(.34-k*.09)*(1-p*.5);b.translate(Math.round(gx),Math.round(gy));b.rotate(ga+Math.PI/4);if(sword)b.scale(1.3,1.3);b.drawImage(ICON[inv[sel].id],-3,-13);b.restore();}}
- b.save();b.translate(Math.round(hx),Math.round(hy));b.rotate(ang+Math.PI/4);if(it.kind==='sword')b.scale(1.3,1.3);b.drawImage(ICON[inv[sel].id],-3,-13);b.restore();}
+ if(sw&&it.kind!=='spear'){const p=1-P.swing/P.swDur,A=sword?1.7:1.2,e=1-Math.pow(1-p,2.2),d=P.swDir||1;for(let k=3;k>=1;k--){const t=e-k*.13;if(t<=0)continue;const ga=a+d*(-A+2*A*t),gx=pc.x+Math.cos(ga)*dist-cx0,gy=pc.y+2+Math.sin(ga)*dist-cy0;b.save();b.globalAlpha=(.34-k*.09)*(1-p*.5);b.translate(Math.round(gx),Math.round(gy));b.rotate(ga+Math.PI/4);if(sword)b.scale(it.heavy?2:1.3,it.heavy?2:1.3);b.drawImage(ICON[inv[sel].id],-3,-13);b.restore();}}
+ b.save();b.translate(Math.round(hx),Math.round(hy));b.rotate(ang+Math.PI/4);if(it.kind==='sword')b.scale(it.heavy?2:1.3,it.heavy?2:1.3);b.drawImage(ICON[inv[sel].id],-3,-13);b.restore();}
 function drawBrackets(h,cx0,cy0){let x,y,w,hh;if(h.k==='boat'){x=h.bt.x-15;y=h.bt.y-12;w=30;hh=15;}else if(h.k==='obj'){x=h.r.x;y=h.r.y;w=h.r.w;hh=h.r.h;}else if(h.k==='mob'){const s=mobSpr(h.e.type,0,false,false);x=h.e.x-s.width/2;y=h.e.y-(h.e.z||0)-s.height;w=s.width;hh=s.height+1;}else if(h.k==='drop'){x=h.d.x-6;y=h.d.y-11-h.d.z;w=12;hh=12;}else{x=h.tx*TS;y=h.ty*TS;w=16;hh=16;}
  x=Math.round(x-cx0)-1;y=Math.round(y-cy0)-1;w+=2;hh+=2;b.fillStyle=h.inRange?'#ffffff':'#ff6a5a';const L=3;
  [[x,y,1,1],[x+w-1,y,-1,1],[x,y+hh-1,1,-1],[x+w-1,y+hh-1,-1,-1]].forEach(([px,py,sx,sy])=>{b.fillRect(sx>0?px:px-L+1,py,L,1);b.fillRect(px,sy>0?py:py-L+1,1,L);});}
@@ -1365,6 +1442,7 @@ function bar(x,y,w,v,c,ic,shown){const C=Array.isArray(c)?c:[c,c,c];ctx.fillStyl
  ctx.fillStyle='#0b121c';for(let i=1;i<10;i++)ctx.fillRect(x+2+Math.round((w-4)*i/10),y+2,1,10);pix(ic,x-22,y-1,ic==='bolt'?C[0]:C[0]);T((shown!=null?shown:Math.ceil(v))+'',x+w+8,y+7,'#e6f0fa',11,'left');}
 let UI={slots:[],rc:[],cats:[]};
 function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;
+ if(DLG){DLG.t+=1/60;if(DLG.t>DLG.dur+.6)DLG=null;else{const bw=Math.min(460,W-40),bh=66,bx=Math.round(W/2-bw/2),by=H-(MOBILE?150:170);ctx.globalAlpha=Math.min(1,DLG.t*4,(DLG.dur+.6-DLG.t)*3);panel(bx,by,bw,bh);T('【'+DLG.who+'】',bx+16,by+18,'#ffe08a',14);const n=Math.min(DLG.s.length,Math.floor(DLG.t*12));T(DLG.s.slice(0,n)+(n<DLG.s.length&&Math.floor(now*6)%2?'▌':''),bx+16,by+44,'#ffffff',17);ctx.globalAlpha=1;}}
  {const bs=mobs.find(m=>MD[m.type].boss&&m.dying==null);if(bs){const bw=Math.min(420,W-300),bx=Math.round(W/2-bw/2),by=20;panel(bx-10,by-6,bw+20,40);T(MD[bs.type].n,W/2,by+4,'#ffe08a',13,'center');ctx.fillStyle='#0b121c';ctx.fillRect(bx,by+14,bw,12);ctx.fillStyle='#3a1418';ctx.fillRect(bx+2,by+16,bw-4,8);const fw=Math.round((bw-4)*clamp(bs.hp/bs.max,0,1));ctx.fillStyle='#d8383e';ctx.fillRect(bx+2,by+16,fw,8);ctx.fillStyle='#ff8a8a';ctx.fillRect(bx+2,by+16,fw,2);T(Math.max(0,Math.ceil(bs.hp))+' / '+bs.max,W/2,by+20,'#ffffff',10,'center');}}
  if(P.dmgT>0){ctx.fillStyle=`rgba(200,20,20,${P.dmgT>.2?.5:.25})`;ctx.fillRect(0,0,W,6);ctx.fillRect(0,H-6,W,6);ctx.fillRect(0,0,6,H);ctx.fillRect(W-6,0,6,H);}
  // 状态条
@@ -1482,7 +1560,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!=='play')return;if(invOpen){rcScroll+=e.deltaY>0?1:-1;return;}sel=(sel+(e.deltaY>0?1:-1)+9)%9;},{passive:false});
 
 // ============ 存档 ============
-function save(quiet){if(state!=='play'&&state!=='pause')return;try{const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
+function save(quiet){if(state!=='play'&&state!=='pause')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
 function loadGame(o){initWorld(o.seed);FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;
  for(const q of (o.mobs||[])){if(!MD[q.t])continue;const m=newMob(q.t,q.x,q.y,1);m.max=q.mx||m.max;m.hp=Math.min(q.hp,m.max);if(q.home)m.home=q.home;if(q.an)m.anchor=q.an;mobs.push(m);}}
@@ -1500,7 +1578,7 @@ function placeTestRuins(sx,sy){const types=Object.keys(RUINS).filter(k=>!RUINS[k
  for(const t of types){let done=false;for(let rad=10;rad<90&&!done;rad+=3){const n=Math.max(8,Math.round(rad*.9));for(let k=0;k<n&&!done;k++){const a=k/n*6.283+rad*.37,cx=Math.round(sx+Math.cos(a)*rad),cy=Math.round(sy+Math.sin(a)*rad*.8);
   const tpl=RTPL[RUINS[t].tpl||t],x0=cx-(tpl[0].length>>1),y0=cy-(tpl.length>>1),q=ok(t,x0,y0);if(q){FORCED.push({type:t,x0,y0,w:q.w,h:q.h,cx,cy,chx:q.chx,chy:q.chy});rects.push([x0,y0,q.w,q.h]);done=true;}}}}
  chunks.clear();gcA=gcB=null;ruinCache.clear();mobs=[];}
-function testSetup(){placeTestRuins(Math.floor(P.x/TS),Math.floor(P.y/TS));P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);spawnDrop('bandage',6,P.x,P.y+18,true,1);toastMsg('测试世界：全部遗迹都在附近，仙人掌花、铁锭和绷带在脚边，往东边海里游远一点会遇到蓝鲸',6);}
+function testSetup(){placeTestRuins(Math.floor(P.x/TS),Math.floor(P.y/TS));{const sx=Math.floor(P.x/TS),sy=Math.floor(P.y/TS);for(let j=-1;j<=1;j++)for(let i=3;i<=5;i++)setObj(sx+i-1,sy-3+j,0);setObj(sx+3,sy-3,76);}P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);spawnDrop('bandage',6,P.x,P.y+18,true,1);toastMsg('测试世界：全部遗迹都在附近，仙人掌花、铁锭和绷带在脚边，往东边海里游远一点会遇到蓝鲸',6);}
 document.getElementById('bHelp').onclick=()=>openGuide('menu');
 document.getElementById('pRes').onclick=()=>{state='play';hide('pause');};
 document.getElementById('pSave').onclick=()=>{state='play';save();state='pause';};
@@ -1560,13 +1638,13 @@ let seenDirty=0;function markSeen(t){if(t==='whaleO'||SEEN.has(t))return;SEEN.ad
 function saveSeen(){if(!seenDirty)return;seenDirty=0;try{localStorage.setItem('mimang_seen',JSON.stringify([...SEEN]));}catch(e){}}
 const icn=id=>`<img class="ic" src="${ICON[id].toDataURL()}" alt="">`;
 const K=k=>`<span class="k">${k}</span>`;
-const GD={crab:'海滩上横着走的小螃蟹。能抓来吃，还会掉贝壳。',rabbit:'草原上胆小的野兔，一有动静就跑。是前期常见的肉和兽皮来源。',boar:'脾气暴躁的野猪，看到人就会冲过来顶，跑得比人快。肉多，兽皮厚。',deer:'温顺机警的鹿，远远看到人就会走开。提供肉和兽皮。',chicken:'在草地上啄食的野鸡。肉和鸡蛋都能吃。',duck:'喜欢待在水边的野鸭。能吃，偶尔留下鸭蛋。',turtle:'慢吞吞的海龟，背着坚硬的壳。龟壳是很好的材料。',fox:'林间狡猾的狐狸，跑得很快。毛皮可以做皮甲。',monkey:'丛林里调皮的猴子，会顺手摘浆果。',penguin:'雪原海边成群的企鹅。能提供肉和蛋。',camel:'沙漠里耐旱的骆驼，被打会还手。兽皮和肉都很多。',bison:'草原上成群的大块头，发现你就会一起冲过来。兽皮和肉非常丰富。',goat:'在丘陵岩石间攀爬的山羊，领地意识强，会用角顶人。提供肉和兽皮。',moose:'森林和雪原里的巨大驼鹿，力气惊人，会主动冲撞靠近的人。兽皮和肉最多。',crocodile:'潜伏在沼泽水边的鳄鱼，咬合力极强。兽皮很结实。',wolf:'夜里成群出没的灰狼，会袭击人和村民。兽皮和骨头有用。',slime:'沼泽里黏糊糊的史莱姆，夜里到处乱跳。掉落的凝胶可以做东西。',snake:'丛林草丛里的毒蛇，被咬会中毒。',scorpion:'沙漠里带毒针的蝎子。被蛰会中毒。',bear:'雪原上的猛兽，体型庞大，远远看到人就会扑过来。兽皮和肉很多。',lavaslime:'火山里滚烫的史莱姆。会掉凝胶和煤炭。',fish:'河湖和浅海里游来游去的小鱼。',piranha:'远方河流里成群的食人鱼，下水要小心。',lavagolem:'火山喷发时从岩浆里爬出的岩石怪物。打倒后能得到黑曜石和煤炭，偶尔有金子。',yeti:'雪原深处的巨大雪怪，力大无穷。兽皮和肉很多。',villager:'住在村庄里的居民，性格温和。会被狼等野兽袭击，需要守卫保护。',guard:'穿着盔甲、手持长矛的村民，负责保护村庄。会主动击退靠近村子的野兽；你打村民他们也会找你算账。',merchant:'穿越沙漠的骆驼商队商人。可以和他们交易，有几率出现稀有物品。',pcamel:'跟着商人走的骆驼，背上驮着商队的货物。',cactusboss:'被仙人掌花唤醒的巨大仙人掌怪物。打败它能得到仙人掌飞镖。',shark:'游荡在远海的鲨鱼，会主动袭击船上的人。鲨鱼牙能做成项链。',swordfish:'深海里速度最快的猎手，长长的尖嘴非常危险。鱼肉可以做成美味的鱼排。',whale:'深海中生活的危险动物，体型巨大。打败它能得到海洋之心。',carpm:'河湖里常见的鲤鱼。可以钓上来烤着吃。',crucm:'河湖里常见的鲫鱼。可以钓上来烤着吃。',mackm:'成群游动的海鱼。可以钓上来烤着吃。',jelly:'漂在海里的水母，碰到会被蛰。'};
+const GD={crab:'海滩上横着走的小螃蟹。能抓来吃，还会掉贝壳。',rabbit:'草原上胆小的野兔，一有动静就跑。是前期常见的肉和兽皮来源。',boar:'脾气暴躁的野猪，看到人就会冲过来顶，跑得比人快。肉多，兽皮厚。',deer:'温顺机警的鹿，远远看到人就会走开。提供肉和兽皮。',chicken:'在草地上啄食的野鸡。肉和鸡蛋都能吃。',duck:'喜欢待在水边的野鸭。能吃，偶尔留下鸭蛋。',turtle:'慢吞吞的海龟，背着坚硬的壳。龟壳是很好的材料。',fox:'林间狡猾的狐狸，跑得很快。毛皮可以做皮甲。',monkey:'丛林里调皮的猴子，会顺手摘浆果。',penguin:'雪原海边成群的企鹅。能提供肉和蛋。',camel:'沙漠里耐旱的骆驼，被打会还手。兽皮和肉都很多。',bison:'草原上成群的大块头，发现你就会一起冲过来。兽皮和肉非常丰富。',goat:'在丘陵岩石间攀爬的山羊，领地意识强，会用角顶人。提供肉和兽皮。',moose:'森林和雪原里的巨大驼鹿，力气惊人，会主动冲撞靠近的人。兽皮和肉最多。',crocodile:'潜伏在沼泽水边的鳄鱼，咬合力极强。兽皮很结实。',wolf:'夜里成群出没的灰狼，会袭击人和村民。兽皮和骨头有用。',slime:'沼泽里黏糊糊的史莱姆，夜里到处乱跳。掉落的凝胶可以做东西。',snake:'丛林草丛里的毒蛇，被咬会中毒。',scorpion:'沙漠里带毒针的蝎子。被蛰会中毒。',bear:'雪原上的猛兽，体型庞大，远远看到人就会扑过来。兽皮和肉很多。',lavaslime:'火山里滚烫的史莱姆。会掉凝胶和煤炭。',fish:'河湖和浅海里游来游去的小鱼。',piranha:'远方河流里成群的食人鱼，下水要小心。',lavagolem:'火山喷发时从岩浆里爬出的岩石怪物。打倒后能得到黑曜石和煤炭，偶尔有金子。',yeti:'雪原深处的巨大雪怪，力大无穷。兽皮和肉很多。',villager:'住在村庄里的居民，性格温和。会被狼等野兽袭击，需要守卫保护。',guard:'穿着盔甲、手持长矛的村民，负责保护村庄。会主动击退靠近村子的野兽；你打村民他们也会找你算账。',merchant:'穿越沙漠的骆驼商队商人。可以和他们交易，有几率出现稀有物品。',pcamel:'跟着商人走的骆驼，背上驮着商队的货物。',cactusboss:'被仙人掌花唤醒的巨大仙人掌怪物。打败它能得到仙人掌飞镖。',shark:'游荡在远海的鲨鱼，会主动袭击船上的人。鲨鱼牙能做成项链。',swordfish:'深海里速度最快的猎手，长长的尖嘴非常危险。鱼肉可以做成美味的鱼排。',whale:'深海中生活的危险动物，体型巨大。打败它能得到海洋之心。',knight:'守护巨剑的神秘骑士。拔起插在地上的巨剑就会从天而降，身手敏捷，会横扫、突刺和跳劈。打败他能得到骑士巨剑。',carpm:'河湖里常见的鲤鱼。可以钓上来烤着吃。',crucm:'河湖里常见的鲫鱼。可以钓上来烤着吃。',mackm:'成群游动的海鱼。可以钓上来烤着吃。',jelly:'漂在海里的水母，碰到会被蛰。'};
 function silC(c){return spr(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#05080c';g.fillRect(0,0,c.width,c.height);});}
 function fitWH(c){const k=Math.min(64/c.width,52/c.height,4);const s=k>=1?Math.floor(k):k;return [Math.round(c.width*s),Math.round(c.height*s)];}
 function mobCard(t){const D=MD[t],seen=SEEN.has(t),c0=mobSpr(t,0,false,false),c=seen?c0:silC(c0),sc=c.width>70?1:Math.max(2,Math.min(4,Math.floor(54/Math.max(c.width,c.height*1.1))));
  let tag,cls;if(D.boss){tag='首领';cls='hostile';}else if(D.npc){tag=D.trader?'可交易':'友好';cls='flee';}else if(D.water&&D.hostile){tag='水中·会咬人';cls='water';}else if(D.water){tag='水中';cls='water';}else if(D.hostile){tag='主动攻击';cls='hostile';}else if(D.neutral){tag='被打会反击';cls='fight';}else{tag='会逃跑';cls='flee';}
  const beh=[];if(D.flee)beh.push('一靠近就逃跑');if(D.scared)beh.push('平时不怕人，被打或你奔跑靠近时会逃');if(D.neutral)beh.push(D.herd?'被打后会反击，同伴也会一起冲过来':'被打后会追着你反击');if(D.hostile&&!D.water&&!D.boss)beh.push(D.aggro<35?'靠得太近就会咬你':'看到你就会追过来');if(D.poison)beh.push('攻击带毒');if(D.night)beh.push('只在夜晚出现');if(D.anyNight)beh.push('夜晚到处都可能出现');if(D.far)beh.push('只在离出生点很远的地方');if(D.trader)beh.push('右键或按 E 交易：用红宝石买东西，价格不便宜，每支商队的货都不一样，稀有宝物很少见；还会把古怪小饰物、破旧地图、空陶罐这类没用的东西高价卖给你，别上当；也收购兽皮、骨头等');if(t==='pcamel')beh.push('跟着商人走，驮着货物');if(t==='villager')beh.push('住在雪原村庄里');if(t==='lavagolem')beh.push('火山喷发时会成群出现');if(D.minLD)beh.push('只在离岸较远的海里出没，越远越多');if(t==='whale')beh.push('在离岸很远的深海里钓鱼或开船时可能遇到。体型巨大，会张开大嘴把你连人带船往嘴里吸，被吸到嘴边会被咬；还会蓄力后猛冲撞击，有时潜到水下再从你身边冲出水面；血量降到四成以下更凶。你上岸后它会潜回深海');if(t==='cactusboss')beh.push('右键放下仙人掌花召唤。体型巨大、血量很高，在空中飞行、无视障碍物，会一直追着你，连发仙人掌飞镖、蓄力冲刺，半血后还会放出一圈飞镖；不会主动打其他生物，你倒下后它就会消失');
- const hab=t==='whale'?'远离陆地的深海':D.boss?'召唤出现':D.sea?(D.minLD?'远离陆地的大海':'大海'):D.fresh?'河流、湖泊':D.anyNight?'沼泽（夜晚各处）':D.bi.map(b2=>T_NAME[b2]).join('、');const drop=D.d.map(([id])=>IT[id].n).join('、');
+ const hab=t==='knight'?'插在地上的巨剑':t==='whale'?'远离陆地的深海':D.boss?'召唤出现':D.sea?(D.minLD?'远离陆地的大海':'大海'):D.fresh?'河流、湖泊':D.anyNight?'沼泽（夜晚各处）':D.bi.map(b2=>T_NAME[b2]).join('、');const drop=D.d.map(([id])=>IT[id].n).join('、');
  if(!seen)return `<div class="card"><div class="pic${D.water?' w':''}"><img src="${c.toDataURL()}" width="${fitWH(c)[0]}" height="${fitWH(c)[1]}" alt=""></div><div><div class="nm">？？？</div><div class="ds">还没有遇到过</div></div></div>`;
  return `<div class="card"><div class="pic${D.water?' w':''}"><img src="${c.toDataURL()}" width="${fitWH(c)[0]}" height="${fitWH(c)[1]}" alt=""></div><div><div class="nm">${esc(D.n)}<span class="tg ${cls}">${tag}</span></div><div class="ds">${esc(GD[t]||'')}</div></div></div>`;}
 const GUIDE=[
