@@ -761,12 +761,13 @@ function cvOffers(cv){if(cvStock.has(cv.id))return cvStock.get(cv.id);const q=i=
  for(const [id,n,c] of pick(CV_JUNK,q(5)<.5?2:1,70))offs.push({give:[['ruby',Math.max(1,Math.round(c*mul))]],get:[id,n],stock:2+((q(80+offs.length)*3)|0)});
  if(q(3)<.18){const [id,n,c]=CV_RARE[(q(4)*CV_RARE.length)|0];offs.push({give:[['ruby',Math.round(c*mul)]],get:[id,n],stock:1});}
  for(const [id,n,c] of pick(CV_BUY,2,50))offs.push({give:[[id,Math.round(n*mul)]],get:['ruby',c],stock:3});cvStock.set(cv.id,offs);return offs;}
+let FORCED=[],TESTZ=null;
 function ruinAt(gx,gy){const k=gx+','+gy;if(ruinCache.has(k))return ruinCache.get(k);let r=null;
  if(hsh(gx,gy,SEED+501)<.55){const cx=gx*RCELL+12+Math.floor(hsh(gx,gy,SEED+502)*(RCELL-24)),cy=gy*RCELL+12+Math.floor(hsh(gy,gx,SEED+503)*(RCELL-24));
   let type=Math.hypot(cx,cy)>40?BI_RUIN[genTile(cx,cy)]:null;if(type==='altar'&&hsh(gx,gy,SEED+505)<.5)type='village';if(type==='shrine'&&hsh(gx,gy,SEED+506)<.45)type='fvillage';if(type==='village'||type==='fvillage'){const z=hsh(gx,gy,SEED+507);type+=z<.33?'_s':z>.7?'_l':'';}
   if(type){const tpl=RTPL[RUINS[type].tpl||type],h=tpl.length,w=tpl[0].length,x0=cx-(w>>1),y0=cy-(h>>1);let water=0,n=0,chx=0,chy=0;
    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const c=tpl[j][i];if(c===' ')continue;n++;if(genTile(x0+i,y0+j)<=1)water++;if(c==='C'){chx=x0+i;chy=y0+j;}}
-   if(water<=n*(RUINS[type].wt||.08)&&genTile(chx,chy)>1)r={type,x0,y0,w,h,cx,cy,chx,chy};}}
+   if(water<=n*(RUINS[type].wt||.08)&&genTile(chx,chy)>1&&!(TESTZ&&Math.abs(cx-TESTZ.x)<TESTZ.R+20&&Math.abs(cy-TESTZ.y)<TESTZ.R+20))r={type,x0,y0,w,h,cx,cy,chx,chy};}}
  ruinCache.set(k,r);return r;}
 function houseCover(tpl,i,j){for(let dj=0;dj<=2;dj++){const row=tpl[j+dj];if(!row)continue;for(let di=-2;di<=2;di++)if(row[i+di]==='G')return true;}return false;}
 function stampRuin(r,X0,Y0,tiles,obj,flo){const S=RSTY[RUINS[r.type].st],tpl=RTPL[RUINS[r.type].tpl||r.type],RU=RUINS[r.type],W=RUINS[r.type].wl||S.w;
@@ -776,7 +777,7 @@ function stampRuin(r,X0,Y0,tiles,obj,flo){const S=RSTY[RUINS[r.type].st],tpl=RTP
   else if(ch==='P')o=hz<.15?62:S.p;else if(ch==='C'){o=40;f=S.f;}else if(ch==='S'){o=S.s||S.p;f=S.f;}else if(ch==='r')o=62;else if(ch==='O')o=[8,9,63,10][(hz*4)|0];else if(ch==='M'){o=61;f=S.f;}else if(ch==='N')o=RU.deco||73;else if(ch==='F'){o=31;f=S.f;}else if(ch==='G')o=RU.house||72;
   if(!o&&ch!=='G'&&houseCover(tpl,i,j))o=71;
   obj[id]=o;flo[id]=0;}}
-function ruinNear(tx,ty){const gx=Math.floor(tx/RCELL),gy=Math.floor(ty/RCELL);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const r=ruinAt(gx+i,gy+j);if(r&&tx>=r.x0-1&&tx<=r.x0+r.w&&ty>=r.y0-1&&ty<=r.y0+r.h)return r;}return null;}
+function ruinNear(tx,ty){for(const r of FORCED)if(tx>=r.x0-1&&tx<=r.x0+r.w&&ty>=r.y0-1&&ty<=r.y0+r.h)return r;const gx=Math.floor(tx/RCELL),gy=Math.floor(ty/RCELL);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const r=ruinAt(gx+i,gy+j);if(r&&tx>=r.x0-1&&tx<=r.x0+r.w&&ty>=r.y0-1&&ty<=r.y0+r.h)return r;}return null;}
 function openChest(h){sfx('chest');const r=ruinNear(h.tx,h.ty),L=RUINS[r?r.type:'circle'];setObj(h.tx,h.ty,41);const q=i=>hsh(h.tx,h.ty,SEED+600+i);
  const sp=q(2)<.4?L.sp[Math.floor(q(1)*L.sp.length)]:null;if(sp)spawnDrop(sp,1,h.cx,h.cy+6);if(q(3)<.3)spawnDrop('ruby',1+Math.floor(q(4)*2),h.cx,h.cy+6);L.ex.forEach(([id,a,b2],i)=>{if(q(10+i)<.75){const n=a+Math.floor(q(20+i)*(b2-a+1));if(n>0)spawnDrop(id,n,h.cx,h.cy+6);}});
  chips(h.cx,h.cy,'#ffe066',16);toastMsg(sp?'打开了'+L.n+'的宝箱！获得 '+IT[sp].n:'打开了'+L.n+'的宝箱',4);}
@@ -784,6 +785,7 @@ function genChunk(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH
  for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;obj[j*CH+i]=genObj(x,y,t);}
  const flo=new Uint8Array(CH*CH),X0=cx*CH,Y0=cy*CH;
  for(let gy=Math.floor((Y0-4)/CONEC);gy<=Math.floor((Y0+CH+4)/CONEC);gy++)for(let gx=Math.floor((X0-4)/CONEC);gx<=Math.floor((X0+CH+4)/CONEC);gx++){const c=coneAt(gx,gy);if(!c)continue;for(let dj=-2;dj<=0;dj++)for(let di=-3;di<=3;di++){if(!(Math.abs(di)<=3-(dj+2)||dj===0))continue;const lx=c.x+di-X0,ly=c.y+dj-Y0;if(lx<0||ly<0||lx>=CH||ly>=CH)continue;obj[ly*CH+lx]=di===0&&dj===0?70:71;}}for(let gy=Math.floor((Y0-14)/RCELL);gy<=Math.floor((Y0+CH+14)/RCELL);gy++)for(let gx=Math.floor((X0-14)/RCELL);gx<=Math.floor((X0+CH+14)/RCELL);gx++){const r=ruinAt(gx,gy);if(r)stampRuin(r,X0,Y0,tiles,obj,flo);}
+ for(const r of FORCED)if(r.x0<X0+CH&&r.x0+r.w>X0&&r.y0<Y0+CH&&r.y0+r.h>Y0)stampRuin(r,X0,Y0,tiles,obj,flo);
  const mini=mk(CH,CH),mg=mini.getContext('2d'),id=mg.createImageData(CH,CH);
  for(let i=0;i<CH*CH;i++){const c=MAPC[tiles[i]];let r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),bl=parseInt(c.slice(5,7),16);const o=obj[i];if(o&&OB[o].solid){r*=.72;g*=.72;bl*=.72;}if(flo[i]){r=168;g=162;bl=150;}id.data[i*4]=r;id.data[i*4+1]=g;id.data[i*4+2]=bl;id.data[i*4+3]=255;}
  mg.putImageData(id,0,0);return {cx,cy,tiles,obj,flo,water,canvas:null,mini,seen:false};}
@@ -854,7 +856,7 @@ function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Arr
 let cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
-function initWorld(seed){projs=[];EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
+function initWorld(seed){projs=[];FORCED=[];TESTZ=null;EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
 function newGame(seed){initWorld(seed);const [sx,sy]=findSpawn();P=newPlayer(sx,sy);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(objAt(sx+dx,sy+dy))setObj(sx+dx,sy+dy,0);
  inv=new Array(36).fill(null);equip=newEquip();sel=0;time=.05;day=1;cam.x=P.x;cam.y=P.y;helpT=0;}
 function newEquip(){return {head:null,body:null,legs:null,acc:[null,null,null,null,null]};}
@@ -1015,7 +1017,7 @@ function trySpawnAnimal(){let n=0;for(const e of mobs)if(MD[e.type].animal&&!e.h
 function nearWater(tx,ty){for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(tileAt(tx+i,ty+j)<=1)return true;return false;}
 function populateChunk(c){c.pop=true;const X0=c.cx*CH,Y0=c.cy*CH,key=c.cx+','+c.cy;
  for(let gy=Math.floor(Y0/CVCELL);gy<=Math.floor((Y0+CH)/CVCELL);gy++)for(let gx=Math.floor(X0/CVCELL);gx<=Math.floor((X0+CH)/CVCELL);gx++){const cv=caravanAt(gx,gy);if(cv&&cv.cx>=X0&&cv.cx<X0+CH&&cv.cy>=Y0&&cv.cy<Y0+CH&&!mobs.some(m=>m.cv===cv)){const an={x:cv.cx*TS+8,y:cv.cy*TS+8},mm=newMob('merchant',an.x,an.y,1);mm.home=key;mm.anchor=an;mm.cv=cv;mobs.push(mm);for(let i=0;i<2;i++){const cm=newMob('pcamel',an.x-24-i*22,an.y+rnd(-6,6),1);cm.home=key;cm.follow=mm;cm.cv=cv;mobs.push(cm);}}}
- for(let gy=Math.floor(Y0/RCELL);gy<=Math.floor((Y0+CH)/RCELL);gy++)for(let gx=Math.floor(X0/RCELL);gx<=Math.floor((X0+CH)/RCELL);gx++){const r=ruinAt(gx,gy);if(r&&RUINS[r.type].vil&&r.cx>=X0&&r.cx<X0+CH&&r.cy>=Y0&&r.cy<Y0+CH&&!mobs.some(m=>m.anchor&&m.anchor.x===r.cx*TS+8&&m.anchor.y===r.cy*TS+8))for(let i=0;i<RUINS[r.type].vil;i++){const m=newMob(i<RUINS[r.type].gd?'guard':'villager',r.cx*TS+rnd(-34,34),r.cy*TS+rnd(-22,22),1);m.home=key;m.anchor={x:r.cx*TS+8,y:r.cy*TS+8};mobs.push(m);}}
+ for(let gy=Math.floor(Y0/RCELL);gy<=Math.floor((Y0+CH)/RCELL);gy++)for(let gx=Math.floor(X0/RCELL);gx<=Math.floor((X0+CH)/RCELL);gx++){for(const r of [ruinAt(gx,gy),...(gx===Math.floor(X0/RCELL)&&gy===Math.floor(Y0/RCELL)?FORCED:[])])if(r&&RUINS[r.type].vil&&r.cx>=X0&&r.cx<X0+CH&&r.cy>=Y0&&r.cy<Y0+CH&&!mobs.some(m=>m.anchor&&m.anchor.x===r.cx*TS+8&&m.anchor.y===r.cy*TS+8))for(let i=0;i<RUINS[r.type].vil;i++){const m=newMob(i<RUINS[r.type].gd?'guard':'villager',r.cx*TS+rnd(-34,34),r.cy*TS+rnd(-22,22),1);m.home=key;m.anchor={x:r.cx*TS+8,y:r.cy*TS+8};mobs.push(m);}}
  for(let a=0;a<4;a++){if(Math.random()<.42)continue;const tx=X0+ri(2,CH-3),ty=Y0+ri(2,CH-3);if(Math.hypot(tx*TS-P.x,ty*TS-P.y)<14*TS)continue;const w=isWater(tx,ty),t=tileAt(tx,ty),o=objAt(tx,ty);if(o&&OB[o].solid)continue;if(w&&Math.random()<.6)continue;
   const dist=Math.hypot(tx,ty),nearSpawn=Math.hypot(tx-P.sx,ty-P.sy)<45;const cand=[];let wk=null;
   for(const k in MD){const D=MD[k];if(D.night||D.anyNight&&!D.bi.includes(t))continue;if(!!D.water!==w||!D.bi.includes(t))continue;if(D.far&&dist<D.far)continue;if(D.hostile&&!D.water&&nearSpawn)continue;if(D.nearW&&!nearWater(tx,ty))continue;if((D.sea||D.fresh)&&(wk||(wk=waterKind(tx,ty)))!==(D.sea?'sea':'fresh'))continue;if(D.minLD&&landDistC(tx,ty)<D.minLD)continue;const wt=D.animal?D.w*2:D.water?(D.hostile?1:D.w):Math.max(1,D.w*.5);for(let i=0;i<wt;i++)cand.push(k);}
@@ -1109,7 +1111,7 @@ function updWhale(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*2;e.stT-=dt;e.ft+=dt;if(
   if(e.stT<=0){if(e.leave){e.dead=true;return;}let ok=false;for(let k=0;k<16&&!ok;k++){const a=rnd(0,6.28),d=rnd(30,90),sx=P.x+Math.cos(a)*d,sy=P.y+Math.sin(a)*d*.6;if(waterAt(sx,sy)&&waterAt(sx+64,sy)&&waterAt(sx-64,sy)){e.x=sx;e.y=sy;ok=true;}}
    e.st='rise';e.stT=1.1;e.breach=1;e.dir=dx>0?1:-1;quake=1;sfx('splash',e.x,e.y);for(let i=0;i<4;i++)ripples.push({x:e.x+rnd(-30,30),y:e.y,t:-i*.1});whaleSpout(e,14);}}
  wMove(e,e.vx*dt,e.vy*dt);if(Math.hypot(e.vx,e.vy)>30&&Math.random()<dt*6)ripples.push({x:e.x-e.dir*82,y:e.y+rnd(-3,3),t:0});e.mv=0;}
-function seaTick(dt){if(!P||P.dead)return;if(P.testWhale){P.twT=(P.twT||0)-dt;if(P.twT<=0){P.twT=.5;const tx=Math.floor(P.x/TS),ty=Math.floor(P.y/TS);if(isWater(tx,ty)&&landDist(tx,ty,8)>=4&&!mobs.some(m=>MD[m.type].boss&&m.dying==null)&&spawnWhale(P.x,P.y))P.testWhale=0;}}P.seaT=(P.seaT||0)-dt;if(P.seaT>0)return;P.seaT=6;
+function seaTick(dt){if(!P||P.dead)return;if(P.testWhale){P.twT=(P.twT||0)-dt;if(P.twT<=0){P.twT=.5;const tx=Math.floor(P.x/TS),ty=Math.floor(P.y/TS);if(isWater(tx,ty)&&landDist(tx,ty,16)>=14&&!mobs.some(m=>MD[m.type].boss&&m.dying==null)&&spawnWhale(P.x,P.y))P.testWhale=0;}}P.seaT=(P.seaT||0)-dt;if(P.seaT>0)return;P.seaT=6;
  if(!P.boat||mobs.some(m=>MD[m.type].boss&&m.dying==null))return;const ld=landDistC(Math.floor(P.x/TS),Math.floor(P.y/TS));if(ld>=36&&Math.random()<.04)spawnWhale(P.x,P.y);}
 function mobTarget(e,D,ag,hostile,dist,dt){const ok=m=>m&&!m.dead&&m.dying==null&&mobs.includes(m);
  if(e.tgt&&(!ok(e.tgt)||Math.hypot(e.tgt.x-e.x,e.tgt.y-e.y)>Math.max(ag,120)*1.5))e.tgt=null;
@@ -1377,7 +1379,7 @@ function isExp(tx,ty){const e=expOf(Math.floor(tx/CH),Math.floor(ty/CH),0);retur
 function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2,0,6.283);ctx.clip();ctx.fillStyle='#0a1622';ctx.fillRect(x,y,w,h);ctx.imageSmoothingEnabled=false;
  const ptx=P.x/TS,pty=P.y/TS,cx=x+w/2,cy=y+h/2;const r=Math.ceil(w/s/2/CH)+1,pcx=Math.floor(ptx/CH),pcy=Math.floor(pty/CH);
  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const ec=expCanvas(pcx+i,pcy+j);if(!ec)continue;ctx.drawImage(ec,Math.round(cx+((pcx+i)*CH-ptx)*s),Math.round(cy+((pcy+j)*CH-pty)*s),CH*s,CH*s);}
- if(!mini){for(const r of ruinCache.values()){if(!r)continue;if(!isExp(r.cx,r.cy)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(Math.hypot(mx-cx,my-cy)>w/2-4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
+ if(!mini){for(const r of [...ruinCache.values(),...FORCED]){if(!r)continue;if(!isExp(r.cx,r.cy)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(Math.hypot(mx-cx,my-cy)>w/2-4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
   if(isExp(Math.floor(P.sx),Math.floor(P.sy))){ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(P.sx-ptx)*s)-2,Math.round(cy+(P.sy-pty)*s)-2,4,4);}}
  const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
  ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
@@ -1459,7 +1461,13 @@ const pSnd=document.getElementById('pSnd'),pMus=document.getElementById('pMus');
 pSnd.onclick=()=>{SFX.on=!SFX.on;audioSave();audioLabels();audioInit();sfx('ui');};pMus.onclick=()=>{SFX.music=!SFX.music;audioSave();audioLabels();};
 addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
 document.getElementById('bNew').onclick=()=>{const v=document.getElementById('seed').value,tst=/^(test|测试)$/i.test(v.trim());newGame(tst?777:v.trim()?seedFrom(v):menuSeed);if(tst)testSetup();hide('menu');state='play';};
-function testSetup(){P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);spawnDrop('bandage',6,P.x,P.y+18,true,1);toastMsg('测试世界：仙人掌花、铁锭和绷带在脚边，往海里游一段会遇到蓝鲸',6);}
+function placeTestRuins(sx,sy){const types=Object.keys(RUINS).filter(k=>!RUINS[k].dup),rects=[[sx-4,sy-4,9,9]];FORCED=[];TESTZ={x:sx,y:sy,R:90};
+ const ok=(t,x0,y0)=>{const tpl=RTPL[RUINS[t].tpl||t],h=tpl.length,w=tpl[0].length;for(const [rx,ry,rw,rh] of rects)if(x0<rx+rw+3&&x0+w+3>rx&&y0<ry+rh+3&&y0+h+3>ry)return null;let chx=0,chy=0;
+  for(let j=-1;j<=h;j++)for(let i=-1;i<=w;i++){const g=genTile(x0+i,y0+j);if(g<=1||g===11)return null;const c=(tpl[j]||'')[i];if(c==='C'){chx=x0+i;chy=y0+j;}}return {w,h,chx,chy};};
+ for(const t of types){let done=false;for(let rad=10;rad<90&&!done;rad+=3){const n=Math.max(8,Math.round(rad*.9));for(let k=0;k<n&&!done;k++){const a=k/n*6.283+rad*.37,cx=Math.round(sx+Math.cos(a)*rad),cy=Math.round(sy+Math.sin(a)*rad*.8);
+  const tpl=RTPL[RUINS[t].tpl||t],x0=cx-(tpl[0].length>>1),y0=cy-(tpl.length>>1),q=ok(t,x0,y0);if(q){FORCED.push({type:t,x0,y0,w:q.w,h:q.h,cx,cy,chx:q.chx,chy:q.chy});rects.push([x0,y0,q.w,q.h]);done=true;}}}}
+ chunks.clear();gcA=gcB=null;ruinCache.clear();mobs=[];}
+function testSetup(){placeTestRuins(Math.floor(P.x/TS),Math.floor(P.y/TS));P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);spawnDrop('bandage',6,P.x,P.y+18,true,1);toastMsg('测试世界：全部遗迹都在附近，仙人掌花、铁锭和绷带在脚边，往东边海里游远一点会遇到蓝鲸',6);}
 document.getElementById('bHelp').onclick=()=>openGuide('menu');
 document.getElementById('pRes').onclick=()=>{state='play';hide('pause');};
 document.getElementById('pSave').onclick=()=>{state='play';save();state='pause';};
@@ -1596,7 +1604,7 @@ requestAnimationFrame(loop);
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);if(!isD)b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault());}
  setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on){const sp=Math.hypot(JOY.x,JOY.y)>.92;if(sp!==!!keys.ShiftLeft)keys.ShiftLeft=sp;}},150);}
 
-window.__mob=mobSpr;window.__dbg={expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
+window.__mob=mobSpr;window.__dbg={forced:()=>FORCED,expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
 window.__game={get P(){return P},get state(){return state},get mobs(){return mobs},get inv(){return inv},addItem:(i,n)=>addItem(i,n),setTime:v=>time=v,objAt,ruinAt,getChunk,chunkCanvas,get equip(){return equip},get ST(){return ST},get hover(){return hover},get cam(){return cam},get drops(){return drops},spawnMob:(t,x,y)=>mobs.push(newMob(t,x,y,1))};
 }
 </script>
