@@ -526,7 +526,6 @@ function knightArt(f){return spr(26,36,g=>{const leg=[0,1,0,-1][f],cw=[0,1,2,1][
  R(g,4-cw,31,6,1,KC.cape[0]);
  // 腿
  const lg=(x,dy,c)=>{R(g,x,25+dy,4,6,c);R(g,x,25+dy,1,6,KC.o);R(g,x+3,25+dy,1,6,KC.o);R(g,x,30+dy,5,3,KC.d);R(g,x,33+dy-Math.max(0,dy),5,1,KC.o);R(g,x+1,27+dy,2,1,KC.l);};
- lg(10+leg,leg<0?-1:0,KC.m);lg(14-leg,leg>0?-1:0,KC.l);
  // 腰甲
  R(g,9,21,10,5,KC.m);R(g,9,21,10,1,KC.g);R(g,9,25,10,1,KC.d);R(g,13,22,2,3,KC.d);R(g,8,21,1,5,KC.o);R(g,19,21,1,5,KC.o);
  // 胸甲
@@ -545,6 +544,12 @@ function summonKnight(h){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastM
 function kDust(x,y,n,w=30){for(let i=0;i<n;i++){const a=rnd(0,6.283),r=rnd(0,w);parts.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.4,vx:Math.cos(a)*rnd(20,60),vy:Math.sin(a)*rnd(6,20),z:rnd(0,6),vz:rnd(8,30),t:0,life:rnd(.9,1.8),c:['200,188,160','170,158,135','225,215,190'][i%3],sm:1});}}
 function kVanish(e,restore){kDust(e.x,e.y,60,26);for(let i=0;i<30;i++)parts.push({x:e.x+rnd(-14,14),y:e.y-rnd(0,50),vx:rnd(-12,12),vy:0,z:0,vz:rnd(16,40),t:0,life:rnd(1,1.8),c:'210,210,220',sm:1});e.dead=true;if(restore&&e.home&&!objAt(e.home.tx,e.home.ty))setObj(e.home.tx,e.home.ty,76);}
 let DLG=null;
+function kLegs(e,dt){const st=e.st,mv=e.mv||0;let F=[2.5,0],B=[-2,0],cr=.6,k=12;
+ if(st==='chase'||st==='rec'&&mv>8){if(mv>8){e.wph=(e.wph||0)+dt*Math.min(16,mv*.12);const s=Math.sin(e.wph),c=Math.cos(e.wph);F=[1+3.2*s,-Math.max(0,c)*2.4];B=[-1-3.2*s,-Math.max(0,-c)*2.4];cr=.9+Math.abs(s)*.4;k=24;const stp=Math.sign(s);if(stp!==e.lstp){e.lstp=stp;kDust(e.x+(stp>0?-1:1)*6,e.y,3,4);}}}
+ if(st==='slashW'){F=[5,0];B=[-5,0];cr=2.5;}else if(st==='slash'){F=[9,0];B=[-6,0];cr=3;k=26;}else if(st==='rec'&&mv<=8){F=[6,0];B=[-4,0];cr=1.6;}
+ else if(st==='thrustW'){F=[4,0];B=[-8,0];cr=3.6;}else if(st==='thrust'){F=[11,0];B=[-7,0];cr=2.6;k=26;}else if(st==='smashW'){F=[4,0];B=[-4,0];cr=4.6;k=18;}
+ else if(st==='smash'){if(e.z>2){F=[4,-5];B=[-3,-3];cr=0;}else{F=[5,0];B=[-5,0];cr=5;}k=20;}else if(st==='land'){F=[5,0];B=[-5,0];cr=5;}else if(st==='dodge'){F=[4,0];B=[-4,0];cr=2.4;k=26;}else if(st==='drop'){F=[2,-3];B=[-2,-2];cr=0;}else if(st==='defeat'){F=[5,0];B=[-3,0];cr=6.2;k=6;}
+ const q=Math.min(1,dt*k);e.lF=e.lF||[2.5,0];e.lB=e.lB||[-2,0];e.lF[0]+=(F[0]-e.lF[0])*q;e.lF[1]+=(F[1]-e.lF[1])*q;e.lB[0]+=(B[0]-e.lB[0])*q;e.lB[1]+=(B[1]-e.lB[1])*q;e.kCr=(e.kCr||0)+(cr-(e.kCr||0))*q;}
 function kHit(e,d){hurtPlayer(d,e.x,e.y);HITSTOP=Math.max(HITSTOP,.09);quake=Math.max(quake,.6);}
 function updKnight(e,D,dt){e.hurt-=dt;e.jolt=Math.max(0,(e.jolt||0)-dt);e.stT-=dt;e.cd-=dt;e.hop+=dt*3;const rage=e.hp<e.max*.4?1.3:1;
  const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
@@ -569,6 +574,7 @@ function updKnight(e,D,dt){e.hurt-=dt;e.jolt=Math.max(0,(e.jolt||0)-dt);e.stT-=d
  else if(e.st==='defeat'){tA=Math.PI;tH=6;ka=4;e.kneel=Math.min(1,(e.kneel||0)+dt*3);if(e.stT<=0){kVanish(e,false);const l=addItem('greatsword',1);if(l)spawnDrop('greatsword',1,P.x,P.y);toastMsg('获得了 骑士巨剑！',4);sfx('ruby');}}
  if(e.st!=='slash'&&e.st!=='smash'&&e.st!=='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*ka);else if(e.st!=='slash'&&e.st!=='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*ka);else if(e.st==='defeat')e.sa+=(tA-e.sa)*Math.min(1,dt*4);
  e.ho+=(tH-e.ho)*Math.min(1,dt*14);
+ kLegs(e,dt);
  {const d=e.dir,st=e.st;let br=Math.sin(e.hop*2)*.04*(e.mv>8?1:.4),sx=1,sy=1,ox=0;
   if(st==='slashW'){br=-d*.2;sx=1.05;sy=.93;ox=-d*3;}else if(st==='slash'){br=d*.26;sy=1.05;ox=d*7;}else if(st==='thrustW'){br=-d*.14;sx=1.08;sy=.9;ox=-d*6;}else if(st==='thrust'){br=d*.3;sx=1.12;sy=.92;ox=d*5;}
   else if(st==='smashW'){br=-d*.08;sx=1.14;sy=.8;}else if(st==='smash'){br=e.vz>0?-d*.1:d*.22;sx=.92;sy=1.1;}else if(st==='land'){sx=1.15;sy=.78;}else if(st==='rec'){br=d*.1;}else if(st==='dodge'){br=(e.dx2>0?1:-1)*.24;sx=1.06;sy=.94;}else if(st==='drop'){sx=.9;sy=1.12;}
@@ -577,16 +583,25 @@ function updKnight(e,D,dt){e.hurt-=dt;e.jolt=Math.max(0,(e.jolt||0)-dt);e.stT-=d
  const ac=Math.min(1,dt*10);e.vx+=(mvx*sp-e.vx)*ac;e.vy+=(mvy*sp-e.vy)*ac;const kx=e.kbx*dt,ky=e.kby*dt;e.kbx*=Math.pow(.002,dt);e.kby*=Math.pow(.002,dt);
  const ox=e.x,oy=e.y;if(e.st!=='drop')moveEnt(e,e.vx*dt+kx,e.vy*dt+ky,D.r,'land');const mv=Math.hypot(e.x-ox,e.y-oy)/Math.max(dt,1e-4);e.mv=mv;if(mv>8){e.ft+=dt*Math.min(2.5,mv/40);if(e.ft>.12){e.ft=0;e.f=(e.f+1)%4;}}else e.f=0;
  e.trailOn=e.st==='thrust'||e.st==='dodge'||(e.st==='smash'&&e.z>4);}
-function drawKnight(b,e,cx0,cy0,now){const c=mobSpr('knight',e.f,e.dir<0,e.hurt>.06||e.flash),ez=Math.round(e.z||0),kn=e.kneel||0,W2=c.width,H2=c.height;
- softShadow(e.x-cx0,e.y-cy0+1,Math.max(6,W2*.4)*(1-Math.min(.6,ez/300)),.32);
- const fl=e.dir<0,br=e.bR||0,bsx=e.bSx||1,bsy=(e.bSy||1)*(1-kn*.12),fx=Math.round(e.x-cx0+(e.bOx||0)),fy=Math.round(e.y-cy0)-ez+Math.round(kn*6)+1;
+function drawKnight(b,e,cx0,cy0,now){const c=mobSpr('knight',0,e.dir<0,e.hurt>.06||e.flash),ez=Math.round(e.z||0),kn=0,W2=c.width,H2=c.height,S=MSC.knight,cr=(e.kCr||0)*S;
+ softShadow(e.x-cx0,e.y-cy0+1,(Math.max(6,W2*.34)+Math.abs((e.lF?e.lF[0]:2)-(e.lB?e.lB[0]:-2))*S*.4)*(1-Math.min(.6,ez/300)),.32);
+ const fl=e.dir<0,dr=fl?-1:1,br=e.bR||0,bsx=e.bSx||1,bsy=(e.bSy||1),gx=e.x-cx0,gy=Math.round(e.y-cy0)-ez+1,fx=Math.round(gx+(e.bOx||0)),fy=Math.round(gy+cr);
+ const wht=e.hurt>.06||e.flash,tr=(lx,ly)=>{const px=lx*bsx,py=ly*bsy;return [fx+px*Math.cos(br)-py*Math.sin(br),fy+px*Math.sin(br)+py*Math.cos(br)];};
+ const leg=(hipFx,foot,back)=>{const H0=tr(hipFx*S*dr,-(back?10.6:10)*S),Fw=[gx+foot[0]*S*dr,gy+foot[1]*S],L1=5.4*S,L2=5.8*S;let dx=Fw[0]-H0[0],dy=Fw[1]-H0[1],d=Math.hypot(dx,dy);if(d>L1+L2-.5){const k=(L1+L2-.5)/d;dx*=k;dy*=k;d=L1+L2-.5;}
+  const th=Math.atan2(dy,dx),a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*Math.max(d,.01))))),k1=[H0[0]+Math.cos(th-a)*L1,H0[1]+Math.sin(th-a)*L1],k2=[H0[0]+Math.cos(th+a)*L1,H0[1]+Math.sin(th+a)*L1],K=(k1[0]-H0[0])*dr>(k2[0]-H0[0])*dr?k1:k2,A=[H0[0]+dx,H0[1]+dy];
+  const cA=wht?'#ffffff':back?KC.d:KC.m,cB=wht?'#ffffff':back?KC.m:KC.h,seg=(p,q,w,c)=>{b.strokeStyle=c;b.lineWidth=w;b.lineCap='round';b.beginPath();b.moveTo(Math.round(p[0])+.5,Math.round(p[1])+.5);b.lineTo(Math.round(q[0])+.5,Math.round(q[1])+.5);b.stroke();};
+  seg(H0,K,4.6*S,KC.o);seg(K,A,4.2*S,KC.o);seg(H0,K,3*S,cA);seg(K,A,2.8*S,cA);seg([H0[0]-dr*.6*S,H0[1]],[K[0]-dr*.6*S,K[1]],1*S,cB);
+  b.fillStyle=KC.o;b.fillRect(Math.round(K[0]-1.6*S),Math.round(K[1]-1.6*S),Math.round(3.2*S),Math.round(3.2*S));b.fillStyle=wht?'#fff':KC.l;b.fillRect(Math.round(K[0]-1.1*S),Math.round(K[1]-1.1*S),Math.round(2.2*S),Math.round(2.2*S));
+  const bw=Math.round(5.4*S),bh=Math.round(2.4*S),bx=Math.round(A[0]-(dr>0?1.6*S:bw-1.6*S)),by=Math.round(A[1]-bh+1);b.fillStyle=KC.o;b.fillRect(bx-1,by-1,bw+2,bh+2);b.fillStyle=wht?'#fff':back?KC.o:KC.d;b.fillRect(bx,by,bw,bh);b.fillStyle=wht?'#fff':KC.m;b.fillRect(bx,by,bw,Math.max(1,Math.round(S*.6)));};
  const hlx=(fl?W2-37:37)-W2/2+e.ho*1.3*(fl?-1:1),hly=39-H2,px=hlx*bsx,py=hly*bsy,hx=fx+px*Math.cos(br)-py*Math.sin(br),hy=fy+px*Math.sin(br)+py*Math.cos(br);
  const sw=kSword(),ang=(fl?-e.sa:e.sa)+br*.6;
  const drawSw=(a,al)=>{b.save();b.globalAlpha=al;b.translate(Math.round(hx),Math.round(hy));b.rotate(a);b.drawImage(sw,-sw.width/2,-sw.height+16);b.restore();};
  if(e.st==='slash'||e.st==='smash'&&ez<6){const a0=e.sa0==null?-1.5:e.sa0;for(let k=1;k<=4;k++){const t=e.sa-(e.sa-a0)*k*.16;drawSw((fl?-t:t)+br*.6,.3-k*.06);}}
  const behind=Math.cos(e.sa)>.2&&e.st!=='thrust'&&e.st!=='thrustW';if(behind)drawSw(ang,1);
+ leg(-2.4,e.lB||[-2,0],1);
  b.save();b.translate(fx,fy);b.rotate(br);const bre=e.mv>8?1:1+Math.sin(now*2.4)*.02;b.scale(bsx,bsy*bre);b.drawImage(c,-W2/2,-H2);
  const hr=e.hp/e.max,st=hr<.8?Math.min(3,Math.floor((1-hr)*4.4)):-1;if(st>=0)b.drawImage(crackOf(c,900+e.f,Math.max(0,st)),-W2/2,-H2);b.restore();
+ leg(2.6,e.lF||[2.5,0],0);
  if(!behind)drawSw(ang,1);
  if(e.st==='slashW'||e.st==='thrustW'||e.st==='smashW'){const pu=(Math.sin(now*30)+1)/2;b.fillStyle=`rgba(255,220,120,${.4+pu*.4})`;b.fillRect(Math.round(hx)-1,Math.round(hy)-1,3,3);}}
 const MOB_ART={
@@ -1266,7 +1281,7 @@ function update(dt){menuT+=dt;
  // 移动
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);mx+=JOY.x;my+=JOY.y;if(invOpen||mapOpen){mx=my=0;}
  const ml=Math.hypot(mx,my);P.moving=ml>0;let sp=62*ST.spd*(curItem()&&curItem().heavy?.68:1);const run=keys.ShiftLeft||keys.ShiftRight;
- if(P.moving&&run)sp*=1.55;P.sta=100;
+ if(P.moving&&run){sp*=1.55;P.dustT=(P.dustT||0)-dt;if(P.dustT<=0&&!inW&&!P.boat){P.dustT=.16;parts.push({x:P.x+rnd(-3,3),y:P.y,vx:-(P.vx||0)*.15,vy:0,z:0,vz:rnd(6,14),t:0,life:rnd(.35,.55),c:pt===2||pt===6?'225,205,160':'190,180,160',sm:1});}}P.sta=100;
  const onLava=pt===11&&!P.boat&&floorAt(ptx,pty)===0;if(onLava){sp*=.6;P.lavaT=(P.lavaT||0)-dt;if(P.lavaT<=0){P.lavaT=.5;sfx('lava');hurtSelf(6);toastMsg('岩浆！快离开');chips(P.x,P.y-4,'#ffa632',6);}}
  if(inW)sp*=(deep?.55:.72)*ST.swimSpd;if(P.boat){sp=(run?112:84)*ST.spd;}if(floorAt(ptx,pty)===1)sp*=1.1;
  const kx=(P.kbx||0)*dt,ky=(P.kby||0)*dt;P.kbx=(P.kbx||0)*Math.pow(.002,dt);P.kby=(P.kby||0)*Math.pow(.002,dt);
