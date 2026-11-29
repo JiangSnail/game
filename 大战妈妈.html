@@ -17,9 +17,24 @@ LAYOUT: 全屏画布，覆盖层居中一张纸
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a2230;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block}
+#root{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;transform-origin:0 0}
+/* 竖屏手机：整体旋转成横屏 */
+.rot .card{width:min(200px,30vw);min-height:0;padding:12px 10px}
+.rot .card .ico{font-size:34px;height:44px;line-height:44px}.rot .card .nm{font-size:19px}.rot .card .ds{font-size:13px;line-height:19px}
+.rot #lvTitle{font-size:28px}.rot #lvSub{margin-bottom:10px}
+.rot .paper{padding:22px 22px 18px 52px}
+/* 横屏矮屏幕：菜单改成宽版两栏 */
+.short #menu .paper{max-width:min(900px,94%);padding:18px 22px 14px 54px;transform:none}
+.short h1{font-size:40px;line-height:1.15;margin:0 0 6px}
+.short .sub{font-size:14px;line-height:26px;margin:2px 0}
+.short .howto{columns:2;column-gap:24px;font-size:13px;line-height:26px}
+.short .charsel{margin-top:6px}.short .charbtn{flex-direction:row;width:auto;gap:4px;padding:2px 10px 2px 2px}.short .charbtn img{width:40px;height:40px}
+.short .chardesc{line-height:24px;font-size:13px}
+.short .btn{min-height:44px;font-size:18px;padding:6px 18px;margin-top:6px}
+.short .paper{background-size:100% 26px}
 .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,18,34,.66);z-index:10;padding:16px}
 .hidden{display:none!important}
-.paper{position:relative;background:repeating-linear-gradient(#fffdf4 0 31px,#bcd3ee 31px 32px);background-position:0 18px;color:#2b2b2b;border-radius:6px;padding:34px 34px 28px 58px;max-width:560px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45),0 2px 0 #e9e2cf;transform:rotate(-1deg);max-height:calc(100vh - 32px);overflow:auto}
+.paper{position:relative;background:repeating-linear-gradient(#fffdf4 0 31px,#bcd3ee 31px 32px);background-position:0 18px;color:#2b2b2b;border-radius:6px;padding:34px 34px 28px 58px;max-width:560px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45),0 2px 0 #e9e2cf;transform:rotate(-1deg);max-height:calc(var(--H,100vh) - 32px);overflow:auto}
 .paper::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#ef6b6b}
 .paper::after{content:"";position:absolute;left:12px;top:22px;bottom:22px;width:14px;background:radial-gradient(circle,#2a2230 5px,transparent 6px) 0 0/14px 48px repeat-y}
 h1{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(46px,11vw,72px);line-height:1;margin:0 0 6px;color:#e0342f;letter-spacing:4px;text-shadow:3px 3px 0 #ffd84d;transform:rotate(-3deg)}
@@ -83,6 +98,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
 </style>
 </head>
 <body>
+<div id="root">
 <canvas id="game"></canvas>
 <div id="ui" class="hidden"><button id="btnPause" aria-label="暂停">⏸</button><button id="btnMute" aria-label="静音">🔊</button></div>
 
@@ -138,6 +154,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
   <button class="btn again">再来一局</button><button class="btn alt tomenu">回到菜单</button></div>
 </div>
 
+</div>
 <script>
 {
 'use strict';
@@ -152,8 +169,16 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const angDiff=(a,b)=>{let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d;};
 let VW=0,VH=0,DPR=1,Z=1;
-function resize(){DPR=Math.min(window.devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.floor(VW*DPR);cv.height=Math.floor(VH*DPR);cv.style.width=VW+'px';cv.style.height=VH+'px';Z=clamp(Math.min(VW,VH)/700,0.6,1.15);}
-addEventListener('resize',resize);resize();
+const IS_TOUCH=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
+let ROT=false;
+function resize(){
+  const iw=innerWidth,ih=innerHeight,root=$('root');
+  ROT=IS_TOUCH&&ih>iw;document.documentElement.classList.toggle('rot',ROT);
+  if(ROT){root.style.width=ih+'px';root.style.height=iw+'px';root.style.transform='rotate(90deg) translateY(-100%)';}
+  else{root.style.width=iw+'px';root.style.height=ih+'px';root.style.transform='none';}
+  document.documentElement.style.setProperty('--H',(ROT?iw:ih)+'px');
+  DPR=Math.min(window.devicePixelRatio||1,2);VW=ROT?ih:iw;VH=ROT?iw:ih;document.documentElement.classList.toggle('short',VH<520&&VW>VH);cv.width=Math.floor(VW*DPR);cv.height=Math.floor(VH*DPR);cv.style.width=VW+'px';cv.style.height=VH+'px';Z=clamp(Math.min(VW,VH)/700,0.6,1.15);}
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));resize();
 
 /* ================= 音频 ================= */
 let AC=null,master,sfxG,musG,NB,muted=false;
@@ -241,8 +266,9 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy.active=false;if(state==='play')togglePause();});
 const joy={active:false,id:null,ox:0,oy:0,x:0,y:0};
-cv.addEventListener('touchstart',e=>{e.preventDefault();initAudio();for(const t of e.changedTouches){if(!joy.active){joy.active=true;joy.id=t.identifier;joy.ox=joy.x=t.clientX;joy.oy=joy.y=t.clientY;}}},{passive:false});
-cv.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===joy.id){joy.x=t.clientX;joy.y=t.clientY;}},{passive:false});
+const tx=t=>ROT?t.clientY:t.clientX,ty=t=>ROT?innerWidth-t.clientX:t.clientY;
+cv.addEventListener('touchstart',e=>{e.preventDefault();initAudio();for(const t of e.changedTouches){if(!joy.active){joy.active=true;joy.id=t.identifier;joy.ox=joy.x=tx(t);joy.oy=joy.y=ty(t);}}},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===joy.id){joy.x=tx(t);joy.y=ty(t);}},{passive:false});
 const tEnd=e=>{for(const t of e.changedTouches)if(t.identifier===joy.id)joy.active=false;};
 cv.addEventListener('touchend',tEnd);cv.addEventListener('touchcancel',tEnd);
 function getInput(){
@@ -1478,8 +1504,14 @@ function renderCharSel(){
   for(const b of $('charSel').children)b.onclick=()=>{charId=b.dataset.c;try{localStorage.setItem('battleMomChar',charId);}catch(e){}renderCharSel();};
 }
 renderCharSel();
-$('btnStart').onclick=()=>{initAudio();newGame(false);};
-$('btnBoss').onclick=()=>{initAudio();newGame(true);};
+function goLandscape(){
+  if(!IS_TOUCH)return;
+  try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(rq&&!document.fullscreenElement){const pr=rq.call(el);if(pr&&pr.then)pr.then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}).catch(()=>{});}
+  }catch(e){}
+}
+$('btnStart').onclick=()=>{initAudio();goLandscape();newGame(false);};
+$('btnBoss').onclick=()=>{initAudio();goLandscape();newGame(true);};
 $('btnResume').onclick=togglePause;
 $('btnQuit').onclick=toMenu;
 $('btnPause').onclick=togglePause;
