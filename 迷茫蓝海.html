@@ -679,15 +679,15 @@ let KSW=null;function kSword(){if(!KSW)KSW=kPaint(22,100,(set,has)=>{const BL=['
  for(let y=72;y<76;y++)for(let x=0;x<22;x++){const end=x<3||x>18,yy=y-72;if(end&&yy===0)continue;set(x,y,yy===0?KGD[4]:yy===3?KGD[1]:end?KGD[2]:KGD[3]);}set(0,71,KGD[2]);set(21,71,KGD[2]);set(10,73,'#c8202a');set(11,73,'#ff5a50');set(10,74,'#8a1018');set(11,74,'#c8202a');
  for(let y=76;y<92;y++)for(let x=9;x<13;x++)set(x,y,(x+y)%4===0?'#2a180c':x===9?'#6a4426':'#4a2e18');
  for(let y=91;y<100;y++)for(let x=6;x<16;x++){const nx=(x+.5-11)/4.4,ny=(y+.5-95.5)/4.2,q=nx*nx+ny*ny;if(q<=1)set(x,y,q>.7?KGD[1]:nx+ny<-.4?KGD[4]:KGD[3]);}set(11,95,'#c8202a');set(10,94,'#ff7a70');});return KSW;}
-function summonKnight(h){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastMsg('还有别的强敌在附近');sfx('deny');return;}
+function summonKnight(h){if(mobs.some(m=>m.type==='knight'&&m.dying==null&&m.st!=='defeat')){toastMsg('巨剑骑士已经醒着了');sfx('deny');return;}
  setObj(h.tx,h.ty,0);const m=newMob('knight',h.tx*TS+8,h.ty*TS+12,1);m.st='drop';m.z=300;m.vz=0;m.stT=9;m.home={tx:h.tx,ty:h.ty};m.sa=0;m.ho=0;m.dir=P.x<m.x?-1:1;mobs.push(m);
  toastMsg('巨剑消失了……天空传来金属的轰鸣！',3);sfx('roar');quake=.6;}
 function kDust(x,y,n,w=30){for(let i=0;i<n;i++){const a=rnd(0,6.283),r=rnd(0,w);parts.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r*.4,vx:Math.cos(a)*rnd(20,60),vy:Math.sin(a)*rnd(6,20),z:rnd(0,6),vz:rnd(8,30),t:0,life:rnd(.9,1.8),c:['200,188,160','170,158,135','225,215,190'][i%3],sm:1});}}
 function kVanish(e,restore){kDust(e.x,e.y,60,26);for(let i=0;i<30;i++)parts.push({x:e.x+rnd(-14,14),y:e.y-rnd(0,50),vx:rnd(-12,12),vy:0,z:0,vz:rnd(16,40),t:0,life:rnd(1,1.8),c:'210,210,220',sm:1});e.dead=true;if(restore&&e.home&&!objAt(e.home.tx,e.home.ty))setObj(e.home.tx,e.home.ty,76);}
 let DLG=null;
-function kLegs(e,dt){const st=e.st,mv=e.mv||0;let F=[2.5,0],B=[-2,0],cr=.6,k=12;
- if(st==='chase'||st==='rec'&&mv>8){if(mv>8){e.wph=(e.wph||0)+dt*Math.min(16,mv*.12);const s=Math.sin(e.wph),c=Math.cos(e.wph);F=[1+3.2*s,-Math.max(0,c)*2.4];B=[-1-3.2*s,-Math.max(0,-c)*2.4];cr=.9+Math.abs(s)*.4;k=24;const stp=Math.sign(s);if(stp!==e.lstp){e.lstp=stp;kDust(e.x+(stp>0?-1:1)*6,e.y,3,4);}}}
- if(st==='slashW'){F=[5,0];B=[-5,0];cr=2.5;}else if(st==='slash'){F=[9,0];B=[-6,0];cr=3;k=26;}else if(st==='rec'&&mv<=8){F=[6,0];B=[-4,0];cr=1.6;}
+function kLegs(e,dt){const st=e.st,mv=e.mv||0;let F=[2.6,0],B=[-2.4,0],cr=0,k=12;
+ if(st==='chase'||st==='rec'&&mv>8){if(mv>8){e.wph=(e.wph||0)+dt*Math.min(16,mv*.12);const s=Math.sin(e.wph),c=Math.cos(e.wph);F=[1+3.2*s,-Math.max(0,c)*2.4];B=[-1-3.2*s,-Math.max(0,-c)*2.4];cr=.5+Math.abs(s)*.6;k=24;const stp=Math.sign(s);if(stp!==e.lstp){e.lstp=stp;kDust(e.x+(stp>0?-1:1)*6,e.y,3,4);}}}
+ if(st==='slashW'){F=[5,0];B=[-5,0];cr=2.5;}else if(st==='slash'){F=[9,0];B=[-6,0];cr=3;k=26;}else if(st==='rec'&&mv<=8){F=[3.6,0];B=[-3,0];cr=.3;}
  else if(st==='thrustW'){F=[4,0];B=[-8,0];cr=3.6;}else if(st==='thrust'){F=[11,0];B=[-7,0];cr=2.6;k=26;}else if(st==='smashW'){F=[4,0];B=[-4,0];cr=4.6;k=18;}
  else if(st==='smash'){if(e.z>2){F=[4,-5];B=[-3,-3];cr=0;}else{F=[5,0];B=[-5,0];cr=5;}k=20;}else if(st==='land'){F=[5,0];B=[-5,0];cr=5;}else if(st==='dodge'){F=[4,0];B=[-4,0];cr=2.4;k=26;}else if(st==='drop'){F=[2,-3];B=[-2,-2];cr=0;}else if(st==='defeat'){F=[5,0];B=[-3,0];cr=6.2;k=6;}
  const q=Math.min(1,dt*k);e.lF=e.lF||[2.5,0];e.lB=e.lB||[-2,0];e.lF[0]+=(F[0]-e.lF[0])*q;e.lF[1]+=(F[1]-e.lF[1])*q;e.lB[0]+=(B[0]-e.lB[0])*q;e.lB[1]+=(B[1]-e.lB[1])*q;e.kCr=(e.kCr||0)+(cr-(e.kCr||0))*q;}
@@ -728,7 +728,7 @@ function drawKnight(b,e,cx0,cy0,now){const kf=e.mv>8||e.st==='slash'||e.st==='th
  softShadow(e.x-cx0,e.y-cy0+1,(Math.max(6,W2*.34)+Math.abs((e.lF?e.lF[0]:2)-(e.lB?e.lB[0]:-2))*S*.4)*(1-Math.min(.6,ez/300)),.32);
  const fl=e.dir<0,dr=fl?-1:1,br=e.bR||0,bsx=e.bSx||1,bsy=(e.bSy||1),gx=e.x-cx0,gy=Math.round(e.y-cy0)-ez+1,fx=Math.round(gx+(e.bOx||0)),fy=Math.round(gy+cr);
  const wht=e.hurt>.06||e.flash,tr=(lx,ly)=>{const px=lx*bsx,py=ly*bsy;return [fx+px*Math.cos(br)-py*Math.sin(br),fy+px*Math.sin(br)+py*Math.cos(br)];};
- const leg=(hipFx,foot,back)=>{const H0=tr(hipFx*S*dr,-(back?9.6:9.2)*S),Fw=[gx+foot[0]*S*dr,gy+foot[1]*S],L1=5.4*S,L2=5.8*S;let dx=Fw[0]-H0[0],dy=Fw[1]-H0[1],d=Math.hypot(dx,dy);if(d>L1+L2-.5){const k=(L1+L2-.5)/d;dx*=k;dy*=k;d=L1+L2-.5;}
+ const leg=(hipFx,foot,back)=>{const H0=tr(hipFx*S*dr,-(back?9.6:9.2)*S),Fw=[gx+foot[0]*S*dr,gy+foot[1]*S],L1=4.6*S,L2=4.8*S;let dx=Fw[0]-H0[0],dy=Fw[1]-H0[1],d=Math.hypot(dx,dy);if(d>L1+L2-.5){const k=(L1+L2-.5)/d;dx*=k;dy*=k;d=L1+L2-.5;}
   const th=Math.atan2(dy,dx),a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*Math.max(d,.01))))),k1=[H0[0]+Math.cos(th-a)*L1,H0[1]+Math.sin(th-a)*L1],k2=[H0[0]+Math.cos(th+a)*L1,H0[1]+Math.sin(th+a)*L1],K=(k1[0]-H0[0])*dr>(k2[0]-H0[0])*dr?k1:k2,A=[H0[0]+dx,H0[1]+dy];
   const RP=back?KSD:KST,col=k=>wht?'#ffffff':RP[k],dr2=dr,
    quad=(p,q,w0,w1)=>{const ddx=q[0]-p[0],ddy=q[1]-p[1],l=Math.hypot(ddx,ddy)||1,nx=-ddy/l,ny=ddx/l;b.beginPath();b.moveTo(p[0]+nx*w0,p[1]+ny*w0);b.lineTo(q[0]+nx*w1,q[1]+ny*w1);b.lineTo(q[0]-nx*w1,q[1]-ny*w1);b.lineTo(p[0]-nx*w0,p[1]-ny*w0);b.closePath();b.fillStyle=col(2);b.fill();b.lineWidth=1.2;b.strokeStyle='#10121a';b.stroke();
@@ -836,10 +836,11 @@ function frostSide(f){return frostBody(f,1);}
 let FRCLUB=null;function frostClub(){if(!FRCLUB)FRCLUB=kPaint(20,58,(set)=>{for(let y=24;y<58;y++)for(let x=8;x<12;x++)set(x,y,(x+y)%5===0?'#3a2414':x===8?'#8a5a32':'#5a3a1e');
  for(let y=0;y<28;y++){const w=Math.round(5+Math.sin(y/27*Math.PI)*5+(y%5===0?2:0)),x0=10-w;for(let x=x0;x<10+w;x++){const t=(x-x0)/(2*w);set(x,y,t<.2?FR_ICE[4]:t<.5?FR_ICE[3]:t<.8?FR_ICE[2]:FR_ICE[1]);}}
  for(const [x,y] of [[3,6],[16,10],[2,16],[17,19],[5,24]])for(let k=0;k<3;k++)set(x+(x<10?-k:k),y-k,FR_ICE[3]);});return FRCLUB;}
-function frozenSpr(){const c=document.createElement('canvas');c.width=36;c.height=48;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
- g.drawImage(kPaint(36,48,(set)=>{for(let y=4;y<48;y++)for(let x=1;x<35;x++){const fct=(x<12?0:x<24?1:2)+(y<18?0:3),top=y<9;set(x,y,top?FR_ICE[4]:[FR_ICE[3],FR_ICE[2],FR_ICE[1],FR_ICE[2],FR_ICE[2],FR_ICE[0]][fct]);}
-  for(let x=4;x<32;x+=7)for(let k=0;k<4;k++)set(x+k%2,3-k,FR_ICE[4]);}),0,0);
- g.globalAlpha=.55;g.drawImage(frostArt(0),3,6,30,36);g.globalAlpha=.5;g.fillStyle='#e8fbff';for(const [x,y,l] of [[5,10,12],[9,8,6],[27,14,10],[22,30,8]])g.fillRect(x,y,1,l);g.globalAlpha=1;return c;}
+function frozenSpr(){const W=140,H=114,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const e={x:0,y:0,st:'break',dir:1,hurt:0,mv:0,hp:1,max:1,aN:.15,aF:.15},ss=softShadow;softShadow=()=>{};try{drawFrost(g,e,-W/2,-(H-2),0);}finally{softShadow=ss;}
+ g.globalCompositeOperation='source-atop';g.fillStyle='rgba(205,238,255,.42)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+ g.fillStyle='rgba(235,250,255,.9)';for(const [x,y] of [[52,30],[86,44],[60,70],[78,22],[46,58],[92,80],[70,52]]){g.fillRect(x,y,1,1);g.fillRect(x-1,y+1,3,1);g.fillRect(x,y+2,1,1);}
+ g.fillStyle='rgba(230,248,255,.85)';g.beginPath();g.ellipse(W/2,H-4,30,4,0,0,6.283);g.fill();g.fillStyle='rgba(160,215,240,.8)';g.fillRect(W/2-22,H-4,44,1);return c;}
 ic('seed',g=>{for(const [x,y] of [[5,6],[9,5],[7,9],[11,9],[6,12],[10,12]]){R(g,x,y,3,2,'#c89a4a');R(g,x,y,1,1,'#f0d088');R(g,x+2,y+1,1,1,'#7a5422');}});
 ic('fence',g=>{for(const x of [2,10]){R(g,x,2,4,13,'#8a5a32');R(g,x,2,4,1,'#d8a070');R(g,x,2,1,13,'#5a3a1e');}R(g,0,6,16,2,'#b07a48');R(g,0,11,16,2,'#b07a48');R(g,0,7,16,1,'#8a5a32');R(g,0,12,16,1,'#8a5a32');});
 ic('gate',g=>{R(g,1,2,3,13,'#5a3a1e');R(g,12,2,3,13,'#5a3a1e');R(g,4,4,8,10,'#8a5a32');for(let x=5;x<12;x+=3)R(g,x,4,1,10,'#5a3a1e');for(let k=0;k<7;k++)R(g,4+k,12-k,1,1,'#d8a070');R(g,10,8,1,2,'#e8b830');});
@@ -906,7 +907,7 @@ const WHT=new WeakMap();function whiteOf(c){let w=WHT.get(c);if(!w){w=document.c
 function pitSpr(){return kPaint(24,16,(set)=>{const cx=12,cy=9;for(let y=0;y<16;y++)for(let x=0;x<24;x++){const nx=(x+.5-cx)/11.5,ny=(y+.5-cy)/6.5,q=nx*nx+ny*ny;if(q>1)continue;set(x,y,q>.8?(ny<0?'#e8cc90':'#c8a060'):q>.45?(ny<0?'#8a6230':'#b48a4a'):q>.18?'#3a2614':'#140c06');}
  for(const [a,l] of [[.3,10],[2.6,9],[3.6,8],[5.6,9]]){for(let t=4;t<l;t++){const x=Math.round(cx+Math.cos(a)*t*1.1),y=Math.round(cy+Math.sin(a)*t*.55);set(x,y,'#6a4a24');}}
  set(4,5,'#f0e8d0');set(5,5,'#f0e8d0');set(5,6,'#d8ccb0');set(18,12,'#f0e8d0');set(19,12,'#e0d4b8');set(20,11,'#f0e8d0');});}
-function summonWorm(h){if(mobs.some(m=>MD[m.type].boss&&m.dying==null&&m.st!=='sleep')){toastMsg('还有别的强敌在附近');sfx('deny');return;}setObj(h.tx,h.ty,0);const m=newMob('sandworm',h.tx*TS+8,h.ty*TS+10,1);m.st='emerge';m.stT=1.8;m.hs=0;m.home={tx:h.tx,ty:h.ty};mobs.push(m);
+function summonWorm(h){if(mobs.some(m=>m.type==='sandworm'&&m.dying==null)){toastMsg('沙漠蠕虫已经醒着了');sfx('deny');return;}setObj(h.tx,h.ty,0);const m=newMob('sandworm',h.tx*TS+8,h.ty*TS+10,1);m.st='emerge';m.stT=1.8;m.hs=0;m.home={tx:h.tx,ty:h.ty};mobs.push(m);
  wormBurst(m.x,m.y,50,18,m);toastMsg('坑底传来一阵轰鸣……沙漠蠕虫钻出来了！',3);}
 function wormBurst(x,y,r,d,e){quake=Math.max(quake,2.6);WFOG=Math.max(WFOG,2.2);wormWreck(x,y,2.6);wormSmoke(x,y,40,r*1.6);sfx('erupt',x,y);sfx('hammer',x,y);if(e){e.wr=0;e.wrx=x;e.wry=y;}for(let i=0;i<60;i++)parts.push({x:x+rnd(-r*.6,r*.6),y:y+rnd(-6,6),vx:rnd(-110,110),vy:rnd(-35,35),z:0,vz:rnd(60,170),t:0,life:rnd(.7,1.3),c:i%3?'216,180,112':'150,110,60',sm:0});kDust(x,y,18,r);eachPlayer(p=>{if(Math.hypot(p.x-x,(p.y-y)*1.6)<r)pHit(p,d,x,y);});}
 function updWorm(e,D,dt){if(e.wr!=null){e.wr+=dt*160;if(e.wr>95)e.wr=null;}e.cd-=dt;e.hurt-=dt;e.stT=(e.stT||0)-dt;const rage=e.hp<e.max*.5?1.3:1;const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1;if(dist>80*TS){e.dead=true;return;}
@@ -1055,7 +1056,7 @@ const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]]
  7:{n:'岩石',hp:14,rare:[['ruby',0.03]],drip:[['stone',1],['flint',.15]],tool:'pick',tier:1,solid:1,d:[['stone',2,3],['flint',0,1]],pc:'#8a8a8f'},8:{n:'铜矿',hp:16,rare:[['ruby',0.05]],drip:[['cuore',.8],['stone',.6]],tool:'pick',tier:1,solid:1,d:[['cuore',1,2],['stone',1,2]],pc:'#c46a2c'},
  9:{n:'铁矿',hp:20,rare:[['ruby',0.06]],drip:[['feore',.75],['stone',.6]],tool:'pick',tier:2,solid:1,d:[['feore',1,2],['stone',1,2]],pc:'#b08a74'},10:{n:'煤矿',hp:14,rare:[['ruby',0.03]],drip:[['coal',1],['stone',.4]],tool:'pick',tier:1,solid:1,d:[['coal',1,2],['stone',1,1]],pc:'#222'},
  11:{n:'金矿',hp:24,rare:[['ruby',0.1]],drip:[['auore',.7],['stone',.6]],tool:'pick',tier:3,solid:1,d:[['auore',1,2],['stone',1,2]],pc:'#d4a31c'},12:{n:'黑曜石',hp:28,rare:[['ruby',0.08]],drip:[['obsidian',.6]],tool:'pick',tier:3,solid:1,d:[['obsidian',1,2]],pc:'#4a2e5e'},
- 78:{n:'未知坑',hp:999,tool:'none',d:[],pc:'#c8a060'},79:{n:'沙漠蠕虫的尸骸',hp:60,tool:'pick',solid:1,d:[['bone',6,12],['sand',4,8]],pc:'#8a6a40'},77:{n:'冰封的巨人',hp:999,tool:'none',solid:1,d:[],pc:'#bfe6ff',light:30},80:{n:'木栅栏',hp:6,tool:'axe',hand:1,solid:1,fence:1,d:[['fence',1,1]],pc:'#8a5a32',built:1},81:{n:'栅栏门',hp:6,tool:'axe',hand:1,solid:1,fence:1,gate:1,d:[['gate',1,1]],pc:'#8a5a32',built:1},82:{n:'栅栏门（开）',hp:6,tool:'axe',hand:1,fence:1,gate:1,d:[['gate',1,1]],pc:'#8a5a32',built:1},
+ 78:{n:'未知坑',hp:999,tool:'none',d:[],pc:'#c8a060'},79:{n:'沙漠蠕虫的尸骸',hp:60,tool:'pick',solid:1,d:[['bone',6,12],['sand',4,8]],pc:'#8a6a40'},77:{n:'沉睡的冰霜巨人',hp:999,tool:'none',solid:1,d:[],pc:'#bfe6ff',light:30},80:{n:'木栅栏',hp:6,tool:'axe',hand:1,solid:1,fence:1,d:[['fence',1,1]],pc:'#8a5a32',built:1},81:{n:'栅栏门',hp:6,tool:'axe',hand:1,solid:1,fence:1,gate:1,d:[['gate',1,1]],pc:'#8a5a32',built:1},82:{n:'栅栏门（开）',hp:6,tool:'axe',hand:1,fence:1,gate:1,d:[['gate',1,1]],pc:'#8a5a32',built:1},
  13:{n:'仙人掌',hp:5,tool:'axe',hand:1,solid:1,d:[['cactus',1,2],['cflower',0,1]],pc:'#2f7a38'},14:{n:'高草',hp:1,tool:'any',d:[['fiber',1,2]],ch:[['seed',.3]],pc:'#4e9a36'},15:{n:'蘑菇',hp:1,tool:'any',d:[['mushroom',1,1]],pc:'#d43a3a'},
  16:{n:'芦苇',hp:1,tool:'any',d:[['fiber',1,2],['stick',0,1]],pc:'#6a8a3a'},17:{n:'贝壳',hp:1,tool:'any',d:[['shell',1,1]],pc:'#f2b8b0'},18:{n:'碎石',hp:1,tool:'any',d:[['stone',1,2],['flint',0,1]],pc:'#8a8a8f'},
  19:{n:'草药',hp:1,tool:'any',d:[['herb',1,1]],pc:'#9a5ad0'},20:{n:'黏土堆',hp:2,tool:'any',d:[['clay',2,3]],pc:'#c07448'},21:{n:'冰晶',hp:3,tool:'any',d:[['ice',1,2]],pc:'#9ad0f0'},
@@ -1094,21 +1095,21 @@ const rcN=(out,id)=>{const r=RC.find(r=>r[0]===out);return r?r[2][id]:0;};
 for(const k of [30,31,32,33,34,35,36,37,50,51,52,53,54,55,56,57,58,59,60,61,62,64,65,66,67,68])if(OB[k])OB[k].ham=1;
 for(const k in IT){const f=IT[k].food;if(f){f[0]=Math.round(f[0]*.6);f[1]=Math.round(f[1]*(IT[k].drink?.85:.7));if(f[2]>0)f[2]=Math.max(1,Math.round(f[2]*.6));}if(IT[k].heal)IT[k].heal=Math.round(IT[k].heal*.7);}
 const STN={bench:'工作台',furnace:'熔炉',fire:'篝火'};
-const MD={crab:{n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[2],d:[['meat',1,1],['shell',0,2]],w:1},
+const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[2],d:[['meat',1,1],['shell',0,2]],w:1},
  rabbit:{n:'野兔',hp:6,spd:52,r:4,flee:1,animal:1,bi:[3,4],d:[['meat',1,1],['hide',0,1]],w:3},
  boar:{cs:100,n:'野猪',hp:22,dmg:9,spd:42,r:6,hostile:1,aggro:140,animal:1,bi:[3,4,8],d:[['meat',1,3],['hide',1,2]],w:3},
  deer:{n:'鹿',hp:18,spd:62,r:6,scared:1,animal:1,bi:[3,4],d:[['meat',1,2],['hide',1,2]],w:3,grp:3},
  chicken:{n:'野鸡',hp:5,spd:44,r:3,scared:1,animal:1,bi:[3],d:[['meat',1,1],['egg',0,2]],w:3,grp:2},
- duck:{n:'野鸭',hp:6,spd:40,r:4,scared:1,animal:1,nearW:1,bi:[2,3,4,7],d:[['meat',1,1],['egg',0,1]],w:3,grp:2},
- turtle:{n:'海龟',hp:16,spd:12,r:5,scared:1,animal:1,bi:[2],d:[['shell',2,3],['meat',0,1]],w:2},
+ duck:{wade:1,n:'野鸭',hp:6,spd:40,r:4,scared:1,animal:1,nearW:1,bi:[2,3,4,7],d:[['meat',1,1],['egg',0,1]],w:3,grp:2},
+ turtle:{wade:1,n:'海龟',hp:16,spd:12,r:5,scared:1,animal:1,bi:[2],d:[['shell',2,3],['meat',0,1]],w:2},
  fox:{n:'狐狸',hp:12,spd:70,r:5,scared:1,animal:1,bi:[4,9],d:[['hide',1,2]],w:2},
  monkey:{n:'猴子',hp:10,spd:58,r:4,scared:1,animal:1,bi:[5],d:[['meat',1,1],['berry',0,2]],w:3,grp:2},
- penguin:{n:'企鹅',hp:10,spd:22,r:4,scared:1,animal:1,bi:[9],d:[['meat',1,1],['egg',0,1]],w:3,grp:3},
+ penguin:{wade:1,n:'企鹅',hp:10,spd:22,r:4,scared:1,animal:1,bi:[9],d:[['meat',1,1],['egg',0,1]],w:3,grp:3},
  camel:{cs:86,n:'骆驼',hp:40,dmg:10,spd:36,r:8,neutral:1,animal:1,bi:[6],d:[['hide',2,3],['meat',2,3]],w:2},
  bison:{cs:96,n:'野牛',hp:50,dmg:14,spd:48,r:8,hostile:1,aggro:150,herd:1,animal:1,bi:[3],d:[['hide',2,4],['meat',2,4]],w:2,grp:3},
  goat:{cs:98,n:'山羊',hp:22,dmg:8,spd:52,r:6,hostile:1,aggro:120,herd:1,animal:1,bi:[8],d:[['meat',1,2],['hide',1,1]],w:3,grp:2},
  moose:{cs:94,n:'驼鹿',hp:70,dmg:16,spd:46,r:9,hostile:1,aggro:150,animal:1,bi:[9,4],far:900,d:[['hide',3,4],['meat',3,4]],w:1},
- crocodile:{n:'鳄鱼',hp:40,dmg:13,spd:42,r:8,aggro:26,hostile:1,animal:1,nearW:1,bi:[7],d:[['hide',2,3],['meat',1,2]],w:2},
+ crocodile:{wade:1,n:'鳄鱼',hp:40,dmg:13,spd:42,r:8,aggro:26,hostile:1,animal:1,nearW:1,bi:[7],d:[['hide',2,3],['meat',1,2]],w:2},
  wolf:{cs:88,n:'灰狼',hp:28,dmg:10,spd:58,r:6,aggro:110,hostile:1,night:1,bi:[3,4,8,9],d:[['hide',1,2],['bone',0,2]],w:2,grp:2},
  slime:{n:'史莱姆',hp:16,dmg:6,spd:28,r:5,aggro:80,hostile:1,bi:[7],d:[['gel',1,2]],w:3,anyNight:1},
  snake:{n:'毒蛇',hp:16,dmg:8,spd:36,r:5,aggro:60,hostile:1,poison:1,bi:[5],d:[['hide',0,1],['meat',0,1]],w:3},
@@ -1359,8 +1360,8 @@ function feedAdd(id,n){const f=feed.find(f=>f.id===id&&f.t<2);if(f){f.n+=n;f.t=0
 const BOX0=[4,12,8,15],BOX={};[1,2,3,4,5].forEach(o=>BOX[o]=[5.5,10.5,10,15]);[7,8,9,10,11,12,13,63,50,52,54,56,58,61].forEach(o=>BOX[o]=[5,11,9,15]);[64,65,66,67,68].forEach(o=>BOX[o]=[3,13,8,15]);
 function blockedAt(px,py,mode){const tx=Math.floor(px/TS),ty=Math.floor(py/TS),o=objAt(tx,ty);
  if(o&&OB[o].solid){const lx=px-tx*TS,ly=py-ty*TS,bx=BOX[o]||BOX0;if(OB[o].wall||(lx>=bx[0]&&lx<bx[1]&&ly>=bx[2]&&ly<bx[3]))return true;}
- const w=isWater(tx,ty);if(mode==='land'&&(w||tileAt(tx,ty)===11&&floorAt(tx,ty)===0))return true;if(mode==='fire'&&w)return true;if(mode==='water'&&!w)return true;return false;}
-function boxBlocked(x,y,r,mode){return blockedAt(x-r,y-2,mode)||blockedAt(x+r,y-2,mode)||blockedAt(x-r,y+1,mode)||blockedAt(x+r,y+1,mode);}
+ const w=isWater(tx,ty);if(mode==='land'&&(w||tileAt(tx,ty)===11&&floorAt(tx,ty)===0))return true;if(mode==='fire'&&w)return true;if(mode==='wade'&&(w&&tileAt(tx,ty)===0&&floorAt(tx,ty)!==2||tileAt(tx,ty)===11&&floorAt(tx,ty)===0))return true;if(mode==='player'&&!PDEEP&&w&&tileAt(tx,ty)===0){PDB=1;return true;}if(mode==='water'&&!w)return true;return false;}
+let PDEEP=0,PDB=0;function boxBlocked(x,y,r,mode){return blockedAt(x-r,y-2,mode)||blockedAt(x+r,y-2,mode)||blockedAt(x-r,y+1,mode)||blockedAt(x+r,y+1,mode);}
 function moveEnt(e,dx,dy,r,mode){if(dx&&!boxBlocked(e.x+dx,e.y,r,mode))e.x+=dx;if(dy&&!boxBlocked(e.x,e.y+dy,r,mode))e.y+=dy;}
 
 // ============ 鼠标目标 ============
@@ -1402,7 +1403,7 @@ function mineDmg(o,it){const d=OB[o];if(d.tool==='none')return 0;const mb=ST.min
  if(d.ham&&d.tool==='any')return 1+mb;if(d.tool==='any')return (it&&it.pow?it.pow:1)+mb;if(d.tool==='axe')return it&&it.tool==='axe'?it.pow+mb:(d.hand?1+mb:0);if(d.tool==='pick')return it&&it.tool==='pick'&&it.tier>=d.tier?it.pow+mb:0;return 1;}
 const TIERN=['','石镐','铜镐','铁镐','银镐'];
 function hitObj(h,it){const o=h.o,d=OB[o],dmg=mineDmg(o,it);const k=h.tx+','+h.ty;if(o===78){if(it&&(it.tool==='pick'||it.tool==='hammer'))summonWorm(h);else{toastMsg('坑底黑漆漆的……用镐子或锤子敲一敲试试');sfx('deny');}return;}
- if(!dmg){sfx('deny');toastMsg(d.tool==='none'?(o===40||o===41?'右键或按 E 打开宝箱':o===76?'这把剑纹丝不动……靠近按 E 或右键试试':o===77?'冰层里封着一个巨人……靠近按 E 或右键唤醒它':'这个打不动'):(o===70||o===71||o===72||o===75?'无法破坏':'需要'+TIERN[d.tier]+'或更好的镐子'+(d.ham?'（锤子效果更好）':'')));chips(h.cx,h.cy,'#888',2);return;}
+ if(!dmg){sfx('deny');toastMsg(d.tool==='none'?(o===40||o===41?'右键或按 E 打开宝箱':o===76?'这把剑纹丝不动……靠近按 E 或右键试试':o===77?'一个浑身挂霜、一动不动的巨人……靠近按 E 或右键唤醒它':'这个打不动'):(o===70||o===71||o===72||o===75?'无法破坏':'需要'+TIERN[d.tier]+'或更好的镐子'+(d.ham?'（锤子效果更好）':'')));chips(h.cx,h.cy,'#888',2);return;}
  const mxh=maxHp(o,h.tx,h.ty),prev=objHp(h.tx,h.ty),hp=prev-dmg;chips(h.cx,h.cy,d.pc,4);hitFx(h.cx,h.cy,d.pc||'#fff',5);shake.set(k,.15);sfx(it&&it.tool==='hammer'&&d.ham?'hammer':d.tree||d.tool==='axe'?'chop':d.tool==='pick'?'mine':'dig');
  if(d.drip&&hp>0){const q0=Math.floor((1-prev/mxh)*4),q1=Math.floor((1-hp/mxh)*4);for(let q=q0;q<q1;q++)for(const [id,ch] of d.drip)if(Math.random()<ch)spawnDrop(id,1,h.cx+rnd(-4,4),h.cy+6);for(const [id,ch] of d.rare||[])if(Math.random()<ch*.3){spawnDrop(id,1,h.cx,h.cy+6);chips(h.cx,h.cy,'#ff4a5a',8);}}
  if(hp<=0){if(d.tree){fxs.push({c:objSpr(o,h.tx,h.ty),x:h.tx*TS+8+jit(o,h.tx,h.ty),y:h.ty*TS+16,t:0,dir:P.x<h.cx?1:-1});sfx('treefall');}else sfx('brk');mods.set(k,{o:0,hp:null});shake.delete(k);hover=null;dropStore(h.tx,h.ty);chips(h.cx,h.cy,d.pc,10);for(const [id,ch] of d.rare||[])if(Math.random()<ch){spawnDrop(id,1,h.cx,h.cy+4);chips(h.cx,h.cy,'#ff4a5a',10);toastMsg('挖到了红宝石！');sfx('ruby');}for(const [id,a,bb] of d.d){const n=ri(a,bb);if(n>0)spawnDrop(id,n,h.cx,h.cy+4);}for(const [id,ch] of d.ch||[])if(Math.random()<ch)spawnDrop(id,1,h.cx,h.cy+4);}
@@ -1443,7 +1444,7 @@ function hurtPlayer(d,sx,sy,poison){if(NET.role==='host'&&NET.rp&&P===NET.rp.p){
 function die(){if(P.dead)return;sfx('die');P.fish=null;container=null;trader=null;P.boat=null;P.dead=true;P.hp=0;for(let i=0;i<36;i++)if(inv[i]){spawnDrop(inv[i].id,inv[i].n,P.x,P.y-4,true,undefined,inv[i].u);inv[i]=null;}cursor=null;invOpen=false;state='dead';show('dead');}
 function respawn(){const sx=P.sx,sy=P.sy;P.x=sx*TS+8;P.y=sy*TS+12;if(objAt(sx,sy)===33)P.y+=16;P.hp=100;P.food=Math.max(P.food,60);P.water=Math.max(P.water,60);P.sta=100;P.dead=false;P.poison=0;P.iv=2;state='play';hide('dead');}
 function rightAction(){const it=curItem(),s=inv[sel],h=hover;if(P.rcd>0)return;P.rcd=.25;
- if(it&&it.summon){if(mobs.some(m=>MD[m.type].boss&&m.dying==null)){toastMsg(MD[it.summon].n+'已经醒着了');sfx('deny');return;}s.n--;if(!s.n)inv[sel]=null;const mw=mWorld();let ax=mw.x-P.x,ay=mw.y-P.y,al=Math.hypot(ax,ay)||1;const dd=clamp(al,48,70);const m=newMob(it.summon,P.x+ax/al*dd,P.y+ay/al*dd,1);m.z=-120;m.st='rise';m.stT=9;mobs.push(m);quake=2.6;toastMsg('地面在震动……仙人掌怪钻出来了！',3);sfx('roar');for(let i=0;i<24;i++)chips(m.x+rnd(-24,24),m.y+rnd(-4,4),i%2?'#8a6a3a':'#e8d49a',2);return;}
+ if(it&&it.summon){if(mobs.some(m=>m.type===it.summon&&m.dying==null)){toastMsg(MD[it.summon].n+'已经醒着了');sfx('deny');return;}s.n--;if(!s.n)inv[sel]=null;const mw=mWorld();let ax=mw.x-P.x,ay=mw.y-P.y,al=Math.hypot(ax,ay)||1;const dd=clamp(al,48,70);const m=newMob(it.summon,P.x+ax/al*dd,P.y+ay/al*dd,1);m.z=-120;m.st='rise';m.stT=9;mobs.push(m);quake=2.6;toastMsg('地面在震动……仙人掌怪钻出来了！',3);sfx('roar');for(let i=0;i<24;i++)chips(m.x+rnd(-24,24),m.y+rnd(-4,4),i%2?'#8a6a3a':'#e8d49a',2);return;}
  if(h&&h.k==='obj'&&h.inRange&&(h.o===37||h.o===40||h.o===41||h.o===76||h.o===77||OB[h.o].gate)){interact(h);return;}
  if(it&&it.boat){if(h&&h.k==='water'&&h.inRange){{const bt={x:h.cx,y:h.cy+3,dir:1,bid:(NET.role||'s')+Date.now().toString(36)+((Math.random()*1e4)|0)};boats.push(bt);netSend({t:'bt',op:'add',b:bt});}s.n--;if(!s.n)inv[sel]=null;for(let i=0;i<3;i++)ripples.push({x:h.cx+rnd(-6,6),y:h.cy+rnd(-2,4),t:-i*.12});}else toastMsg('小船要放在水面上');return;}
  if(h&&h.k==='boat'&&h.inRange&&!P.boat){boardBoat(h.bt);return;}
@@ -1635,7 +1636,7 @@ function updMob(e,dt){const D=MD[e.type];if(D.boss){(D.whale?updWhale:D.knight?u
  const kx=e.kbx*dt,ky=e.kby*dt;e.kbx*=Math.pow(.002,dt);e.kby*=Math.pow(.002,dt);
  if(e.detT>0){e.detT-=dt;const ml0=Math.hypot(mx,my);if(ml0>.1){const md=D.water?'water':D.fire?'fire':'land';if(boxBlocked(e.x+mx/ml0*10,e.y+my/ml0*10,D.r,md))e.detT=Math.max(e.detT,.2);if(boxBlocked(e.x+e.ddx*8,e.y+e.ddy*8,D.r,md)){e.ddx=-e.ddx;e.ddy=-e.ddy;}mx=mx*.15+e.ddx;my=my*.15+e.ddy;const l2=Math.hypot(mx,my)||1;mx/=l2;my/=l2;}}
  const ac=Math.min(1,dt*7);e.vx+=(mx*sp-e.vx)*ac;e.vy+=(my*sp-e.vy)*ac;
- const ox=e.x,oy=e.y,mmode=D.water?'water':D.fire?'fire':'land';moveEnt(e,e.vx*dt+kx,e.vy*dt+ky,D.r,mmode);
+ const ox=e.x,oy=e.y,mmode=D.water?'water':D.fire?'fire':D.wade?'wade':'land';moveEnt(e,e.vx*dt+kx,e.vy*dt+ky,D.r,mmode);if(D.wade&&Math.hypot(e.vx,e.vy)>8&&Math.random()<dt*3&&isWater(Math.floor(e.x/TS),Math.floor(e.y/TS)))ripples.push({x:e.x,y:e.y,t:0});
  {const want=Math.hypot(e.vx,e.vy)*dt,got=Math.hypot(e.x-ox,e.y-oy);if(want>.15&&got<want*.35&&Math.hypot(mx,my)>.1){e.stk=(e.stk||0)+dt;if(e.stk>.2){e.stk=0;const l=Math.hypot(mx,my)||1;let px=-my/l,py=mx/l;const s1=!boxBlocked(e.x+px*12,e.y+py*12,D.r,mmode),s2=!boxBlocked(e.x-px*12,e.y-py*12,D.r,mmode);const side=s1&&s2?(Math.random()<.5?1:-1):s1?1:s2?-1:(Math.random()<.5?1:-1);e.ddx=px*side;e.ddy=py*side;e.detT=.55+Math.random()*.3;}}else e.stk=Math.max(0,(e.stk||0)-dt*2);}
  if(!D.water&&!D.flee&&hostile&&dist<ag&&Math.abs(e.x-ox)+Math.abs(e.y-oy)<.01)e.tt=0;
  if(e.watch)e.dir=dx>0?1:-1;else if(Math.abs(e.vx)>4)e.dir=e.vx>0?1:-1;const mv=Math.hypot(e.x-ox,e.y-oy)/Math.max(dt,1e-4);e.mv=mv;if(mv>3){e.ft+=dt*Math.min(2.2,mv/25);if(e.ft>.16){e.ft=0;e.f^=1;}}else e.f=0;
@@ -1662,7 +1663,7 @@ function update(dt){menuT+=dt;
  const tvx=ml?mx/ml*sp:0,tvy=ml?my/ml*sp:0,pa=Math.min(1,dt*(ml?13:16));P.vx=(P.vx||0)+(tvx-(P.vx||0))*pa;P.vy=(P.vy||0)+(tvy-(P.vy||0))*pa;if(Math.abs(P.vx)<.5&&!ml)P.vx=0;if(Math.abs(P.vy)<.5&&!ml)P.vy=0;
  if(P.roll>0)rollMove(dt);
  else if(P.boat){moveEnt(P,P.vx*dt,P.vy*dt,7,'water');P.boat.x=P.x;P.boat.y=P.y;if(Math.abs(P.vx)>3)P.boat.dir=P.vx>0?1:-1;if(Math.hypot(P.vx,P.vy)>12){P.ripT-=dt;if(P.ripT<=0){P.ripT=.14;ripples.push({x:P.x-P.boat.dir*13,y:P.y+1,t:0});}}}
- else moveEnt(P,P.vx*dt+kx,P.vy*dt+ky,4,'player');
+ else{PDEEP=P.deep?1:0;PDB=0;moveEnt(P,P.vx*dt+kx,P.vy*dt+ky,4,'player');if(PDB&&P.moving){P.dpT=(P.dpT||0)-dt;if(P.dpT<=0){P.dpT=4;toastMsg('前面是深海，游不过去——需要坐船');}}}
  {const v=P.boat?0:Math.hypot(P.vx,P.vy);if(v>6){P.ft+=dt*v/62;if(P.ft>.13){P.ft=0;P.f=(P.f+1)%4;if(P.f%2)sfx(inW?'swim':pt===2||pt===6?'stepSand':pt===9?'stepSnow':'step');}}else{P.f=0;P.ft=0;}}
  if(P.boat&&Math.hypot(P.vx,P.vy)>20){P.padT=(P.padT||0)-dt;if(P.padT<=0){P.padT=.55;sfx('swim');}}
  if(inW&&P.moving){P.ripT-=dt;if(P.ripT<=0){P.ripT=.28;ripples.push({x:P.x,y:P.y,t:0});}}
@@ -2126,7 +2127,7 @@ function startRoll(){if(state!=='play'||!P||P.dead||P.boat||invOpen||mapOpen||(P
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+JOY.x,my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+JOY.y;
  if(Math.hypot(mx,my)<.2){const m=mWorld(),pc=pCenter();mx=m.x-pc.x;my=m.y-pc.y;if(MOBILE&&P.fdx!=null){mx=P.fdx;my=P.fdy;}}const l=Math.hypot(mx,my)||1;
  P.rdx=mx/l;P.rdy=my/l;P.roll=ROLLD;P.rollCd=.8;P.iv=Math.max(P.iv,ROLLD+.04);P.rolled=0;P.fish=null;sfx('roll');kDust(P.x,P.y,8,10);if(P.rdx)P.flip=P.rdx<0;}
-function rollMove(dt){P.roll-=dt;const k=Math.max(0,P.roll/ROLLD),sp=(P.inW?170:265)*(.3+.7*k);moveEnt(P,P.rdx*sp*dt,P.rdy*sp*dt,4,'player');P.vx=P.rdx*sp*.5;P.vy=P.rdy*sp*.5;
+function rollMove(dt){P.roll-=dt;const k=Math.max(0,P.roll/ROLLD),sp=(P.inW?170:265)*(.3+.7*k);PDEEP=P.deep?1:0;moveEnt(P,P.rdx*sp*dt,P.rdy*sp*dt,4,'player');P.vx=P.rdx*sp*.5;P.vy=P.rdy*sp*.5;
  if(Math.random()<.5&&!P.inW)parts.push({x:P.x+rnd(-3,3),y:P.y,vx:-P.rdx*10,vy:0,z:0,vz:rnd(6,12),t:0,life:rnd(.3,.5),c:'200,186,160',sm:1});if(P.roll<=0){P.roll=0;kDust(P.x,P.y,5,8);}}
 // ---- 喂养与繁殖 ----
 const FEED={chicken:'seed',duck:'seed',rabbit:'berry',deer:'apple',penguin:'fish',camel:'cactus',turtle:'kelp',monkey:'coconut'};
@@ -2212,8 +2213,8 @@ function drawGolem(b,e,cx0,cy0,now){const D=MD[e.type],sm=D.small,sc=sm?.62:1,f=
   if(e.lt===1){b.strokeStyle=`rgba(255,70,50,${.35+.35*Math.abs(Math.sin(now*18))})`;b.lineWidth=1;b.setLineDash([4,3]);b.beginPath();b.moveTo(ex,ey);b.lineTo(x2,y2);b.stroke();b.setLineDash([]);b.fillStyle='rgba(255,220,120,.9)';const s=2+Math.sin(now*30);b.fillRect(Math.round(ex-s),Math.round(ey-s),Math.round(s*2),Math.round(s*2));}
   else{for(const [w,col] of [[11,'rgba(255,60,40,.25)'],[7,'rgba(255,80,40,.6)'],[4,'#ff8a50'],[2,'#fff4d0']]){b.strokeStyle=col;b.lineWidth=w+Math.sin(now*40)*.8;b.beginPath();b.moveTo(ex,ey);b.lineTo(x2,y2);b.stroke();}b.lineWidth=1;b.fillStyle='#fff8e0';b.beginPath();b.arc(ex,ey,5+Math.sin(now*50),0,6.283);b.fill();}}}
 // ---- 冰霜巨人 ----
-function summonFrost(h){if(mobs.some(m=>MD[m.type].boss&&m.dying==null&&m.st!=='sleep')){toastMsg('还有别的强敌在附近');sfx('deny');return;}setObj(h.tx,h.ty,0);const m=newMob('frostgiant',h.tx*TS+8,h.ty*TS+14,1);m.st='break';m.stT=1.4;m.home={tx:h.tx,ty:h.ty};m.dir=P.x<m.x?-1:1;mobs.push(m);
- sfx('brk');quake=1.2;for(let i=0;i<40;i++)chips(m.x+rnd(-16,16),m.y-rnd(0,46),i%2?'#e8fbff':'#6ac8f0',3);toastMsg('冰层碎裂了……冰霜巨人醒了过来！',3);}
+function summonFrost(h){if(mobs.some(m=>m.type==='frostgiant'&&m.dying==null)){toastMsg('冰霜巨人已经醒着了');sfx('deny');return;}setObj(h.tx,h.ty,0);const m=newMob('frostgiant',h.tx*TS+8,h.ty*TS+14,1);m.st='break';m.stT=1.4;m.home={tx:h.tx,ty:h.ty};m.dir=P.x<m.x?-1:1;mobs.push(m);
+ sfx('brk');quake=1.2;for(let i=0;i<40;i++)chips(m.x+rnd(-16,16),m.y-rnd(0,46),i%2?'#e8fbff':'#6ac8f0',3);toastMsg('寒霜簌簌剥落……冰霜巨人醒了过来！',3);}
 function slowP(p,s){if(!p||p.dead)return;if(p===P){P.slowT=Math.max(P.slowT||0,s);return;}netSend({t:'slow',s});}
 function updFrost(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*4;e.stT=(e.stT||0)-dt;const rage=e.hp<e.max*.5?1.25:1;
  const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1;if(dist>80*TS){e.dead=true;return;}
@@ -2435,13 +2436,13 @@ let seenDirty=0;function markSeen(t){if(t==='whaleO'||SEEN.has(t))return;SEEN.ad
 function saveSeen(){if(!seenDirty)return;seenDirty=0;try{localStorage.setItem('mimang_seen',JSON.stringify([...SEEN]));}catch(e){}}
 const icn=id=>`<img class="ic" src="${ICON[id].toDataURL()}" alt="">`;
 const K=k=>`<span class="k">${k}</span>`;
-const GD={sandworm:'藏在沙漠「未知坑」底下的巨型蠕虫。用镐子或锤子敲坑会把它惊醒。它会钻进沙里追你，地面裂开后破土而出、从你脚下飞跃而过，冒出地面时还会喷沙球。只有它露出地面时才能打到。',rockgolem:'所有 Boss 里最强的一个。远离陆地的深海里，一块浮着的巨石。靠近会睁开独眼，发射激光、投掷巨石，被打碎后会裂成两半。',rockling:'巨石怪碎裂后的两半，体型小但更灵活。两块都打碎能得到巨石之心。',frostgiant:'封在雪原冰层里的巨人，拳头上长满冰刺。会连环重拳、双拳砸地放出冲击波、甩出冰锥、冲撞，血少时还会让地面冒出冰刺。',crab:'海滩上横着走的小螃蟹。能抓来吃，还会掉贝壳。',rabbit:'草原上胆小的野兔，一有动静就跑。是前期常见的肉和兽皮来源。',boar:'脾气暴躁的野猪，看到人就会冲过来顶，跑得比人快。肉多，兽皮厚。',deer:'温顺机警的鹿，远远看到人就会走开。提供肉和兽皮。',chicken:'在草地上啄食的野鸡。肉和鸡蛋都能吃。',duck:'喜欢待在水边的野鸭。能吃，偶尔留下鸭蛋。',turtle:'慢吞吞的海龟，背着坚硬的壳。龟壳是很好的材料。',fox:'林间狡猾的狐狸，跑得很快。毛皮可以做皮甲。',monkey:'丛林里调皮的猴子，会顺手摘浆果。',penguin:'雪原海边成群的企鹅。能提供肉和蛋。',camel:'沙漠里耐旱的骆驼，被打会还手。兽皮和肉都很多。',bison:'草原上成群的大块头，发现你就会一起冲过来。兽皮和肉非常丰富。',goat:'在丘陵岩石间攀爬的山羊，领地意识强，会用角顶人。提供肉和兽皮。',moose:'森林和雪原里的巨大驼鹿，力气惊人，会主动冲撞靠近的人。兽皮和肉最多。',crocodile:'潜伏在沼泽水边的鳄鱼，咬合力极强。兽皮很结实。',wolf:'夜里成群出没的灰狼，会袭击人和村民。兽皮和骨头有用。',slime:'沼泽里黏糊糊的史莱姆，夜里到处乱跳。掉落的凝胶可以做东西。',snake:'丛林草丛里的毒蛇，被咬会中毒。',scorpion:'沙漠里带毒针的蝎子。被蛰会中毒。',bear:'雪原上的猛兽，体型庞大，远远看到人就会扑过来。兽皮和肉很多。',lavaslime:'火山里滚烫的史莱姆。会掉凝胶和煤炭。',fish:'河湖和浅海里游来游去的小鱼。',piranha:'远方河流里成群的食人鱼，下水要小心。',lavagolem:'火山喷发时从岩浆里爬出的岩石怪物。打倒后能得到黑曜石和煤炭，偶尔有金子。',yeti:'雪原深处的巨大雪怪，力大无穷。兽皮和肉很多。',villager:'住在村庄里的居民，性格温和。会被狼等野兽袭击，需要守卫保护。',guard:'穿着盔甲、手持长矛的村民，负责保护村庄。会主动击退靠近村子的野兽；你打村民他们也会找你算账。',merchant:'穿越沙漠的骆驼商队商人。可以和他们交易，有几率出现稀有物品。',pcamel:'跟着商人走的骆驼，背上驮着商队的货物。',cactusboss:'被仙人掌花唤醒的巨大仙人掌怪物。打败它能得到仙人掌飞镖。',shark:'游荡在远海的鲨鱼，会主动袭击船上的人。鲨鱼牙能做成项链。',swordfish:'深海里速度最快的猎手，长长的尖嘴非常危险。鱼肉可以做成美味的鱼排。',whale:'深海中生活的危险动物，体型巨大。打败它能得到海洋之心。',knight:'守护巨剑的神秘骑士。拔起插在地上的巨剑就会从天而降，身手敏捷，会横扫、突刺和跳劈。打败他能得到骑士巨剑。',carpm:'河湖里常见的鲤鱼。可以钓上来烤着吃。',crucm:'河湖里常见的鲫鱼。可以钓上来烤着吃。',mackm:'成群游动的海鱼。可以钓上来烤着吃。',jelly:'漂在海里的水母，碰到会被蛰。'};
+const GD={sandworm:'藏在沙漠「未知坑」底下的巨型蠕虫。用镐子或锤子敲坑会把它惊醒。它会钻进沙里追你，地面裂开后破土而出、从你脚下飞跃而过，冒出地面时还会喷沙球。只有它露出地面时才能打到。',rockgolem:'所有 Boss 里最强的一个。远离陆地的深海里，一块浮着的巨石。靠近会睁开独眼，发射激光、投掷巨石，被打碎后会裂成两半。',rockling:'巨石怪碎裂后的两半，体型小但更灵活。两块都打碎能得到巨石之心。',frostgiant:'沉睡在雪原上的巨人，拳头上长满冰刺。会连环重拳、双拳砸地放出冲击波、甩出冰锥、冲撞，血少时还会让地面冒出冰刺。',crab:'海滩上横着走的小螃蟹。能抓来吃，还会掉贝壳。',rabbit:'草原上胆小的野兔，一有动静就跑。是前期常见的肉和兽皮来源。',boar:'脾气暴躁的野猪，看到人就会冲过来顶，跑得比人快。肉多，兽皮厚。',deer:'温顺机警的鹿，远远看到人就会走开。提供肉和兽皮。',chicken:'在草地上啄食的野鸡。肉和鸡蛋都能吃。',duck:'喜欢待在水边的野鸭。能吃，偶尔留下鸭蛋。',turtle:'慢吞吞的海龟，背着坚硬的壳。龟壳是很好的材料。',fox:'林间狡猾的狐狸，跑得很快。毛皮可以做皮甲。',monkey:'丛林里调皮的猴子，会顺手摘浆果。',penguin:'雪原海边成群的企鹅。能提供肉和蛋。',camel:'沙漠里耐旱的骆驼，被打会还手。兽皮和肉都很多。',bison:'草原上成群的大块头，发现你就会一起冲过来。兽皮和肉非常丰富。',goat:'在丘陵岩石间攀爬的山羊，领地意识强，会用角顶人。提供肉和兽皮。',moose:'森林和雪原里的巨大驼鹿，力气惊人，会主动冲撞靠近的人。兽皮和肉最多。',crocodile:'潜伏在沼泽水边的鳄鱼，咬合力极强。兽皮很结实。',wolf:'夜里成群出没的灰狼，会袭击人和村民。兽皮和骨头有用。',slime:'沼泽里黏糊糊的史莱姆，夜里到处乱跳。掉落的凝胶可以做东西。',snake:'丛林草丛里的毒蛇，被咬会中毒。',scorpion:'沙漠里带毒针的蝎子。被蛰会中毒。',bear:'雪原上的猛兽，体型庞大，远远看到人就会扑过来。兽皮和肉很多。',lavaslime:'火山里滚烫的史莱姆。会掉凝胶和煤炭。',fish:'河湖和浅海里游来游去的小鱼。',piranha:'远方河流里成群的食人鱼，下水要小心。',lavagolem:'火山喷发时从岩浆里爬出的岩石怪物。打倒后能得到黑曜石和煤炭，偶尔有金子。',yeti:'雪原深处的巨大雪怪，力大无穷。兽皮和肉很多。',villager:'住在村庄里的居民，性格温和。会被狼等野兽袭击，需要守卫保护。',guard:'穿着盔甲、手持长矛的村民，负责保护村庄。会主动击退靠近村子的野兽；你打村民他们也会找你算账。',merchant:'穿越沙漠的骆驼商队商人。可以和他们交易，有几率出现稀有物品。',pcamel:'跟着商人走的骆驼，背上驮着商队的货物。',cactusboss:'被仙人掌花唤醒的巨大仙人掌怪物。打败它能得到仙人掌飞镖。',shark:'游荡在远海的鲨鱼，会主动袭击船上的人。鲨鱼牙能做成项链。',swordfish:'深海里速度最快的猎手，长长的尖嘴非常危险。鱼肉可以做成美味的鱼排。',whale:'深海中生活的危险动物，体型巨大。打败它能得到海洋之心。',knight:'守护巨剑的神秘骑士。拔起插在地上的巨剑就会从天而降，身手敏捷，会横扫、突刺和跳劈。打败他能得到骑士巨剑。',carpm:'河湖里常见的鲤鱼。可以钓上来烤着吃。',crucm:'河湖里常见的鲫鱼。可以钓上来烤着吃。',mackm:'成群游动的海鱼。可以钓上来烤着吃。',jelly:'漂在海里的水母，碰到会被蛰。'};
 function silC(c){return spr(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#05080c';g.fillRect(0,0,c.width,c.height);});}
 function fitWH(c){const k=Math.min(64/c.width,52/c.height,4);const s=k>=1?Math.floor(k):k;return [Math.round(c.width*s),Math.round(c.height*s)];}
 function mobCard(t){const D=MD[t],seen=SEEN.has(t),c0=mobSpr(t,0,false,false),c=seen?c0:silC(c0),sc=c.width>70?1:Math.max(2,Math.min(4,Math.floor(54/Math.max(c.width,c.height*1.1))));
  let tag,cls;if(D.boss){tag='首领';cls='hostile';}else if(D.npc){tag=D.trader?'可交易':'友好';cls='flee';}else if(D.water&&D.hostile){tag='水中·会咬人';cls='water';}else if(D.water){tag='水中';cls='water';}else if(D.hostile){tag='主动攻击';cls='hostile';}else if(D.neutral){tag='被打会反击';cls='fight';}else{tag='会逃跑';cls='flee';}
  const beh=[];if(D.flee)beh.push('一靠近就逃跑');if(D.scared)beh.push('平时不怕人，被打或你奔跑靠近时会逃');if(D.neutral)beh.push(D.herd?'被打后会反击，同伴也会一起冲过来':'被打后会追着你反击');if(D.hostile&&!D.water&&!D.boss)beh.push(D.aggro<35?'靠得太近就会咬你':'看到你就会追过来');if(D.poison)beh.push('攻击带毒');if(D.night)beh.push('只在夜晚出现');if(D.anyNight)beh.push('夜晚到处都可能出现');if(D.far)beh.push('只在离出生点很远的地方');if(D.trader)beh.push('右键或按 E 交易：用红宝石买东西，价格不便宜，每支商队的货都不一样，稀有宝物很少见；还会把古怪小饰物、破旧地图、空陶罐这类没用的东西高价卖给你，别上当；也收购兽皮、骨头等');if(t==='pcamel')beh.push('跟着商人走，驮着货物');if(t==='villager')beh.push('住在雪原村庄里');if(t==='lavagolem')beh.push('火山喷发时会成群出现');if(D.minLD)beh.push('只在离岸较远的海里出没，越远越多');if(t==='whale')beh.push('在离岸很远的深海里钓鱼或开船时可能遇到。体型巨大，会张开大嘴把你连人带船往嘴里吸，被吸到嘴边会被咬；还会蓄力后猛冲撞击，有时潜到水下再从你身边冲出水面；血量降到四成以下更凶。你上岸后它会潜回深海');if(t==='cactusboss')beh.push('右键放下仙人掌花召唤。体型巨大、血量很高，在空中飞行、无视障碍物，会一直追着你，连发仙人掌飞镖、蓄力冲刺，半血后还会放出一圈飞镖；不会主动打其他生物，你倒下后它就会消失');
- const hab=t==='knight'?'插在地上的巨剑':t==='rockgolem'||t==='rockling'?'远离陆地的深海':t==='frostgiant'?'雪原里冰封的巨人':t==='sandworm'?'沙漠里的未知坑':t==='whale'?'远离陆地的深海':D.boss?'召唤出现':D.sea?(D.minLD?'远离陆地的大海':'大海'):D.fresh?'河流、湖泊':D.anyNight?'沼泽（夜晚各处）':D.bi.map(b2=>T_NAME[b2]).join('、');const drop=D.d.map(([id])=>IT[id].n).join('、');
+ const hab=t==='knight'?'插在地上的巨剑':t==='rockgolem'||t==='rockling'?'远离陆地的深海':t==='frostgiant'?'雪原里沉睡的巨人':t==='sandworm'?'沙漠里的未知坑':t==='whale'?'远离陆地的深海':D.boss?'召唤出现':D.sea?(D.minLD?'远离陆地的大海':'大海'):D.fresh?'河流、湖泊':D.anyNight?'沼泽（夜晚各处）':D.bi.map(b2=>T_NAME[b2]).join('、');const drop=D.d.map(([id])=>IT[id].n).join('、');
  if(!seen)return `<div class="card"><div class="pic${D.water?' w':''}"><img src="${c.toDataURL()}" width="${fitWH(c)[0]}" height="${fitWH(c)[1]}" alt=""></div><div><div class="nm">？？？</div><div class="ds">还没有遇到过</div></div></div>`;
  return `<div class="card"><div class="pic${D.water?' w':''}"><img src="${c.toDataURL()}" width="${fitWH(c)[0]}" height="${fitWH(c)[1]}" alt=""></div><div><div class="nm">${esc(D.n)}<span class="tg ${cls}">${tag}</span></div><div class="ds">${esc(GD[t]||'')}</div></div></div>`;}
 const GUIDE=[
