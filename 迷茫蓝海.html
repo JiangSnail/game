@@ -768,13 +768,13 @@ function frostArt(f){const W=66,H=78;return kPaint(W,H,(set,has)=>{
  for(const [lx,o,dk] of [[24,-ph,1],[38,ph,0]]){for(let y=54;y<72+o*0;y++)for(let x=lx-5;x<lx+5;x++){const nx=(x+.5-lx)/5;set(x,y+Math.max(0,o)*0,kRamp(dk?FR_FUR.slice(0,4):FR_FUR,kLit(nx,0,.8)+.1,Math.abs(nx)>.82));}
   const by=70+(o>0?-2:0);for(let y=by;y<by+6;y++)for(let x=lx-6;x<lx+8;x++)set(x,y,y===by?FR_ICE[3]:y===by+5?FR_ICE[0]:(x<lx-3?FR_ICE[1]:FR_ICE[2]));}
  // 躯干（浅蓝皮肤 + 毛皮披肩）
- ell(32,42,16,17,FR_SK);
- for(let y=44;y<58;y++)for(let x=19;x<46;x++){if(!has(x,y))continue;if(y===50||y===51){set(x,y,y===50?'#3a2a1a':'#2a1c10');}}
+ ell(32,44,11.5,12,FR_SK);
+ for(let y=44;y<58;y++)for(let x=20;x<45;x++){if(!has(x,y))continue;if(y===50||y===51){set(x,y,y===50?'#3a2a1a':'#2a1c10');}}
  for(let x=29;x<36;x++){set(x,50,KGD[2]);set(x,51,KGD[1]);}
  for(let y=46;y<50;y++)for(let x=26;x<38;x++)if(has(x,y)&&(x+y)%5===0)set(x,y,FR_SK[1]);
- for(let k=0;k<26;k++){const x=19+k,yb=29+Math.round(Math.sin(k*.9)*1.5)+(k%3===0?3:0);for(let y=22;y<yb;y++){const nx=(x+.5-32)/14;set(x,y,kRamp(FR_FUR,kLit(nx,(y-26)/6,.7),y===yb-1||Math.abs(nx)>.95));}}
+ for(let k=0;k<20;k++){const x=22+k,yb=29+Math.round(Math.sin(k*.9)*1.5)+(k%3===0?3:0);for(let y=24;y<yb;y++){const nx=(x+.5-32)/11;set(x,y,kRamp(FR_FUR,kLit(nx,(y-26)/6,.7),y===yb-1||Math.abs(nx)>.95));}}
  // 冰晶肩甲
- for(const [cx,dk] of [[19,1],[46,0]]){for(let y=18;y<32;y++)for(let x=cx-7;x<cx+8;x++){const nx=(x+.5-cx)/7,ny=(y+.5-25)/7;if(Math.abs(nx)+Math.abs(ny)*1.1>1.05)continue;const fct=(nx<0?0:1)+(ny<0?0:2);set(x,y,dk?FR_ICE[[1,0,1,0][fct]]:FR_ICE[[3,2,2,1][fct]]);}
+ for(const [cx,dk] of [[21,1],[44,0]]){for(let y=18;y<32;y++)for(let x=cx-7;x<cx+8;x++){const nx=(x+.5-cx)/7,ny=(y+.5-25)/7;if(Math.abs(nx)+Math.abs(ny)*1.1>1.05)continue;const fct=(nx<0?0:1)+(ny<0?0:2);set(x,y,dk?FR_ICE[[1,0,1,0][fct]]:FR_ICE[[3,2,2,1][fct]]);}
   set(cx-2,20,FR_ICE[4]);set(cx-1,19,FR_ICE[4]);set(cx-3,21,FR_ICE[4]);for(let k=0;k<4;k++)set(cx-1+(dk?-k:k),15+k,FR_ICE[3]);}
  // 头：角盔 + 冰须 + 发光的眼睛
  ell(33,15,8,8.5,FR_SK);
@@ -783,8 +783,14 @@ function frostArt(f){const W=66,H=78;return kPaint(W,H,(set,has)=>{
  for(const ex of [30,37]){set(ex,15,'#e8ffff');set(ex+1,15,'#7af0ff');set(ex,16,'#3ac8f0');}
  for(let x=27;x<40;x++){const len=4+Math.round(Math.abs(Math.sin(x*1.7))*5);for(let y=19;y<19+len;y++)set(x,y,y>19+len-2?FR_ICE[4]:FR_FUR[3+((x+y)%2?0:1)>4?4:3]);}
  // 后臂与前臂（握棒处约 47,46）
- for(let y=30;y<50;y++)for(let x=12;x<18;x++){const nx=(x+.5-15)/3;set(x,y,kRamp(FR_SK.slice(0,4),kLit(nx,0,.7),Math.abs(nx)>.8));}ell(15,50,3.8,3,FR_FUR.slice(0,4));
- for(let y=30;y<44;y++)for(let x=45;x<51;x++){const nx=(x+.5-48)/3;set(x,y,kRamp(FR_SK,kLit(nx,0,.8),Math.abs(nx)>.8));}ell(47.5,46,4.2,3.6,FR_FUR);
+ // 粗壮的手臂：上臂、前臂、大拳头
+ const SKD=FR_SK.slice(0,4);ell(15,33,5.4,8,SKD);ell(13.5,44,6,6.5,SKD);ell(13.5,52,6.6,5.2,FR_FUR.slice(0,4));
+ ell(48.5,30,5.6,7.5,FR_SK);ell(49.5,39.5,6.4,6.5,FR_SK);ell(47.5,46.5,6.8,5.2,FR_FUR);
+ for(const [x,y] of [[11,49],[15,50],[45,44],[49,45]])set(x,y,FR_FUR[1]);
+ // 手下面不规则的蓝色冰刺
+ const spike=(x0,y0,len,w,sl)=>{for(let t=0;t<len;t++){const k=1-t/len,hw=Math.max(.5,w*k),cx=x0+sl*t;for(let x=Math.floor(cx-hw);x<=cx+hw;x++){const u=(x+.5-(cx-hw))/(2*hw+.01);set(x,y0+t,t>=len-1?FR_ICE[4]:u<.35?FR_ICE[3]:u<.7?FR_ICE[2]:FR_ICE[1]);}}set(Math.round(x0-w*.3),y0+1,FR_ICE[4]);};
+ for(const [x,y,l,w,sl] of [[8,54,8,1.7,-.4],[11,56,13,2.3,-.12],[14,57,7,1.5,.06],[16,56,11,2,.2],[19,52,6,1.4,.55],[7,47,6,1.5,-.65],
+   [42,48,9,1.8,-.35],[45,50,14,2.4,-.08],[48,51,7,1.5,.12],[50,50,11,2,.28],[54,46,8,1.6,.55],[55,40,6,1.4,.75]])spike(x,y,l,w,sl);
  });}
 let FRCLUB=null;function frostClub(){if(!FRCLUB)FRCLUB=kPaint(20,58,(set)=>{for(let y=24;y<58;y++)for(let x=8;x<12;x++)set(x,y,(x+y)%5===0?'#3a2414':x===8?'#8a5a32':'#5a3a1e');
  for(let y=0;y<28;y++){const w=Math.round(5+Math.sin(y/27*Math.PI)*5+(y%5===0?2:0)),x0=10-w;for(let x=x0;x<10+w;x++){const t=(x-x0)/(2*w);set(x,y,t<.2?FR_ICE[4]:t<.5?FR_ICE[3]:t<.8?FR_ICE[2]:FR_ICE[1]);}}
