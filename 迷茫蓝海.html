@@ -849,36 +849,34 @@ ic('frostfist',g=>{R(g,3,5,10,8,'#3a9ad0');R(g,4,4,8,2,'#a8e6ff');R(g,3,9,10,1,'
 ic('frostclub',g=>{for(let i=0;i<7;i++)R(g,2+i,13-i,2,2,'#6a4426');for(let y=1;y<9;y++)R(g,8+Math.round(y*.3),y,6-Math.abs(y-5)*.6,2,y<4?'#e8fbff':'#6ac8f0');R(g,9,3,2,2,'#ffffff');R(g,13,6,1,3,'#3a9ad0');});
 ic('golemcore',g=>{for(let y=3;y<14;y++)for(let x=3;x<14;x++){const d=Math.hypot(x-8.5,y-8.5);if(d<5.4)R(g,x,y,1,1,d<2?'#fff0a0':d<3.4?'#ff7a28':d<4.6?'#5a5c66':'#363842');}R(g,6,6,1,1,'#a8acb8');});
 // ============ 仙人掌怪（圆球身体 + 飞行钳子手臂） ============
-const CCG=['#0b2a12','#164a20','#21682c','#33893a','#5cae58','#97d488'];
-const CBR=31,CBW=72,CBH=74,CBCX=36,CBCY=40;
+const CCG=['#2a5a1c','#3a7428','#4e8e34','#67a645','#7fbc56','#a4d67c'];
+const CBR=31,CBW=72,CBH=78,CBCX=36,CBCY=45;
+function cacFang(set,x0,y0,ang,len,w){const ca=Math.cos(ang),sa=Math.sin(ang);for(let t=0;t<=len;t+=.35){const hw=w*(1-t/len)*.5,bend=(t/len)**2*1.6;for(let u=-hw;u<=hw;u+=.35){const x=x0+ca*t-sa*(u+bend),y=y0+sa*t+ca*(u+bend);set(Math.round(x),Math.round(y),t>len-1.2?'#ffffff':u<-hw*.2?'#fbf4dc':u<hw*.45?'#e6dab4':'#b8a67c');}}}
 function cacBody(f){return kPaint(CBW,CBH,(set,has)=>{const cx=CBCX,cy=CBCY,r=CBR;
- for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const nx=(x+.5-cx)/r,ny=(y+.5-cy)/r,q=nx*nx+ny*ny;if(q>1)continue;const nz=Math.sqrt(1-q),lon=Math.atan2(nx,nz),rib=Math.cos(lon*8);
-  let L=kLit(nx,ny,nz)+rib*.22;if(rib<-.75)L-=.25;let c=kRamp(CCG,L,q>.9);
-  if(rib>.9&&((y+Math.round(lon*9))%5===0)&&q<.85)c=hsh(x,y,77)<.5?'#efe8c4':'#d4cc9c';set(x,y,c);}
- // 外伸的刺
- for(let k=0;k<22;k++){const a=k/22*6.283+.13,l=3+(hsh(k,1,9)*3|0);for(let t=0;t<l;t++){const R=r+.5+t;set(Math.round(cx+Math.cos(a)*R),Math.round(cy+Math.sin(a)*R),t===l-1?'#fff8dc':'#d8d0a4');}}
- // 头顶的花
- const fx=cx+3,fy=cy-r-2;for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]])set(fx+dx,fy+dy,'#f06a9a');set(fx-2,fy-1,'#ff9ac0');set(fx,fy,'#ffe070');set(fx+1,fy,'#e8b030');
- // 嘴（不规则尖牙）
- const mH=[7,8,9,8,14,4][f],mW=17,my=cy+9;
- for(let y=my-mH;y<=my+mH;y++)for(let x=cx-mW;x<=cx+mW;x++){const ex=(x+.5-cx)/mW,ey=(y+.5-my)/(mH+.01);if(ex*ex+ey*ey>1)continue;set(x,y,ex*ex+ey*ey<.35?'#050101':ey>.45?'#7a2420':'#1c0505');}
- const tooth=(x0,y0,w,l,down,sd)=>{for(let t=0;t<l;t++){const hw=w*(1-t/l)*.5;for(let xx=Math.floor(x0-hw);xx<=Math.ceil(x0+hw-1);xx++){const yy=down?y0+t:y0-t;set(xx,yy,t>=l-1?'#ffffff':(xx<x0)===sd?'#f6eed4':'#c2b48c');}}};
- for(let k=0;k<9;k++){const u=(k+.5)/9,x=Math.round(cx-mW+u*mW*2+(hsh(k,3,f)-.5)*2),e=Math.sqrt(Math.max(0,1-((x+.5-cx)/mW)**2)),yt=Math.round(my-mH*e),l=Math.round(2+hsh(k,5,11)*5+(k===1||k===7?4:0)),w=2+(hsh(k,6,11)*2.6|0);tooth(x,yt,w,Math.min(l,mH*2-1+(k===1||k===7?4:0)),1,k%2);}
- for(let k=0;k<8;k++){const u=(k+.5)/8,x=Math.round(cx-mW+u*mW*2+(hsh(k,4,f)-.5)*2),e=Math.sqrt(Math.max(0,1-((x+.5-cx)/mW)**2)),yb=Math.round(my+mH*e),l=Math.round(2+hsh(k,8,13)*4),w=2+(hsh(k,9,13)*2|0);tooth(x,yb,w,Math.min(l,mH*2),0,k%2);}
- // 眼睛（沿用原来的红眼）
- const ey0=cy-9;for(const s of [-1,1]){const ex=cx+s*10;
-  if(f===5){for(let y=ey0;y<ey0+4;y++)for(let x=ex-5;x<=ex+4;x++)set(x,y,'#140a0a');for(let x=ex-3;x<=ex+2;x++){set(x,ey0+1,'#ff3a2a');set(x,ey0+2,'#c81e14');}for(let t=0;t<10;t++)set(ex-5+t,ey0-2-Math.round((s<0?t:9-t)*.35),'#0a200e');}
-  else{const big=f===4?1:0,hw=4+big,hh=5+big;for(let y=-hh;y<=hh;y++)for(let x=-hw;x<=hw;x++){if((x/(hw+.5))**2+(y/(hh+.5))**2>1)continue;set(ex+x,ey0+y,'#140a0a');}
-   for(let y=-2-big;y<=2+big;y++)for(let x=-2-big;x<=2+big;x++){if(x*x+y*y>(2.6+big)**2)continue;set(ex+x,ey0+y,y<0?'#ff3a2a':'#d82018');}set(ex-1,ey0-2-big,'#ffd0c0');set(ex,ey0-2-big,'#ffd0c0');set(ex-1,ey0-1-big,'#ffd0c0');
-   for(let t=0;t<11;t++)set(ex-5+t,ey0-hh-2-Math.round((s<0?t:10-t)*.3)+big*0,'#0a200e');}}
+ for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const nx=(x+.5-cx)/r,ny=(y+.5-cy)/r,q=nx*nx+ny*ny;if(q>1)continue;const nz=Math.sqrt(1-q);
+  let L=kLit(nx,ny,nz)+.08;const d=((x+y)&1)?.04:-.04;set(x,y,kRamp(CCG,L+d,q>.9));}
+ // 头顶粗刺（像尖牙）
+ for(const [a,l,w] of [[-2.45,8,5],[-2.12,11,6],[-1.83,9,5],[-1.52,12,6.5],[-1.22,9,5],[-.93,11,6],[-.62,8,5]]){const bx=cx+Math.cos(a)*(r-2.5),by=cy+Math.sin(a)*(r-2.5);cacFang(set,bx,by,a,l,w);}
+ // 三角眼
+ const ey=cy-4,big=f===4?1.5:0,sq=f===5;
+ for(const s of [-1,1]){const A=[cx+s*(18+big),ey-6-big],B=[cx+s*4,ey+(sq?-1:0)],C=[cx+s*(11+big*.5),ey+(sq?2:7+big)];
+  const inT=(px,py,P0,P1,P2)=>{const d=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]);const p=[px,py],d1=d(p,P0,P1),d2=d(p,P1,P2),d3=d(p,P2,P0);return !((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0));};
+  const m=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3],sh=(P,k)=>[m[0]+(P[0]-m[0])*k,m[1]+(P[1]-m[1])*k];const A2=sh(A,.55),B2=sh(B,.55),C2=sh(C,.55);
+  for(let y=Math.floor(ey-10);y<ey+12;y++)for(let x=cx-24;x<cx+24;x++){if(!inT(x+.5,y+.5,A,B,C))continue;set(x,y,inT(x+.5,y+.5,A2,B2,C2)?(y<m[1]?'#ff4a32':'#d0201a'):'#160808');}
+  if(!sq){set(Math.round(m[0]-s*1),Math.round(m[1]-1),'#ffe0d0');}}
 });}
-let CJAW=null,CJAWW=null,CWR=null,CWRW=null;
-function cacJaw(){if(CJAW)return CJAW;return CJAW=kPaint(32,16,(set)=>{const mid=x=>3+7*(x/31)**1.6,half=x=>5.2*(1-x/31*.88)+.4;
- for(let x=0;x<32;x++)for(let y=0;y<16;y++){const m=mid(x),h=half(x);if(Math.abs(y+.5-m)>h)continue;const ny=(y+.5-m)/h,L=-ny*.6+.15+((x%5)===0?-.3:0);set(x,y,x>28?'#e8e0bc':kRamp(CCG,L,Math.abs(ny)>.82));}
- for(const [x0,l] of [[7,4],[11,3],[15,5],[19,3],[23,4],[27,2]]){const yb=Math.round(mid(x0)+half(x0));for(let t=0;t<l;t++){const hw=1.6*(1-t/l);for(let xx=Math.floor(x0-hw);xx<=Math.ceil(x0+hw-1);xx++)set(xx,yb+t,t>=l-1?'#ffffff':xx<x0?'#f6eed4':'#c2b48c');}}
- for(const [x,y] of [[5,0],[13,1],[20,3]])set(x,Math.round(mid(x)-half(x))-1,'#e8e0bc');});}
-function cacWrist(){if(CWR)return CWR;return CWR=kPaint(22,22,(set)=>{const c=11,r=9;for(let y=0;y<22;y++)for(let x=0;x<22;x++){const nx=(x+.5-c)/r,ny=(y+.5-c)/r,q=nx*nx+ny*ny;if(q>1)continue;const nz=Math.sqrt(1-q),rib=Math.cos(Math.atan2(nx,nz)*5);set(x,y,kRamp(CCG,kLit(nx,ny,nz)+rib*.2,q>.86));}
- for(let k=0;k<10;k++){const a=k/10*6.283;set(Math.round(c+Math.cos(a)*(r+1)),Math.round(c+Math.sin(a)*(r+1)),'#e8e0bc');}});}
+let CBIG=null,CSML=null;
+// 大半边钳（掌+长指，内侧尖牙），局部原点在像素 (12,12)
+function cacBig(){if(CBIG)return CBIG;return CBIG=kPaint(42,26,(set)=>{const O=[12,12];
+ for(let py=0;py<26;py++)for(let px=0;px<42;px++){const lx=px+.5-O[0],ly=py+.5-O[1];let inn=false,ny=0;
+  const ex=lx/11,ey=(ly-3.5)/8.5;if(ex*ex+ey*ey<=1){inn=true;ny=ey;}
+  if(!inn&&lx>4&&lx<29){const t=(lx-4)/25,top=-.3+t*1.3,bot=9-8*Math.pow(t,.75);if(ly>=top&&ly<=bot){inn=true;ny=(ly-top)/(bot-top)*2-1;}}
+  if(!inn)continue;set(px,py,kRamp(CCG,-ny*.55+.1-(lx<-6?.1:0),false));}
+ for(const [lx,l,w] of [[8,4,3.4],[12,5,3.8],[16,3,3],[20,5,3.6],[24,3,2.8]]){const t=(lx-4)/25,top=-.3+t*1.3;cacFang(set,lx+O[0],top+O[1]+.5,-Math.PI/2+.12,l,w);}});}
+// 小半边钳（细指，内侧尖牙），局部原点（转轴）在像素 (2,7)
+function cacSmall(){if(CSML)return CSML;return CSML=kPaint(30,14,(set)=>{const O=[2,7];
+ for(let py=0;py<14;py++)for(let px=0;px<30;px++){const lx=px+.5-O[0],ly=py+.5-O[1];if(lx<-1.5||lx>25)continue;const t=Math.max(0,lx)/25,top=-4.2+t*3.6,bot=1.2-t*.4;if(ly<top||ly>bot)continue;const ny=(ly-top)/(bot-top)*2-1;set(px,py,kRamp(CCG,-ny*.5+.2,false));}
+ for(const [lx,l,w] of [[7,3,3],[11,4,3.2],[15,3,2.8],[19,4,3],[23,2,2.4]]){const t=lx/25,bot=1.2-t*.4;cacFang(set,lx+O[0],bot+O[1]-.5,Math.PI/2-.1,l,w);}});}
 function cacWhite(c){return whiteOf(c);}
 function cacArmInit(e){for(const k of [0,1]){if(e['ax'+k]==null){const sd=k?1:-1;e['ax'+k]=e.x+sd*46;e['ay'+k]=e.y+2;e['az'+k]=(e.z||0)+30;e['avx'+k]=e['avy'+k]=e['avz'+k]=0;e['as'+k]=0;e['cl'+k]=.4;e['cg'+k]=0;e['at'+k]=0;}}}
 function cacSpr(p,v,t,K,Dm,dt){return v+((t-p)*K-v*Dm)*dt;}
@@ -892,21 +890,20 @@ function cacArms(e,dt){cacArmInit(e);const now=e.hop||0;
    else{e['cl'+k]=Math.min(1,e['cl'+k]+dt*14);if(e['at'+k]>.2){e['as'+k]=2;e['at'+k]=0;}}}
   else{tx=e.x+sd*46;ty=e.y+3;tz=(e.z||0)+30;K=150;Dm=8.5;e['cl'+k]=1;const d=Math.hypot(e['ax'+k]-tx,e['ay'+k]-ty),v=Math.hypot(e['avx'+k],e['avy'+k]);
    if(e['cg'+k]&&(d<44||e['at'+k]>1.1||P.dead)){e['cg'+k]=0;const a=Math.atan2(P.y-e.y,P.x-e.x);P.kbx=Math.cos(a)*190;P.kby=Math.sin(a)*190;}
-   if(d<5&&v<60||e['at'+k]>1.6){e['as'+k]=0;e['ax'+k]=tx;e['ay'+k]=ty;sfx('hammer',tx,ty);quake=Math.max(quake,.35);chips(tx,ty-tz,'#76c46c',5);}}
+   if(d<5&&v<60||e['at'+k]>1.6){e['as'+k]=0;e['ax'+k]=tx;e['ay'+k]=ty;sfx('hammer',tx,ty);quake=Math.max(quake,.35);chips(tx,ty-tz,'#7fbc56',5);}}
   e['avx'+k]=cacSpr(e['ax'+k],e['avx'+k],tx,K,Dm,dt);e['avy'+k]=cacSpr(e['ay'+k],e['avy'+k],ty,K,Dm,dt);e['avz'+k]=cacSpr(e['az'+k],e['avz'+k],tz,K,Dm,dt);
   e['ax'+k]+=e['avx'+k]*dt;e['ay'+k]+=e['avy'+k]*dt;e['az'+k]+=e['avz'+k]*dt;
   if(s===2&&e['cg'+k]&&!P.dead){const gx=e['ax'+k]-P.x,gy=e['ay'+k]+2-P.y;moveEnt(P,gx*Math.min(1,dt*16),gy*Math.min(1,dt*16),4,'player');P.vx=P.vy=0;}
-  if(s!==0&&Math.random()<dt*20)parts.push({x:e['ax'+k]+rnd(-3,3),y:e['ay'+k],vx:0,vy:0,z:e['az'+k]-4,vz:rnd(-4,4),t:0,life:.35,c:'150,220,140',sm:1});}}
+  if(s!==0&&Math.random()<dt*20)parts.push({x:e['ax'+k]+rnd(-3,3),y:e['ay'+k],vx:0,vy:0,z:e['az'+k]-4,vz:rnd(-4,4),t:0,life:.35,c:'150,210,110',sm:1});}}
 function drawCacArm(b,e,k,cx0,cy0,now,wh){const T=e._cs||(e._cs={});let x=e['ax'+k],y=e['ay'+k],z=e['az'+k];if(x==null)return;
  if(NET.role==='guest'){const dt=Math.min(.1,now-(T.t||now));const q=Math.min(1,dt*18);if(T['x'+k]==null){T['x'+k]=x;T['y'+k]=y;T['z'+k]=z;}T['x'+k]+=(x-T['x'+k])*q;T['y'+k]+=(y-T['y'+k])*q;T['z'+k]+=(z-T['z'+k])*q;x=T['x'+k];y=T['y'+k];z=T['z'+k];}
  const X=x-cx0,Y=y-cy0-z,s=e['as'+k],sd=k?1:-1;let a;
  if(s===1&&!e['hx'+k])a=Math.atan2(e['ty'+k]-y,e['tx'+k]-x);else if(s===2)a=Math.atan2(y-e.y,x-e.x)+Math.PI;else{a=Math.atan2(P.y-10-(y-z),P.x-x);}
  T['a'+k]=T['a'+k]==null?a:T['a'+k]+Math.atan2(Math.sin(a-T['a'+k]),Math.cos(a-T['a'+k]))*.25;a=T['a'+k];
  softShadow(x-cx0,y-cy0+1,9,.22*(1-Math.min(.7,z/80)));
- const o=(1-clamp(e['cl'+k]||0,0,1))*.62+.06,jw=wh?whiteOf(cacJaw()):cacJaw(),wr=wh?whiteOf(cacWrist()):cacWrist();
- b.save();b.translate(Math.round(X),Math.round(Y));b.rotate(a);
- b.save();b.rotate(-o);b.drawImage(jw,-1,-11);b.restore();b.save();b.rotate(o);b.scale(1,-1);b.drawImage(jw,-1,-11);b.restore();
- b.drawImage(wr,-17,-11);b.restore();
+ const o=(1-clamp(e['cl'+k]||0,0,1))*.75+.04,bg=wh?whiteOf(cacBig()):cacBig(),sm=wh?whiteOf(cacSmall()):cacSmall();
+ b.save();b.translate(Math.round(X),Math.round(Y));b.rotate(a);if(Math.cos(a)<0)b.scale(1,-1);
+ b.drawImage(bg,-12-6,-12);b.save();b.translate(-6+3,-1.5);b.rotate(-o);b.drawImage(sm,-2,-7);b.restore();b.restore();
  if(e['cg'+k]){b.strokeStyle='rgba(150,240,140,.5)';b.beginPath();b.arc(X,Y,12+Math.sin(now*30)*2,0,6.283);b.stroke();}}
 
 // ============ 沙漠蠕虫（巨型：圆角方块体节 + 一圈尖牙的大嘴） ============
