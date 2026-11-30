@@ -1061,7 +1061,7 @@ function genTileBase(x,y){const s=SEED;
  const wx=x+fbm(x*.01,y*.01,s+7,2)*40,wy=y+fbm(x*.01,y*.01,s+9,2)*40;
  const jm=fbm(x*.03,y*.03,s+31,2),jt=fbm(x*.03,y*.03,s+32,2);
  const h=fbm(wx*.0035,wy*.0035,s+1,5),m=fbm(x*.004,y*.004,s+2,3)+jm*.075+fbm(x*.09,y*.09,s+33,1)*.02,t=fbm(x*.003,y*.003,s+3,3)+jt*.075+fbm(x*.09,y*.09,s+34,1)*.02;
- const d=Math.hypot(x,y)+fbm(x*.01,y*.01,s+4,2)*250;
+ const r0=Math.hypot(x,y),dn=fbm(x*.01,y*.01,s+4,2),d=r0+dn*250,dm=r0+dn*60;
  const oc=fbm(x*.0011,y*.0011,s+12,4);
  if(oc<-.23)return oc<-.28||h<-.40?0:1;
  if(h<-.33)return h<-.40?0:1;
@@ -1070,8 +1070,8 @@ function genTileBase(x,y){const s=SEED;
  const lk=fbm(x*.02,y*.02,s+6,3),lt=.40+(m<-.1?.08:0);
  if(lk>lt)return lk>lt+.07?0:1;
  let bio;
- if(d>2000&&t<-.15)bio=9;else if(d>2000&&t>.25)bio=10;
- else if(d>500&&t>.12&&m<-.06)bio=6;else if(d>500&&m>.18&&t>-.02)bio=5;else if(d>500&&m>.16)bio=7;
+ if(dm>430&&t<-.15)bio=9;else if(dm>430&&t>.25)bio=10;
+ else if(dm>120&&t>.12&&m<-.06)bio=6;else if(dm>120&&m>.18&&t>-.02)bio=5;else if(dm>120&&m>.16)bio=7;
  else if(d>150&&fbm(x*.008,y*.008,s+8,3)>.22)bio=8;else bio=m>-.02?4:3;
  if(bio===10&&fbm(x*.045,y*.045,s+13,3)>.33)return 11;
  if((h<-.29||oc<-.205||lk>lt-.03)&&bio!==9&&bio!==10&&bio!==6)bio=2;
@@ -1226,7 +1226,7 @@ function calcStats(){const s={def:0,spd:1,atk:0,maxhp:100,regen:0,thirst:1,hunge
  for(const k of ['head','body','legs'])if(equip[k])s.def+=IT[equip[k].id].def||0;
  for(const a of equip.acc)if(a){const fx=IT[a.id].fx||{};for(const k in fx){if(k==='spd'||k==='thirst'||k==='hunger'||k==='swim'||k==='swimSpd')s[k]*=fx[k];else s[k]+=fx[k];}}return s;}
 ST=calcStats();
-const FXN={def:v=>'防御+'+v,spd:v=>'移速+'+Math.round((v-1)*100)+'%',atk:v=>'攻击+'+v,maxhp:v=>'生命上限+'+v,regen:v=>'持续回血',thirst:v=>'口渴减缓'+Math.round((1-v)*100)+'%',swim:v=>'游泳省力'+Math.round((1-v)*100)+'%',swimSpd:v=>'游速+'+Math.round((v-1)*100)+'%',poisonImm:()=>'免疫中毒',mine:v=>'采集力+'+v,light:()=>'自身发光',compass:()=>'地图显示附近遗迹',coldImm:()=>'不惧寒冷',seaRegen:()=>'在水里慢慢回血'};
+const FXN={def:v=>'防御+'+v,spd:v=>'移速+'+Math.round((v-1)*100)+'%',atk:v=>'攻击+'+v,maxhp:v=>'生命上限+'+v,regen:v=>'持续回血',thirst:v=>'口渴减缓'+Math.round((1-v)*100)+'%',swim:v=>'游泳省力'+Math.round((1-v)*100)+'%',swimSpd:v=>'游速+'+Math.round((v-1)*100)+'%',poisonImm:()=>'免疫中毒',mine:v=>'采集力+'+v,light:()=>'自身发光',compass:()=>'小地图标出 50 格内的遗迹和 Boss 召唤点',coldImm:()=>'不惧寒冷',seaRegen:()=>'在水里慢慢回血'};
 function fxText(fx){return Object.keys(fx).map(k=>FXN[k]?FXN[k](fx[k]):'').join(' ');}
 function curItem(){const s=inv[sel];return s?IT[s.id]:null;}
 function stackMax(id){return IT[id].stack||99;}
@@ -1588,7 +1588,8 @@ function update(dt){menuT+=dt;
  P.regT=(P.regT||0)+dt;if(P.regT>1){P.regT=0;if(P.food<=0)hurtSelf(1);if(P.water<=0)hurtSelf(1);if(P.poison>0){hurtSelf(1);}if(P.food>70&&P.water>50&&P.hp<ST.maxhp&&P.poison<=0)P.hp=Math.min(ST.maxhp,P.hp+1);}
  if(ST.regen&&P.food>0&&P.water>0&&P.hp<ST.maxhp){P.regA=(P.regA||0)+ST.regen*dt;if(P.regA>=1){P.regA-=1;P.hp=Math.min(ST.maxhp,P.hp+1);}}
  P.hp=Math.min(P.hp,ST.maxhp);
- P.ruinT=(P.ruinT||0)-dt;if(P.ruinT<=0){P.ruinT=.6;const r=ruinNear(ptx,pty);if(r&&!ruinFound.has(r.x0+','+r.y0)){ruinFound.add(r.x0+','+r.y0);achAdd('ruin');toastMsg('发现：'+RUINS[r.type].n,3.5);}if(ST.compass){const gx=Math.floor(ptx/RCELL),gy=Math.floor(pty/RCELL);for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++)ruinAt(gx+i,gy+j);}}
+ bioTick(dt,ptx,pty);
+ P.ruinT=(P.ruinT||0)-dt;if(P.ruinT<=0){P.ruinT=.6;const r=ruinNear(ptx,pty);if(r&&!ruinFound.has(r.x0+','+r.y0)){ruinFound.add(r.x0+','+r.y0);achAdd('ruin');toastMsg('发现：'+RUINS[r.type].n,3.5);}if(ST.compass)compassScan(ptx,pty);else COMPASS=[];}
  if(P.poison>0)P.poison-=dt;
  if(P.dead){mouse.l=mouse.r=mouse.lp=mouse.rp=false;}
  // 鼠标行为
@@ -1763,7 +1764,7 @@ function slot(x,y,s,sz,hl){x=Math.round(x);y=Math.round(y);ctx.fillStyle='#0b121
 function bar(x,y,w,v,c,ic,shown){const C=Array.isArray(c)?c:[c,c,c];ctx.fillStyle='#0b121c';ctx.fillRect(x,y,w,14);ctx.fillStyle='#162434';ctx.fillRect(x+2,y+2,w-4,10);const fw=Math.round((w-4)*clamp(v/100,0,1));ctx.fillStyle=C[0];ctx.fillRect(x+2,y+2,fw,10);ctx.fillStyle=C[1];ctx.fillRect(x+2,y+2,fw,2);ctx.fillStyle=C[2];ctx.fillRect(x+2,y+10,fw,2);
  ctx.fillStyle='#0b121c';for(let i=1;i<10;i++)ctx.fillRect(x+2+Math.round((w-4)*i/10),y+2,1,10);pix(ic,x-22,y-1,ic==='bolt'?C[0]:C[0]);T((shown!=null?shown:Math.ceil(v))+'',x+w+8,y+7,'#e6f0fa',11,'left');}
 let UI={slots:[],rc:[],cats:[]};
-function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;drawNetUI(cx0,cy0);drawAch(now);
+function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;drawNetUI(cx0,cy0);drawAch(now);drawBioBanner();
  if(DLG){DLG.t+=1/60;if(DLG.t>DLG.dur+.6)DLG=null;else{const bw=Math.min(460,W-40),bh=66,bx=Math.round(W/2-bw/2),by=H-(MOBILE?150:170);ctx.globalAlpha=Math.min(1,DLG.t*4,(DLG.dur+.6-DLG.t)*3);panel(bx,by,bw,bh);T('【'+DLG.who+'】',bx+16,by+18,'#ffe08a',14);const n=Math.min(DLG.s.length,Math.floor(DLG.t*12));T(DLG.s.slice(0,n)+(n<DLG.s.length&&Math.floor(now*6)%2?'▌':''),bx+16,by+44,'#ffffff',17);ctx.globalAlpha=1;}}
  {const bs=mobs.find(m=>MD[m.type].boss&&m.dying==null&&m.st!=='sleep');if(bs){const bw=Math.min(420,W-300),bx=Math.round(W/2-bw/2),by=20;panel(bx-10,by-6,bw+20,40);T(MD[bs.type].n,W/2,by+4,'#ffe08a',13,'center');ctx.fillStyle='#0b121c';ctx.fillRect(bx,by+14,bw,12);ctx.fillStyle='#3a1418';ctx.fillRect(bx+2,by+16,bw-4,8);const fw=Math.round((bw-4)*clamp(bs.hp/bs.max,0,1));ctx.fillStyle='#d8383e';ctx.fillRect(bx+2,by+16,fw,8);ctx.fillStyle='#ff8a8a';ctx.fillRect(bx+2,by+16,fw,2);T(Math.max(0,Math.ceil(bs.hp))+' / '+bs.max,W/2,by+20,'#ffffff',10,'center');}}
  if(P.dmgT>0){ctx.fillStyle=`rgba(200,20,20,${P.dmgT>.2?.5:.25})`;ctx.fillRect(0,0,W,6);ctx.fillRect(0,H-6,W,6);ctx.fillRect(0,0,6,H);ctx.fillRect(W-6,0,6,H);}
@@ -1813,6 +1814,7 @@ function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,
  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const ec=expCanvas(pcx+i,pcy+j);if(!ec)continue;ctx.drawImage(ec,Math.round(cx+((pcx+i)*CH-ptx)*s),Math.round(cy+((pcy+j)*CH-pty)*s),CH*s,CH*s);}
  if(!mini){for(const r of [...ruinCache.values(),...FORCED]){if(!r)continue;if(!isExp(r.cx,r.cy)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(Math.hypot(mx-cx,my-cy)>w/2-4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
   if(isExp(Math.floor(P.sx),Math.floor(P.sy))){ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(P.sx-ptx)*s)-2,Math.round(cy+(P.sy-pty)*s)-2,4,4);}}
+ drawCompass(cx,cy,w,s,ptx,pty);
  if(netLive()&&NET.rp){const Q=NET.rp.p;let mx=(Q.x/TS-ptx)*s,my=(Q.y/TS-pty)*s;const L=Math.hypot(mx,my),lim=w/2-5;if(L>lim){mx*=lim/L;my*=lim/L;}ctx.fillStyle='#0b121c';ctx.fillRect(Math.round(cx+mx)-3,Math.round(cy+my)-3,7,7);ctx.fillStyle='#3aa8ff';ctx.fillRect(Math.round(cx+mx)-2,Math.round(cy+my)-2,5,5);}
  const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
  ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
@@ -2166,13 +2168,32 @@ function drawFrost(b,e,cx0,cy0,now){const mv=e.mv>5,wh=e.hurt>0,side=!(e.st==='b
 const ACH=[['tool','第一件工具','做出第一把工具','stone_axe'],['night','熬过第一夜','活到第 2 天','torch'],['tame','驯服动物','用食物喂一只动物','seed'],['breed','牧场主','让两只动物繁殖出幼崽','egg'],['fence','圈地为王','放置 10 段栅栏','fence',10],
  ['fish','钓鱼达人','钓到 10 条鱼','rod',10],['ruin','遗迹探险家','发现 5 处遗迹','moonstone',5],['dodge','闪避大师','用翻滚躲过 10 次攻击','leather',10],['elite','精英猎手','击败 5 只精英怪','ruby',5],
  ['cactus','仙人掌克星','击败仙人掌怪','cflower'],['whale','深海猎人','击败蓝鲸','seaheart'],['knight','骑士之名','击败巨剑骑士','greatsword'],['golem','碎石者','击败两块碎裂的巨石怪','golemcore'],['frost','破冰者','击败冰霜巨人','frostfist'],
- ['storm','雷雨旅人','在雷暴中坚持到天晴','bottle'],['sail','远航者','乘船驶离陆地 40 格','boat'],['ruby','红宝石收藏家','同时拥有 10 颗红宝石','ruby'],['coop','并肩作战','和朋友一起联机','fe_sword'],['book','博物学家','图鉴里发现 20 种生物','herb',20]];
+ ['storm','雷雨旅人','在雷暴中坚持到天晴','bottle'],['sail','远航者','乘船驶离陆地 40 格','boat'],['ruby','红宝石收藏家','同时拥有 10 颗红宝石','ruby'],['coop','并肩作战','和朋友一起联机','fe_sword'],['biome','踏遍大陆','去过所有 8 种陆地群系','compass',8],['book','博物学家','图鉴里发现 20 种生物','herb',20]];
 let ACHS={done:{},cnt:{}};try{const o=JSON.parse(localStorage.getItem('mimang_ach')||'null');if(o&&o.done)ACHS={done:o.done,cnt:o.cnt||{}};}catch(e){}
 let ACHQ=[];
 function achSave(){try{localStorage.setItem('mimang_ach',JSON.stringify(ACHS));}catch(e){}}
 function ach(id){if(ACHS.done[id])return;const a=ACH.find(x=>x[0]===id);if(!a)return;ACHS.done[id]=Date.now();achSave();ACHQ.push({a,t:0});sfx('ruby');}
 function achAdd(id,n=1){const a=ACH.find(x=>x[0]===id);if(!a||ACHS.done[id])return;ACHS.cnt[id]=(ACHS.cnt[id]||0)+n;if(ACHS.cnt[id]>=(a[4]||1))ach(id);else achSave();}
 function achNear(id,x,y){ach(id);const G=netGhost();if(G&&Math.hypot(G.x-x,G.y-y)<700)netSend({t:'ach',id});}
+const BIOS=[2,3,4,5,6,7,9,10];let BIOB=null;
+function bioTick(dt,ptx,pty){if(P.dead||P.boat)return;let t=tileAt(Math.floor(ptx),Math.floor(pty));if(t===11)t=10;if(t===8)t=3;if(t<2)return;if(t!==P.bioC){P.bioC=t;P.bioT=0;return;}if(P.bio===t)return;P.bioT=(P.bioT||0)+dt;if(P.bioT<.8)return;const first=P.bio==null;P.bio=t;
+ ACHS.bio=ACHS.bio||[];const isNew=!ACHS.bio.includes(t);if(isNew&&BIOS.includes(t)){ACHS.bio.push(t);achAdd('biome');}
+ if(!first||isNew)BIOB={n:T_NAME[t],t:0,nw:isNew&&!first};}
+function drawBioBanner(){if(!BIOB)return;BIOB.t+=1/60;const T0=BIOB.t;if(T0>3.2){BIOB=null;return;}const a=Math.min(1,T0*2.5,(3.2-T0)*2);ctx.globalAlpha=a;const y=Math.round(H*.24);
+ ctx.fillStyle='rgba(8,16,28,.45)';ctx.fillRect(W/2-150,y-30,300,BIOB.nw?62:46);ctx.fillStyle='#e8b830';ctx.fillRect(W/2-150,y-30,300,2);ctx.fillRect(W/2-150,y+(BIOB.nw?30:14),300,2);
+ T(BIOB.n,W/2,y-7,'#ffffff',26,'center');if(BIOB.nw)T('第一次来到这里',W/2,y+18,'#ffe08a',12,'center');ctx.globalAlpha=1;}
+// 古代罗盘：50 格内的遗迹和 Boss 召唤点
+let COMPASS=[];
+function compassScan(ptx,pty){const R0=50,out=[],gx=Math.floor(ptx/RCELL),gy=Math.floor(pty/RCELL),rc=Math.ceil(R0/RCELL)+1;for(let j=-rc;j<=rc;j++)for(let i=-rc;i<=rc;i++)ruinAt(gx+i,gy+j);
+ for(const r of [...ruinCache.values(),...FORCED]){if(!r)continue;if(Math.hypot(r.cx-ptx,r.cy-pty)>R0)continue;const op=mods.get(r.chx+','+r.chy);out.push({x:r.cx,y:r.cy,k:op&&op.o===41?'ruin0':'ruin'});}
+ const tx0=Math.floor(ptx),ty0=Math.floor(pty);for(let y=ty0-R0;y<=ty0+R0;y++)for(let x=tx0-R0;x<=tx0+R0;x++){const h1=hsh(x,y,SEED+888)<.00009,h2=hsh(x,y,SEED+889)<.00025;if(!h1&&!h2)continue;if((x-tx0)**2+(y-ty0)**2>R0*R0)continue;const o=objAt(x,y);if(o===76)out.push({x:x+.5,y:y+.5,k:'sword'});else if(o===77)out.push({x:x+.5,y:y+.5,k:'ice'});}
+ for(const m of mobs)if(m.type==='rockgolem'&&m.st==='sleep'&&Math.hypot(m.x/TS-ptx,m.y/TS-pty)<=R0)out.push({x:m.x/TS,y:m.y/TS,k:'golem'});
+ COMPASS=out;}
+const CMPC={ruin:'#ffd24a',ruin0:'#9a9a9a',sword:'#e8eef8',ice:'#7af0ff',golem:'#ff8a40'};
+function drawCompass(cx,cy,w,s,ptx,pty){if(!ST.compass||!COMPASS.length)return;const lim=w/2-6;for(const c of COMPASS){let mx=(c.x-ptx)*s,my=(c.y-pty)*s;const L=Math.hypot(mx,my);let edge=false;if(L>lim){mx*=lim/L;my*=lim/L;edge=true;}const X=Math.round(cx+mx),Y=Math.round(cy+my);
+  if(edge){const a=Math.atan2(my,mx);ctx.save();ctx.translate(X,Y);ctx.rotate(a);ctx.fillStyle='#0b121c';ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-4,-5);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.fillStyle=CMPC[c.k];ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-2,-3);ctx.lineTo(-2,3);ctx.closePath();ctx.fill();ctx.restore();}
+  else if(c.k==='ruin'||c.k==='ruin0'){ctx.fillStyle='#1a1020';ctx.fillRect(X-3,Y-3,7,7);ctx.fillStyle=CMPC[c.k];ctx.fillRect(X-2,Y-2,5,5);}
+  else{ctx.fillStyle='#0b121c';ctx.beginPath();ctx.moveTo(X,Y-5);ctx.lineTo(X+5,Y);ctx.lineTo(X,Y+5);ctx.lineTo(X-5,Y);ctx.closePath();ctx.fill();ctx.fillStyle=CMPC[c.k];ctx.beginPath();ctx.moveTo(X,Y-3);ctx.lineTo(X+3,Y);ctx.lineTo(X,Y+3);ctx.lineTo(X-3,Y);ctx.closePath();ctx.fill();}}}
 function drawAch(now){if(!ACHQ.length)return;const q=ACHQ[0];q.t+=1/60;if(q.t>4.2){ACHQ.shift();return;}const k=Math.min(1,q.t*4,(4.2-q.t)*3),w=300,h=56,x=Math.round(W/2-w/2),y=Math.round(70-(1-k)*30);ctx.globalAlpha=k;panel(x,y,w,h);
  ctx.fillStyle='#2a1a08';ctx.fillRect(x+10,y+8,40,40);ctx.fillStyle='#e8b830';ctx.fillRect(x+12,y+10,36,36);ctx.imageSmoothingEnabled=false;if(ICON[q.a[3]])ctx.drawImage(ICON[q.a[3]],x+14,y+12,32,32);T('成就达成',x+62,y+17,'#ffe08a',11);T(q.a[1],x+62,y+38,'#ffffff',15);ctx.globalAlpha=1;}
 function achHTML(){const n=ACH.filter(a=>ACHS.done[a[0]]).length;return `<h3>成就（${n} / ${ACH.length}）</h3><div class="achg">${ACH.map(a=>{const d=ACHS.done[a[0]],c=ACHS.cnt[a[0]]||0;return `<div class="achc${d?' on':''}">${icn(a[3])}<div><b>${esc(a[1])}</b><span>${esc(a[2])}${!d&&a[4]?`（${Math.min(c,a[4])}/${a[4]}）`:''}</span></div></div>`;}).join('')}</div>`;}
@@ -2364,7 +2385,7 @@ const GUIDE=[
   return `<h3>温顺动物（会逃跑）</h3><div class="cgrid">${g.flee.map(mobCard).join('')}</div><h3>会反击的动物</h3><div class="cgrid">${g.fight.map(mobCard).join('')}</div><h3>危险生物</h3><div class="cgrid">${g.hostile.map(mobCard).join('')}</div><h3>水中生物</h3><div class="cgrid">${g.water.map(mobCard).join('')}</div><h3>村民与商队</h3><div class="cgrid">${g.npc.map(mobCard).join('')}</div><h3>首领</h3><div class="cgrid">${g.boss.map(mobCard).join('')}</div>`;}],
  ['地形与遗迹',()=>{const bi=[[2,'海滩','椰子树、沙堆、贝壳、海龟和沙蟹'],[3,'草原','零散树丛、成片野花、鹿、野鸡、野牛'],[4,'森林','成片树林、浆果丛、蘑菇、狐狸'],[8,'丘陵（石头地）','岩石、铜/铁/银/煤矿脉、山羊'],[5,'丛林','巨树、草药、猴子、毒蛇'],[6,'沙漠','各种仙人掌和仙人掌花、金矿、骆驼、沙漠蝎、骆驼商队；白天口渴更快'],[7,'沼泽','沼泽树、黏土、鳄鱼、史莱姆'],[9,'雪原','雪松、冰晶、银矿、企鹅、雪原熊、雪怪，还有雪原村庄；饿得更快'],[10,'火山','火山口周围环绕着岩浆池，火山会定期喷发，抛出火山弹并带出岩浆怪；还有黑曜石、金矿、熔岩史莱姆']];
   const rn=Object.keys(RUINS).filter(k=>!RUINS[k].dup).map(k=>{const R0=RUINS[k],biome=T_NAME[R0.bi];return `<tr><td><b>${esc(R0.n)}</b></td><td>${esc(biome)}</td><td>${R0.sp.map(id=>icn(id)+esc(IT[id].n)).join('　')}</td></tr>`;}).join('');
-  return `<h3>地形</h3>大陆没有边界，越往远处走越危险、资源越好：出生点附近是海滩、草原、森林和丘陵；约 500 格外出现丛林、沙漠、沼泽；约 2000 格外是雪原和火山。<table>${bi.map(([t,n,d])=>`<tr><td style="width:150px"><span class="sw" style="background:${MAPC[t]}"></span>${n}</td><td>${d}</td></tr>`).join('')}</table>
+  return `<h3>地形</h3>大陆没有边界，越往远处走越危险、资源越好：出生点附近是海滩、草原、森林和丘陵；走出一两百格就能遇到丛林、沙漠、沼泽；约 400 格外是雪原和火山。进入新群系时屏幕上会显示群系名字。<table>${bi.map(([t,n,d])=>`<tr><td style="width:150px"><span class="sw" style="background:${MAPC[t]}"></span>${n}</td><td>${d}</td></tr>`).join('')}</table>
 <h3>遗迹</h3>走近遗迹会提示“发现”。遗迹宝箱大约四成概率开出一件遗物（每种遗迹有好几种遗物），有时还会有红宝石。右键或按 ${K('E')} 打开宝箱。<table>${rn}</table>`;}],
  ['生存与装备',()=>`<h3>耐久</h3>工具、武器、盔甲、饰品、鱼竿、弩、碗和瓶子都有耐久，物品格下方的小条就是剩余耐久。工具每次采集、武器每次打中、盔甲和饰品每次挨打、碗和瓶子每喝一次都会消耗耐久，用完就坏掉。<h3>Boss 战利品</h3>${icn('golemcore')}巨石核心：左键射出穿透激光，冷却 3 秒。${icn('greatsword')}骑士巨剑：挥剑时射出剑气。${icn('frostfist')}冰霜拳套：打中的敌人会被冻慢。${icn('cdart')}仙人掌飞镖：投出去不会用完，只消耗耐久。${icn('seaheart')}海洋之心：在水里慢慢回血。<h3>四项属性</h3><b>生命</b>归零会倒下，背包物品掉在原地（身上装备保留）。<b>饱食</b>和<b>口渴</b>会慢慢下降，归零开始掉血；两者都充足时生命会自动恢复。<b>体力</b>用于奔跑和深水游泳，耗尽在深水里会溺水。
 <h3>吃喝</h3>生肉、生鱼会扣一点血，放篝火上烤熟更好。苹果、椰子、仙人掌肉、浆果汁、净水能补口渴。
@@ -2411,7 +2432,7 @@ requestAnimationFrame(loop);
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);if(!isD)b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault());}
  setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on){const sp=Math.hypot(JOY.x,JOY.y)>.92;if(sp!==!!keys.ShiftLeft)keys.ShiftLeft=sp;}},150);}
 
-window.__mob=mobSpr;window.__net=NET;window.__x={get WX(){return WX},startRoll,makeElite,ach,ACHS,feedApply,spawnGolem,FEED,golemSplit,summonFrost:h=>summonFrost(h)};window.__bg=()=>!!BGW;window.__dbg={forced:()=>FORCED,expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
+window.__mob=mobSpr;window.__net=NET;window.__cmp=()=>COMPASS;window.__x={get WX(){return WX},startRoll,makeElite,ach,ACHS,feedApply,spawnGolem,FEED,golemSplit,summonFrost:h=>summonFrost(h)};window.__bg=()=>!!BGW;window.__dbg={forced:()=>FORCED,expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
 window.__game={get P(){return P},get state(){return state},get mobs(){return mobs},get inv(){return inv},addItem:(i,n)=>addItem(i,n),setTime:v=>time=v,objAt,ruinAt,getChunk,chunkCanvas,get equip(){return equip},get ST(){return ST},get hover(){return hover},get cam(){return cam},get drops(){return drops},spawnMob:(t,x,y)=>mobs.push(newMob(t,x,y,1))};
 }
 </script>
