@@ -765,33 +765,64 @@ function frostArt(f){const W=66,H=78;return kPaint(W,H,(set,has)=>{
  const ell=(cx,cy,rx,ry,r,rim=.8)=>{for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const nx=(x+.5-cx)/rx,ny=(y+.5-cy)/ry,q=nx*nx+ny*ny;if(q>1)continue;set(x,y,kRamp(r,kLit(nx,ny,Math.sqrt(1-q))+.12,q>rim));}};
  const ph=[0,1,0,-1][f%4];
  // 腿与冰靴
- for(const [lx,o,dk] of [[24,-ph,1],[38,ph,0]]){for(let y=54;y<72+o*0;y++)for(let x=lx-5;x<lx+5;x++){const nx=(x+.5-lx)/5;set(x,y+Math.max(0,o)*0,kRamp(dk?FR_FUR.slice(0,4):FR_FUR,kLit(nx,0,.8)+.1,Math.abs(nx)>.82));}
-  const by=70+(o>0?-2:0);for(let y=by;y<by+6;y++)for(let x=lx-6;x<lx+8;x++)set(x,y,y===by?FR_ICE[3]:y===by+5?FR_ICE[0]:(x<lx-3?FR_ICE[1]:FR_ICE[2]));}
- // 躯干（浅蓝皮肤 + 毛皮披肩）
- ell(32,44,11.5,12,FR_SK);
- for(let y=44;y<58;y++)for(let x=20;x<45;x++){if(!has(x,y))continue;if(y===50||y===51){set(x,y,y===50?'#3a2a1a':'#2a1c10');}}
- for(let x=29;x<36;x++){set(x,50,KGD[2]);set(x,51,KGD[1]);}
- for(let y=46;y<50;y++)for(let x=26;x<38;x++)if(has(x,y)&&(x+y)%5===0)set(x,y,FR_SK[1]);
- for(let k=0;k<20;k++){const x=22+k,yb=29+Math.round(Math.sin(k*.9)*1.5)+(k%3===0?3:0);for(let y=24;y<yb;y++){const nx=(x+.5-32)/11;set(x,y,kRamp(FR_FUR,kLit(nx,(y-26)/6,.7),y===yb-1||Math.abs(nx)>.95));}}
+ for(const [lx,o,dk] of [[25,-ph,1],[39,ph,0]]){const top=53,bot=70-Math.max(0,o)*2;for(let y=top;y<bot;y++){const hw=y<60?5.5:4.6;for(let x=Math.floor(lx-hw);x<lx+hw;x++){const nx=(x+.5-lx)/hw;set(x,y,kRamp(dk?FR_FUR.slice(0,4):FR_FUR,kLit(nx,0,.8)+.1,Math.abs(nx)>.82||y===59));}}
+  for(let y=bot;y<bot+6;y++)for(let x=lx-6;x<lx+7;x++)set(x,y,y===bot?FR_ICE[3]:y===bot+5?FR_ICE[0]:(x<lx-2?FR_ICE[2]:FR_ICE[1]));set(lx-4,bot+1,FR_ICE[4]);}
+ // 躯干：宽胸窄腰（倒梯形），胸肌与腹肌线条
+ const hw=y=>y<36?11+(y-29)*.42:y<45?13.9-(y-36)*.42:10.1-(y-45)*.12;
+ for(let y=29;y<57;y++){const w=hw(y);for(let x=Math.floor(32-w);x<32+w;x++){const nx=(x+.5-32)/w;set(x,y,kRamp(FR_SK,kLit(nx,(y-40)/18,Math.sqrt(Math.max(0,1-nx*nx)))+.1,Math.abs(nx)>.9||y===56));}}
+ for(const s of [-1,1])for(let k=0;k<8;k++){const x=32+s*(1+k),y=40-Math.round(Math.sin(k/7*Math.PI)*2.2);set(x,y,FR_SK[1]);set(x,y-1,FR_SK[3]);}
+ for(let y=43;y<50;y+=3)for(const x of [29,30,33,34])set(x,y,FR_SK[1]);for(let y=42;y<50;y++)set(32,y,FR_SK[1]);
+ // 胸前冰甲（菱形晶面）
+ for(let y=31;y<40;y++)for(let x=26;x<39;x++){const dx=Math.abs(x+.5-32),dy=Math.abs(y+.5-34.5);if(dx/6.5+dy/4.6>1)continue;const fct=(x<32?0:1)+(y<34.5?0:2);set(x,y,[FR_ICE[3],FR_ICE[2],FR_ICE[2],FR_ICE[1]][fct]);}set(30,32,FR_ICE[4]);set(29,33,FR_ICE[4]);
+ // 腰带与毛皮兜裆布
+ for(let x=21;x<44;x++){if(has(x,50)){set(x,50,'#3a2a1a');set(x,51,'#2a1c10');}}for(let x=29;x<36;x++){set(x,50,KGD[2]);set(x,51,KGD[1]);}
+ for(let x=24;x<41;x++){const yb=57+Math.round(Math.abs(Math.sin(x*1.3))*3);for(let y=52;y<yb;y++)set(x,y,kRamp(FR_FUR,kLit((x+.5-32.5)/8.5,.2,.7),y===yb-1));}
+ // 毛皮披肩
+ for(let k=0;k<22;k++){const x=21+k,yb=30+Math.round(Math.sin(k*.9)*1.5)+(k%3===0?3:0);for(let y=24;y<yb;y++){const nx=(x+.5-32)/11.5;set(x,y,kRamp(FR_FUR,kLit(nx,(y-27)/6,.7),y===yb-1||Math.abs(nx)>.95));}}
  // 冰晶肩甲
- for(const [cx,dk] of [[21,1],[44,0]]){for(let y=18;y<32;y++)for(let x=cx-7;x<cx+8;x++){const nx=(x+.5-cx)/7,ny=(y+.5-25)/7;if(Math.abs(nx)+Math.abs(ny)*1.1>1.05)continue;const fct=(nx<0?0:1)+(ny<0?0:2);set(x,y,dk?FR_ICE[[1,0,1,0][fct]]:FR_ICE[[3,2,2,1][fct]]);}
+ for(const [cx,dk] of [[20,1],[45,0]]){for(let y=18;y<32;y++)for(let x=cx-7;x<cx+8;x++){const nx=(x+.5-cx)/7,ny=(y+.5-25)/7;if(Math.abs(nx)+Math.abs(ny)*1.1>1.05)continue;const fct=(nx<0?0:1)+(ny<0?0:2);set(x,y,dk?FR_ICE[[1,0,1,0][fct]]:FR_ICE[[3,2,2,1][fct]]);}
   set(cx-2,20,FR_ICE[4]);set(cx-1,19,FR_ICE[4]);set(cx-3,21,FR_ICE[4]);for(let k=0;k<4;k++)set(cx-1+(dk?-k:k),15+k,FR_ICE[3]);}
  // 头：角盔 + 冰须 + 发光的眼睛
  ell(33,15,8,8.5,FR_SK);
  for(let x=25;x<42;x++){const nx=(x+.5-33)/8.5;if(Math.abs(nx)<1)for(let y=6;y<12;y++){if(y<6+Math.round(Math.abs(nx)*4))continue;set(x,y,kRamp(['#3a3e4a','#555b6a','#7a8294','#a2aabc'],kLit(nx,-.4,.7),y===11));}}
  for(const s of [-1,1])for(let k=0;k<9;k++){const x=33+s*(8+Math.round(k*.55)),y=8-k;set(x,y,FR_ICE[k<3?2:3]);set(x-s,y,FR_ICE[1]);}
  for(const ex of [30,37]){set(ex,15,'#e8ffff');set(ex+1,15,'#7af0ff');set(ex,16,'#3ac8f0');}
- for(let x=27;x<40;x++){const len=4+Math.round(Math.abs(Math.sin(x*1.7))*5);for(let y=19;y<19+len;y++)set(x,y,y>19+len-2?FR_ICE[4]:FR_FUR[3+((x+y)%2?0:1)>4?4:3]);}
- // 后臂与前臂（握棒处约 47,46）
- // 粗壮的手臂：上臂、前臂、大拳头
- const SKD=FR_SK.slice(0,4);ell(15,33,5.4,8,SKD);ell(13.5,44,6,6.5,SKD);ell(13.5,52,6.6,5.2,FR_FUR.slice(0,4));
- ell(48.5,30,5.6,7.5,FR_SK);ell(49.5,39.5,6.4,6.5,FR_SK);ell(47.5,46.5,6.8,5.2,FR_FUR);
- for(const [x,y] of [[11,49],[15,50],[45,44],[49,45]])set(x,y,FR_FUR[1]);
- // 手下面不规则的蓝色冰刺
- const spike=(x0,y0,len,w,sl)=>{for(let t=0;t<len;t++){const k=1-t/len,hw=Math.max(.5,w*k),cx=x0+sl*t;for(let x=Math.floor(cx-hw);x<=cx+hw;x++){const u=(x+.5-(cx-hw))/(2*hw+.01);set(x,y0+t,t>=len-1?FR_ICE[4]:u<.35?FR_ICE[3]:u<.7?FR_ICE[2]:FR_ICE[1]);}}set(Math.round(x0-w*.3),y0+1,FR_ICE[4]);};
- for(const [x,y,l,w,sl] of [[8,54,8,1.7,-.4],[11,56,13,2.3,-.12],[14,57,7,1.5,.06],[16,56,11,2,.2],[19,52,6,1.4,.55],[7,47,6,1.5,-.65],
-   [42,48,9,1.8,-.35],[45,50,14,2.4,-.08],[48,51,7,1.5,.12],[50,50,11,2,.28],[54,46,8,1.6,.55],[55,40,6,1.4,.75]])spike(x,y,l,w,sl);
- });}
+ for(let x=27;x<40;x++){const len=4+Math.round(Math.abs(Math.sin(x*1.7))*5);for(let y=19;y<19+len;y++)set(x,y,y>19+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
+ frostArms(set,ell,0);});}
+function frostSpike(set,x0,y0,len,w,sl){for(let t=0;t<len;t++){const k=1-t/len,hw=Math.max(.5,w*k),cx=x0+sl*t;for(let x=Math.floor(cx-hw);x<=cx+hw;x++){const u=(x+.5-(cx-hw))/(2*hw+.01);set(x,y0+t,t>=len-1?FR_ICE[4]:u<.35?FR_ICE[3]:u<.7?FR_ICE[2]:FR_ICE[1]);}}set(Math.round(x0-w*.3),y0+1,FR_ICE[4]);}
+function frostArms(set,ell,side){const SKD=FR_SK.slice(0,4);
+ if(!side){ell(15,33,5.4,8,SKD);ell(13.5,44,6,6.5,SKD);ell(13.5,52,6.6,5.2,FR_FUR.slice(0,4));ell(48.5,30,5.6,7.5,FR_SK);ell(49.5,39.5,6.4,6.5,FR_SK);ell(47.5,46.5,6.8,5.2,FR_FUR);
+  for(const [x,y] of [[11,49],[15,50],[45,44],[49,45]])set(x,y,FR_FUR[1]);
+  for(const [x,y,l,w,sl] of [[8,54,8,1.7,-.4],[11,56,13,2.3,-.12],[14,57,7,1.5,.06],[16,56,11,2,.2],[19,52,6,1.4,.55],[7,47,6,1.5,-.65],[42,48,9,1.8,-.35],[45,50,14,2.4,-.08],[48,51,7,1.5,.12],[50,50,11,2,.28],[54,46,8,1.6,.55],[55,40,6,1.4,.75]])frostSpike(set,x,y,l,w,sl);}
+ else{ell(34,32,5.8,8,FR_SK);ell(38.5,40.5,6.2,6,FR_SK);ell(41,46.5,6.8,5.2,FR_FUR);set(39,44,FR_FUR[1]);set(43,45,FR_FUR[1]);
+  for(const [x,y,l,w,sl] of [[35,48,9,1.8,-.3],[38,50,14,2.3,-.08],[41,51,8,1.6,.1],[44,50,11,2,.32],[46,45,7,1.5,.6],[33,43,6,1.4,-.5]])frostSpike(set,x,y,l,w,sl);}}
+// 侧面（朝右）：弓背、前挺的胸、侧脸、前后腿迈步
+function frostSide(f){const W=66,H=78;return kPaint(W,H,(set,has)=>{
+ const ell=(cx,cy,rx,ry,r,rim=.8)=>{for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const nx=(x+.5-cx)/rx,ny=(y+.5-cy)/ry,q=nx*nx+ny*ny;if(q>1)continue;set(x,y,kRamp(r,kLit(nx,ny,Math.sqrt(1-q))+.12,q>rim));}};
+ const ph=[0,1,0,-1][f%4];
+ // 远侧手臂（身后，较暗）
+ const SKD=FR_SK.slice(0,4);ell(24,34,5,7.5,SKD);ell(22,44,5.4,6,SKD);ell(21.5,51,6,4.8,FR_FUR.slice(0,4));for(const [x,y,l,w,sl] of [[17,53,8,1.6,-.35],[20,55,11,2,-.08],[23,55,7,1.5,.12],[26,52,6,1.3,.4]])frostSpike(set,x,y,l,w,sl);
+ // 腿（远腿暗、近腿亮，前后交替）
+ for(const [lx,dk] of [[30-ph*4,1],[33+ph*4,0]]){const lift=dk?(ph<0?2:0):(ph>0?2:0);for(let y=53;y<70-lift;y++){const hw=y<60?5.2:4.4,cx=lx+(y-53)*.06*(dk?-ph:ph);for(let x=Math.floor(cx-hw);x<cx+hw;x++){const nx=(x+.5-cx)/hw;set(x,y,kRamp(dk?FR_FUR.slice(0,4):FR_FUR,kLit(nx,0,.8)+.1,Math.abs(nx)>.82||y===59));}}
+  const by=70-lift;for(let y=by;y<by+6;y++)for(let x=Math.round(lx)-5;x<Math.round(lx)+9;x++){if(y===by&&x>lx+5)continue;set(x,y,y===by?FR_ICE[3]:y===by+5?FR_ICE[0]:dk?FR_ICE[1]:(x<lx?FR_ICE[2]:FR_ICE[1]));}}
+ // 躯干：后背弓起，胸口前挺，肚子收
+ const xl=y=>y<34?24-(34-y)*.35:y<48?21.5+(y-34)*.12:23.2+(y-48)*.25,xr=y=>y<31?36+(y-27)*1.2:y<39?41-(y-31)*.05:y<49?40.6-(y-39)*.35:37-(y-49)*.3;
+ for(let y=27;y<57;y++){const a=xl(y),b=xr(y),c=(a+b)/2,w=(b-a)/2;for(let x=Math.floor(a);x<b;x++){const nx=(x+.5-c)/w;set(x,y,kRamp(FR_SK,kLit(nx,(y-40)/18,Math.sqrt(Math.max(0,1-nx*nx)))+.1,Math.abs(nx)>.9||y===56));}}
+ for(let k=0;k<7;k++){set(36+Math.round(k*.6),38+k,FR_SK[1]);}for(let y=43;y<50;y+=3){set(36,y,FR_SK[1]);set(37,y,FR_SK[1]);}
+ for(let y=31;y<40;y++)for(let x=33;x<42;x++){if(!has(x,y))continue;const dx=Math.abs(x+.5-38),dy=Math.abs(y+.5-34.5);if(dx/4.6+dy/4.4>1)continue;set(x,y,x<38?(y<34.5?FR_ICE[3]:FR_ICE[2]):(y<34.5?FR_ICE[2]:FR_ICE[1]));}set(36,32,FR_ICE[4]);
+ for(let x=20;x<42;x++){if(has(x,50)){set(x,50,'#3a2a1a');set(x,51,'#2a1c10');}}for(let x=34;x<38;x++){set(x,50,KGD[2]);set(x,51,KGD[1]);}
+ for(let x=24;x<39;x++){const yb=57+Math.round(Math.abs(Math.sin(x*1.3))*3);for(let y=52;y<yb;y++)set(x,y,kRamp(FR_FUR,kLit((x+.5-31)/7.5,.2,.7),y===yb-1));}
+ // 毛皮披肩（盖住后背与肩）
+ for(let x=17;x<35;x++){const t=(x+.5-26)/9,yt=Math.round(23+t*t*5),yb=Math.round(31+Math.sin(x*1.1)*1.6+(x%3===1?3:0)-(x>30?(x-30)*1.2:0));for(let y=yt;y<yb;y++){if(x<xl(y)-2)continue;set(x,y,kRamp(FR_FUR,kLit(t,(y-27)/7,.7),y===yt||y===yb-1||x===17));}}
+ // 头（侧脸）：角盔、前伸的冰须、一只发光的眼
+ ell(34,15,7.5,8.2,FR_SK);ell(40,17,3,2.6,FR_SK);
+ for(let x=26;x<42;x++){const nx=(x+.5-34)/8;if(Math.abs(nx)<1)for(let y=6;y<12;y++){if(y<6+Math.round(Math.abs(nx)*4))continue;set(x,y,kRamp(['#3a3e4a','#555b6a','#7a8294','#a2aabc'],kLit(nx,-.4,.7),y===11));}}
+ for(let k=0;k<10;k++){const x=30+Math.round(k*.35),y=8-k;set(x,y,FR_ICE[1]);set(x+1,y,FR_ICE[0]);}for(let k=0;k<11;k++){const x=37+Math.round(k*.5),y=8-k;set(x,y,FR_ICE[k<3?2:3]);set(x-1,y,FR_ICE[1]);}
+ set(38,14,'#e8ffff');set(39,14,'#7af0ff');set(38,15,'#3ac8f0');set(41,18,FR_SK[0]);
+ for(let x=31;x<43;x++){const len=3+Math.round(Math.abs(Math.sin(x*1.9))*5)+(x>38?2:0);for(let y=19;y<19+len;y++)set(x+Math.round((y-19)*.25),y,y>19+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
+ // 近侧冰晶肩甲
+ for(let y=20;y<33;y++)for(let x=27;x<41;x++){const nx=(x+.5-34)/7,ny=(y+.5-26.5)/6.5;if(Math.abs(nx)+Math.abs(ny)*1.1>1.05)continue;const fct=(nx<0?0:1)+(ny<0?0:2);set(x,y,FR_ICE[[3,2,2,1][fct]]);}set(31,22,FR_ICE[4]);set(32,21,FR_ICE[4]);for(let k=0;k<4;k++)set(35+k,17+k,FR_ICE[3]);
+ frostArms(set,ell,1);});}
 let FRCLUB=null;function frostClub(){if(!FRCLUB)FRCLUB=kPaint(20,58,(set)=>{for(let y=24;y<58;y++)for(let x=8;x<12;x++)set(x,y,(x+y)%5===0?'#3a2414':x===8?'#8a5a32':'#5a3a1e');
  for(let y=0;y<28;y++){const w=Math.round(5+Math.sin(y/27*Math.PI)*5+(y%5===0?2:0)),x0=10-w;for(let x=x0;x<10+w;x++){const t=(x-x0)/(2*w);set(x,y,t<.2?FR_ICE[4]:t<.5?FR_ICE[3]:t<.8?FR_ICE[2]:FR_ICE[1]);}}
  for(const [x,y] of [[3,6],[16,10],[2,16],[17,19],[5,24]])for(let k=0;k<3;k++)set(x+(x<10?-k:k),y-k,FR_ICE[3]);});return FRCLUB;}
@@ -805,7 +836,7 @@ ic('gate',g=>{R(g,1,2,3,13,'#5a3a1e');R(g,12,2,3,13,'#5a3a1e');R(g,4,4,8,10,'#8a
 ic('frostclub',g=>{for(let i=0;i<7;i++)R(g,2+i,13-i,2,2,'#6a4426');for(let y=1;y<9;y++)R(g,8+Math.round(y*.3),y,6-Math.abs(y-5)*.6,2,y<4?'#e8fbff':'#6ac8f0');R(g,9,3,2,2,'#ffffff');R(g,13,6,1,3,'#3a9ad0');});
 ic('golemcore',g=>{for(let y=3;y<14;y++)for(let x=3;x<14;x++){const d=Math.hypot(x-8.5,y-8.5);if(d<5.4)R(g,x,y,1,1,d<2?'#fff0a0':d<3.4?'#ff7a28':d<4.6?'#5a5c66':'#363842');}R(g,6,6,1,1,'#a8acb8');});
 const MOB_ART={
- knight:f=>knightArt(f),rockgolem:f=>golemArt(f,1),rockling:f=>golemArt(f,.62),frostgiant:f=>frostArt(f),
+ knight:f=>knightArt(f),rockgolem:f=>golemArt(f,1),rockling:f=>golemArt(f,.62),frostgiant:f=>f<4?frostArt(f):frostSide(f-4),
  shark:f=>sharkArt(f),swordfish:f=>swordArt(f),whale:f=>whaleArt(f,0),whaleO:f=>whaleArt(1,f+1),carpm:smallFish(['#7a3a10','#d07020','#f0a040','#ffe0a0']),crucm:smallFish(['#3a3a1a','#6a6a34','#9a9450','#d8d0a0']),mackm:smallFish(['#1a3a4a','#2a6a7a','#9ac0c8','#eef4f4'],{w:12,stripe:'#0e2a34'}),
  crab:f=>spr(14,10,g=>{[3,5,8,10].forEach((x,i)=>R(g,x,7+((i+f)%2),1,2,'#a8321e'));blob(g,7,5.5,5,3.2,['#6a1a0e','#c8442a','#e8643a','#ff9a6a'],1);R(g,0,3+f,3,2,'#c8442a');R(g,11,3-f+1,3,2,'#c8442a');R(g,5,2,1,2,'#fff');R(g,9,2,1,2,'#fff');R(g,5,2,1,1,'#111');R(g,9,2,1,1,'#111');}),
  rabbit:f=>spr(10,10,g=>{blob(g,4,6.5,3.6,2.8,['#6a5a4a','#a89888','#c8b8a8','#e8dcd0'],1);blob(g,7.5,4.5,2,2,['#6a5a4a','#a89888','#c8b8a8','#e8dcd0'],2);R(g,6,0+f,1,3,'#c8b8a8');R(g,8,0,1,3,'#a89888');R(g,8,4,1,1,'#111');R(g,0,6,1,1,'#fff');R(g,2,9,2,1,'#6a5a4a');R(g,6,9-f,2,1,'#6a5a4a');}),
@@ -860,7 +891,7 @@ const MOB_ART={
 };
 const MSP={};
 const MSC={knight:1,whale:1.8,whaleO:1.8,guard:1.2,cactusboss:2.5,merchant:1.2,pcamel:1.5,lavagolem:1.5,yeti:1.6,villager:1.2,deer:1.5,bison:1.55,moose:1.65,camel:1.5,bear:1.5,boar:1.2,wolf:1.2,goat:1.15,crocodile:1.35,turtle:1.15,monkey:1.1,penguin:1.2,slime:1.1,lavaslime:1.15,scorpion:1.1};
-const MFN={cactusboss:6,whale:4,whaleO:4,knight:4,rockgolem:3,rockling:3,frostgiant:4};
+const MFN={cactusboss:6,whale:4,whaleO:4,knight:4,rockgolem:3,rockling:3,frostgiant:8};
 function mobSpr(t,f,flip,wh){const k=t;if(!MSP[k]){SK=MSC[t]||1;const a=[];for(let i=0;i<(MFN[t]||2);i++)a.push(MOB_ART[t](i));SK=1;MSP[k]={n:a,fl:a.map(flipC),w:a.map(whiteC),wf:a.map(c=>whiteC(flipC(c)))};}const s=MSP[k];return wh?(flip?s.wf[f]:s.w[f]):(flip?s.fl[f]:s.n[f]);}
 // 玩家精灵 dir:0下 1上 2右；f 0..3
 // ============ 角色 ============
@@ -2080,12 +2111,12 @@ function updFrost(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*4;e.stT=(e.stT||0)-dt;e.
  else if(e.st==='rec'){tCa=.3;if(e.stT<=0){e.st='chase';e.stT=rnd(.8,1.6)/rage;}}
  const k=Math.min(1,dt*10);e.ca=(e.ca==null?.6:e.ca)+(tCa-(e.ca==null?.6:e.ca))*Math.min(1,dt*(e.st==='slam'?28:9));e.bR=(e.bR||0)+(tR-(e.bR||0))*k;e.bSx=(e.bSx||1)+(tSx-(e.bSx||1))*k;e.bSy=(e.bSy||1)+(tSy-(e.bSy||1))*k;
  if(dist<D.r+12&&e.cd<=0&&!P.dead&&e.st!=='break'&&e.st!=='roar'){e.cd=1;hurtPlayer(14,e.x,e.y);}}
-function drawFrost(b,e,cx0,cy0,now){const mv=e.mv>5,f=mv?Math.floor(now*7)%4:0,c=mobSpr('frostgiant',f,e.dir<0,e.hurt>0),W=c.width,H=c.height,fl=e.dir<0,gx=Math.round(e.x-cx0),gy=Math.round(e.y-cy0)+1;
+function drawFrost(b,e,cx0,cy0,now){const mv=e.mv>5,side=!(e.st==='break'||e.st==='roar')&&!(mv&&Math.abs(e.vy||0)>Math.abs(e.vx||0)*1.25),f=(side?4:0)+(mv?Math.floor(now*7)%4:0),c=mobSpr('frostgiant',f,e.dir<0,e.hurt>0),W=c.width,H=c.height,fl=e.dir<0,gx=Math.round(e.x-cx0),gy=Math.round(e.y-cy0)+1;
  if(e.sw!=null){const r=e.sw;b.strokeStyle=`rgba(200,240,255,${Math.max(0,.85-r/200)})`;b.lineWidth=3;b.beginPath();b.ellipse(e.swx-cx0,e.swy-cy0,Math.max(0,r),Math.max(0,r)/1.4,0,0,6.283);b.stroke();b.strokeStyle=`rgba(255,255,255,${Math.max(0,.7-r/200)})`;b.lineWidth=1;b.beginPath();b.ellipse(e.swx-cx0,e.swy-cy0,Math.max(0,r-3),Math.max(0,r-3)/1.4,0,0,6.283);b.stroke();}
  if(e.sp)for(let i=0;i+2<e.sp.length;i+=3){const x=Math.round(e.sp[i]-cx0),y=Math.round(e.sp[i+1]-cy0),t=e.sp[i+2];if(t<0){b.strokeStyle=`rgba(140,220,255,${.5+.4*Math.sin(now*20)})`;b.beginPath();b.ellipse(x,y,12,5,0,0,6.283);b.stroke();}
   else{const h=Math.round(Math.min(1,t*6)*22*(1-Math.max(0,t-.6)/.3));for(const [ox,hh] of [[-5,.6],[0,1],[5,.75]]){const hx=Math.round(h*hh);b.fillStyle='#10121a';b.beginPath();b.moveTo(x+ox-4,y+1);b.lineTo(x+ox,y-hx-1);b.lineTo(x+ox+4,y+1);b.fill();b.fillStyle=FR_ICE[2];b.beginPath();b.moveTo(x+ox-3,y);b.lineTo(x+ox,y-hx);b.lineTo(x+ox+3,y);b.fill();b.fillStyle=FR_ICE[4];b.fillRect(x+ox-1,y-Math.round(hx*.6),1,Math.round(hx*.5));}}}
  softShadow(gx,gy,W*.36,.34);
- const br=e.bR||0,bsx=e.bSx||1,bsy=e.bSy||1,hlx=(fl?W-47.5:47.5)-W/2,hly=46-H,hx=gx+(hlx*bsx)*Math.cos(br)-(hly*bsy)*Math.sin(br),hy=gy+(hlx*bsx)*Math.sin(br)+(hly*bsy)*Math.cos(br);
+ const br=e.bR||0,bsx=e.bSx||1,bsy=e.bSy||1,hx0=side?41:47.5,hlx=(fl?W-hx0:hx0)-W/2,hly=(side?46.5:46.5)-H,hx=gx+(hlx*bsx)*Math.cos(br)-(hly*bsy)*Math.sin(br),hy=gy+(hlx*bsx)*Math.sin(br)+(hly*bsy)*Math.cos(br);
  const cl=frostClub(),ca=(fl?-1:1)*(e.ca==null?.6:e.ca)+br,drawClub=()=>{b.save();b.translate(Math.round(hx),Math.round(hy));b.rotate(ca);b.drawImage(cl,-cl.width/2,-cl.height+14);b.restore();};
  const behind=Math.cos(e.ca==null?.6:e.ca)<-.3||(e.ca||0)<-.2;if(behind)drawClub();
  b.save();b.translate(gx,gy);b.rotate(br);b.scale(bsx,bsy*(mv?1:1+Math.sin(now*2)*.015));b.drawImage(c,-W/2,-H);const hr=e.hp/e.max,st=hr<.8?Math.min(3,Math.floor((1-hr)*4.4)):-1;if(st>=0)b.drawImage(crackOf(c,970+f,st),-W/2,-H);b.restore();
