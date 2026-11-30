@@ -726,17 +726,17 @@ function updKnight(e,D,dt){e.hurt-=dt;e.jolt=Math.max(0,(e.jolt||0)-dt);e.stT-=d
  e.trailOn=e.st==='thrust'||e.st==='dodge'||(e.st==='smash'&&e.z>4);}
 function drawKnight(b,e,cx0,cy0,now){const kf=e.mv>8||e.st==='slash'||e.st==='thrust'||e.st==='dodge'?Math.floor(now*7)%4:Math.floor(now*3)%4,c=mobSpr('knight',kf,e.dir<0,e.hurt>.06||e.flash),ez=Math.round(e.z||0),kn=0,W2=c.width,H2=c.height,S=2.1,cr=(e.kCr||0)*S;
  softShadow(e.x-cx0,e.y-cy0+1,(Math.max(6,W2*.34)+Math.abs((e.lF?e.lF[0]:2)-(e.lB?e.lB[0]:-2))*S*.4)*(1-Math.min(.6,ez/300)),.32);
- const fl=e.dir<0,dr=fl?-1:1,br=e.bR||0,bsx=e.bSx||1,bsy=(e.bSy||1),gx=e.x-cx0,gy=Math.round(e.y-cy0)-ez+1,fx=Math.round(gx+(e.bOx||0)),fy=Math.round(gy+cr);
+ const fl=e.dir<0,dr=fl?-1:1,br=e.bR||0,bsx=e.bSx||1,bsy=(e.bSy||1),gx=e.x-cx0,gy=Math.round(e.y-cy0)-ez+1,fx=Math.round(gx+(e.bOx||0)),KEXT=6.5*S,fy=Math.round(gy+cr-KEXT);
  const wht=e.hurt>.06||e.flash,tr=(lx,ly)=>{const px=lx*bsx,py=ly*bsy;return [fx+px*Math.cos(br)-py*Math.sin(br),fy+px*Math.sin(br)+py*Math.cos(br)];};
- const leg=(hipFx,foot,back)=>{const H0=tr(hipFx*S*dr,-(back?9.6:9.2)*S),Fw=[gx+foot[0]*S*dr,gy+foot[1]*S],L1=4.6*S,L2=4.8*S;let dx=Fw[0]-H0[0],dy=Fw[1]-H0[1],d=Math.hypot(dx,dy);if(d>L1+L2-.5){const k=(L1+L2-.5)/d;dx*=k;dy*=k;d=L1+L2-.5;}
+ const leg=(hipFx,foot,back)=>{const H0=tr(hipFx*S*dr,-(back?9.6:9.2)*S),Fw=[gx+foot[0]*S*dr,gy+foot[1]*S],L1=(9.2*S+KEXT)*.49,L2=(9.2*S+KEXT)*.51;let dx=Fw[0]-H0[0],dy=Fw[1]-H0[1],d=Math.hypot(dx,dy);if(d>L1+L2-.5){const k=(L1+L2-.5)/d;dx*=k;dy*=k;d=L1+L2-.5;}
   const th=Math.atan2(dy,dx),a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*Math.max(d,.01))))),k1=[H0[0]+Math.cos(th-a)*L1,H0[1]+Math.sin(th-a)*L1],k2=[H0[0]+Math.cos(th+a)*L1,H0[1]+Math.sin(th+a)*L1],K=(k1[0]-H0[0])*dr>(k2[0]-H0[0])*dr?k1:k2,A=[H0[0]+dx,H0[1]+dy];
   const RP=back?KSD:KST,col=k=>wht?'#ffffff':RP[k],dr2=dr,
    quad=(p,q,w0,w1)=>{const ddx=q[0]-p[0],ddy=q[1]-p[1],l=Math.hypot(ddx,ddy)||1,nx=-ddy/l,ny=ddx/l;b.beginPath();b.moveTo(p[0]+nx*w0,p[1]+ny*w0);b.lineTo(q[0]+nx*w1,q[1]+ny*w1);b.lineTo(q[0]-nx*w1,q[1]-ny*w1);b.lineTo(p[0]-nx*w0,p[1]-ny*w0);b.closePath();b.fillStyle=col(2);b.fill();b.lineWidth=1.2;b.strokeStyle='#10121a';b.stroke();
     const sd=(-nx*dr2*.2-ny)>0?1:-1;b.lineWidth=1;b.strokeStyle=col(4);b.beginPath();b.moveTo(p[0]+nx*sd*w0*.5,p[1]+ny*sd*w0*.5);b.lineTo(q[0]+nx*sd*w1*.5,q[1]+ny*sd*w1*.5);b.stroke();b.strokeStyle=col(1);b.beginPath();b.moveTo(p[0]-nx*sd*w0*.55,p[1]-ny*sd*w0*.55);b.lineTo(q[0]-nx*sd*w1*.55,q[1]-ny*sd*w1*.55);b.stroke();};
-  quad(H0,K,3.3,2.7);quad(K,A,2.6,2.1);
+  quad(H0,K,4.3,3.5);quad(K,A,3.5,2.7);
   {const ddx=K[0]-H0[0],ddy=K[1]-H0[1],l=Math.hypot(ddx,ddy)||1,mx=H0[0]+ddx*.45,my=H0[1]+ddy*.45;b.strokeStyle=col(1);b.lineWidth=1;b.beginPath();b.moveTo(mx-ddy/l*3,my+ddx/l*3);b.lineTo(mx+ddy/l*3,my-ddx/l*3);b.stroke();}
   // 护膝
-  b.fillStyle='#10121a';b.beginPath();b.arc(K[0],K[1],3.3,0,6.283);b.fill();b.fillStyle=col(3);b.beginPath();b.arc(K[0],K[1],2.4,0,6.283);b.fill();b.fillStyle=col(5);b.fillRect(Math.round(K[0]-1),Math.round(K[1]-1.5),2,1);
+  b.fillStyle='#10121a';b.beginPath();b.arc(K[0],K[1],3.9,0,6.283);b.fill();b.fillStyle=col(3);b.beginPath();b.arc(K[0],K[1],2.9,0,6.283);b.fill();b.fillStyle=col(5);b.fillRect(Math.round(K[0]-1),Math.round(K[1]-1.5),2,1);
   b.fillStyle='#10121a';b.beginPath();b.moveTo(K[0]+dr*2,K[1]-2.6);b.lineTo(K[0]+dr*4.8,K[1]);b.lineTo(K[0]+dr*2,K[1]+2.6);b.fill();
   // 铁靴（尖头）
   const ax=Math.round(A[0]),ay=Math.round(A[1]),pts=[[ax-dr*3,ay+1],[ax+dr*7,ay+1],[ax+dr*4,ay-2],[ax+dr*1.5,ay-4],[ax-dr*3,ay-4]];
