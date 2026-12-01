@@ -369,13 +369,53 @@ O_SPR[23]=spr(16,16,g=>{for(let i=0;i<3;i++){const x0=4+i*4;for(let y=4;y<15;y++
 O_SPR[30]=spr(16,16,g=>{R(g,1,5,14,5,'#8a5a32');R(g,1,5,14,1,'#b07a48');R(g,1,9,14,1,'#5a3a1e');R(g,2,10,2,5,'#5a3a1e');R(g,12,10,2,5,'#5a3a1e');R(g,4,3,5,2,'#9a9aa0');R(g,10,2,1,4,'#6a4628');R(g,9,2,3,1,'#9a9aa0');});
 O_SPR[31]=spr(16,16,g=>{[[2,11],[5,13],[9,13],[12,11],[4,9],[11,9]].forEach(([x,y])=>{R(g,x,y,3,2,'#7a7a80');R(g,x,y,3,1,'#a0a0a6');});ln(g,4,12,11,9,'#5a3a1e');ln(g,4,9,11,12,'#6a4628');});
 O_SPR[32]=spr(16,18,g=>{R(g,1,2,14,16,'#5a5a60');R(g,1,2,14,2,'#8a8a90');for(let y=5;y<17;y+=3)for(let x=1+(y%2)*2;x<15;x+=4)R(g,x,y,1,1,'#45454a');R(g,5,9,6,6,'#1a1210');R(g,6,10,4,4,'#5a2a10');});
-O_SPR[33]=spr(16,16,g=>{R(g,1,2,14,13,'#6a4628');R(g,2,3,12,11,'#b8343a');R(g,2,3,12,4,'#f0ece0');R(g,2,7,12,1,'#8a2228');for(let x=3;x<14;x+=3)R(g,x,9,1,4,'#d04a50');});
-O_SPR[83]=spr(16,16,g=>{R(g,1,5,14,3,'#a8723f');R(g,1,5,14,1,'#c8925a');R(g,1,8,14,1,'#5a3a1e');R(g,2,9,2,7,'#6a4426');R(g,12,9,2,7,'#6a4426');R(g,2,9,1,7,'#8a5a32');R(g,12,9,1,7,'#8a5a32');R(g,6,3,3,2,'#e8e0d0');R(g,7,2,1,1,'#f0e8d8');});
-O_SPR[84]=spr(16,16,g=>{R(g,4,2,2,12,'#6a4426');R(g,4,2,1,12,'#8a5a32');R(g,4,3,8,1,'#8a5a32');R(g,4,6,8,1,'#8a5a32');R(g,4,9,9,2,'#a8723f');R(g,4,9,9,1,'#c8925a');R(g,11,11,2,4,'#6a4426');R(g,4,11,2,4,'#5a3a1e');});
-O_SPR[85]=spr(16,16,g=>{R(g,5,10,6,5,'#b85a2e');R(g,4,9,8,2,'#d07a44');R(g,5,10,6,1,'#8a3e1c');R(g,6,14,4,1,'#8a3e1c');R(g,7,4,2,6,'#3a8a34');R(g,5,6,2,2,'#4aa040');R(g,9,5,2,2,'#4aa040');R(g,6,2,2,2,'#f06a9a');R(g,9,3,2,2,'#ffd050');R(g,7,1,1,1,'#ffc0d8');});
-O_SPR[86]=spr(16,16,g=>{R(g,7,1,2,2,'#3a3a40');R(g,5,3,6,1,'#3a3a40');R(g,5,4,6,8,'#ffd27a');R(g,5,4,1,8,'#3a3a40');R(g,10,4,1,8,'#3a3a40');R(g,6,5,4,6,'#fff0b8');R(g,7,7,2,3,'#ffb040');R(g,4,12,8,2,'#3a3a40');R(g,5,12,6,1,'#6a6a72');});
-O_SPR[87]=spr(16,10,g=>{R(g,0,3,16,7,'#1a0f08');R(g,1,3,14,6,'#a83838');R(g,2,4,12,4,'#c85050');R(g,3,5,10,2,'#e8c050');R(g,5,5,6,2,'#a83838');for(let x=1;x<15;x+=2)R(g,x,9,1,1,'#e8d8b0');});
-O_SPR[88]=spr(16,24,g=>{R(g,1,1,14,22,'#4a2c16');R(g,2,2,12,20,'#6a4426');R(g,1,1,14,1,'#8a5a32');for(const yy of [7,13,19]){R(g,2,yy,12,2,'#8a5a32');}const C=['#a83838','#3a6ab8','#3a8a44','#c8a040','#8a4ab0','#e8e0d0'];let k=0;for(const yy of [2,8,14]){let x=3;while(x<13){const w=1+(k%2),h=4+(k%3===0?1:0);R(g,x,yy+5-h,w,h,C[k%C.length]);x+=w+((k%4===3)?1:0);k++;}}});
+
+const WDP=['#2e1a0c','#4a2c16','#6a4224','#8a5a32','#a8723f','#c8925a','#e0b078'];
+function wsh(L){return WDP[Math.max(0,Math.min(6,Math.round(L)))];}
+O_SPR[83]=kPaint(26,20,(set)=>{ // 桌子：俯视 3/4，能看到桌面和前沿
+ for(let y=2;y<=10;y++)for(let x=1;x<=24;x++){let L=4.6-(y-2)*.12-(x-1)*.03;if((y-2)%3===2)L-=.9;if(y===2)L+=1;if(x===1)L+=.6;set(x,y,wsh(L));}
+ for(let x=1;x<=24;x++){set(x,11,wsh(2.6));set(x,12,wsh(2.1));set(x,13,wsh(1.4));}
+ for(const lx of [4,20]){for(let y=14;y<=16;y++){set(lx,y,wsh(1.2));set(lx+1,y,wsh(.8));}}
+ for(const lx of [2,22]){for(let y=14;y<=19;y++){set(lx,y,wsh(2.8));set(lx+1,y,wsh(1.8));}set(lx,19,wsh(1));set(lx+1,19,wsh(1));}
+ for(let x=9;x<=14;x++){set(x,5,'#e8e0d0');set(x,6,'#d0c8b8');}set(9,4,'#f4ecdc');set(14,4,'#f4ecdc');set(11,3,'#9a8a78');set(12,3,'#7a6a58');});
+O_SPR[84]=kPaint(16,22,(set)=>{ // 椅子：后靠背 + 坐面 + 腿
+ for(const px of [2,12]){for(let y=1;y<=13;y++){set(px,y,wsh(3.4));set(px+1,y,wsh(2.4));}}
+ for(const sy of [2,3,6,7]){for(let x=4;x<=11;x++)set(x,sy,wsh(sy%4<2?4.2:3.2));}for(let x=2;x<=13;x++)set(x,1,wsh(5));
+ for(let y=12;y<=15;y++)for(let x=1;x<=14;x++){let L=4.8-(y-12)*.35;if(x===1)L+=.5;set(x,y,wsh(L));}
+ for(let x=1;x<=14;x++){set(x,16,wsh(2.4));set(x,17,wsh(1.6));}
+ for(const lx of [1,13]){for(let y=18;y<=21;y++){set(lx,y,wsh(2.8));set(lx+1,y,wsh(1.6));}}});
+O_SPR[85]=kPaint(16,20,(set)=>{ // 花盆：带口沿的陶盆 + 立体叶子
+ const PT=['#5a2410','#7a3418','#9a4822','#b85e2e','#d07a44','#e89a62'];
+ for(let y=11;y<=19;y++){const hw=5-(y-11)*.28;for(let x=Math.round(8-hw);x<=Math.round(7+hw);x++){const nx=(x-7.5)/hw;set(x,y,PT[Math.max(0,Math.min(5,Math.round(3-nx*1.6-(y-11)*.12)))]);}}
+ for(let x=2;x<=13;x++){set(x,10,PT[4]);set(x,11,PT[2]);}set(2,10,PT[5]);for(let x=4;x<=11;x++)set(x,10,'#3a2412');
+ const LF=['#1e4a1a','#2e6a26','#3e8a34','#5aaa48','#7cc860'];const leaf=(x0,y0,dx,dy,n)=>{for(let t=0;t<n;t++){const x=Math.round(x0+dx*t),y=Math.round(y0+dy*t),w=t<n-1?1:0;set(x,y,LF[3]);set(x+1,y,LF[1]);if(w&&t>0)set(x-1,y,LF[4]);}};
+ for(let y=4;y<=10;y++){set(7,y,LF[2]);set(8,y,LF[1]);}leaf(6,8,-1,-.5,4);leaf(9,8,1,-.6,4);leaf(6,5,-.8,-.4,3);leaf(9,5,.9,-.5,3);
+ for(const [fx,fy,c1,c2] of [[7,2,'#f06a9a','#c83a6a'],[3,5,'#ffd050','#d0a020'],[12,4,'#f0f0f0','#c0c0d0']]){set(fx,fy,c1);set(fx+1,fy,c2);set(fx,fy+1,c2);set(fx+1,fy+1,c2);set(fx,fy-1,c1);set(fx-1,fy,c1);}});
+O_SPR[86]=kPaint(14,24,(set)=>{ // 落地灯笼：底座 + 铁框 + 发光玻璃
+ const IR=['#1e1e24','#34343c','#4e4e58','#6e6e7a','#9a9aa6'];
+ for(let x=3;x<=10;x++){set(x,22,IR[1]);set(x,23,IR[0]);}for(let x=4;x<=9;x++)set(x,21,IR[3]);
+ for(let y=15;y<=20;y++){set(6,y,IR[3]);set(7,y,IR[1]);}
+ for(let x=2;x<=11;x++){set(x,14,IR[2]);set(x,4,IR[2]);}for(let x=3;x<=10;x++)set(x,3,IR[3]);for(let x=5;x<=8;x++)set(x,2,IR[2]);set(6,1,IR[4]);set(7,1,IR[3]);set(6,0,IR[2]);
+ for(let y=5;y<=13;y++)for(let x=3;x<=10;x++){const d=Math.hypot(x-6.5,(y-9)*.8);set(x,y,d<1.6?'#fffbe0':d<3?'#ffe9a0':d<4.2?'#ffcf6a':'#e8a440');}
+ for(let y=5;y<=13;y++){set(2,y,IR[3]);set(11,y,IR[1]);set(6,y,y%3?IR[2]:IR[3]);}});
+O_SPR[87]=kPaint(26,12,(set)=>{ // 地毯：平铺在地上，有厚度和流苏
+ for(let y=2;y<=8;y++)for(let x=2;x<=23;x++){const b2=x<4||x>21||y<3||y>7;let c=b2?'#7a2424':'#a83838';if(!b2&&(x<6||x>19||y<4||y>6))c='#e0b84a';if(!b2&&x>=8&&x<=17&&y>=4&&y<=6)c=((x+y)%3===0)?'#c85050':'#b84040';if(x>=11&&x<=14&&y===5)c='#f0d070';set(x,y,c);}
+ for(let x=2;x<=23;x++){set(x,9,'#5a1a1a');}for(let x=2;x<=23;x+=2){set(x,10,'#e8d8b0');set(x,1,'#e8d8b0');}for(let x=3;x<=22;x+=1)set(x,2,x%2?'#c04848':'#b03c3c');});
+O_SPR[33]=kPaint(22,30,(set)=>{ // 床：床头板 + 枕头 + 被子 + 床尾板，有厚度
+ for(let y=1;y<=8;y++)for(let x=1;x<=20;x++){let L=4.2-(y-1)*.2;if(y<=2)L=5.2;if(x===1||x===20)L-=1.4;set(x,y,wsh(L));}for(const x of [1,20])for(let y=1;y<=26;y++)set(x,y,wsh(x===1?3:1.6));
+ for(let y=7;y<=24;y++)for(let x=2;x<=19;x++)set(x,y,y<12?'#f2eee4':'#e0dbcf');
+ for(let y=8;y<=11;y++)for(let x=4;x<=17;x++)set(x,y,y===8?'#ffffff':y===11?'#cfc8ba':'#f6f2ea');set(4,8,'#e8e2d6');set(17,8,'#e8e2d6');for(let x=10;x<=11;x++)set(x,9,'#dcd6c8');
+ for(let y=13;y<=24;y++)for(let x=2;x<=19;x++){let c=(y-13)%4===0?'#8a2228':'#b8343a';if(y===13)c='#e8e0d0';if(y===14)c='#d04a50';if(x===2)c='#d04a50';if(x===19)c='#8a2228';set(x,y,c);}
+ for(let x=2;x<=19;x++){set(x,25,'#6a1a1e');}
+ for(let y=25;y<=29;y++)for(let x=1;x<=20;x++){let L=3.4-(y-25)*.35;if(y===25)L=4.6;if(x===1)L+=.5;set(x,y,wsh(L));}});
+O_SPR[88]=kPaint(22,32,(set)=>{ // 书架：顶面 + 侧板 + 三层书
+ for(let y=1;y<=3;y++)for(let x=2;x<=20;x++)set(x,y,wsh(5-(y-1)*.4));
+ for(let y=4;y<=31;y++){set(1,y,wsh(3.2));set(2,y,wsh(2.6));set(19,y,wsh(1.6));set(20,y,wsh(1.2));}
+ for(let y=4;y<=31;y++)for(let x=3;x<=18;x++)set(x,y,wsh(.6));
+ const C=[['#c84848','#8a2a2a'],['#4a7ac8','#2a4a8a'],['#4aa050','#2a6a30'],['#e0b84a','#a07a20'],['#9a5ac8','#6a3a8a'],['#e8e0d0','#b0a898'],['#c87a3a','#8a4a1a']];
+ for(const [sy,ey] of [[5,12],[14,21],[23,29]]){let x=3,k=sy;while(x<=17){const w=2+((k*7)%3===0?1:0),h=ey-sy-((k*5)%4===0?2:(k*3)%5===0?1:0),c=C[(k*3+x)%C.length];for(let yy=ey-h+1;yy<=ey;yy++)for(let xx=x;xx<x+w&&xx<=18;xx++)set(xx,yy,xx===x?c[0]:c[1]);if(h>3)set(x,ey-h+3,'#f0e8c8');x+=w+((k%5===4)?1:0);k++;}
+  for(let x=3;x<=18;x++){set(x,ey+1,wsh(4.4));set(x,ey+2,wsh(2.4));}set(3,sy,wsh(.2));}
+ for(let x=1;x<=20;x++){set(x,31,wsh(1));}});
 O_SPR[34]=spr(16,16,g=>{R(g,7,6,2,9,'#6a4628');R(g,7,6,1,9,'#8a5a32');R(g,6,14,4,1,'#4a3020');});
 O_SPR[35]=spr(16,22,g=>{R(g,0,0,16,7,'#b07a48');for(let x=0;x<16;x+=4)R(g,x,0,1,7,'#8a5a32');R(g,0,6,16,16,'#7a5028');for(let x=0;x<16;x+=4){R(g,x,6,1,16,'#5a3a1e');R(g,x+1,6,1,16,'#8a5a32');}R(g,0,21,16,1,'#3a2414');});
 O_SPR[36]=spr(16,22,g=>{R(g,0,0,16,7,'#a0a0a6');R(g,0,6,16,16,'#6b6b70');for(let y=8;y<22;y+=4)for(let x=(y%8?0:4);x<16;x+=8){R(g,x,y,7,3,'#808086');R(g,x,y,7,1,'#9a9aa0');}for(let x=2;x<16;x+=5)R(g,x,2,3,2,'#8a8a90');R(g,0,21,16,1,'#3a3a3e');});
@@ -1145,7 +1185,7 @@ const IT={seed:{n:'种子',desc:'拔高草时偶尔掉落。拿在手里鸡和�
  stone_hammer:{n:'石锤',tool:'hammer',tier:1,pow:2,dmg:6,stack:1},cu_hammer:{n:'铜锤',tool:'hammer',tier:2,pow:3,dmg:8,stack:1},fe_hammer:{n:'铁锤',tool:'hammer',tier:3,pow:5,dmg:10,stack:1},ag_hammer:{n:'银锤',tool:'hammer',tier:4,pow:7,dmg:12,stack:1},ag_pick:{n:'银镐',tool:'pick',tier:4,pow:7,dmg:9,stack:1},
  ancient_sword:{n:'古代长剑',dmg:15,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:16,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:15,reach:36,arc:.5,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
 
- workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33,desc:'右键：设为重生点并躺下休息（回血快，不会跳过夜晚）。床附近不会刷出怪物'},table:{n:'桌子',place:83,desc:'家具：放在床附近能提高舒适度'},chair:{n:'椅子',place:84,desc:'家具：放在床附近能提高舒适度'},fpot:{n:'花盆',place:85,desc:'家具：放在床附近能提高舒适度'},lantern:{n:'灯笼',place:86,desc:'家具：会发光，放在床附近能提高舒适度'},rug:{n:'地毯',place:87,desc:'家具：放在床附近能提高舒适度'},shelf:{n:'书架',place:88,desc:'家具：放在床附近能提高舒适度'},torch:{n:'火把',place:34},wwall:{n:'木墙',place:35},swall:{n:'石墙',place:36},wfloor:{n:'木地板',floor:1},bridge:{n:'木桥',floor:2}};
+ workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33,desc:'右键：设为重生点并躺下休息（回血快，不会跳过夜晚）'},table:{n:'桌子',place:83,desc:'家具：放在床附近能提高舒适度'},chair:{n:'椅子',place:84,desc:'家具：放在床附近能提高舒适度'},fpot:{n:'花盆',place:85,desc:'家具：放在床附近能提高舒适度'},lantern:{n:'灯笼',place:86,desc:'家具：会发光，放在床附近能提高舒适度'},rug:{n:'地毯',place:87,desc:'家具：放在床附近能提高舒适度'},shelf:{n:'书架',place:88,desc:'家具：放在床附近能提高舒适度'},torch:{n:'火把',place:34},wwall:{n:'木墙',place:35},swall:{n:'石墙',place:36},wfloor:{n:'木地板',floor:1},bridge:{n:'木桥',floor:2}};
 const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2],['apple',0,1]],pc:'#7a5230'},2:{n:'雪松',hp:12,tree:1,drip:[['wood',1],['stick',.3]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['stick',1,2]],pc:'#5a3a1e'},
  3:{n:'椰子树',hp:9,tree:1,drip:[['wood',.7],['coconut',.25]],tool:'axe',hand:1,solid:1,d:[['wood',1,2],['coconut',1,2],['fiber',0,2]],pc:'#9a6a3a'},4:{n:'丛林巨树',hp:13,tree:1,drip:[['wood',1],['fiber',.4],['apple',.12]],tool:'axe',hand:1,solid:1,d:[['wood',3,4],['fiber',1,2],['stick',0,2]],pc:'#4a301a'},
  5:{n:'沼泽树',hp:11,tree:1,drip:[['wood',1],['mushroom',.15]],tool:'axe',hand:1,solid:1,d:[['wood',2,3],['mushroom',0,1]],pc:'#3a2a1a'},6:{n:'浆果丛',hp:2,tool:'any',d:[['berry',2,3],['stick',0,1]],pc:'#43913a'},
@@ -1609,7 +1649,7 @@ function homeTick(dt){homeT-=dt;if(homeT<=0){homeT=1.5;const b2=nearBed(P.x,P.y,
    if(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight||Math.hypot(JOY.x,JOY.y)>.3)wakeUp();}}
  if(HOME&&HOME.c>0&&!P.dead&&P.food>20&&P.water>20&&P.hp<ST.maxhp)P.hp=Math.min(ST.maxhp,P.hp+dt*.12*HOME.c);}
 function wakeUp(){if(!P.rest)return;const [tx,ty]=P.rest;P.rest=null;for(const [i,j] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]]){const o=objAt(tx+i,ty+j);if(!isWater(tx+i,ty+j)&&!(o&&OB[o].solid)){P.x=(tx+i)*TS+8;P.y=(ty+j)*TS+12;break;}}toastMsg('起床了');}
-function drawRest(b,cx0,cy0,now){const show=(p,ch)=>{if(!p||!p.rest)return;const [tx,ty]=p.rest;const x=tx*TS-cx0,y=ty*TS-cy0;b.fillStyle='#e8b898';b.fillRect(x+4,y+3,5,4);b.fillStyle=(ch&&ch.hair)||'#4a3020';b.fillRect(x+3,y+2,7,2);b.fillRect(x+3,y+3,1,3);b.fillStyle='#2a1a10';b.fillRect(x+6,y+5,1,1);b.fillStyle='#b8343a';b.fillRect(x+2,y+7,12,1);};show(P,CHAR);if(netLive()&&NET.rp)show(NET.rp.p,NET.rp.ch);}
+function drawRest(b,cx0,cy0,now){const show=(p,ch)=>{if(!p||!p.rest)return;const [tx,ty]=p.rest;const x=tx*TS+8-cx0,y=ty*TS-14-cy0;b.fillStyle='#10121a';b.fillRect(x-4,y+7,8,7);b.fillStyle=(ch&&ch.hair)||'#4a3020';b.fillRect(x-3,y+8,6,2);b.fillStyle='#e8b898';b.fillRect(x-3,y+10,6,3);b.fillStyle='#2a1a10';b.fillRect(x-2,y+11,1,1);b.fillRect(x+1,y+11,1,1);b.fillStyle='#e8e0d0';b.fillRect(x-8,y+13,16,1);b.fillStyle='#b8343a';b.fillRect(x-7,y+14,14,2);};show(P,CHAR);if(netLive()&&NET.rp)show(NET.rp.p,NET.rp.ch);}
 
 function cookTick(dt){for(const [k,c] of COOKING){c.t+=dt;const [tx,ty]=k.split(',').map(Number),x=tx*TS+8,y=ty*TS+10;if(objAt(tx,ty)!==31){if(c.mine)spawnDrop(c.id,c.need||1,x,y,true);COOKING.delete(k);continue;}
   if(Math.random()<dt*3)parts.push({x:x+rnd(-3,3),y:y-6,vx:rnd(-3,3),vy:0,z:0,vz:rnd(12,22),t:0,life:rnd(.7,1.1),c:c.t>c.dur*.7?'120,110,100':'210,210,210',sm:1});
@@ -1672,7 +1712,7 @@ function dropSel(){const s=inv[sel];if(!s)return;const m=mWorld(),a=Math.atan2(m
 function trySpawn(){const cap=Math.round((isNight()?14:6)*(netGhost()?1.7:1)*(EVT.k==='blood'&&isNight()?2:1));let nm=0;for(const e of mobs)if(!MD[e.type].animal&&!e.home)nm++;if(nm>=cap)return;const a=rnd(0,Math.PI*2),d=rnd(20,32)*TS;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);
  const t=tileAt(tx,ty),w=isWater(tx,ty),dist=Math.hypot(tx,ty);const night=isNight();
  const cand=[];let wk=null;for(const k in MD){const D=MD[k];if(D.animal)continue;if(!D.bi.includes(t)&&!(D.anyNight&&night&&!w&&t!==2))continue;if(D.night&&!night)continue;if(D.far&&dist<D.far)continue;if(!!D.water!==w)continue;if((D.sea||D.fresh)&&(wk||(wk=waterKind(tx,ty)))!==(D.sea?'sea':'fresh'))continue;if(D.minLD&&landDistC(tx,ty)<D.minLD)continue;for(let i=0;i<D.w;i++)cand.push(k);}
- if(!cand.length)return;if(!w&&objAt(tx,ty)&&OB[objAt(tx,ty)].solid)return;if(nearBed(x,y,16))return;const type=cand[(Math.random()*cand.length)|0],D=MD[type];const sc=1+dist/3500;
+ if(!cand.length)return;if(!w&&objAt(tx,ty)&&OB[objAt(tx,ty)].solid)return;const type=cand[(Math.random()*cand.length)|0],D=MD[type];const sc=1+dist/3500;
  const n=D.grp?ri(1,D.grp+(night?1:0)):1;for(let i=0;i<n;i++){const hp=Math.round(D.hp*sc);const nm2=maybeElite(newMob(type,x+i*8,y+i*5,sc*(EVT.k==='blood'&&isNight()?1.3:1)));if(EVT.k==='blood'&&isNight())nm2.bm=1;mobs.push(nm2);}}
 function newMob(type,x,y,sc){const D=MD[type],hp=Math.round(D.hp*sc);return {nid:NET.role==='guest'?0:++NET.mid,type,x,y,vx:0,vy:0,hp,max:hp,dmg:(D.dmg||0)*sc,f:0,ft:0,tt:0,wx:0,wy:0,cd:1,hurt:0,angry:0,fleeT:0,kbx:0,kby:0,dir:Math.random()<.5?1:-1,hop:Math.random()*6};}
 function trySpawnAnimal(){let n=0;for(const e of mobs)if(MD[e.type].animal&&!e.home&&!e.tame)n++;if(n>=3||Math.random()>.4)return;
@@ -2648,7 +2688,7 @@ const GUIDE=[
  ['操作',()=>`<h3>移动与视角</h3>${K('W')}${K('A')}${K('S')}${K('D')} 或 ${K('↑')}${K('←')}${K('↓')}${K('→')} 移动　${K('Shift')} 奔跑 / 游得更快（消耗体力）<br>角色始终面朝鼠标，镜头会轻轻朝鼠标方向偏移（暂停菜单可调强弱）。
 <h3>鼠标</h3><b>左键（可按住）</b>：指向目标采集；拿着武器时朝鼠标方向挥砍。只有目标出现<b>白色框</b>（在范围内）才挖得到，红色框表示太远。<br><b>右键</b>：放置建筑、吃喝、穿戴装备、打开储物箱和宝箱；拿着木碗/玻璃瓶指向水面舀水；指向床设置重生点。<br>鼠标悬停在任何东西上会显示名字和血量。
 <h3>手机</h3>左下摇杆移动，推到底会奔跑。右下两个按键：<b>剑</b>是摧毁（采集、攻击），<b>方块</b>是放置和交互（放建筑、吃喝、开箱子、上下船）。走到东西旁边会自动选中它，点一下画面也可以手动选。背包里拿起物品后点背包外面就能丢掉。
-<h3>地图与插旗</h3><p>按 <span class="k">M</span> 或点右上角小地图打开大地图：左键插旗，再点一次或右键拔旗，滚轮缩放。旗子会显示在小地图和屏幕边缘，联机时队友也能看到。</p><h3>家园与联机救援</h3><p>右键床：设为重生点并躺下休息（回血快，<b>不会跳过夜晚</b>）。床附近 16 格不会刷出怪物；床周围摆桌子、椅子、花盆、灯笼、地毯、书架、篝火、围墙能提高<b>舒适度</b>，在家时回血更快、饿得更慢。<br>联机时血量归零会先<b>倒地</b> 20 秒，队友走到身边按住 <span class="k">E</span> 2.5 秒就能救起来。</p><h3>随机事件</h3><p>夜里偶尔会有<b>血月</b>（怪更多更强，掉落翻倍）或<b>狼群夜袭</b>；白天偶尔会有<b>沙暴</b>（沙漠里看不清、走得慢），或者海浪把<b>沉船宝箱</b>冲上岸（自动插旗标出位置）。</p><h3>翻滚</h3>${K('空格')} 朝移动方向（不动时朝鼠标方向）翻滚，翻滚中不会受伤，冷却不到 1 秒。手机上是右下角的圆形按钮。<br>
+<h3>地图与插旗</h3><p>按 <span class="k">M</span> 或点右上角小地图打开大地图：左键插旗，再点一次或右键拔旗，滚轮缩放。旗子会显示在小地图和屏幕边缘，联机时队友也能看到。</p><h3>家园与联机救援</h3><p>右键床：设为重生点并躺下休息（回血快，<b>不会跳过夜晚</b>）。床周围摆桌子、椅子、花盆、灯笼、地毯、书架、篝火、围墙能提高<b>舒适度</b>，在家时回血更快、饿得更慢。<br>联机时血量归零会先<b>倒地</b> 20 秒，队友走到身边按住 <span class="k">E</span> 2.5 秒就能救起来。</p><h3>随机事件</h3><p>夜里偶尔会有<b>血月</b>（怪更多更强，掉落翻倍）或<b>狼群夜袭</b>；白天偶尔会有<b>沙暴</b>（沙漠里看不清、走得慢），或者海浪把<b>沉船宝箱</b>冲上岸（自动插旗标出位置）。</p><h3>翻滚</h3>${K('空格')} 朝移动方向（不动时朝鼠标方向）翻滚，翻滚中不会受伤，冷却不到 1 秒。手机上是右下角的圆形按钮。<br>
 <h3>按键</h3>${K('E')} 交互（开宝箱、储物箱、工作台）　${K('Tab')} / ${K('C')} 背包与合成　${K('B')} 建造配方<br>${K('X')} 拆除指向的建筑　${K('Q')} 丢弃（${K('Ctrl')}+${K('Q')} 丢整组）　${K('1')}–${K('9')} 或滚轮 切换快捷栏<br>${K('F5')} 保存　${K('Esc')} 暂停
 <h3>背包里</h3>左键拿起/放下，右键拆分一半或放一个，${K('Shift')}+左键 在背包、快捷栏和箱子之间快速移动。`],
  ['新手教学',()=>`<ol class="steps">
