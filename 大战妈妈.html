@@ -161,6 +161,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
 const FONT='"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
 const BODYF='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
 const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const ENEMY_DMG=1.3; // 所有怪物伤害倍率（另外每波再 +1.5%）
 const WORLD=3000, WAVE_LEN=22, BOSS_HP=42000, BOSS_WAVE=20;
 const $=id=>document.getElementById(id);
 const cv=$('game');let ctx=cv.getContext('2d');
@@ -529,7 +530,7 @@ function stunPlayer(t){
 function hurtPlayer(d,stun){
   if(P.inv>0||P.shield>0||state!=='play'||momDefeat)return false;
   if(stun)stunPlayer(stun);
-  d=Math.max(1,Math.round(d*P.armor));P.hp-=d;P.inv=0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
+  d=Math.max(1,Math.round(d*P.armor*ENEMY_DMG*(1+(wave-1)*0.015)));P.hp-=d;P.inv=0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
   addText(P.x,P.y-30,'-'+d,'#ff4d4d',19);
   burst(P.x,P.y,10,['#ff4d4d','#ff9a9a','#fff'],200,4,'spark');
   if(P.hp<=0){if(P.helper>0)useHelper();else{P.hp=0;gameOver();}}
