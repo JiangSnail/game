@@ -118,7 +118,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
     <div class="charsel" id="charSel"></div>
     <p class="chardesc" id="charDesc"></p>
     <button id="btnStart" class="btn">开始战斗</button>
-    <button id="btnBoss" class="btn alt">练习：自选 19 张卡，直接挑战妈妈</button>
+    <button id="btnBoss" class="btn alt">练习：自选 30 张卡，直接挑战妈妈</button>
     <button id="btnCodex" class="btn alt">📖 图鉴</button>
     <p class="sub" id="best"></p>
   </div>
@@ -399,7 +399,7 @@ function newGame(isPractice){
   P.char=charId;const C=CHARS[charId];applySkill(C.w);if(C.apply)C.apply();
   decos=[];for(let i=0;i<70;i++)decos.push({k:Math.random()<0.35?'rug':Math.random()<0.6?'ball':'doodle',x:rand(80,WORLD-80),y:rand(80,WORLD-80),s:rand(0.7,1.5),c:pick(['#e8a0a0','#a0c4e8','#b5dfa0','#f2d27a','#d0b0e8']),r:rand(0,6.28)});
   if(practice){
-    P.lv=20;pending=19;P.next=xpNeed(P.lv);wave=BOSS_WAVE;practiceWait=true;
+    P.lv=31;pending=30;P.next=xpNeed(P.lv);wave=BOSS_WAVE;practiceWait=true;
   }else banner('第 1 波','作业怪来了！','#ffd84d',2);
   state='play';
   hideAll();$('ui').classList.remove('hidden');
