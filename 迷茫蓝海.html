@@ -857,12 +857,13 @@ function cacBody(f){return kPaint(CBW,CBH,(set,has)=>{const cx=CBCX,cy=CBCY,r=CB
   let L=kLit(nx,ny,nz)+.08;const d=((x+y)&1)?.04:-.04;set(x,y,kRamp(CCG,L+d,q>.9));}
  for(const a of [-2.45,-2.12,-1.83,-1.52,-1.22,-.93,-.62]){const bx=cx+Math.cos(a)*(r-3.2),by=cy+Math.sin(a)*(r-3.2);for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++){const q=i*i/9+j*j/4;if(q>1||(q>.5&&(i+j)&1))continue;const px=Math.round(bx+i),py=Math.round(by+j+1);if(has(px,py))set(px,py,q<.35?CCG[1]:CCG[2]);}}
  for(let k=0;k<40;k++){const x=Math.round(cx+(hsh(k,21,5)-.5)*2*r*.85),y=Math.round(cy+(hsh(k,22,5)-.5)*2*r*.85),nx=(x-cx)/r,ny=(y-cy)/r;if(nx*nx+ny*ny>.78||ny<-.55||(Math.abs(y-(cy-4))<7&&Math.abs(x-cx)<24))continue;const dx=nx>0?1:-1;set(x,y,CCG[1]);set(x+dx,y-1,'#c9dc9a');if(hsh(k,23,5)<.4)set(x+dx*2,y-2,'#e4ecc4');}
- // 伤痕：平滑的旧划痕（亮芯+下方凹影）与带亮边的裂口
- const line=(x0,y0,x1,y1,bend,fn)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)*2);let lx=1e9,ly=1e9;for(let i=0;i<=n;i++){const t=i/n,b2=Math.sin(t*Math.PI)*bend,x=Math.round(x0+(x1-x0)*t-(y1-y0)/Math.hypot(x1-x0,y1-y0)*b2),y=Math.round(y0+(y1-y0)*t+(x1-x0)/Math.hypot(x1-x0,y1-y0)*b2);if(x===lx&&y===ly)continue;lx=x;ly=y;fn(x,y,t);}};
- const scar=(x0,y0,x1,y1,bend)=>{line(x0,y0,x1,y1,bend,(x,y,t)=>{if(has(x,y+1))set(x,y+1,'#3e6b2c');});line(x0,y0,x1,y1,bend,(x,y,t)=>{if(has(x,y))set(x,y,t<.08||t>.92?'#a6bf92':'#d6ddcb');});};
- const crack=(pts)=>{for(let k=0;k<pts.length-1;k++){const [a0,b0]=pts[k],[a1,b1]=pts[k+1];line(a0,b0,a1,b1,0,(x,y)=>{if(has(x,y-1))set(x,y-1,'#a9c78e');});line(a0,b0,a1,b1,0,(x,y)=>{if(has(x,y)){set(x,y,'#1d3216');if(k===0&&has(x+1,y))set(x+1,y,'#2a4520');}});}};
- scar(cx-22,cy+3,cx-8,cy+15,1.5);scar(cx-19,cy+1,cx-6,cy+12,1.5);scar(cx+9,cy+12,cx+24,cy+4,-1.2);scar(cx+14,cy-15,cx+25,cy-9,1);
- crack([[cx-2,cy+18],[cx+1,cy+21],[cx-1,cy+24]]);crack([[cx+20,cy+14],[cx+23,cy+16],[cx+24,cy+19]]);
+ // 伤口：带开口的刀口（中间张开、两头收尖，露出浅色的肉）
+ const gash=(x0,y0,x1,y1,w,bend)=>{const L=Math.hypot(x1-x0,y1-y0),dx=(x1-x0)/L,dy=(y1-y0)/L,nx=-dy,ny=dx,pts=[];
+  for(let t=0;t<=1;t+=.5/L){const ww=w*Math.pow(Math.sin(t*Math.PI),.8),b2=Math.sin(t*Math.PI)*bend,px=x0+(x1-x0)*t+nx*b2,py=y0+(y1-y0)*t+ny*b2;
+   for(let u=-ww-1.2;u<=ww+1.2;u+=.4){const x=Math.round(px+nx*u),y=Math.round(py+ny*u);if(!has(x,y))continue;const up=(nx*u*0+ny*u)<0;let c;
+    if(Math.abs(u)>ww){c=up?'#3c6a2a':'#8cba68';}else if(Math.abs(u)<ww*.35)c='#16240f';else c=up?'#2a4320':(Math.abs(u)>ww*.75?'#c4d8a6':'#e2ecce');pts.push([x,y,c,Math.abs(u)>ww?0:Math.abs(u)<ww*.35?2:1]);}}
+  pts.sort((a,b)=>a[3]-b[3]);for(const [x,y,c] of pts)set(x,y,c);};
+ gash(cx-22,cy+6,cx-7,cy+15,1.8,1.2);gash(cx+8,cy+14,cx+23,cy+5,1.5,-1);gash(cx+13,cy-16,cx+23,cy-10,1.1,.6);gash(cx-6,cy+21,cx+2,cy+24,.9,0);
  // 头顶粗刺（像尖牙）
  for(const [a,l,w] of [[-2.45,8,5],[-2.12,11,6],[-1.83,9,5],[-1.52,12,6.5],[-1.22,9,5],[-.93,11,6],[-.62,8,5]]){const bx=cx+Math.cos(a)*(r-2.5),by=cy+Math.sin(a)*(r-2.5);cacFang(set,bx,by,a,l,w);}
  // 三角眼
