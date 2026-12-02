@@ -368,7 +368,7 @@ O_SPR[22]=spr(16,16,g=>{ln(g,8,14,8,8,'#7a5a3a');ln(g,8,10,4,6,'#7a5a3a');ln(g,8
 O_SPR[23]=spr(16,16,g=>{for(let i=0;i<3;i++){const x0=4+i*4;for(let y=4;y<15;y++)R(g,x0+Math.round(Math.sin(y*.7+i)),y,1,1,i%2?'#2a6a3a':'#1f5a30');}});
 
 O_SPR[31]=spr(16,16,g=>{[[2,11],[5,13],[9,13],[12,11],[4,9],[11,9]].forEach(([x,y])=>{R(g,x,y,3,2,'#7a7a80');R(g,x,y,3,1,'#a0a0a6');});ln(g,4,12,11,9,'#5a3a1e');ln(g,4,9,11,12,'#6a4628');});
-O_SPR[32]=spr(16,18,g=>{R(g,1,2,14,16,'#5a5a60');R(g,1,2,14,2,'#8a8a90');for(let y=5;y<17;y+=3)for(let x=1+(y%2)*2;x<15;x+=4)R(g,x,y,1,1,'#45454a');R(g,5,9,6,6,'#1a1210');R(g,6,10,4,4,'#5a2a10');});
+
 
 const WDP=['#2e1a0c','#4a2c16','#6a4224','#8a5a32','#a8723f','#c8925a','#e0b078'];
 function wsh(L){return WDP[Math.max(0,Math.min(6,Math.round(L)))];}
@@ -401,6 +401,15 @@ O_SPR[86]=kPaint(14,24,(set)=>{ // 落地灯笼：底座 + 铁框 + 发光玻璃
 O_SPR[87]=kPaint(26,12,(set)=>{ // 地毯：平铺在地上，有厚度和流苏
  for(let y=2;y<=8;y++)for(let x=2;x<=23;x++){const b2=x<4||x>21||y<3||y>7;let c=b2?'#7a2424':'#a83838';if(!b2&&(x<6||x>19||y<4||y>6))c='#e0b84a';if(!b2&&x>=8&&x<=17&&y>=4&&y<=6)c=((x+y)%3===0)?'#c85050':'#b84040';if(x>=11&&x<=14&&y===5)c='#f0d070';set(x,y,c);}
  for(let x=2;x<=23;x++){set(x,9,'#5a1a1a');}for(let x=2;x<=23;x+=2){set(x,10,'#e8d8b0');set(x,1,'#e8d8b0');}for(let x=3;x<=22;x+=1)set(x,2,x%2?'#c04848':'#b03c3c');});
+O_SPR[32]=kPaint(18,28,(set)=>{ // 熔炉：石砌炉身 + 顶面 + 烟囱 + 拱形炉口
+ const ST=['#2a2a30','#3e3e46','#55555e','#6e6e78','#8a8a94','#a8a8b2'];const sh=L=>ST[Math.max(0,Math.min(5,Math.round(L)))];
+ for(let y=1;y<=7;y++){for(let x=10;x<=14;x++)set(x,y,sh(x===10?4:x===14?1.6:3));}for(let x=10;x<=14;x++)set(x,1,sh(4.6));set(11,0,'#5a5a62');set(12,0,'#4a4a52');
+ for(let y=7;y<=11;y++)for(let x=1;x<=16;x++)set(x,y,sh(4.4-(y-7)*.3-(x>13?.6:0)));
+ for(let y=12;y<=27;y++)for(let x=1;x<=16;x++){const row=(y-12)>>2,off=row%2?2:0,mortar=(y-12)%4===3||((x+off)%5===0);let L=3.2-(x>13?1:0)+(x<3?.5:0);if(mortar)L-=1.3;set(x,y,sh(L));}
+ for(let y=16;y<=25;y++)for(let x=5;x<=12;x++){const ax=(x-8.5)/4,ay=(y-19)/3;if(y<19&&ax*ax+ay*ay>1)continue;set(x,y,y>23?'#3a2416':'#140c08');}
+ for(let x=5;x<=12;x++)set(x,25,'#5a5a62');for(let x=6;x<=11;x+=2)set(x,24,'#5a5a62');
+ for(let x=4;x<=13;x++){if(x>=5&&x<=12)continue;}for(const [x,y] of [[4,18],[4,19],[4,20],[13,18],[13,19],[13,20],[5,16],[12,16],[6,15],[11,15],[7,15],[10,15],[8,15],[9,15]])set(x,y,sh(4.6));
+ for(let x=1;x<=16;x++)set(x,27,sh(1));});
 O_SPR[30]=kPaint(28,26,(set)=>{ // 工作台：厚台面 + 抽屉 + 下层搁板 + 台面上的工具
  const IR=['#2a2a30','#4a4a54','#6e6e7a','#9a9aa6','#c8c8d2'];
  for(let y=6;y<=13;y++)for(let x=1;x<=26;x++){let L=4.4-(y-6)*.14-(x-1)*.02;if((y-6)%4===3)L-=.9;if(y===6)L+=.9;if(x===1)L+=.5;if(((x*7+y*3)%11)===0)L-=.6;set(x,y,wsh(L));}
@@ -1234,13 +1243,13 @@ const OB={1:{n:'橡树',hp:12,tree:1,drip:[['wood',1],['apple',.2],['stick',.3]]
  32:{n:'熔炉',hp:6,tool:'any',solid:1,d:[['furnace',1,1]],pc:'#5a5a60',st:'furnace',light:44,built:1},33:{n:'床',hp:4,tool:'any',solid:1,d:[['bed',1,1]],pc:'#b8343a',built:1},83:{n:'桌子',hp:4,tool:'any',solid:1,d:[['table',1,1]],pc:'#8a5a32',built:1},84:{n:'椅子',hp:3,tool:'any',d:[['chair',1,1]],pc:'#8a5a32',built:1},85:{n:'花盆',hp:2,tool:'any',d:[['fpot',1,1]],pc:'#c86a3a',built:1},86:{n:'灯笼',hp:2,tool:'any',d:[['lantern',1,1]],pc:'#ffc860',light:56,built:1},87:{n:'地毯',hp:2,tool:'any',d:[['rug',1,1]],pc:'#a83838',built:1},88:{n:'书架',hp:5,tool:'any',solid:1,d:[['shelf',1,1]],pc:'#6a4426',built:1},
  34:{n:'火把',hp:1,tool:'any',d:[['torch',1,1]],pc:'#f08a20',light:62,built:1},35:{n:'木墙',hp:8,tool:'axe',hand:1,solid:1,wall:1,d:[['wwall',1,1]],pc:'#7a5028',built:1},36:{n:'石墙',hp:14,tool:'pick',tier:1,solid:1,wall:1,d:[['swall',1,1]],pc:'#6b6b70',built:1},74:{n:'沉船',hp:40,tool:'axe',hand:1,solid:1,d:[['plank',3,6],['rope',1,3],['wreck',1,1],['au',0,2]],pc:'#6a4628'}};
 const FLN={1:['木地板','wfloor'],2:['木桥','bridge'],3:['古石砖'],4:['砂岩砖'],5:['苔石砖'],6:['冰砖'],7:['黑曜石砖'],8:['旧甲板'],9:['石板地']};
-const RC=[['plank',2,{wood:1},0,'材料'],['bowl',1,{plank:2},0,'工具'],['juice',1,{berry:3,wbottle:1},0,'食物'],['chest',1,{plank:8},'bench','建造'],['boat',1,{plank:10,rope:2},'bench','工具'],['bottle',2,{glass:1},'bench','工具'],['glass',2,{sand:3,coal:1},'furnace','材料'],['glass',1,{sand:3,wood:2},'furnace','材料'],['pbottle',1,{wbottle:1},'fire','食物'],['fsoup',1,{fish:1,wbottle:1},'fire','食物'],['rope',1,{fiber:3},0,'材料'],['workbench',1,{plank:6},0,'建造'],['campfire',1,{wood:4,stone:4},0,'建造'],['torch',4,{stick:1,coal:1},0,'建造'],['bandage',1,{fiber:3,gel:1},0,'食物'],
+const RC=[['plank',2,{wood:1},0,'材料'],['bowl',1,{plank:2},0,'工具'],['juice',1,{berry:3,wbottle:1},0,'食物'],['chest',1,{plank:8},'bench','建造'],['boat',1,{plank:10,rope:2},'bench','工具'],['bottle',2,{glass:1},'bench','工具'],['glass',2,{sand:3,coal:1},'furnace','材料',1],['glass',1,{sand:3,wood:2},'furnace','材料',1],['pbottle',1,{wbottle:1},'fire','食物'],['fsoup',1,{fish:1,wbottle:1},'fire','食物'],['rope',1,{fiber:3},0,'材料'],['workbench',1,{plank:6},0,'建造'],['campfire',1,{wood:4,stone:4},0,'建造'],['torch',4,{stick:1,coal:1},0,'建造'],['bandage',1,{fiber:3,gel:1},0,'食物'],
  ['club',1,{wood:4},0,'工具'],['stone_axe',1,{stick:2,stone:3,rope:1},0,'工具'],['stone_pick',1,{stick:2,stone:3,rope:1},0,'工具'],['stone_hammer',1,{stick:2,stone:4,rope:1},0,'工具'],['stone_sword',1,{stick:1,stone:4,rope:1},0,'工具'],['bandage',1,{fiber:4,herb:1},0,'食物'],
  ['spear',1,{stick:2,flint:2,rope:1},'bench','工具'],['furnace',1,{stone:12,clay:3},'bench','建造'],['wfloor',2,{plank:2},'bench','建造'],['wwall',1,{plank:3},'bench','建造'],['swall',1,{stone:4},'bench','建造'],
  ['bridge',2,{plank:3,rope:1},'bench','建造'],['fence',4,{plank:3,stick:3},'bench','建造'],['gate',1,{plank:5,stick:2},'bench','建造'],['bed',1,{plank:6,fiber:6,hide:2},'bench','建造'],['table',1,{plank:5,stick:2},'bench','建造'],['chair',1,{plank:3,stick:2},'bench','建造'],['fpot',1,{clay:3,seed:2},'bench','建造'],['lantern',1,{fe:1,glass:1,torch:1},'bench','建造'],['rug',1,{fiber:8,berry:3},'bench','建造'],['shelf',1,{plank:8,fiber:2},'bench','建造'],['leather_helm',1,{hide:3},'bench','装备'],['leather',1,{hide:6,rope:2},'bench','装备'],['leather_legs',1,{hide:4,rope:1},'bench','装备'],
  ['cu_axe',1,{cu:3,stick:2},'bench','工具'],['cu_pick',1,{cu:3,stick:2},'bench','工具'],['cu_hammer',1,{cu:4,stick:2},'bench','工具'],['cu_sword',1,{cu:4,stick:1},'bench','工具'],
  ['fe_axe',1,{fe:3,stick:2},'bench','工具'],['fe_pick',1,{fe:3,stick:2},'bench','工具'],['fe_hammer',1,{fe:4,stick:2},'bench','工具'],['fe_sword',1,{fe:4,stick:1},'bench','工具'],['fe_helm',1,{fe:5},'bench','装备'],['fe_armor',1,{fe:8},'bench','装备'],['fe_legs',1,{fe:6},'bench','装备'],['cu_helm',1,{cu:5},'bench','装备'],['cu_body',1,{cu:8},'bench','装备'],['cu_legs',1,{cu:6},'bench','装备'],['ag_helm',1,{ag:5},'bench','装备'],['ag_body',1,{ag:8},'bench','装备'],['ag_legs',1,{ag:6},'bench','装备'],['cu_plate',1,{cu:4},'bench','装备'],['fe_plate',1,{fe:4},'bench','装备'],['ag_plate',1,{ag:4},'bench','装备'],['boots',1,{hide:4,rope:1},'bench','装备'],['shellneck',1,{shell:5,rope:1},'bench','装备'],['fangneck',1,{bone:4,rope:1},'bench','装备'],['sachet',1,{herb:3,fiber:2},0,'装备'],['ag_sword',1,{ag:4,stick:1},'bench','工具'],['ag_pick',1,{ag:3,stick:2},'bench','工具'],['ag_axe',1,{ag:3,stick:2},'bench','工具'],['ag_hammer',1,{ag:4,stick:2},'bench','工具'],['ob_blade',1,{obsidian:4,au:2,stick:1},'bench','工具'],
- ['cu',1,{cuore:2,coal:1},'furnace','材料'],['fe',1,{feore:2,coal:1},'furnace','材料'],['au',1,{auore:2,coal:1},'furnace','材料'],['ag',1,{agore:2,coal:1},'furnace','材料'],
+ ['cu',1,{cuore:2,coal:1},'furnace','材料',1],['fe',1,{feore:2,coal:1},'furnace','材料',1],['au',1,{auore:2,coal:1},'furnace','材料',1],['ag',1,{agore:2,coal:1},'furnace','材料',1],
  ['cmeat',1,{meat:1},'fire','食物'],['cfish',1,{fish:1},'fire','食物'],['cmush',1,{mushroom:1},'fire','食物'],['fegg',1,{egg:1},'fire','食物'],
  ['crossbow',1,{plank:3,rope:2,fe:1},'bench','装备'],['bolt',4,{stick:1,flint:1},'bench','装备'],
  ['rod',1,{stick:3,rope:2},'bench','工具'],['gold_rod',1,{fe:3,rope:2,plank:2},'bench','工具'],['sharktooth',1,{stooth:3,rope:1},'bench','装备'],
@@ -1480,7 +1489,7 @@ function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Arr
 let stUI=null,COOKING=new Map(),cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
-function initWorld(seed){GUESTS=new Map();FLAGS=[];EVT={k:'',t:0,wasN:null};HOME=null;projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
+function initWorld(seed){GUESTS=new Map();FLAGS=[];FURNS=new Map();EVT={k:'',t:0,wasN:null};HOME=null;projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
 function newGame(seed){CURSLOT=null;initWorld(seed);const [sx,sy]=findSpawn();P=newPlayer(sx,sy);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(objAt(sx+dx,sy+dy))setObj(sx+dx,sy+dy,0);
  inv=new Array(36).fill(null);equip=newEquip();sel=0;time=.05;day=1;cam.x=P.x;cam.y=P.y;helpT=0;}
 function newEquip(){return {head:null,body:null,legs:null,acc:[null,null,null,null,null]};}
@@ -1689,6 +1698,33 @@ function homeTick(dt){
 function wakeUp(){if(!P.rest)return;const [tx,ty]=P.rest;P.rest=null;for(const [i,j] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1]]){const o=objAt(tx+i,ty+j);if(!isWater(tx+i,ty+j)&&!(o&&OB[o].solid)){P.x=(tx+i)*TS+8;P.y=(ty+j)*TS+12;break;}}toastMsg('起床了');}
 function drawRest(b,cx0,cy0,now){const show=(p,ch)=>{if(!p||!p.rest)return;const [tx,ty]=p.rest;const x=tx*TS+8-cx0,y=ty*TS-14-cy0;b.fillStyle='#10121a';b.fillRect(x-4,y+7,8,7);b.fillStyle=(ch&&ch.hair)||'#4a3020';b.fillRect(x-3,y+8,6,2);b.fillStyle='#e8b898';b.fillRect(x-3,y+10,6,3);b.fillStyle='#2a1a10';b.fillRect(x-2,y+11,1,1);b.fillRect(x+1,y+11,1,1);b.fillStyle='#e8e0d0';b.fillRect(x-8,y+13,16,1);b.fillStyle='#b8343a';b.fillRect(x-7,y+14,14,2);};show(P,CHAR);if(netLive()&&NET.rp)show(NET.rp.p,NET.rp.ch);}
 
+// ============ 熔炉：上面放矿石，下面放燃料，右边出锭 ============
+const SMELT={cuore:{out:'cu',need:2,n:1},feore:{out:'fe',need:2,n:1},auore:{out:'au',need:2,n:1},agore:{out:'ag',need:2,n:1},sand:{out:'glass',need:3,n:2}};
+const FUEL={coal:2,wood:.5,plank:.5,stick:.25};let FURNS=new Map(),furnT=0,furnS=0;
+function openFurnace(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a||a.length!==3){a=[null,null,null];chests.set(k,a);}sfx('chest');container={key:k,tx,ty,arr:a,title:'熔炉',furn:1};trader=null;stUI=null;netChest();invOpen=true;mapOpen=false;}
+function furnTick(dt){if(NET.role==='guest')return;furnT+=dt;if(furnT<.1)return;const d=furnT;furnT=0;furnS-=d;const sync=furnS<=0&&netLive();if(sync)furnS=.5;
+ for(const [k,a] of chests){if(a.length!==3)continue;const [tx,ty]=k.split(',').map(Number);if(objAt(tx,ty)!==32){continue;}let f=FURNS.get(k);if(!f){f={b:0,p:0};FURNS.set(k,f);}let ch=false;
+  const sm=a[0]&&SMELT[a[0].id],can=sm&&a[0].n>=sm.need&&(!a[2]||(a[2].id===sm.out&&a[2].n+sm.n<=stackMax(sm.out)));
+  if(can){while(f.b<1-1e-6&&a[1]&&FUEL[a[1].id]){f.b+=FUEL[a[1].id];a[1].n--;if(!a[1].n)a[1]=null;ch=true;}
+   if(f.b>=1-1e-6){f.p+=d/3;if(f.p>=1){f.p=0;f.b-=1;a[0].n-=sm.need;if(!a[0].n)a[0]=null;if(a[2])a[2].n+=sm.n;else a[2]={id:sm.out,n:sm.n};ch=true;if(Math.hypot(P.x-tx*TS,P.y-ty*TS)<200)sfx('craft');}}else f.p=0;}
+  else f.p=Math.max(0,f.p-d);
+  if(ch&&netLive())netSend({t:'ch',k,a});if(sync&&(f.p>0||ch))netSend({t:'fp',k,p:f.p,b:f.b});}}
+function furnLit(k){const f=FURNS.get(k);return f&&f.p>0;}
+function drawFurnFx(b,cx0,cy0,now){for(const [k,f] of FURNS){if(!(f.p>0))continue;const [tx,ty]=k.split(',').map(Number);if(objAt(tx,ty)!==32)continue;const x=tx*TS+8-cx0,y=ty*TS+16-cy0;if(x<-30||y<-40||x>BW+30||y>BH+40)continue;
+ const fl=.7+Math.sin(now*14+tx)*.2;b.fillStyle=`rgba(255,${(150+fl*60)|0},40,${.85})`;b.fillRect(x-4,y-9,8,5);b.fillStyle='rgba(255,240,160,.9)';b.fillRect(x-2,y-8,4,2);b.globalAlpha=.25*fl;b.fillStyle='#ff9a30';b.beginPath();b.arc(x,y-7,12,0,6.283);b.fill();b.globalAlpha=1;
+ if(Math.random()<.15)parts.push({x:tx*TS+8+rnd(-1,1),y:ty*TS-12,vx:rnd(-3,3),vy:0,z:0,vz:rnd(12,20),t:0,life:1.1,c:'140,130,120',sm:1});}}
+function drawFurnPanel(rx,y0,rw,sz){const a=container.arr,rh=4*sz+96;panel(rx,y0,rw,rh);T('熔炉',rx+14,y0+18,'#f3dca4',14);const f=FURNS.get(container.key)||{b:0,p:0};
+ const ix=rx+44,iy=y0+48,fx=ix,fy=iy+sz*2+8,ox=rx+rw-44-sz,oy=iy+sz+4;
+ TI('矿石',ix+sz/2,iy-8,'#3a2414',12,'center');TI('燃料',fx+sz/2,fy+sz+10,'#3a2414',12,'center');TI('产出',ox+sz/2,oy-8,'#3a2414',12,'center');
+ slot(ix,iy,a[0],sz-2,false);UI.slots.push({x:ix,y:iy,w:sz-2,i:0,arr:a});slot(fx,fy,a[1],sz-2,false);UI.slots.push({x:fx,y:fy,w:sz-2,i:1,arr:a});slot(ox,oy,a[2],sz-2,false);UI.slots.push({x:ox,y:oy,w:sz-2,i:2,arr:a});
+ // 火焰
+ const lit=f.b>=1e-6&&f.p>0,cx=ix+sz/2-1,cy=iy+sz+sz/2+2,t=performance.now()/120;ctx.fillStyle='#1a0f08';ctx.fillRect(cx-9,cy-10,18,20);ctx.fillStyle=lit?'#3a1a08':'#2a1c12';ctx.fillRect(cx-8,cy-9,16,18);
+ if(lit){for(let i=0;i<5;i++){const h=8+((Math.sin(t+i*1.7)+1)*3)|0;ctx.fillStyle=i%2?'#ff8a20':'#ffc040';ctx.fillRect(cx-7+i*3,cy+8-h,3,h);}ctx.fillStyle='#fff0a0';ctx.fillRect(cx-2,cy+2,4,5);}else{ctx.fillStyle='#4a3a30';ctx.fillRect(cx-6,cy+5,12,3);}
+ // 箭头 + 进度
+ const ax=ix+sz+10,ay=oy+sz/2-6,aw=ox-ax-12;ctx.fillStyle='#1a0f08';ctx.fillRect(ax,ay,aw,12);ctx.fillStyle='#5a4230';ctx.fillRect(ax+1,ay+1,aw-2,10);ctx.fillStyle='#ffb030';ctx.fillRect(ax+1,ay+1,Math.round((aw-2)*clamp(f.p,0,1)),10);ctx.fillStyle='#1a0f08';for(let i=0;i<8;i++)ctx.fillRect(ax+aw+i,ay-4+i,1,20-2*i);ctx.fillStyle=f.p>0?'#ffb030':'#5a4230';for(let i=0;i<6;i++)ctx.fillRect(ax+aw+i,ay-2+i,1,16-2*i);
+ TI('2 个矿石 → 1 个锭，3 沙子 → 2 玻璃',rx+rw/2,y0+rh-38,'#f3dca4',11,'center');TI('1 煤炭烧 2 次，2 木头/木板烧 1 次',rx+rw/2,y0+rh-20,'#f3dca4',11,'center');}
+function furnCheck(A,i,item){if(!(container&&container.furn&&A===container.arr))return true;if(i===2){toastMsg('这里是产出，只能取出');sfx('deny');return false;}if(i===0&&!SMELT[item.id]){toastMsg(IT[item.id].n+'不能熔炼');sfx('deny');return false;}if(i===1&&!FUEL[item.id]){toastMsg(IT[item.id].n+'不能当燃料');sfx('deny');return false;}return true;}
+
 function cookTick(dt){for(const [k,c] of COOKING){c.t+=dt;const [tx,ty]=k.split(',').map(Number),x=tx*TS+8,y=ty*TS+10;if(objAt(tx,ty)!==31){if(c.mine)spawnDrop(c.id,c.need||1,x,y,true);COOKING.delete(k);continue;}
   if(Math.random()<dt*3)parts.push({x:x+rnd(-3,3),y:y-6,vx:rnd(-3,3),vy:0,z:0,vz:rnd(12,22),t:0,life:rnd(.7,1.1),c:c.t>c.dur*.7?'120,110,100':'210,210,210',sm:1});
   if(c.t>=c.dur){COOKING.delete(k);if(c.mine&&c.out){spawnDrop(c.out,c.n,x,y-2,true);feedAdd(c.out,c.n);floatText('烤好了！',x,y-18,'#ffc860');sfx('craft');}}}}
@@ -1728,7 +1764,7 @@ function interact(h){if(P.boat){leaveBoat();return;}if(P.pass){passAct();return;
  if(h.k==='obj'&&h.o===77){summonFrost(h);return;}
  if(h.k==='obj'&&OB[h.o].gate){const m0=mods.get(h.tx+','+h.ty);setObj(h.tx,h.ty,h.o===81?82:81,m0&&m0.hp!=null?m0.hp:null);sfx('chest');return;}
  if(h.k==='obj'&&h.o===33){P.sx=h.tx;P.sy=h.ty;if(P.rest){wakeUp();return;}P.rest=[h.tx,h.ty];toastMsg('已设为重生点，躺下休息（按方向键起床，不会跳过夜晚）',3);sfx('ui');return;}
- if(h.k==='obj'&&OB[h.o].st){stUI={st:OB[h.o].st,tx:h.tx,ty:h.ty};invOpen=true;mapOpen=false;container=null;trader=null;rcCat='全部';rcScroll=0;return;}}
+ if(h.k==='obj'&&h.o===32){openFurnace(h.tx,h.ty);return;}if(h.k==='obj'&&OB[h.o].st){stUI={st:OB[h.o].st,tx:h.tx,ty:h.ty};invOpen=true;mapOpen=false;container=null;trader=null;rcCat='全部';rcScroll=0;return;}}
 function tryPlace(it,s){const m=mWorld(),tx=Math.floor(m.x/TS),ty=Math.floor(m.y/TS),pc=pCenter();
  const ok=placeOk(it,tx,ty);if(!ok.ok){sfx('deny');toastMsg(ok.why);return;}sfx('place');
  if(it.floor)floors.set(tx+','+ty,it.floor);else{setObj(tx,ty,it.place);footSet(tx,ty,it.place);if(it.place===80||it.place===81)achAdd('fence');}chips(tx*TS+8,ty*TS+12,'#d0b080',6);s.n--;if(!s.n)inv[sel]=null;}
@@ -1906,7 +1942,7 @@ let last=performance.now();
 function update(dt){menuT+=dt;
  if(state==='menu'){time=(time+dt/480)%1;cam.x+=dt*12;cam.y+=Math.sin(menuT*.1)*dt*4;return;}
  if(state!=='play'&&!(NET.on&&(state==='pause'||state==='dead')))return;
- netTick(dt);updWeather(dt);cookTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
+ netTick(dt);updWeather(dt);cookTick(dt);furnTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
  P.achT=(P.achT||0)-dt;if(P.achT<=0){P.achT=2;if(count('ruby')>=10)ach('ruby');if(SEEN.size>=20)ach('book');}
  time+=dt/480;if(time>=1){time-=1;day++;toastMsg('第 '+day+' 天');ach('night');}
  ST=calcStats();P.cd-=dt;P.swing-=dt;P.iv-=dt;P.rcd-=dt;P.dmgT-=dt;P.rollCd=(P.rollCd||0)-dt;P.lzCd=Math.max(0,(P.lzCd||0)-dt);P.gwCd=(P.gwCd||0)-dt;if(P.lz){P.lz.t-=dt;if(P.lz.t<=0)P.lz=null;}if(ST.seaRegen&&P.inW&&!P.dead)P.hp=Math.min(ST.maxhp,P.hp+dt*1.2);if(P.slowT>0){P.slowT-=dt;if(Math.random()<.2)parts.push({x:P.x+rnd(-4,4),y:P.y-rnd(2,16),vx:0,vy:0,z:0,vz:rnd(4,10),t:0,life:.5,c:'200,240,255',sm:1});}if(toast.t>0)toast.t-=dt;if(helpT>0)helpT-=dt;
@@ -2053,7 +2089,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
   for(const l of lights){const c=radSpr(LSPR,l.r+Math.sin(now*9+l.x)*1.5,LST);lc.drawImage(c,Math.round(l.x-c.width/2),Math.round(l.y-c.height/2));}
   b.drawImage(lightC,0,0);b.globalCompositeOperation='lighter';b.globalAlpha=nf;for(const l of lights){if(l.r<40||l.ng)continue;const c=radSpr(GSPR,l.r*.7,GST);b.drawImage(c,Math.round(l.x-c.width/2),Math.round(l.y-c.height/2));}b.globalAlpha=1;b.globalCompositeOperation='source-over';}
  const h=hours();if(h>=17&&h<19.5){b.fillStyle=`rgba(255,120,40,${.12*(1-Math.abs(h-18.2)/1.3)})`;b.fillRect(0,0,BW,BH);}
- drawCooking(b,cx0,cy0,now);drawRest(b,cx0,cy0,now);if(state!=='menu')drawWeather(b,cx0,cy0,now);
+ drawCooking(b,cx0,cy0,now);drawFurnFx(b,cx0,cy0,now);drawRest(b,cx0,cy0,now);if(state!=='menu')drawWeather(b,cx0,cy0,now);
   if(WFOG>0){const dtf=Math.min(.05,now-(drawWeather.wl||now));drawWeather.wl=now;WFOG=Math.max(0,WFOG-dtf*.55);const a=Math.min(1,WFOG/2.5);b.fillStyle=`rgba(196,162,108,${.5*a})`;b.fillRect(0,0,BW,BH);for(let i=0;i<18;i++){const px=((i*97+now*(8+i%4*5))%(BW+160))-80,py=(i*53%BH)+Math.sin(now*.6+i)*14,r=50+i%5*16;const gr=b.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,`rgba(228,200,150,${.5*a})`);gr.addColorStop(1,'rgba(225,198,150,0)');b.fillStyle=gr;b.fillRect(px-r,py-r,r*2,r*2);}}else drawWeather.wl=now;
  // 暗角（在低分辨率缓冲上画，省一次全屏渐变）
  if(!vig||vig.w!==BW||vig.h!==BH){const c=document.createElement('canvas');c.width=BW;c.height=BH;const g=c.getContext('2d'),gr=g.createRadialGradient(BW/2,BH/2,Math.min(BW,BH)*.35,BW/2,BH/2,Math.max(BW,BH)*.75);gr.addColorStop(0,'rgba(255,240,215,0)');gr.addColorStop(1,'rgba(20,30,50,.28)');g.fillStyle=gr;g.fillRect(0,0,BW,BH);g.fillStyle='rgba(255,236,205,.04)';g.fillRect(0,0,BW,BH);vig={w:BW,h:BH,c};}b.drawImage(vig.c,0,0);
@@ -2190,6 +2226,7 @@ function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const s
   offs.forEach((o,i2)=>{const y=y0+36+i2*36,ok=o.stock>0&&o.give.every(([id,n])=>count(id)>=n),hv=mouse.x>=rx+6&&mouse.x<rx+rw-6&&mouse.y>=y&&mouse.y<y+33;parch(rx+10,y,rw-20,33,hv?'hv':ok?'':'off');
    let ix=rx+12;ctx.globalAlpha=o.stock>0?1:.4;for(const [id,n] of o.give){ctx.drawImage(ICON[id],ix,y+3,26,26);TI('×'+n,ix+28,y+17,count(id)>=n?'#2e6a24':'#a83020',12);ix+=70;}TI('→',ix-6,y+17,'#7a4a20',14);ix+=18;ctx.drawImage(ICON[o.get[0]],ix,y+3,26,26);TI(IT[o.get[0]].n+(o.get[1]>1?' ×'+o.get[1]:''),ix+30,y+17,'#3a2414',12);
    TI(o.stock>0?'剩 '+o.stock:'售罄',rx+rw-18,y+17,o.stock>0?'#6a5030':'#a83020',11,'right');ctx.globalAlpha=1;UI.tr.push({x:rx+10,y,w:rw-20,h:33,o});});}
+ else if(container&&container.furn){drawFurnPanel(x0+iw+16,y0,rw,sz);UI.rc=[];UI.cats=[];}
  else if(container){const rx=x0+iw+16,rh=Math.max(4*sz+80,Math.ceil(container.arr.length/6)*sz+50);panel(rx,y0,rw,rh);T(container.title||'储物箱',rx+14,y0+18,'#f3dca4',14);const cols=6;
   container.arr.forEach((v,i2)=>{const sx=rx+12+(i2%cols)*sz,sy=y0+36+Math.floor(i2/cols)*sz;slot(sx,sy,v,sz-2,false);UI.slots.push({x:sx,y:sy,w:sz-2,i:i2,arr:container.arr});});UI.rc=[];UI.cats=[];}
  else{
@@ -2221,7 +2258,8 @@ function invClick(btn,shift){
   if(cursor){const d=IT[cursor.id];if(d.slot!==e.k){toastMsg(d.slot?'这件要放在'+({head:'头部',body:'身体',legs:'腿部',acc:'饰品'}[d.slot])+'栏':'这里只能放装备');return;}if(e.k==='acc'&&equip.acc.some((a,j)=>a&&a.id===cursor.id&&j!==e.i)){toastMsg('同一种饰品只能戴一个');return;}put({id:cursor.id,n:1,u:cursor.u});cursor=cur;}else if(cur){cursor=cur;put(null);}return;}
  if(MOBILE&&cursor&&UI.pr&&!(mouse.x>=UI.pr[0]&&mouse.x<UI.pr[0]+UI.pr[2]&&mouse.y>=UI.pr[1]&&mouse.y<UI.pr[1]+UI.pr[3])&&!UI.slots.some(s=>mouse.x>=s.x&&mouse.x<s.x+s.w&&mouse.y>=s.y&&mouse.y<s.y+s.w)){spawnDrop(cursor.id,cursor.n,P.x+(P.fdx||1)*14,P.y,true,1.2,cursor.u);toastMsg('丢掉了 '+IT[cursor.id].n);cursor=null;return;}
  for(const s of UI.slots)if(mouse.x>=s.x&&mouse.x<s.x+s.w&&mouse.y>=s.y&&mouse.y<s.y+s.w){const A=s.arr,v=A[s.i];
-  if(btn===0&&shift&&!cursor){quickMove(s);return;}
+  if(btn===0&&shift&&!cursor){if(container&&container.furn&&v&&A!==container.arr){const tg=SMELT[v.id]?0:FUEL[v.id]?1:-1;if(tg<0){toastMsg(IT[v.id].n+'不能放进熔炉');return;}const c2=container.arr;if(!c2[tg]){c2[tg]=v;A[s.i]=null;}else if(c2[tg].id===v.id){const k2=Math.min(v.n,stackMax(v.id)-c2[tg].n);c2[tg].n+=k2;v.n-=k2;if(!v.n)A[s.i]=null;}netChest();return;}quickMove(s);return;}
+  if(cursor&&!furnCheck(A,s.i,cursor))return;
   if(btn===0&&cursor&&v&&IT[cursor.id]&&IT[cursor.id].enbook&&!IT[v.id].enbook){if(enchantApply(v,cursor))cursor=null;return;}
   if(btn===0){if(cursor&&v&&v.id===cursor.id){const k=Math.min(cursor.n,stackMax(v.id)-v.n);v.n+=k;cursor.n-=k;if(!cursor.n)cursor=null;}else{A[s.i]=cursor;cursor=v;}}
   else{if(!cursor&&v&&v.n>1){const h=Math.ceil(v.n/2);cursor={id:v.id,n:h};v.n-=h;}else if(cursor&&(!v||v.id===cursor.id&&v.n<stackMax(v.id))){if(!v)A[s.i]={id:cursor.id,n:1,u:cursor.u};else v.n++;cursor.n--;if(!cursor.n)cursor=null;}}return;}}
@@ -2248,9 +2286,9 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!=='play')return;if(invOpen){rcScroll+=e.deltaY>0?1:-1;return;}if(mapOpen){mapZ=clamp(mapZ+(e.deltaY<0?1:-1),1,8);return;}sel=(sel+(e.deltaY>0?1:-1)+9)%9;},{passive:false});
 
 // ============ 存档 ============
-function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});{const fg=mobs.find(m=>m.type==='frostgiant'&&m.home&&m.dying==null);if(fg&&!objAt(fg.home.tx,fg.home.ty))mods.set(fg.home.tx+','+fg.home.ty,{o:77,hp:null});const sw=mobs.find(m=>m.type==='sandworm'&&m.home&&m.dying==null);if(sw&&!objAt(sw.home.tx,sw.home.ty))mods.set(sw.home.tx+','+sw.home.ty,{o:78,hp:null});}const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,guests:[...GUESTS],flags:FLAGS,popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null,tm:m.tame?1:0,bb:m.baby?1:0,gt:m.growT||0,el:m.elite?1:0,dm:m.dmg}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
+function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});{const fg=mobs.find(m=>m.type==='frostgiant'&&m.home&&m.dying==null);if(fg&&!objAt(fg.home.tx,fg.home.ty))mods.set(fg.home.tx+','+fg.home.ty,{o:77,hp:null});const sw=mobs.find(m=>m.type==='sandworm'&&m.home&&m.dying==null);if(sw&&!objAt(sw.home.tx,sw.home.ty))mods.set(sw.home.tx+','+sw.home.ty,{o:78,hp:null});}const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,guests:[...GUESTS],flags:FLAGS,furn:[...FURNS],popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null,tm:m.tame?1:0,bb:m.baby?1:0,gt:m.growT||0,el:m.elite?1:0,dm:m.dmg}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
-function loadGame(o){initWorld(o.seed);try{GUESTS=new Map((o.guests||[]).filter(g=>Array.isArray(g)&&typeof g[0]==='string'));}catch(e){GUESTS=new Map();}FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;FLAGS=Array.isArray(o.flags)?o.flags:[];
+function loadGame(o){initWorld(o.seed);try{GUESTS=new Map((o.guests||[]).filter(g=>Array.isArray(g)&&typeof g[0]==='string'));}catch(e){GUESTS=new Map();}FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;FLAGS=Array.isArray(o.flags)?o.flags:[];FURNS=new Map(Array.isArray(o.furn)?o.furn:[]);
  for(const q of (o.mobs||[])){if(!MD[q.t])continue;const m=newMob(q.t,q.x,q.y,1);m.max=q.mx||m.max;m.hp=Math.min(q.hp,m.max);if(q.home)m.home=q.home;if(q.an)m.anchor=q.an;if(q.tm)m.tame=1;if(q.bb){m.baby=1;m.growT=q.gt||60;}if(q.el){m.elite=1;if(q.dm)m.dmg=q.dm;}mobs.push(m);}}
 // ============ 性能：缓存贴图 ============
 const SHC=new Map();
@@ -2328,6 +2366,7 @@ function netRecv(o){const H=NET.role==='host';
  case 'dp':if(H&&o.d&&IT[o.d.id]&&o.d.n>0){const d=o.d;drops.push({did:++NET.did,id:d.id,n:Math.min(999,d.n|0),u:d.u,x:+d.x,y:+d.y,vx:+d.vx||0,vy:+d.vy||0,z:6,vz:30,t:0,pick:1.2});}break;
  case 'chd':if(typeof o.k==='string'){chests.delete(o.k);if(container&&container.key===o.k){container=null;invOpen=false;}}break;
  case 'pk':if(!H)return;{const d=drops.find(d=>d.did===o.did&&!d.gone);if(d){d.gone=true;drops=drops.filter(x=>x!==d);netSend({t:'give',id:d.id,n:d.n,u:d.u});}}break;
+ case 'fp':if(typeof o.k==='string')FURNS.set(o.k,{p:+o.p||0,b:+o.b||0});break;
  case 'flag':FLAGS=(Array.isArray(o.a)?o.a:[]).slice(0,30);break;
  case 'rev':if(P&&P.down>0){P.down=0;P.hp=35;P.iv=2;toastMsg('队友把你救起来了！',3);sfx('craft');}break;
  case 'ev':if(H)return;if(o.k!==EVT.k){if(o.k&&EVTN[o.k])toastMsg(EVTN[o.k],4);else if(EVT.k==='blood')toastMsg('血月退去了',3);else if(EVT.k==='sand')toastMsg('沙暴停了',2.5);EVT.k=o.k||'';}else if(o.s&&o.s!==o.k&&EVTN[o.s])toastMsg(EVTN[o.s],4);break;
