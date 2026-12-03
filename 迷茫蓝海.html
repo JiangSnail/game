@@ -1072,7 +1072,7 @@ function drawWorm(b,e,cx0,cy0,now){const wh=e.hurt>0,pts=wormPoints(e,now);
  const vis=pts.map((p,i)=>p?{p,i}:null).filter(Boolean);
  for(const {p,i} of vis){b.fillStyle='rgba(0,0,0,.18)';b.beginPath();b.ellipse(p.x-cx0,p.y-cy0+2,WSZ(i)*.5,WSZ(i)*.18,0,0,6.283);b.fill();}
  const ang=i=>{const a=pts[i],n=pts[i+1]||pts[i-1];if(!a||!n)return 0;const s=pts[i+1]?1:-1;return Math.atan2((a.y-a.h)-(n.y-n.h),(a.x-n.x))*1+(s<0?Math.PI:0);};
- const low=e.hp<e.max*.3,ga=low?.48+.18*Math.sin(now*5):0;
+ const low=false,ga=0;
  for(let k=vis.length-1;k>=0;k--){const {p,i}=vis[k];if(i===0)continue;const s0=wormSeg(WSZ(i)),s=wh?whiteOf(s0):s0;b.save();b.translate(Math.round(p.x-cx0),Math.round(p.y-cy0-p.h));b.rotate(ang(i)-Math.PI/2*0);b.drawImage(s,-s.width/2,-s.height/2);if(low&&!wh){b.globalAlpha=ga;b.drawImage(redOf(s0),-s.width/2,-s.height/2);b.globalAlpha=1;}b.restore();if(low&&Math.random()<.05)parts.push({x:p.x+rnd(-10,10),y:p.y,vx:rnd(-6,6),vy:0,z:p.h+rnd(-10,10),vz:rnd(8,20),t:0,life:.9,c:'150,20,20',sm:1});}
  const hd=pts[0];if(hd){let a;if(e.st==='erupt'){const n=pts[1];a=n?Math.atan2((hd.y-hd.h)-(n.y-n.h),hd.x-n.x):(e.bx>e.ax?0:Math.PI);}else a=-Math.PI/2+(e.look||0)*.8;
   const tf=(e.st==='surface'||e.st==='roarW'||e.st==='emerge'||e.st==='erupt')?Math.min(3,Math.floor((Math.sin(now*4)+1)*2)):0,h0=wormHead(tf),h=wh?whiteOf(h0):h0,hk=wh?h:wormHeadDark();b.save();b.translate(Math.round(hd.x-cx0),Math.round(hd.y-cy0-hd.h));b.rotate(a);b.scale(.5,1);for(let d=14;d>=2;d-=2){const sc=1-d*.012;b.save();b.translate(-d,0);b.scale(sc,sc);b.drawImage(hk,-hk.width/2,-hk.height/2);b.restore();}b.drawImage(h,-h.width/2,-h.height/2);if(low&&!wh){b.globalAlpha=ga;b.drawImage(redOf(h0),-h.width/2,-h.height/2);b.globalAlpha=1;}b.restore();
