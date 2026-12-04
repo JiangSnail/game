@@ -305,6 +305,11 @@ const SK={
   ink:{n:'钢笔墨弹',i:'🖊️',t:'w',max:6,d:'甩出墨水弹，命中后炸开一片范围伤害。',u:['','爆炸范围和伤害提升','同时甩出 2 发','冷却缩短，伤害提升','同时甩出 3 发','爆炸范围和伤害大幅提升']},
   scissors:{n:'剪刀飞斩',i:'✂️',t:'w',max:6,d:'剪刀飞向敌人连剪带穿，对考试和妈妈伤害 +30%。',u:['','伤害提升，多穿透 1 个','冷却缩短','同时飞出 2 把','伤害大幅提升','冷却缩短，伤害提升']},
   compass:{n:'圆规结界',i:'🧭',t:'w',max:6,d:'以你为圆心画一大圈结界，持续伤害圈内的作业怪。',u:['','半径和伤害提升','伤害频率加快','半径和伤害提升','圈内敌人减速','伤害大幅提升']},
+  brush:{n:'水彩笔',i:'🖌️',t:'w',max:6,d:'走过的地方留下一路颜料，踩上去的作业怪会持续受伤。',u:['','颜料伤害提升','颜料更宽、停留更久','颜料伤害提升','颜料更宽、停留更久','伤害大幅提升']},
+  notes:{n:'便利贴陷阱',i:'🗒️',t:'w',max:6,d:'在身边贴下便利贴，作业怪踩到会被粘住（定身）并受伤。',u:['','伤害提升，定身更久','可以多贴 1 张','冷却缩短，伤害提升','可以多贴 1 张','伤害大幅提升，定身更久']},
+  award:{n:'奖状',i:'🏅',t:'p',max:5,d:'越战越勇：对考试卷和妈妈的伤害 +15%。',u:['','对 Boss 伤害 +15%','对 Boss 伤害 +15%','对 Boss 伤害 +15%','对 Boss 伤害 +15%']},
+  phones:{n:'降噪耳机',i:'🎧',t:'p',max:5,d:'听不见唠叨：被眩晕、减速、击退定身的时间 -20%。',u:['','控制时间再 -20%','控制时间再 -20%','控制时间再 -20%','控制时间再 -20%']},
+  cup:{n:'保温杯',i:'🍵',t:'p',max:5,d:'喝口热水压压惊：受伤后的无敌时间 +0.12 秒。',u:['','无敌时间 +0.12 秒','无敌时间 +0.12 秒','无敌时间 +0.12 秒','无敌时间 +0.12 秒']},
   bag:{n:'大书包',i:'🎒',t:'p',max:5,d:'生命上限 +30，并回复 30 点生命。',u:['','生命上限 +30','生命上限 +30','生命上限 +30','生命上限 +30']},
   shoes:{n:'运动鞋',i:'👟',t:'p',max:5,d:'移动速度 +10%，跑得比妈妈快。',u:['','移动速度 +10%','移动速度 +10%','移动速度 +10%','移动速度 +10%']},
   milk:{n:'早餐牛奶',i:'🥛',t:'p',max:5,d:'每秒回复 1 点生命。',u:['','每秒回复再 +1','每秒回复再 +1','每秒回复再 +1','每秒回复再 +1']},
@@ -318,6 +323,7 @@ const SK={
   folder:{n:'铁皮文件夹',i:'🗂️',t:'p',max:5,d:'受到的伤害 -8%。',u:['','受到伤害再 -8%','受到伤害再 -8%','受到伤害再 -8%','受到伤害再 -8%']},
   star:{n:'小红花',i:'🌺',t:'p',max:999,d:'老师的表扬：所有伤害 +4%，生命上限 +10。',u:[]},
   // ——— 高级卡（每 5 级出现一张）———
+  x_full:{n:'满分试卷',i:'💯',t:'x',max:1,d:'信心满满：所有伤害 +10%，冷却 -8%。'},
   x_allup:{n:'金色铅笔盒',i:'🌟',t:'x',max:99,d:'打开铅笔盒：随机获得 3 张普通卡牌的效果。'},
   x_double:{n:'双倍作业',i:'✨',t:'x',max:1,d:'所有投射类武器的数量 +1（图钉 +2）。'},
   x_genius:{n:'学霸光环',i:'💎',t:'x',max:1,d:'所有伤害 +20%，暴击伤害提高到 ×2.3。'},
@@ -340,6 +346,8 @@ const EVO={
   ink:{need:'bookmark',n:'墨汁炸弹',d:'爆炸范围 +25%，伤害 +10%。'},
   scissors:{need:'folder',n:'裁纸刀',d:'多穿透 3 个，伤害 +15%。'},
   compass:{need:'bandaid',n:'量角器结界',d:'结界半径 +15%，伤害频率 +15%。'},
+  brush:{need:'cup',n:'调色盘',d:'颜料范围 +30%，伤害 +15%。'},
+  notes:{need:'phones',n:'强力便利贴',d:'最多多贴 2 张，定身时间 +0.5 秒。'},
 };
 for(const id in EVO)SK['evo_'+id]={n:EVO[id].n,i:SK[id].i,t:'v',max:1,base:id,d:EVO[id].d+'（需要：'+SK[id].n+' 满级 + '+SK[EVO[id].need].n+'）'};
 const ev=id=>P&&P.evo&&P.evo[id];
@@ -363,6 +371,10 @@ const PASSIVE={
   bandaid:()=>{P.steal+=0.12;},
   folder:()=>{P.armor*=0.92;},
   star:()=>{P.dmg+=0.04;P.maxHp+=10;P.hp+=10;},
+  award:()=>{P.bossDmg+=0.15;},
+  phones:()=>{P.ccRes*=0.8;},
+  cup:()=>{P.iframe+=0.12;},
+  x_full:()=>{P.dmg+=0.1;P.cd*=0.92;},
   x_allup:()=>{const got=pickOptions(false);for(const id of got)applySkill(id);addText(P.x,P.y-40,'获得：'+got.map(id=>SK[id].n).join('、'),'#ffd84d',16);banner('金色铅笔盒',got.map(id=>SK[id].n).join(' + '),'#ffd84d',2.4);},
   x_double:()=>{P.proj++;},
   x_genius:()=>{P.dmg+=0.2;P.critMul=2.3;},
@@ -395,7 +407,7 @@ const CHALK_COLORS=['#ffffff','#ffd1e8','#fff3a6','#bfe6ff','#c8f7c5'];
 const MOM_LINES=['作业写完了没有？！','又在玩！','你看看人家孩子！','我数到三！一！二！','手机没收！','几点了还不睡！','考这么点分还笑！','妈妈是为你好！','房间收拾了吗！'];
 
 /* ================= 游戏状态 ================= */
-let state='menu',P,skills,wst,enemies,pbul,ebul,gems,parts,texts,fx,puddles,zones,rings,banners,decos;
+let notes=[],state='menu',P,skills,wst,enemies,pbul,ebul,gems,parts,texts,fx,puddles,zones,rings,banners,decos;
 let wave,waveT,spawnT,time,kills,boss,bossSeq,shake,warnT,pending,curOpts,lvOpenT,momDefeat,winT,surroundDone,hurtFlash,practice;
 let blackout=null,blackoutRolled=false,remainN=0,waveClear=false,practiceWait=false,miniBoss=null,flashT=0,flashMax=0.3,flashC='#ffffff',slowT=0,beatPh=0;
 function flash(c,t){flashC=c;flashT=flashMax=t;}
@@ -408,8 +420,8 @@ function glow(x,y,r,c,a){ctx.globalAlpha=a;ctx.drawImage(glowSpr(c),x-r,y-r,r*2,
 function xpNeed(l){return Math.floor(5+l*3.6+Math.pow(l,1.55));}
 function newGame(isPractice,ch){
   practice=!!isPractice;CH=ch||null;lastRun={practice,chId:CH&&CH.id,daily:CH&&CH.daily,weapon:CH&&CH.weapon};
-  P={x:WORLD/2,y:WORLD/2,r:14,speed:188,hp:100,maxHp:100,regen:0,magnet:75,dmg:1,cd:1,xp:0,lv:1,next:xpNeed(1),inv:0,face:1,faceAng:0,moving:false,anim:0,crit:0.08,critMul:2,area:1,xpMul:1,steal:0,armor:1,proj:0,prem:{},evo:{}};
-  skills={};wst={};enemies=[];pbul=[];ebul=[];gems=[];parts=[];texts=[];fx=[];puddles=[];zones=[];rings=[];banners=[];
+  P={x:WORLD/2,y:WORLD/2,r:14,speed:188,hp:100,maxHp:100,regen:0,magnet:75,dmg:1,cd:1,xp:0,lv:1,next:xpNeed(1),inv:0,face:1,faceAng:0,moving:false,anim:0,crit:0.08,critMul:2,bossDmg:1,ccRes:1,iframe:0.55,area:1,xpMul:1,steal:0,armor:1,proj:0,prem:{},evo:{}};
+  skills={};wst={};enemies=[];pbul=[];ebul=[];gems=[];parts=[];texts=[];fx=[];puddles=[];zones=[];rings=[];banners=[];notes=[];
   wave=1;waveT=0;spawnT=1;time=0;kills=0;boss=null;bossSeq=null;shake=0;warnT=0;pending=0;momDefeat=null;winT=0;surroundDone=false;hurtFlash=0;
   miniBoss=null;flashT=0;slowT=0;P.helper=0;P.shield=0;waveClear=false;blackout=null;blackoutRolled=false;
   P.char=charId;const C=CHARS[charId];
@@ -533,7 +545,7 @@ function say(e,txt,dur){e.say=txt;e.sayT=dur||2.2;}
 let hitFx=0;
 function hurtEnemy(e,dmg,kx,ky,quiet){
   if(e.dead||e.entering>0)return;
-  let d=dmg*P.dmg;const crit=Math.random()<P.crit;if(crit)d*=P.critMul;d=Math.max(1,Math.round(d));
+  let d=dmg*P.dmg*((e.elite||e.boss)&&P.bossDmg?P.bossDmg:1);const crit=Math.random()<P.crit;if(crit)d*=P.critMul;d=Math.max(1,Math.round(d));
   e.hp-=d;e.flash=0.1;
   if(!e.boss&&kx){const m=1-(e.res||0);e.kx+=kx*m;e.ky+=ky*m;}
   if(!quiet||crit)addText(e.x+rand(-8,8),e.y-e.r-6,d,crit?'#ffd400':'#fff',crit?24:15);
@@ -546,16 +558,16 @@ function hurtEnemy(e,dmg,kx,ky,quiet){
   if(e.hp<=0)kill(e);
 }
 function knockPlayer(fx_,fy_,force,lock){
-  const d=Math.hypot(fx_,fy_)||1;P.kx=(P.kx||0)+fx_/d*force;P.ky=(P.ky||0)+fy_/d*force;P.knockT=Math.max(P.knockT||0,lock||0.25);
+  const d=Math.hypot(fx_,fy_)||1;P.kx=(P.kx||0)+fx_/d*force;P.ky=(P.ky||0)+fy_/d*force;P.knockT=Math.max(P.knockT||0,(lock||0.25)*(P.ccRes||1));
 }
 function stunPlayer(t){
-  if(P.stunImm>0||P.shield>0)return;P.stun=Math.max(P.stun||0,t);P.stunImm=t+1;
+  if(P.stunImm>0||P.shield>0)return;t*=(P.ccRes||1);P.stun=Math.max(P.stun||0,t);P.stunImm=t+1;
   addText(P.x,P.y-44,'眩晕！','#ffd84d',20);play('thud');
 }
 function hurtPlayer(d,stun){
   if(P.inv>0||P.shield>0||state!=='play'||momDefeat||(CH&&CH.won)||P.dashT>0)return false;
   if(stun)stunPlayer(stun);
-  d=Math.max(1,Math.round(d*P.armor*ENEMY_DMG*(CH?CH.dmgMul:1)*(1+(wave-1)*0.015)));P.hp-=d;P.inv=0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
+  d=Math.max(1,Math.round(d*P.armor*ENEMY_DMG*(CH?CH.dmgMul:1)*(1+(wave-1)*0.015)));P.hp-=d;P.inv=P.iframe||0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
   addText(P.x,P.y-30,'-'+d,'#ff4d4d',19);
   burst(P.x,P.y,10,['#ff4d4d','#ff9a9a','#fff'],200,4,'spark');
   if(P.hp<=0){if(P.helper>0)useHelper();else{P.hp=0;gameOver();}}
@@ -719,6 +731,37 @@ const WEAP={
       if(d<s.R+e.r*0.5){if(lv>=5)e.slow=0.4;hurtEnemy(e,dmg,dx/d*40,dy/d*40,true);}}
   },
 };
+WEAP.brush=function(lv,s,dt){
+  s.t=(s.t||0)-dt;if(s.t>0)return;s.t=P.moving?0.11:0.35;
+  const E=ev('brush'),r=([18,19,22,23,26,28][lv-1])*P.area*(E?1.3:1),life=[2,2,2.4,2.4,2.8,2.8][lv-1];
+  puddles.push({x:P.x+rand(-4,4),y:P.y+12+rand(-4,4),r,t:life,dur:life,dps:[12,16,18,22,26,36][lv-1]*(E?1.15:1),tick:0,seed:Math.random()*6,paint:s.c=(s.c===undefined?0:s.c+1)%5});
+  let n=0;for(let i=puddles.length-1;i>=0;i--)if(puddles[i].paint!==undefined&&++n>45)puddles[i].t=Math.min(puddles[i].t,0.2);
+};
+WEAP.notes=function(lv,s,dt){
+  s.t=(s.t||1)-dt;if(s.t>0)return;s.t=[3,2.9,2.8,2.4,2.3,2][lv-1]*P.cd;
+  const maxN=3+(lv>=3)+(lv>=5)+P.proj+(ev('notes')?2:0),k=1+(lv>=3?1:0)+P.proj;
+  const seen=new Set();
+  for(let i=0;i<k&&notes.length<maxN;i++){const tg=nearestEnemy(P.x,P.y,460,seen);let x,y;
+    if(tg){seen.add(tg);const d=Math.hypot(tg.x-P.x,tg.y-P.y)||1,f=Math.max(0,Math.min(1,(d-70)/d));x=tg.x+(P.x-tg.x)*(1-f)*0+(P.x-tg.x)/d*Math.min(90,d*0.5)+rand(-12,12);y=tg.y+(P.y-tg.y)/d*Math.min(90,d*0.5)+rand(-12,12);}
+    else{const a=Math.random()*6.283,r=rand(60,150);x=P.x+Math.cos(a)*r;y=P.y+Math.sin(a)*r;}
+    notes.push({x:clamp(x,20,WORLD-20),y:clamp(y,20,WORLD-20),r:22*P.area,t:14,dmg:[22,30,34,42,48,66][lv-1],root:([1.2,1.4,1.4,1.6,1.6,2.0][lv-1])+(ev('notes')?0.5:0),c:pick(['#fff07a','#ffb3d1','#a8e6ff','#c5f5a0']),rot:rand(-0.3,0.3),age:0});}
+};
+function updNotes(dt){
+  for(const n of notes){n.t-=dt;n.age+=dt;if(n.t<=0||n.age<0.25)continue;
+    for(const e of cands(n.x,n.y,n.r)){if(e.dead||e.entering>0||e.boss||e.kid)continue;if(Math.hypot(e.x-n.x,e.y-n.y)<n.r+e.r){
+      n.t=0;burst(n.x,n.y,10,[n.c,'#fff'],160,6);fx.push({k:'pop',x:n.x,y:n.y,r:60,t:0,dur:0.25,c:'255,230,120'});play('splat');
+      for(const o of cands(n.x,n.y,60)){if(o.dead||o.boss||o.entering>0)continue;if(Math.hypot(o.x-n.x,o.y-n.y)<60+o.r){o.root=Math.max(o.root||0,n.root*(1-(o.res||0)*0.7));hurtEnemy(o,n.dmg,0,0);}}
+      break;}}}
+  notes=notes.filter(n=>n.t>0);
+}
+function drawNotes(){
+  for(const n of notes){if(!inView(n.x,n.y,30))continue;const a=Math.min(1,n.t/0.5);ctx.save();ctx.globalAlpha=a;ctx.translate(n.x,n.y);ctx.rotate(n.rot);const w=n.r*1.5;
+    ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(-w/2+3,-w/2+3,w,w);ctx.fillStyle=n.c;ctx.fillRect(-w/2,-w/2,w,w);
+    ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(-w/2,-w/2,w,w*0.22);ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.moveTo(w/2,w/2-9);ctx.lineTo(w/2-9,w/2);ctx.lineTo(w/2,w/2);ctx.fill();
+    ctx.strokeStyle='rgba(80,80,80,.35)';ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-w/2+5,-w/2+w*0.38+i*6);ctx.lineTo(w/2-6,-w/2+w*0.38+i*6);ctx.stroke();}
+    ctx.restore();}
+  ctx.globalAlpha=1;
+}
 function inkBoom(b){
   b.life=0;fx.push({k:'ink',x:b.x,y:b.y,r:b.R,t:0,dur:0.35});
   burst(b.x,b.y,14,['#1f3a93','#2d55c8','#0d1b4f'],260,7,'circ');play('splat');
@@ -926,7 +969,8 @@ function update(dt){
     if(e.ab){
       if(updExam(e,dt,dx,dy,d)){const kd=Math.max(0,1-7*dt);e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=kd;e.ky*=kd;if(d<e.r+P.r){const dash=e.act&&e.act.k==='dash';if(hurtPlayer(dash?28:e.dmg)&&dash)knockPlayer(dx,dy,560,0.3);}continue;}}
     if(e.hab&&!momDefeat&&updHab(e,dt,dx,dy,d)){const kd=Math.max(0,1-7*dt);e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=kd;e.ky*=kd;if(d<e.r+P.r)hurtPlayer(e.hd&&e.hd.k==='dash'?e.dmg*1.5:e.dmg);continue;}
-    const sp=e.spd*(e.slow>0?1-0.5*(1-(e.res||0)):1)*(momDefeat?0:1);
+    if(e.root>0)e.root-=dt;
+    const sp=e.spd*(e.slow>0?1-0.5*(1-(e.res||0)):1)*(momDefeat||e.root>0?0:1);
     e.x+=(dx/d*sp+e.kx)*dt;e.y+=(dy/d*sp+e.ky)*dt;
     const dec=Math.max(0,1-7*dt);e.kx*=dec;e.ky*=dec;
     e.face=dx<0?-1:1;
@@ -959,12 +1003,14 @@ function update(dt){
   for(const r of rings){r.r+=r.spd*dt;if(!r.hit&&Math.abs(Math.hypot(P.x-r.x,P.y-r.y)-r.r)<18){r.hit=true;if(hurtPlayer(r.dmg,r.stun))knockPlayer(P.x-r.x,P.y-r.y,420,0.25);}}
   rings=rings.filter(r=>r.r<r.max);
 
-  for(const z of zones){z.t-=dt;if(z.t<=0){z.done=true;play('thud');burst(z.x,z.y,10,['#fff',z.c],160,7);shake=Math.max(shake,4);if(Math.hypot(P.x-z.x,P.y-z.y)<z.r+P.r){if(hurtPlayer(z.dmg,z.stun)&&z.slowP){P.slowT=z.slowP;addText(P.x,P.y-44,'减速！','#16a085',18);}}}}
+  for(const z of zones){z.t-=dt;if(z.t<=0){z.done=true;play('thud');burst(z.x,z.y,10,['#fff',z.c],160,7);shake=Math.max(shake,4);if(Math.hypot(P.x-z.x,P.y-z.y)<z.r+P.r){if(hurtPlayer(z.dmg,z.stun)&&z.slowP){P.slowT=z.slowP*(P.ccRes||1);addText(P.x,P.y-44,'减速！','#16a085',18);}}}}
   zones=zones.filter(z=>!z.done);
 
   for(const p of puddles){p.t-=dt;p.tick-=dt;const tick=p.tick<=0;if(tick)p.tick=0.25;if(p.ink)continue;
-    for(const e of enemies){if(e.dead||e.entering>0)continue;if(Math.hypot(e.x-p.x,e.y-p.y)<p.r+e.r*0.5){e.slow=0.2;if(tick)hurtEnemy(e,p.dps*0.25,0,0,true);}}}
+    if(p.paint!==undefined&&!tick)continue;
+    for(const e of (p.paint!==undefined?cands(p.x,p.y,p.r):enemies)){if(e.dead||e.entering>0)continue;if(Math.hypot(e.x-p.x,e.y-p.y)<p.r+e.r*0.5){if(p.paint===undefined)e.slow=0.2;if(tick)hurtEnemy(e,p.dps*0.25,0,0,true);}}}
   puddles=puddles.filter(p=>p.t>0);
+  updNotes(dt);
   enemies=enemies.filter(e=>!e.dead);
 
   // 经验与道具
@@ -1266,8 +1312,9 @@ function render(){
     else if(d.k==='ball'){ctx.fillStyle='rgba(0,0,0,.1)';ell(2,8,10,3);ctx.fill();ctx.fillStyle='#f4f1e8';circ(0,0,10);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-6,-3);ctx.lineTo(3,2);ctx.lineTo(-2,7);ctx.moveTo(2,-8);ctx.lineTo(5,-1);ctx.stroke();}
     else{ctx.strokeStyle='rgba(60,60,160,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-20,0);for(let i=0;i<6;i++)ctx.lineTo(-20+i*8,(i%2?-6:6));ctx.stroke();}
     ctx.restore();}
+  drawNotes();
   // 修正液
-  for(const p of puddles){if(!inView(p.x,p.y,p.r))continue;const a=Math.min(1,p.t/0.4)*Math.min(1,(p.dur-p.t)/0.15+0.3);ctx.globalAlpha=(p.ink?0.45:0.88)*a;ctx.fillStyle=p.ink?'#1f3a93':'#fdfdfd';ctx.beginPath();
+  for(const p of puddles){if(!inView(p.x,p.y,p.r))continue;const a=Math.min(1,p.t/0.4)*Math.min(1,(p.dur-p.t)/0.15+0.3);const PC=['#ff6b8a','#ffb347','#ffe066','#5be37a','#4aa8ff'];if(p.paint!==undefined){ctx.globalAlpha=0.55*a;ctx.fillStyle=PC[p.paint];ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*0.7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;continue;}ctx.globalAlpha=(p.ink?0.45:0.88)*a;ctx.fillStyle=p.ink?'#1f3a93':'#fdfdfd';ctx.beginPath();
     for(let i=0;i<=16;i++){const ang=i/16*6.283,rad=p.r*(0.85+0.15*Math.sin(ang*3+p.seed+time*2));ctx.lineTo(p.x+Math.cos(ang)*rad,p.y+Math.sin(ang)*rad*0.75);}ctx.fill();
     ctx.strokeStyle='rgba(150,190,230,.8)';ctx.lineWidth=2;ctx.stroke();
     ctx.fillStyle='rgba(190,225,255,.7)';ell(p.x-p.r*0.3,p.y-p.r*0.25,p.r*0.25,p.r*0.08);ctx.fill();
