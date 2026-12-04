@@ -367,7 +367,16 @@ O_SPR[21]=spr(16,16,g=>{const C=['#5a8ab0','#9ad0f0','#d8f2ff'];[[5,6,3,8],[8,3,
 O_SPR[22]=spr(16,16,g=>{ln(g,8,14,8,8,'#7a5a3a');ln(g,8,10,4,6,'#7a5a3a');ln(g,8,9,12,5,'#7a5a3a');ln(g,6,8,5,4,'#8a6a48');ln(g,10,7,11,3,'#8a6a48');});
 O_SPR[23]=spr(16,16,g=>{for(let i=0;i<3;i++){const x0=4+i*4;for(let y=4;y<15;y++)R(g,x0+Math.round(Math.sin(y*.7+i)),y,1,1,i%2?'#2a6a3a':'#1f5a30');}});
 
-O_SPR[31]=spr(16,16,g=>{[[2,11],[5,13],[9,13],[12,11],[4,9],[11,9]].forEach(([x,y])=>{R(g,x,y,3,2,'#7a7a80');R(g,x,y,3,1,'#a0a0a6');});ln(g,4,12,11,9,'#5a3a1e');ln(g,4,9,11,12,'#6a4628');});
+O_SPR[31]=kPaint(20,18,(set)=>{ // 篝火：一圈石头 + 交叉木柴
+ for(let y=9;y<=16;y++)for(let x=2;x<=17;x++){const dx=(x+.5-10)/7.2,dy=(y+.5-12.6)/3.6;if(dx*dx+dy*dy<=1)set(x,y,dx*dx+dy*dy<.45?'#3a2418':'#2a1a10');}
+ const st=[];for(let k=0;k<10;k++){const a=k/10*6.283+.3;st.push([Math.round(10+Math.cos(a)*7.4)-1,Math.round(12.8+Math.sin(a)*3.9)-1,Math.sin(a)<0]);}
+ const stone=([x,y,back])=>{const c0=back?'#6e6e76':'#8a8a92',c1=back?'#8a8a92':'#b8b8c0';for(let i=0;i<3;i++){set(x+i,y,c1);set(x+i,y+1,c0);}set(x+1,y+1,'#5e5e66');};
+ st.filter(q=>q[2]).forEach(stone);
+ const L=(x0,y0,x1,y1,c0,c1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++){const x=Math.round(x0+(x1-x0)*i/n),y=Math.round(y0+(y1-y0)*i/n);set(x,y,c0);set(x,y+1,c1);}};
+ L(5,13,14,9,'#8a5a32','#5a3a1e');L(5,9,14,13,'#a8723f','#6a4628');set(5,13,'#e0b078');set(14,9,'#c8925a');set(5,9,'#e0b078');set(14,13,'#c8925a');
+ for(const [x,y] of [[8,12],[11,12],[10,13],[9,11]])set(x,y,'#e86a20');set(10,11,'#ffc040');
+ st.filter(q=>!q[2]).forEach(stone);
+});
 
 
 const WDP=['#2e1a0c','#4a2c16','#6a4224','#8a5a32','#a8723f','#c8925a','#e0b078'];
@@ -2148,7 +2157,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
    if(it.o===23)b.globalAlpha=.75;
    else if(c.height>28&&state!=='menu'&&P&&P.y<it.ty*TS+13&&P.x+5>sx+cx0&&P.x-5<sx+cx0+c.width&&P.y>sy+cy0+4&&P.y-17<sy+cy0+c.height-8)b.globalAlpha=.5;b.drawImage(c,sx,sy);b.globalAlpha=1;
    if(dm&&dm.hp!=null&&dm.o){const mh=maxHp(it.o,it.tx,it.ty);if(dm.hp<mh){const st=Math.min(3,Math.floor((1-dm.hp/mh)*4));b.drawImage(crackOf(c,it.o,st),sx,sy);}}
-   if(it.o===31||it.o===34){const fx=it.tx*TS+8-cx0,fy=it.ty*TS+(it.o===31?9:5)-cy0;drawFlame(fx,fy,now+it.tx,it.o===31?1:.6);}
+   if(it.o===31||it.o===34){const fx=it.tx*TS+8-cx0,fy=it.ty*TS+(it.o===31?12:5)-cy0;drawFlame(fx,fy,now+it.tx,it.o===31?2.3:.6);}
    if(it.o===70){const cxx=it.tx*TS+8,cyy=it.ty*TS+16-70+2,cs=coneSt.get(it.tx+','+it.ty),er=cs&&cs.er>0;lights.push({x:cxx-cx0,y:cyy-cy0+4,r:er?110+Math.sin(now*20)*8:58});if(er){b.fillStyle=`rgba(255,${120+Math.floor(Math.random()*80)},40,.9)`;b.fillRect(cxx-cx0-5,cyy-cy0-2,10,4);}if(Math.random()<(er?1:.35))parts.push({x:cxx+rnd(-6,6),y:cyy,vx:rnd(-4,8),vy:0,z:0,vz:rnd(10,22),t:0,life:rnd(2.5,4),c:'90,82,82',sm:1});}
    if(it.o===32){const fl=(Math.sin(now*8+it.tx)+1)/2;b.fillStyle=fl>.5?'#f0a030':'#d06020';b.fillRect(it.tx*TS+6-cx0,it.ty*TS+14-cy0,4,2);}}
   else if(it.k===1){const d=it.d,ic=ICON[d.id];const bob=d.z>0?0:Math.round(Math.sin(now*3+d.x)*1);const inw=isWater(Math.floor(d.x/TS),Math.floor(d.y/TS));
@@ -2224,7 +2233,7 @@ function crackOf(c,o,st){let m=CRK.get(c);if(!m){m=[];CRK.set(c,m);}if(m[st])ret
  if(st>=2){g.fillStyle=wood?'rgba(60,30,10,.25)':'rgba(0,0,0,.18)';g.fillRect(0,0,W,H);}
  g.globalCompositeOperation='destination-in';g.drawImage(c,0,0);m[st]=cv;return cv;}
 const CRACK=[0,1,2].map(st=>spr(16,16,g=>{g.globalAlpha=.75;const lines=[[[8,8],[5,4],[3,5]],[[8,8],[11,4],[13,3]],[[8,8],[6,12],[4,14]],[[8,8],[12,11],[14,13]],[[8,8],[9,3]],[[8,8],[3,9]]];for(let i=0;i<2+st*2;i++){const L=lines[i];for(let k=0;k<L.length-1;k++)ln(g,L[k][0],L[k][1],L[k+1][0],L[k+1][1],'#1a1410');}}));
-function drawFlame(x,y,t,s){const f=Math.floor(t*10)%3;const hgt=Math.round((5+f)*s);b.fillStyle='#e0401a';b.fillRect(x-2,y-hgt+2,5,hgt-1);b.fillStyle='#f8a030';b.fillRect(x-1,y-hgt+1+((f+1)%2),3,hgt-2);b.fillStyle='#fff0a0';b.fillRect(x,y-hgt+3,1,Math.max(1,hgt-4));}
+function drawFlame(x,y,t,s){const f=Math.floor(t*10)%3;const hgt=Math.round((5+f)*s);if(s>1.2){b.fillStyle='#c0301a';b.fillRect(x-3,y-hgt+5,7,hgt-4);}b.fillStyle='#e0401a';b.fillRect(x-2,y-hgt+2,5,hgt-1);b.fillStyle='#f8a030';b.fillRect(x-1,y-hgt+1+((f+1)%2),3,hgt-2);b.fillStyle='#fff0a0';b.fillRect(x,y-hgt+3,1,Math.max(1,hgt-4));}
 const TINT=new WeakMap();function redC(c){let r=TINT.get(c);if(!r){r=spr(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=.55;R(g,0,0,c.width,c.height,'#ff3030');});TINT.set(c,r);}return r;}
 function drawPlayer(cx0,cy0,now){if(P.rest)return;if(P.down>0){const x=P.x-cx0,y=P.y-cy0-3;b.save();b.translate(x,y);b.rotate(Math.PI/2);b.translate(-x,-y);b.globalAlpha=.85;try{drawPlayer0(cx0,cy0,now);}finally{b.restore();}return;}drawPlayer0(cx0,cy0,now);}
 function drawPlayer0(cx0,cy0,now){let c=pSpr(P.dir,P.f,P.dir===2&&P.flip);if(P.dmgT>0)c=redC(c);const walk=P.f%2===1,idle=Math.hypot(P.vx||0,P.vy||0)<6,lean=P.swing>0?Math.sin((1-P.swing/P.swDur)*Math.PI)*1.6:0;
@@ -2357,7 +2366,7 @@ function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const s
  const rx=x0+iw+16,rh=Math.max(ih+100,300);if(stUI&&(objAt(stUI.tx,stUI.ty)!==({bench:30,fire:31,furnace:32})[stUI.st]||Math.hypot(P.x-(stUI.tx*TS+8),P.y-(stUI.ty*TS+8))>5*TS))stUI=null;panel(rx,y0,rw,rh);T(stUI?STN[stUI.st]:'徒手合成',rx+14,y0+18,'#f3dca4',14);const st=stationsNear();
  T(stUI?'':'工作台、熔炉要右键它们才能用',rx+rw-14,y0+18,'#e8d0a0',11,'right');
  const cats=['全部','工具','装备','建造','材料','食物'];UI.cats=[];let cx=rx+11;ctx.font=`12px ${FONT}`;cats.forEach(c=>{const w=ctx.measureText(c).width+16,on=c===rcCat,ty=y0+(on?31:34);ctx.fillStyle='#1a0f08';ctx.fillRect(cx,ty,w,on?24:21);ctx.fillStyle=on?'#e4cf9e':'#5a3e28';ctx.fillRect(cx+1,ty+1,w-2,on?23:19);ctx.fillStyle=on?'#f6e8c4':'#6e4e34';ctx.fillRect(cx+1,ty+1,w-2,1);if(on)TI(c,cx+w/2,ty+12,'#3a2414',12,'center');else TI(c,cx+w/2,ty+10,'#d8c098',12,'center');UI.cats.push({x:cx,y:y0+31,w,h:24,c});cx+=w+3;});ctx.fillStyle='#1a0f08';ctx.fillRect(rx+9,y0+55,rw-18,1);
- const stF=r=>{if(!stUI)return !r[3];const single=r[3]==='fire'&&Object.keys(r[2]).length===1&&COOK[Object.keys(r[2])[0]]&&COOK[Object.keys(r[2])[0]].out===r[0];if(single)return false;return r[3]===stUI.st||(stUI.st==='furnace'&&r[3]==='fire');};const list=RC.filter(r=>stF(r)&&(rcCat==='全部'||r[4]===rcCat)).sort((a,c)=>(canCraft(c,st)-canCraft(a,st)));const rowH=40,top=y0+62,vis=Math.floor((rh-70)/rowH);rcScroll=clamp(rcScroll,0,Math.max(0,list.length-vis));UI.rc=[];UI.rcArea={x:rx,y:top,w:rw,h:vis*rowH};
+ const stF=r=>{if(!stUI)return !r[3];if(stUI.st==='bench'&&!r[3])return true;const single=r[3]==='fire'&&Object.keys(r[2]).length===1&&COOK[Object.keys(r[2])[0]]&&COOK[Object.keys(r[2])[0]].out===r[0];if(single)return false;return r[3]===stUI.st||(stUI.st==='furnace'&&r[3]==='fire');};const list=RC.filter(r=>stF(r)&&(rcCat==='全部'||r[4]===rcCat)).sort((a,c)=>(canCraft(c,st)-canCraft(a,st)));const rowH=40,top=y0+62,vis=Math.floor((rh-70)/rowH);rcScroll=clamp(rcScroll,0,Math.max(0,list.length-vis));UI.rc=[];UI.rcArea={x:rx,y:top,w:rw,h:vis*rowH};
  ctx.save();ctx.beginPath();ctx.rect(rx,top,rw,vis*rowH);ctx.clip();
  list.slice(rcScroll,rcScroll+vis).forEach((r,i)=>{const y=top+i*rowH,ok=canCraft(r,st);const hv=mouse.x>=rx+6&&mouse.x<rx+rw-6&&mouse.y>=y&&mouse.y<y+rowH-3;parch(rx+10,y,rw-20,rowH-3,hv?'hv':ok?'':'off');if(ok){ctx.fillStyle='#4a7a2a';ctx.fillRect(rx+11,y+1,3,rowH-5);}
   ctx.globalAlpha=ok?1:.6;ctx.drawImage(ICON[r[0]],rx+16,y+2,32,32);TI(IT[r[0]].n+(r[1]>1?' ×'+r[1]:''),rx+54,y+11,ok?'#2a180c':'#5e4a34',12);
