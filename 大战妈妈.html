@@ -56,6 +56,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
 #levelup{flex-direction:column;overflow:auto;justify-content:safe center}
 @media(max-height:640px){.card{min-height:0}.card .ico{height:46px;line-height:46px;font-size:36px}#lvTitle{font-size:28px}}
 .codex-paper{max-width:900px;transform:none}
+#daily .codex-paper{max-width:620px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .tab{font:inherit;font-family:"ZCOOL KuaiLe",inherit;font-size:18px;min-height:44px;padding:6px 16px;border:2px solid #e0342f;border-radius:22px;background:#fff;color:#e0342f;cursor:pointer}
 .tab.on{background:#e0342f;color:#fff}.tab:focus-visible{outline:3px solid #ffd84d}
@@ -110,20 +111,12 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
 <div id="menu" class="overlay">
   <div class="paper">
     <h1>大战妈妈</h1>
-    <p class="sub">作业怪成群结队地来了！用文具打倒它们，收集经验星星、升级技能，撑过二十波……然后，她就回来了。</p>
-    <div class="howto">
-      <div>⌨️ WASD / 方向键移动（手机：按住屏幕拖动）</div>
-      <div>✏️ 武器会自动攻击，走近经验星星就能捡起来</div>
-      <div>⭐ 经验满了升级：三张文具卡牌选一张，每 5 级出现紫红色高级卡</div>
-      <div>📲 作业帮：高级卡里有机会抽到，倒下时自动复活</div>
-      <div>✦ 武器满级 + 对应被动 = 武器进化（配方见图鉴）</div>
-      <div>📝 每 5 波一张考试卷；每波的作业怪全部清完才会进入下一波</div>
-      <div>⚠️ 第 20 波……音乐响起时，快跑（小心怒吼和粉笔爆炸会让你眩晕）</div>
-    </div>
+    <p class="sub">作业怪来袭！撑过 20 波……然后，她就回来了。</p>
+    <div class="howto"><div>⌨️ WASD / 方向键移动（手机：按住屏幕拖动），武器自动攻击，升级时三选一</div></div>
     <div class="charsel" id="charSel"></div>
     <p class="chardesc" id="charDesc"></p>
     <button id="btnStart" class="btn">开始战斗</button>
-    <button id="btnBoss" class="btn alt">练习：自选 30 张卡，直接挑战妈妈</button>
+    <button id="btnBoss" class="btn alt">练习模式</button>
     <button id="btnDaily" class="btn alt">📅 每日挑战</button>
     <button id="btnCodex" class="btn alt">📖 图鉴</button>
     <p class="sub" id="best"></p>
@@ -151,8 +144,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
     <h2>📅 每日挑战</h2>
     <div id="dailyToday"></div>
     <button id="btnDailyGo" class="btn">开始今日挑战</button><button id="btnDailyClose" class="btn alt">返回</button>
-    <p class="sub" style="margin-top:14px"><b>其他挑战</b>（试玩，不计入今日成绩）</p>
-    <div id="dailyOthers" class="codex-grid"></div>
+    <p class="meta" style="margin-top:10px;color:#888;font-size:13px">每天随机一个关卡，明天再来看看会是什么。</p>
   </div>
 </div>
 
@@ -279,6 +271,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Escape'&&!$('daily').classList.contains('hidden')){$('btnDailyClose').click();return;}
   if(e.code==='Escape'||e.code==='KeyP')togglePause();
   if(e.code==='KeyM')toggleMute();
+  if(CH&&CH.id==='mom'&&!e.repeat){if(e.code==='Space'||e.code==='KeyJ')CH.qDash=true;if(e.code==='KeyE'||e.code==='KeyK')CH.qRoar=true;}
   if(state==='levelup'&&/^Digit[123]$/.test(e.code))chooseIdx(+e.code.slice(-1)-1);
 });
 addEventListener('keyup',e=>{keys[e.code]=false;});
@@ -422,7 +415,7 @@ function newGame(isPractice,ch){
   if(CH&&CH.id==='mom')initMomMode();
   else{applySkill(CH&&CH.id==='single'?CH.weapon:C.w);if(C.apply)C.apply();}
   if(CH&&CH.id==='glass'){P.maxHp=10;P.hp=10;}
-  $('momBtns').classList.toggle('hidden',!(CH&&CH.id==='mom'&&IS_TOUCH));
+  $('momBtns').classList.toggle('hidden',!(CH&&CH.id==='mom'&&IS_TOUCH));cv.style.cursor=CH&&CH.id==='mom'?'none':'';aim.active=false;
   decos=[];for(let i=0;i<70;i++)decos.push({k:Math.random()<0.35?'rug':Math.random()<0.6?'ball':'doodle',x:rand(80,WORLD-80),y:rand(80,WORLD-80),s:rand(0.7,1.5),c:pick(['#e8a0a0','#a0c4e8','#b5dfa0','#f2d27a','#d0b0e8']),r:rand(0,6.28)});
   if(practice){
     P.lv=31;pending=30;P.next=xpNeed(P.lv);wave=BOSS_WAVE;practiceWait=true;
@@ -610,6 +603,7 @@ function chalkBoom(e,hitsPlayer){
   else for(const o of enemies){if(o===e||o.dead||o.boss)continue;const dx=o.x-e.x,dy=o.y-e.y,d=Math.hypot(dx,dy)||1;if(d<70+o.r)hurtEnemy(o,22,dx/d*200,dy/d*200,true);}
 }
 function dropGem(x,y,v){
+  if(!(v>0))return;
   if(gems.length>450){const g=gems[Math.floor(Math.random()*gems.length)];if(g.kind==='xp'){g.v+=v;return;}}
   gems.push({kind:'xp',x,y,v,mag:false,sp:0,seed:Math.random()*6});
 }
@@ -861,7 +855,7 @@ function update(dt){
   if(P.kx||P.ky){P.x+=P.kx*dt;P.y+=P.ky*dt;const k=Math.exp(-7*dt);P.kx*=k;P.ky*=k;if(Math.abs(P.kx)+Math.abs(P.ky)<8){P.kx=0;P.ky=0;}
     if(Math.random()<dt*30)parts.push({x:P.x+rand(-6,6),y:P.y+14,vx:-P.kx*0.1,vy:-P.ky*0.1-20,life:0.35,max:0.35,c:'rgba(200,170,130,.75)',s:rand(4,7),rot:0,vr:0,kind:'cloud'});}
   P.slowT=Math.max(0,(P.slowT||0)-dt);
-  if(P.dashT>0){P.dashT-=dt;P.x+=Math.cos(P.faceAng)*760*dt;P.y+=Math.sin(P.faceAng)*760*dt;
+  if(P.dashT>0){P.dashT-=dt;const da=P.dashAng??P.faceAng;P.x+=Math.cos(da)*760*dt;P.y+=Math.sin(da)*760*dt;
     for(const e of enemies){if(e.dead||!e.kid||P.dashHit.has(e))continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;if(d<e.r+P.r+12){P.dashHit.add(e);e.stun=Math.max(e.stun,1.0);hurtEnemy(e,55,dx/d*500,dy/d*500);}}
     if(Math.random()<0.7)parts.push({x:P.x+rand(-10,10),y:P.y+16,vx:rand(-30,30),vy:rand(-40,-10),life:0.4,max:0.4,c:'rgba(200,170,130,.75)',s:rand(6,10),rot:0,vr:0,kind:'cloud'});}
   P.moving=!!(ix||iy)&&!(P.stun>0)&&!(P.knockT>0)&&!(P.dashT>0);
@@ -948,7 +942,7 @@ function update(dt){
       for(const o of a){if(o===e)continue;const dx=e.x-o.x,dy=e.y-o.y,rr=(e.r+o.r)*0.85,d2=dx*dx+dy*dy;
         if(d2<rr*rr&&d2>0.01){const d=Math.sqrt(d2),push=(rr-d)*0.5;e.x+=dx/d*push;e.y+=dy/d*push;}}}
   }
-  enemies=enemies.filter(e=>!e.dead);
+  enemies=enemies.filter(e=>!e.dead);cellN=0;for(const e of enemies)if(e.cell)cellN++;
 
   // 敌方子弹
   for(const b of ebul){
@@ -1258,7 +1252,7 @@ function render(){
   ctx.fillStyle='#3a2e3a';ctx.fillRect(0,0,VW,VH);
   if(!P){return;}
   const dg=danger(),hb=dg>0?heartBeat():0,ZZ=Z*(1+0.018*hb*dg);
-  camX=P.x-VW/ZZ/2;camY=P.y-VH/ZZ/2;
+  camX=P.x-VW/ZZ/2;camY=P.y-VH/ZZ/2;curZ=ZZ;
   const sx=shake?rand(-shake,shake):0,sy=shake?rand(-shake,shake):0;
   ctx.save();ctx.scale(ZZ,ZZ);ctx.translate(-camX+sx,-camY+sy);
   // 地板
@@ -1338,7 +1332,7 @@ function render(){
       ctx.fillStyle=f.crit?'#ffe14d':'#ffffff';ctx.beginPath();for(let i=0;i<8;i++){const ang=i*Math.PI/4,rad=i%2?r*0.22:r;ctx.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad);}ctx.closePath();ctx.fill();
       ctx.fillStyle=f.crit?'#ff8a00':'#fff6c8';circ(0,0,r*0.3);ctx.fill();ctx.restore();ctx.globalAlpha=1;}
     else if(f.k==='ink'){const a=1-p;ctx.strokeStyle='rgba(31,58,147,'+a+')';ctx.lineWidth=6*a+1;circ(f.x,f.y,f.r*(0.4+0.6*Math.sqrt(p)));ctx.stroke();ctx.fillStyle='rgba(31,58,147,'+(0.35*a)+')';circ(f.x,f.y,f.r*(0.4+0.6*Math.sqrt(p)));ctx.fill();}
-    else if(f.k==='mroar'){const r=f.r*Math.sqrt(p),a=1-p;ctx.strokeStyle='rgba(255,60,60,'+a+')';ctx.lineWidth=12*a+2;circ(P.x,P.y,r);ctx.stroke();ctx.fillStyle='rgba(200,20,20,'+a+')';ctx.font='bold 22px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';for(let i=0;i<8;i++){const an=i/8*6.283+p*2;ctx.fillText('吼',P.x+Math.cos(an)*r,P.y+Math.sin(an)*r);}}
+    else if(f.k==='mroar'){const r=f.r*Math.sqrt(p),a=1-p,A=f.a??0;ctx.fillStyle='rgba(255,60,60,'+(0.2*a)+')';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.arc(f.x,f.y,r,A-ROAR_HALF,A+ROAR_HALF);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,60,60,'+a+')';ctx.lineWidth=12*a+2;ctx.beginPath();ctx.arc(f.x,f.y,r,A-ROAR_HALF,A+ROAR_HALF);ctx.stroke();ctx.fillStyle='rgba(200,20,20,'+a+')';ctx.font='bold 22px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';for(let i=0;i<5;i++){const an=A-ROAR_HALF+i/4*ROAR_HALF*2;ctx.fillText('吼',f.x+Math.cos(an)*r,f.y+Math.sin(an)*r);}}
     else if(f.k==='pop'){ctx.strokeStyle='rgba('+f.c+','+(1-p)+')';ctx.lineWidth=4*(1-p)+1;circ(f.x,f.y,f.r*(0.3+0.7*Math.sqrt(p)));ctx.stroke();}
     else if(f.k==='stamp'){const s=p<0.15?2-p/0.15:1,a=p>0.7?(1-p)/0.3:1;ctx.save();ctx.translate(f.x,f.y-20);ctx.rotate(-0.2);ctx.scale(s,s);ctx.globalAlpha=a;ctx.font='bold '+f.s+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(f.txt,0,0);ctx.fillStyle=f.c;ctx.fillText(f.txt,0,0);ctx.restore();ctx.globalAlpha=1;}
     else if(f.k==='nova'){ctx.save();ctx.globalCompositeOperation='lighter';const r=f.r*Math.sqrt(p);glow(f.x,f.y,r*1.2,'#5fd8ff',0.6*(1-p));ctx.strokeStyle='rgba(180,240,255,'+(1-p)+')';ctx.lineWidth=14*(1-p)+2;circ(f.x,f.y,r);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,'+(1-p)+')';ctx.lineWidth=3;circ(f.x,f.y,r*0.8);ctx.stroke();
@@ -1367,6 +1361,7 @@ function render(){
   ctx.globalAlpha=1;
   // 气泡
   for(const e of enemies)if(e.boss&&e.sayT>0&&!(e.entering>0))drawBubble(e.x,Math.max(e.y-e.r*2.35,camY+110/ZZ),e.say);
+  drawAimInd();
   if(P.isMom&&P.sayT>0)drawBubble(P.x,P.y-90,P.say);
   if(momDefeat)drawBubble(momDefeat.x,momDefeat.y-150,'……好吧，今天可以玩半小时。');
   ctx.restore();
@@ -1413,7 +1408,7 @@ function drawHUD(dg,hb){
   ctx.textAlign='center';ctx.font='24px '+FONT;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=4;
   let wt=wave<BOSS_WAVE?(waveClear?'第 '+wave+' / '+BOSS_WAVE+' 波 · 剩余 '+remainN+' 只':'第 '+wave+' / '+BOSS_WAVE+' 波  '+fmt(WAVE_LEN-waveT)):'第 '+BOSS_WAVE+' 波 · 妈妈';
   if(wave>=BOSS_WAVE&&(boss||momDefeat))wt='';
-  if(P.isMom)wt='抓到 '+CH.caught+' / '+CH.target+'   剩余 '+fmt(CH.limit-time);
+  if(P.isMom)wt='抓到 '+Math.min(CH.caught,CH.target)+' / '+CH.target+'   剩余 '+fmt(CH.limit-time);
   else if(CH&&CH.id==='survive'&&!momDefeat)wt=bossSeq?(boss&&!(boss.entering>0)?'妈妈到家！再撑 '+fmt(60-CH.momT):'妈妈快到家了……'):'限时生存 · 妈妈 '+fmt(SURV_LEN-time)+' 后到家';
   if(wt){ctx.strokeText(wt,VW/2,30);ctx.fillStyle=wave>=BOSS_WAVE?'#ff6b6b':waveClear?'#ffd84d':'#fff';ctx.fillText(wt,VW/2,30);}
   // Boss血条（妈妈 / 考试）
@@ -1429,14 +1424,14 @@ function drawHUD(dg,hb){
     if(bb===boss){ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(x+w/2-1,y,2,20);}
     ctx.fillStyle='#fff';ctx.font='bold 13px '+BODYF;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.6)';const nm=bb===boss?'妈妈 · 作业监督大魔王'+(boss.phase2?'（暴怒）':''):'★ '+bb.name+'（'+bb.sub+'）★  '+Math.ceil(bb.hp)+' / '+Math.ceil(bb.maxHp);ctx.strokeText(nm,VW/2,y+10.5);ctx.fillText(nm,VW/2,y+10.5);}
   // 清怪阶段：屏幕边缘箭头指向剩下的作业怪
-  if(waveClear&&remainN>0&&remainN<=15){ctx.save();let shown=0;
+  if((waveClear&&remainN>0&&remainN<=15)||P.isMom){ctx.save();let shown=0;
     for(const e of enemies){if(e.dead||e.chalk)continue;const sx=(e.x-camX)*Z,sy=(e.y-camY)*Z;if(sx>0&&sx<VW&&sy>0&&sy<VH)continue;
-      const cx=VW/2,cy=VH/2,a=Math.atan2(sy-cy,sx-cx),m=40,t=Math.min((VW/2-m)/Math.abs(Math.cos(a)||1e-6),(VH/2-m)/Math.abs(Math.sin(a)||1e-6));
+      const cx=VW/2,cy=VH/2,a=Math.atan2(sy-cy,sx-cx),ca=Math.cos(a),sa=Math.sin(a),L=36,R=VW-36,T=78,B=VH-(P.isMom?110:70),t=Math.min(ca>0?(R-cx)/ca:ca<0?(L-cx)/ca:1e9,sa>0?(B-cy)/sa:sa<0?(T-cy)/sa:1e9);
       ctx.save();ctx.translate(cx+Math.cos(a)*t,cy+Math.sin(a)*t);ctx.rotate(a);ctx.fillStyle=e.elite?'#ff4d4d':'#ffd84d';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-8,-10);ctx.lineTo(-3,0);ctx.lineTo(-8,10);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();if(++shown>=10)break;}
     ctx.restore();}
   // 妈妈模式技能栏
-  if(P.isMom){const items=[['冲撞','空格',CH.dashCD,4],['怒吼','E',CH.roarCD,8]];let x=12;const y=VH-58;
+  if(P.isMom){const items=[['冲撞','空格',CH.dashCD,4],['怒吼','E',CH.roarCD,7]];if(IS_TOUCH)items.length=0;let x=12;const y=VH-58;
     for(const [n,k,cd,mx] of items){ctx.fillStyle='rgba(255,253,244,.92)';rr(x,y,70,48,10);ctx.fill();ctx.strokeStyle=cd>0?'#999':'#e0342f';ctx.lineWidth=2.5;ctx.stroke();
       if(cd>0){ctx.fillStyle='rgba(0,0,0,.25)';rr(x,y+48*(1-cd/mx),70,48*cd/mx,10);ctx.fill();}
       ctx.fillStyle='#2b2b2b';ctx.font='16px '+FONT;ctx.textAlign='center';ctx.fillText(n,x+35,y+19);ctx.font='11px '+BODYF;ctx.fillStyle='#777';ctx.fillText(cd>0?cd.toFixed(1)+' 秒':'['+k+']',x+35,y+37);x+=78;}}
@@ -1460,7 +1455,7 @@ function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%
 
 /* ================= 每日挑战 ================= */
 const CHALLENGES=[
-  {id:'mom',n:'扮演妈妈',i:'👩',short:'3 分钟内抓回 40 个孩子！',d:'这次你是妈妈！3 分钟内抓回 40 个到处乱跑的孩子。自动扔书、追踪拖鞋；空格 / J 冲撞，E / K 怒吼（震晕周围的孩子）。孩子会用铅笔反击，晕倒的孩子碰一下就能抓走。'},
+  {id:'mom',n:'扮演妈妈',i:'👩',short:'3 分钟内抓回 50 个孩子！',d:'这次你是妈妈！3 分钟内抓回 50 个到处乱跑的孩子。妈妈会自动扔书和追踪拖鞋；冲撞撞晕孩子，扇形怒吼震晕一片。晕倒的孩子碰一下就能抓走，孩子会用铅笔反击。<br>电脑：鼠标瞄准，空格冲撞、E 怒吼。手机：按住技能按钮拖动瞄准，松手释放（直接点一下会自动瞄准最近的孩子）。'},
   {id:'meeting',n:'家长会',i:'🏫',short:'噩梦难度，没有作业帮',d:'噩梦难度：怪物血量 +50%、伤害 +30%，没有作业帮，妈妈一登场就是暴怒状态。'},
   {id:'single',n:'单武器挑战',i:'🎯',short:'整局只有一件武器',d:'整局只会出现今天指定的武器「{w}」和被动卡，想办法把它进化吧。'},
   {id:'glass',n:'全高级卡',i:'💎',short:'卡牌效果翻倍，生命锁定 10',d:'所有普通卡都变成高级卡：选一张生效两次（武器一次升 2 级）！但生命上限锁定为 10。'},
@@ -1477,7 +1472,7 @@ function makeCH(id,daily,weapon){
   const ch={...base,daily:!!daily,weapon:weapon||todayChallenge().weapon,hpMul:1,dmgMul:1};
   if(id==='meeting'){ch.hpMul=1.5;ch.dmgMul=1.3;ch.noHelper=true;ch.momRage=true;}
   if(id==='hell'){ch.hpMul=1.8;ch.dmgMul=1.5;ch.noHelper=true;ch.momRage=true;}
-  if(id==='mom'){ch.caught=0;ch.target=40;ch.limit=180;ch.roarCD=0;ch.dashCD=0;ch.bookT=0.6;ch.slipT=1.5;}
+  if(id==='mom'){ch.caught=0;ch.target=50;ch.limit=180;ch.roarCD=0;ch.dashCD=0;ch.bookT=0.6;ch.slipT=1.5;}
   if(id==='survive'){ch.momT=0;ch.examDone={};ch.ringN=0;}
   return ch;
 }
@@ -1496,12 +1491,13 @@ function updHab(e,dt,dx,dy,d){
     case 'dash':if(d<280){e.habT=rand(3.5,5);e.hd={k:'tele',t:0.55,ang:Math.atan2(dy,dx)};return true;}e.habT=0.4;break;
     case 'word':if(d<340){e.habT=rand(4.5,6);zones.push({x:clamp(P.x+rand(-40,40),20,WORLD-20),y:clamp(P.y+rand(-40,40),20,WORLD-20),t:1.0,max:1.0,r:32,dmg:8,c:'#2fa36b',txt:pick(WORDS)});}else e.habT=0.5;break;
     case 'geo':if(d<320){e.habT=rand(5,7);zones.push({x:clamp(P.x+rand(-20,20),20,WORLD-20),y:clamp(P.y+rand(-20,20),20,WORLD-20),t:1.0,max:1.0,r:64,dmg:5,c:'#16a085',txt:pick(['地震','季风','台风','泥石流']),stun:0.4,slowP:2});}else e.habT=0.5;break;
-    case 'bio':if(d<520){e.habT=rand(5.5,7.5);for(let i=0;i<2;i++)makeCell(e.x+rand(-24,24),e.y+rand(-24,24));addText(e.x,e.y-e.r-10,'细胞分裂！','#7cb342',14);}else e.habT=0.5;break;
+    case 'bio':if(d<520&&cellN<30){e.habT=rand(5.5,7.5);for(let i=0;i<2;i++)makeCell(e.x+rand(-24,24),e.y+rand(-24,24));addText(e.x,e.y-e.r-10,'细胞分裂！','#7cb342',14);}else e.habT=0.5;break;
     default:e.habT=99;
   }
   return false;
 }
-function makeCell(x,y){if(enemies.length>520)return null;const e=makeEnemy('cell',clamp(x,10,WORLD-10),clamp(y,10,WORLD-10));e.cell=true;return e;}
+let cellN=0;
+function makeCell(x,y){if(enemies.length>520||cellN>=30)return null;cellN++;const e=makeEnemy('cell',clamp(x,10,WORLD-10),clamp(y,10,WORLD-10));e.cell=true;return e;}
 function drawCellE(e){ctx.save();ctx.translate(e.x,e.y);shadow(0,e.r,e.r*0.8);const w=1+Math.sin(time*8+(e.seed||0))*0.08;ctx.scale(w,2-w);
   ctx.fillStyle=e.flash>0?'#ffffff':'rgba(156,204,101,.9)';circ(0,0,e.r);ctx.fill();ctx.strokeStyle='#558b2f';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='#33691e';circ(e.r*0.25,-e.r*0.05,e.r*0.35);ctx.fill();ctx.fillStyle='#222';circ(-e.r*0.4,-e.r*0.2,1.6);ctx.fill();circ(-e.r*0.1,-e.r*0.28,1.6);ctx.fill();ctx.restore();}
@@ -1538,7 +1534,7 @@ function initMomMode(){
 }
 function makeKid(){
   const [x,y]=spawnPos(),r=Math.random(),k=r<0.55?'normal':r<0.8?'nerd':'imp';
-  const S={normal:[55,150,2.2],nerd:[45,135,2.6],imp:[40,205,3.4]}[k],sc=1+time/100;
+  const S={normal:[66,150,2.2],nerd:[54,135,2.6],imp:[48,205,3.4]}[k],sc=1+time/100;
   const pal=k==='nerd'?CHARS.hong:k==='imp'?CHARS.gang:pick([CHARS.ming,CHARS.zhuang]);
   const e={kid:true,kk:k,type:'kid',name:'',color:pal.shirt,pal,x,y,r:13,hp:S[0]*sc,maxHp:S[0]*sc,spd:S[1]*rand(0.92,1.08),dmg:0,xp:0,kx:0,ky:0,flash:0,eraserCD:0,slow:0,seed:Math.random()*10,face:1,age:1,res:0,stun:0,shootT:rand(1,S[2]),cd:S[2],wx:x,wy:y,wT:0};
   enemies.push(e);return e;
@@ -1576,7 +1572,7 @@ function drawKid(e){
 }
 function drawMomPlayer(){
   const p=P;if(p.inv>0&&!(p.dashT>0)&&Math.floor(time*22)%2===0)ctx.globalAlpha=0.5;
-  drawMom({x:p.x,y:p.y-8,r:36,face:p.face,z:0,phase2:false,sayT:p.sayT||0,act:p.dashT>0?{k:'dash',ang:p.faceAng}:null,flash:hurtFlash>0?0.1:0},false);ctx.globalAlpha=1;
+  drawMom({x:p.x,y:p.y-8,r:36,face:p.face,z:0,phase2:false,sayT:p.sayT||0,act:p.dashT>0?{k:'dash',ang:p.dashAng??p.faceAng}:null,flash:hurtFlash>0?0.1:0},false);ctx.globalAlpha=1;
 }
 function momModeUpdate(dt){
   const c=CH;P.sayT=Math.max(0,(P.sayT||0)-dt);
@@ -1587,15 +1583,36 @@ function momModeUpdate(dt){
   c.roarCD-=dt;c.dashCD-=dt;
   c.bookT-=dt;if(c.bookT<=0){const tg=nearestEnemy(P.x,P.y,560);if(tg){c.bookT=0.75;const a=Math.atan2(tg.y-P.y,tg.x-P.x);for(let i=0;i<3;i++){const aa=a+(i-1)*0.18;pbul.push({k:'mbook',x:P.x,y:P.y-10,vx:Math.cos(aa)*430,vy:Math.sin(aa)*430,r:12,dmg:26,life:1.3,pierce:0,hit:new Set(),rot:0,c:pick(['#e74c3c','#3498db','#27ae60','#f39c12'])});}play('throw');}else c.bookT=0.1;}
   c.slipT-=dt;if(c.slipT<=0){const tg=nearestEnemy(P.x,P.y,700);if(tg){c.slipT=2.2;const a=Math.atan2(tg.y-P.y,tg.x-P.x);pbul.push({k:'mslip',x:P.x,y:P.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420,r:14,dmg:40,life:2.6,pierce:3,hit:new Set(),rot:0});play('throw');}else c.slipT=0.2;}
-  if(keys.Space||keys.KeyJ||c.wantDash)momDash();
-  if(keys.KeyE||keys.KeyK||c.wantRoar)momRoar();
-  c.wantDash=c.wantRoar=false;
+  if(c.qDash||c.qRoar||keys.Space||keys.KeyJ||keys.KeyE||keys.KeyK){const ka=mouse.in?mouseWorldAng():autoAng();if(c.qDash||keys.Space||keys.KeyJ)momDash(ka);if(c.qRoar||keys.KeyE||keys.KeyK)momRoar(ka);c.qDash=c.qRoar=false;}
   $('mbDash').textContent=c.dashCD>0?'冲撞 '+c.dashCD.toFixed(1):'冲撞';$('mbRoar').textContent=c.roarCD>0?'怒吼 '+c.roarCD.toFixed(1):'怒吼';
   $('mbDash').classList.toggle('cd',c.dashCD>0);$('mbRoar').classList.toggle('cd',c.roarCD>0);
 }
-function momDash(){const c=CH;if(c.dashCD>0||P.dashT>0||P.stun>0)return;c.dashCD=4;P.dashT=0.38;P.dashHit=new Set();P.inv=Math.max(P.inv,0.45);play('swing');shake=Math.max(shake,5);P.sayT=0.8;P.say='站住！';}
-function momRoar(){const c=CH;if(c.roarCD>0)return;c.roarCD=8;play('roar');shake=12;fx.push({k:'mroar',x:P.x,y:P.y,r:300,t:0,dur:0.6});P.sayT=1.2;P.say='写——作——业——！';
-  for(const e of enemies){if(e.dead||!e.kid)continue;if(Math.hypot(e.x-P.x,e.y-P.y)<300){e.stun=1.6;hurtEnemy(e,30,0,0);}}}
+function momDash(a){const c=CH;if(c.dashCD>0||P.dashT>0||P.stun>0)return;c.dashCD=4;P.dashT=0.38;P.dashAng=a;P.face=Math.cos(a)<0?-1:1;P.dashHit=new Set();P.inv=Math.max(P.inv,0.45);play('swing');shake=Math.max(shake,5);P.sayT=0.8;P.say='站住！';}
+const ROAR_R=340,ROAR_HALF=1.05;
+function momRoar(a){const c=CH;if(c.roarCD>0)return;c.roarCD=7;play('roar');shake=12;fx.push({k:'mroar',x:P.x,y:P.y,r:ROAR_R,a,t:0,dur:0.6});P.sayT=1.2;P.say='写——作——业——！';P.face=Math.cos(a)<0?-1:1;
+  for(const e of enemies){if(e.dead||!e.kid)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<90||(d<ROAR_R&&Math.abs(angDiff(Math.atan2(dy,dx),a))<ROAR_HALF)){e.stun=1.8;hurtEnemy(e,30,0,0);}}}
+const mouse={x:0,y:0,in:false};let curZ=1;
+cv.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.in=true;});
+cv.addEventListener('mouseleave',()=>{mouse.in=false;});
+function mouseWorldAng(){return Math.atan2(camY+mouse.y/curZ-P.y,camX+mouse.x/curZ-P.x);}
+function autoAng(){const t=nearestEnemy(P.x,P.y,700);return t?Math.atan2(t.y-P.y,t.x-P.x):P.faceAng;}
+const aim={active:false,kind:null,ang:0,manual:false,id:null,sx:0,sy:0};
+function bindAim(btn,kind){
+  btn.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();if(!(CH&&P&&P.isMom))return;const t=e.changedTouches[0];Object.assign(aim,{active:true,kind,id:t.identifier,sx:tx(t),sy:ty(t),manual:false,ang:autoAng()});},{passive:false});
+  btn.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===aim.id){const dx=tx(t)-aim.sx,dy=ty(t)-aim.sy;if(Math.hypot(dx,dy)>14){aim.ang=Math.atan2(dy,dx);aim.manual=true;}}},{passive:false});
+  btn.addEventListener('touchend',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===aim.id&&aim.active){const a=aim.manual?aim.ang:autoAng();aim.active=false;if(CH&&P&&P.isMom&&state==='play'){if(kind==='dash')momDash(a);else momRoar(a);}}},{passive:false});
+  btn.addEventListener('touchcancel',()=>{aim.active=false;},{passive:false});
+}
+function drawAimInd(){
+  if(!P.isMom||state!=='play')return;let k=null,a=0;
+  if(aim.active){k=aim.kind;a=aim.ang;}else if(mouse.in){a=mouseWorldAng();k='cursor';}
+  if(!k)return;ctx.save();ctx.translate(P.x,P.y);
+  if(k==='dash'){ctx.rotate(a);ctx.fillStyle='rgba(255,255,255,.28)';ctx.fillRect(0,-22,290,44);ctx.strokeStyle='rgba(224,52,47,.9)';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(0,-22,290,44);ctx.setLineDash([]);}
+  else if(k==='roar'){ctx.fillStyle='rgba(255,60,60,.18)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,ROAR_R,a-ROAR_HALF,a+ROAR_HALF);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(224,52,47,.9)';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.stroke();ctx.setLineDash([]);}
+  else{const wx=camX+mouse.x/curZ-P.x,wy=camY+mouse.y/curZ-P.y;ctx.strokeStyle='rgba(224,52,47,.45)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(wx,wy);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(224,52,47,.9)';ctx.lineWidth=2.5;circ(wx,wy,11);ctx.stroke();ctx.beginPath();ctx.moveTo(wx-16,wy);ctx.lineTo(wx-6,wy);ctx.moveTo(wx+6,wy);ctx.lineTo(wx+16,wy);ctx.moveTo(wx,wy-16);ctx.lineTo(wx,wy-6);ctx.moveTo(wx,wy+6);ctx.lineTo(wx,wy+16);ctx.stroke();}
+  ctx.restore();
+}
 function momModeWin(){CH.won=true;winT=2.5;banner('全部抓回来了！','都给我回屋写作业！','#ffd84d',2.6,true);play('win');for(const o of enemies)if(!o.dead&&o.kid){o.stun=9;}ebul=[];}
 
 // ---------- 成绩 ----------
@@ -1608,16 +1625,15 @@ function chScore(win){
 }
 function chResultHTML(win){
   if(!CH)return '';const s=chScore(win);
-  if(!CH.daily)return `<br>挑战「${CH.n}」（试玩，不计入今日成绩）：<b>${s.t}</b>`;
+  if(!CH.daily||todayChallenge().id!==CH.id)return `<br>挑战「${CH.n}」：<b>${s.t}</b>（不计入今日成绩）`;
   let d=loadDaily();if(!d||d.date!==todayStr()||d.id!==CH.id)d={date:todayStr(),id:CH.id,best:null,tries:0};
   d.tries++;if(!d.best||s.v>d.best.v)d.best=s;if(win)d.cleared=true;saveDaily(d);
   return `<br>📅 今日挑战「${CH.n}」：<b>${s.t}</b>　今日最佳：<b>${d.best.t}</b>`;
 }
 function renderDaily(){
   const t=todayChallenge(),c=CHALLENGES.find(x=>x.id===t.id),d=loadDaily(),best=d&&d.date===todayStr()&&d.id===t.id?d:null;
-  $('dailyToday').innerHTML=`<div class="entry x dtoday"><div class="pic">${c.i}</div><div><div class="meta">${todayStr()} 的挑战（每天自动更换）</div><h3>${c.n}</h3><p>${chDesc(c,t.weapon)}</p><div class="meta">${best?'今日最佳：<span class="own">'+best.best.t+'</span>（已挑战 '+best.tries+' 次）'+(best.cleared?' · ✅ 已通关':''):'今天还没挑战过'}</div></div></div>`;
-  $('dailyOthers').innerHTML=CHALLENGES.filter(o=>o.id!==t.id).map(o=>`<div class="entry"><div class="pic">${o.i}</div><div><h3>${o.n}</h3><p>${chDesc(o,t.weapon)}</p><button class="tab" data-try="${o.id}">试玩</button></div></div>`).join('');
-  for(const b of $('dailyOthers').querySelectorAll('[data-try]'))b.onclick=()=>{initAudio();goLandscape();newGame(false,makeCH(b.dataset.try,false,t.weapon));};
+  $('dailyToday').innerHTML=`<div class="entry x dtoday"><div class="pic">${c.i}</div><div><div class="meta">${todayStr()} 的挑战</div><h3>${c.n}</h3><p>${chDesc(c,t.weapon)}</p><div class="meta">${best?'今日最佳：<span class="own">'+best.best.t+'</span>（已挑战 '+best.tries+' 次）'+(best.cleared?' · ✅ 已通关':''):'今天还没挑战过'}</div></div></div>`;
+
 }
 
 /* ================= 界面流程 ================= */
@@ -1648,7 +1664,7 @@ function togglePause(){
 }
 function toggleMute(){muted=!muted;if(master)master.gain.value=muted?0:0.6;$('btnMute').textContent=muted?'🔇':'🔊';try{localStorage.setItem('battleMomMute',muted?'1':'0');}catch(e){}}
 try{if(localStorage.getItem('battleMomMute')==='1'){muted=true;$('btnMute').textContent='🔇';}}catch(e){}
-function statsHTML(){if(P.isMom)return `抓回孩子 <b>${CH.caught} / ${CH.target}</b>　用时 <b>${fmt(time)}</b>`;return `坚持到 <b>第 ${wave} 波</b>　等级 <b>Lv ${P.lv}</b><br>击败作业 <b>${kills}</b> 份　用时 <b>${fmt(time)}</b>`;}
+function statsHTML(){if(P.isMom)return `抓回孩子 <b>${Math.min(CH.caught,CH.target)} / ${CH.target}</b>　用时 <b>${fmt(time)}</b>`;return `坚持到 <b>第 ${wave} 波</b>　等级 <b>Lv ${P.lv}</b><br>击败作业 <b>${kills}</b> 份　用时 <b>${fmt(time)}</b>`;}
 function gameOver(){
   state='over';stopMusic();play('lose');saveBest(false);
   const momHere=!!boss;
@@ -1662,7 +1678,7 @@ function showWin(){state='win';saveBest(true);
   $('winQuote').textContent=P.isMom?'“都给我回屋写作业！今天谁也别想玩！”':CH&&CH.id==='survive'&&CH.momT>=60?'妈妈：“……算你厉害，今天先放过你。”':'妈妈：“……好吧好吧，今天可以玩半小时。不过明天作业要先写完！”';
   $('momBtns').classList.add('hidden');
   $('winStats').innerHTML=statsHTML()+chResultHTML(true);$('ui').classList.add('hidden');$('win').classList.remove('hidden');}
-function toMenu(){stopMusic();$('momBtns').classList.add('hidden');if(AC&&AC.state==='suspended')AC.resume();state='menu';hideAll();$('ui').classList.add('hidden');$('menu').classList.remove('hidden');}
+function toMenu(){stopMusic();$('momBtns').classList.add('hidden');cv.style.cursor='';if(AC&&AC.state==='suspended')AC.resume();state='menu';hideAll();$('ui').classList.add('hidden');$('menu').classList.remove('hidden');}
 const CODEX_E=[
   {id:'geo',n:'地理作业',d:'只在地狱挑战出现。会在你脚下引发地震 / 季风，砸中会眩晕并减速。',m:'地狱 · 初中家长会'},
   {id:'hist',n:'历史作业',d:'只在地狱挑战出现。第一次被打倒会“历史重演”，带着六成血量原地复活。',m:'地狱 · 初中家长会'},
@@ -1753,9 +1769,7 @@ for(const b of document.querySelectorAll('.again'))b.onclick=()=>{initAudio();ne
 $('btnDaily').onclick=()=>{$('menu').classList.add('hidden');renderDaily();$('daily').classList.remove('hidden');};
 $('btnDailyGo').onclick=()=>{const t=todayChallenge();initAudio();goLandscape();newGame(false,makeCH(t.id,true,t.weapon));};
 $('btnDailyClose').onclick=()=>{$('daily').classList.add('hidden');$('menu').classList.remove('hidden');};
-const mbH=(k)=>e=>{e.preventDefault();if(CH&&P&&P.isMom)CH[k]=true;};
-$('mbDash').addEventListener('touchstart',mbH('wantDash'),{passive:false});$('mbRoar').addEventListener('touchstart',mbH('wantRoar'),{passive:false});
-$('mbDash').onclick=mbH('wantDash');$('mbRoar').onclick=mbH('wantRoar');
+bindAim($('mbDash'),'dash');bindAim($('mbRoar'),'roar');
 for(const b of document.querySelectorAll('.tomenu'))b.onclick=toMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause();});
 
