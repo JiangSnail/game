@@ -931,22 +931,22 @@ function frostBody(f,side){const W=66,H=78;return kPaint(W,H,(set,has)=>{const e
  // 头：粗眉骨、发光双眼、上翘冰獠牙、冰晶头冠、霜白胡须
  if(!side){ell(32.5,15,8.5,9,FR_SK,.84);for(let x=25;x<41;x++){set(x,13,FR_SK[0]);set(x,12,FR_SK[3]);}set(24,12,FR_SK[1]);set(41,12,FR_SK[1]);
   for(const ex of [28,36]){set(ex,15,'#e8ffff');set(ex+1,15,'#7af0ff');set(ex,16,'#3ac8f0');set(ex+1,16,'#1a7ab0');}
-  for(let x=27;x<39;x++){const len=3+Math.round(Math.abs(Math.sin(x*1.9))*4);for(let y=20;y<20+len;y++)set(x,y,y>20+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
+  for(let x=28;x<38;x++){const len=2+(x%2);for(let y=20;y<20+len;y++)set(x,y,y>20+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
   for(let x=29;x<37;x++){set(x,19,'#122030');}for(const [tx,s] of [[29,-1],[36,1]])for(let k=0;k<4;k++){set(tx+s*Math.round(k*.3),19-k,FR_FUR[4]);set(tx+s*Math.round(k*.3)+s,19-k,FR_ICE[3]);}
-  frostCrown(set,32.5,8,[[-6,5,1.6,-.35],[-3,8,1.9,-.15],[0,11,2.2,0],[3,8,1.9,.15],[6,5,1.6,.35]]);}
+  frostCrown(set,32.5,8,[[-4,5,1.7,-.3],[0,8,2.1,0],[4,5,1.7,.3]]);}
  else{ell(33,15,7.8,8.6,FR_SK,.84);ell(39.5,18.5,3.6,3,FR_SK,.8);for(let x=31;x<42;x++){set(x,12,FR_SK[0]);set(x,11,FR_SK[3]);}set(42,12,FR_SK[1]);
   set(37,14,'#e8ffff');set(38,14,'#7af0ff');set(37,15,'#3ac8f0');set(38,15,'#1a7ab0');for(let x=38;x<43;x++)set(x,20,'#122030');
   for(let k=0;k<4;k++){set(41+Math.round(k*.3),20-k,FR_FUR[4]);set(42+Math.round(k*.3),20-k,FR_ICE[3]);}
-  for(let x=30;x<41;x++){const len=3+Math.round(Math.abs(Math.sin(x*1.7))*4);for(let y=21;y<21+len;y++)set(x-Math.round((y-21)*.3),y,y>21+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
-  frostCrown(set,31,8,[[-6,5,1.6,-.55],[-3,8,1.9,-.4],[0,10,2.1,-.25],[3,7,1.8,-.1],[6,4,1.4,.05]]);}});}
+  for(let x=31;x<40;x++){const len=2+(x%2);for(let y=21;y<21+len;y++)set(x-Math.round((y-21)*.3),y,y>21+len-2?FR_ICE[4]:FR_FUR[(x+y)%2?3:4]);}
+  frostCrown(set,31,8,[[-4,5,1.6,-.5],[0,8,2,-.3],[4,5,1.5,-.1]]);}});}
 // 手臂（朝下垂，枢轴在顶部中央）：冰肩甲、粗上臂、毛皮肘环、冰护腕、大拳头、拳下不规则冰刺
 const FRARM={};
 function frostArmSpr(near){if(FRARM[near])return FRARM[near];const W=26,H=50;return FRARM[near]=kPaint(W,H,(set)=>{const ell=frostEll(set),SKN=near?FR_SK:FR_SK.slice(0,4),FUR=near?FR_FUR:FR_FUR.slice(0,4),ICE=near?FR_ICE:FR_ICE.slice(0,4),c=13;
  ell(c,11,6.4,9,SKN);ell(c,20.5,6,2.6,FUR,.7);
  for(let y=22;y<31;y++){const hw=6.4+(y-22)*.06;for(let x=Math.floor(c-hw);x<c+hw;x++){const nx=(x+.5-c)/hw;set(x,y,kRamp(SKN,kLit(nx,0,.8)+.1,Math.abs(nx)>.82));}}
- for(let y=24;y<29;y++)for(let x=c-7;x<c+7;x++){if((x+y)%4===0)continue;set(x,y,x<c-2?ICE[3]:x<c+3?ICE[2]:ICE[1]);}
+ for(let y=24;y<29;y++)for(let x=c-7;x<c+7;x++){set(x,y,y===24?ICE[ICE.length-1]:x<c-2?ICE[3]:x<c+3?ICE[2]:ICE[1]);}
  ell(c,34.5,7.4,5.6,FUR,.8);for(const x of [c-4,c,c+4])set(x,37,FUR[1]);
- for(const [x,y,l,w,sl] of [[c-6,38,7,1.6,-.4],[c-3,39,11,2.1,-.12],[c,40,7,1.5,.05],[c+3,39,10,2,.18],[c+6,37,6,1.4,.45],[c-8,31,6,1.4,-.7],[c+8,30,5,1.3,.7]])frostSpike(set,x,y,l,w,sl);
+ for(const [x,y,l,w,sl] of [[c-3,39,5,1.5,-.12],[c+3,39,5,1.5,.12]])frostSpike(set,x,y,l,w,sl);
  if(near){for(let y=0;y<9;y++)for(let x=c-8;x<c+9;x++){const nx=(x+.5-c)/8.5,ny=(y+.5-4)/5;if(nx*nx+ny*ny>1)continue;set(x,y,nx<-.2?FR_ICE[3]:nx<.4?FR_ICE[2]:FR_ICE[1]);}set(c-4,2,FR_ICE[4]);set(c-3,1,FR_ICE[4]);}});}
 let FRARMW=null;function frostArmWhite(near){FRARMW=FRARMW||{};if(FRARMW[near])return FRARMW[near];const s=frostArmSpr(near),c=document.createElement('canvas');c.width=s.width;c.height=s.height;const g=c.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);return FRARMW[near]=c;}
 function frostArt(f){return frostBody(f,0);}
@@ -1226,7 +1226,7 @@ const MOB_ART={
  crocodile:f=>spr(24,9,g=>{const C=['#1a3a1a','#3a6a2a','#4e8436','#6aa04a'];R(g,5,6+f,2,3,C[1]);R(g,15,6+(1-f),2,3,C[1]);blob(g,11,4.5,8,2.6,C,2);ln(g,0,4,4,4,C[1]);ln(g,0,5,3,5,C[0]);R(g,18,3,6,3,C[1]);R(g,18,3,6,1,C[2]);R(g,19,2,1,1,'#e8d040');for(let x=19;x<24;x+=2)R(g,x,5,1,1,'#f4f0e0');for(let x=5;x<17;x+=3)R(g,x,2,1,1,C[0]);}),
  lavagolem:f=>spr(18,20,g=>{const C=['#1a1010','#3a2a28','#4e3a36','#6a504a'];R(g,4,15,3,5-f,C[1]);R(g,11,15,3,4+f,C[1]);blob(g,9,10,6.5,6,C,2);blob(g,9,3.5,3.5,3,C,3);blob(g,2.5,9+f,2.4,3.6,C,4);blob(g,15.5,10-f,2.4,3.6,C,5);
   [[6,7,9,12],[11,8,10,13],[7,13,12,15],[3,8,2,11]].forEach(([a,b2,c,d])=>ln(g,a,b2,c,d,'#ff8a2a'));R(g,7,3,2,1,'#ffe060');R(g,10,3,2,1,'#ffe060');R(g,8,11,2,2,'#ffc040');}),
- yeti:f=>spr(18,20,g=>{const C=['#7a8aa0','#c8d4e2','#e6eef6','#ffffff'];R(g,4,15,4,5-f,C[1]);R(g,11,15,4,4+f,C[1]);blob(g,9,10,6.8,6.2,C,2);blob(g,2.4,10+f,2.4,4.2,C,3);blob(g,15.6,10-f,2.4,4.2,C,4);blob(g,9,4,4,3.6,C,5);R(g,7,3,5,4,'#6a8ab0');R(g,7,4,1,1,'#ffffff');R(g,10,4,1,1,'#ffffff');R(g,8,6,3,1,'#2a3a50');R(g,8,6,1,1,'#ffffff');R(g,10,6,1,1,'#ffffff');}),
+ yeti:f=>yetiArt(f),
  villager:f=>spr(12,20,g=>{R(g,3,15,3,5-f,'#4a3a30');R(g,7,15,3,4+f,'#4a3a30');blob(g,6,11,4.2,5,['#4a2e18','#8a5a32','#a87244','#c89060'],2);blob(g,6,5,3.6,3.4,['#c8c0b8','#ece6de','#f8f4ee','#ffffff'],3);R(g,4,4,5,3,'#f0c8a0');R(g,5,5,1,1,'#2a2020');R(g,7,5,1,1,'#2a2020');R(g,2,9,8,1,'#f8f4ee');R(g,1,10+f,2,4,'#8a5a32');R(g,9,10-f+1,2,4,'#8a5a32');}),
  guard:f=>spr(14,21,g=>{R(g,4,16,3,5-f,'#3a3a44');R(g,8,16,3,4+f,'#3a3a44');blob(g,7,12,4.6,5.2,['#2a2a34','#7a7a88','#9a9aa8','#c8c8d4'],2);R(g,4,10,7,6,'#2a5aa0');R(g,4,10,7,1,'#4a8ad0');R(g,7,10,1,6,'#e8c04a');R(g,3,15,9,1,'#5a3a20');
   R(g,4,4,6,4,'#f0c8a0');R(g,5,5,1,1,'#2a2020');R(g,8,5,1,1,'#2a2020');blob(g,7,3.2,3.8,2.8,['#3a3a44','#8a8a96','#b4b4c0','#e4e4ee'],3);R(g,3,4,8,1,'#6a6a76');R(g,7,4,1,3,'#6a6a76');R(g,6,0,2,1,'#c83a3a');
@@ -1240,6 +1240,33 @@ const MSP={};
 const DSC={frostgiant:1.32};const MSC={knight:1,whale:1.8,whaleO:1.8,guard:1.2,cactusboss:1,merchant:1.2,pcamel:1.5,lavagolem:1.5,yeti:1.6,villager:1.2,camel:1.5,crocodile:1.35,turtle:1.15,monkey:1.1,penguin:1.2,slime:1.1,lavaslime:1.15,scorpion:1.1};
 const MFN={cactusboss:6,whale:4,whaleO:4,knight:4,rockgolem:3,rockling:3,frostgiant:8};
 // ---- 四足动物：剪影式像素绘制（非圆形身体）----
+// 雪怪：耸肩驼背、长臂垂地、深色手掌脚掌和白爪
+function yetiArt(f){const W=30,H=31,M=new Uint8Array(W*H),at=(x,y)=>x<0||y<0||x>=W||y>=H?0:M[y*W+x],put=(x,y,m)=>{if(x>=0&&y>=0&&x<W&&y<H)M[y*W+x]=m;};
+ const seg=(a,b,r0,r1,m)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,rr=Math.max(r0,r1)+1;for(let y=Math.floor(Math.min(a[1],b[1])-rr);y<=Math.max(a[1],b[1])+rr;y++)for(let x=Math.floor(Math.min(a[0],b[0])-rr);x<=Math.max(a[0],b[0])+rr;x++){const px=x+.5,py=y+.5;let t=((px-a[0])*dx+(py-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));const r=r0+(r1-r0)*t;if((px-a[0]-dx*t)**2+(py-a[1]-dy*t)**2<=r*r)put(x,y,m);}};
+ const ell=(cx,cy,rx,ry,m)=>{for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const a=(x+.5-cx)/rx,b=(y+.5-cy)/ry;if(a*a+b*b<=1)put(x,y,m);}};
+ const sw=f%2?1:-1;
+ // 远侧手臂（深色）
+ seg([6.5,10],[4+sw*.6,20],2.8,2.6,2);ell(4+sw*.6,22,2.6,2.3,6);
+ // 腿
+ seg([11,21],[10.5,26.6-(f%2?1:0)],3.4,3.1,1);seg([19,21],[19.5,26.6-(f%2?0:1)],3.4,3.1,1);
+ ell(10,28-(f%2?1:0),4,1.7,3);ell(20,28-(f%2?0:1),4,1.7,3);
+ // 躯干：宽肩窄腰
+ const hw=y=>y<9?5.5+(y-6)*.9:y<15?8.2:8.2-(y-15)*.3;for(let y=6;y<=23;y++){const w=hw(y),j=(y%3===0)?.6:0;for(let x=Math.floor(15-w-j);x<15+w+j;x++)put(x,y,1);}
+ // 头（埋在肩里）
+ ell(15,6,5.6,5,1);ell(15,7.8,4.2,3.2,3);for(let x=11;x<=19;x++)put(x,5,1);
+ // 近侧手臂
+ seg([23.5,10],[26-sw*.6,20],3,2.8,7);ell(26-sw*.6,22,2.8,2.4,3);
+ const SK=['#3e4c68','#5c6e92','#7e92b6'],FU=['#8c9cb4','#c6d2e2','#e8f0f8','#ffffff'],FD=['#6e7e98','#9eacc2','#b8c6d8'];
+ return kPaint(W,H,(set)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const m=at(x,y);if(!m)continue;let up=0;while(up<3&&at(x,y-up-1)===m)up++;let dn=0;while(dn<3&&at(x,y+dn+1)===m)dn++;
+  let c;if(m===7){c=up===0?FU[3]:dn===0?FU[0]:at(x-1,y)===1||!at(x-1,y)?FU[0]:at(x-2,y)===1?FU[1]:FU[2];}else if(m===1){c=up===0?FU[3]:dn===0?FU[0]:!at(x-1,y)||at(x-1,y)!==1?FU[1]:FU[2];if(up>0&&dn>0&&((x*5+y*3)%11===0))c=FU[1];if(up>0&&dn>0&&(at(x+1,y)===7||at(x-1,y)===2))c=FU[1];if(at(x,y+1)===3&&y<12)c=FU[0];}
+  else if(m===2||m===6)c=m===6?SK[0]:(up===0?FD[2]:dn===0?FD[0]:FD[1]);
+  else c=up===0?SK[2]:dn===0?SK[0]:SK[1];set(x,y,c);}
+  // 脸
+  for(const ex of [13,17]){set(ex,7,'#101828');set(ex,8,'#101828');set(ex,7,'#9ee8ff');}for(let x=12;x<=18;x++)set(x,5,FU[3]);for(let x=12;x<=18;x++)set(x,6,FU[1]);
+  for(let x=13;x<=17;x++)set(x,10,'#1a2030');set(13,10,'#f4f8ff');set(17,10,'#f4f8ff');set(15,9,SK[0]);
+  // 爪子
+  const hx=Math.round(26-sw*.6),fx=Math.round(4+sw*.6);for(const d of [-2,0,2])set(hx+d,24,'#f4f8ff');for(const d of [-1,1])set(fx+d,24,'#c8d4e2');
+  for(const [bx,lf] of [[10,f%2?1:0],[20,f%2?0:1]])for(const d of [-2,0,2])set(bx+d,29-lf,'#f4f8ff');});}
 function quad(W,H,o,f){const M=new Uint8Array(W*H),at=(x,y)=>x<0||y<0||x>=W||y>=H?0:M[y*W+x];
  const put=(x,y,m)=>{if(x>=0&&y>=0&&x<W&&y<H)M[y*W+x]=m;};
  const seg=(a,b,r0,r1,m)=>{const x0=Math.min(a[0],b[0])-Math.max(r0,r1)-1,x1=Math.max(a[0],b[0])+Math.max(r0,r1)+1,y0=Math.min(a[1],b[1])-Math.max(r0,r1)-1,y1=Math.max(a[1],b[1])+Math.max(r0,r1)+1,dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;
@@ -1420,7 +1447,7 @@ const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[
  sandworm:{n:'沙漠蠕虫',hp:1500,dmg:22,spd:130,r:32,hostile:1,boss:1,worm:1,bi:[],d:[['wormfang',1,1],['dscale',5,6],['sand',8,14],['bone',4,8],['ruby',1,3],['au',2,4]],w:0},
  frostgiant:{n:'冰霜巨人',hp:1100,dmg:24,spd:50,r:18,hostile:1,boss:1,frost:1,bi:[],d:[['ice',4,8],['frostfist',1,1],['icecore',1,1],['ruby',1,3]],w:0},
  jelly:{n:'水母',hp:8,dmg:5,spd:12,r:4,aggro:30,hostile:1,water:1,bi:[0,1],d:[['gel',1,1]],w:1}};
-for(const t in MSC)if(MD[t])MD[t].r=Math.round(MD[t].r*Math.sqrt(MSC[t])*1.1);
+{const RSC={...MSC,deer:1.5,bison:1.55,moose:1.65,bear:1.5,boar:1.2,wolf:1.2,goat:1.15};for(const t in RSC)if(MD[t])MD[t].r=Math.round(MD[t].r*Math.sqrt(RSC[t])*1.1);}
 
 // ============ 世界 ============
 class MMap extends Map{constructor(it){super();this.ck=new Set();if(it)for(const [k,v] of it)this.set(k,v);}set(k,v){if(NET.c&&NET.c.ok&&!NET.rx&&(this===mods||this===floors))NET.mq.push([this===mods?1:2,k,v]);const i=k.indexOf(',');this.ck.add(Math.floor(+k.slice(0,i)/CH)*131071+Math.floor(+k.slice(i+1)/CH));return super.set(k,v);}clear(){this.ck.clear();super.clear();}}
