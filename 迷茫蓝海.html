@@ -1405,7 +1405,7 @@ const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[
  swordfish:{n:'剑鱼',hp:45,dmg:20,spd:92,r:8,aggro:170,hostile:1,water:1,bi:[0],sea:1,minLD:18,d:[['swordfish',1,1]],w:1},
  whale:{n:'蓝鲸',hp:1400,dmg:28,spd:46,r:34,aggro:999,hostile:1,boss:1,water:1,whale:1,bi:[],d:[['whalemeat',5,8],['bone',6,10],['pearl',2,4],['seaheart',1,1],['ruby',2,4]],w:0},
  carpm:{n:'鲤鱼',hp:5,spd:30,r:3,flee:1,water:1,bi:[0,1],fresh:1,d:[['carp',1,1]],w:3},crucm:{n:'鲫鱼',hp:4,spd:32,r:3,flee:1,water:1,bi:[0,1],fresh:1,d:[['crucian',1,1]],w:3},mackm:{n:'鲭鱼',hp:5,spd:40,r:3,flee:1,water:1,bi:[0,1],sea:1,grp:2,d:[['mackerel',1,1]],w:2},
- knight:{n:'巨剑骑士',hp:760,dmg:19,spd:90,r:10,aggro:999,hostile:1,boss:1,knight:1,bi:[],d:[],w:0},
+ knight:{n:'巨剑骑士',hp:480,dmg:19,spd:90,r:10,aggro:999,hostile:1,boss:1,knight:1,bi:[],d:[],w:0},
  rockgolem:{n:'巨石怪',hp:2200,dmg:26,spd:38,r:20,hostile:1,boss:1,golem:1,bi:[],d:[],w:0},rockling:{n:'碎裂巨石怪',hp:800,dmg:20,spd:54,r:12,hostile:1,boss:1,golem:1,small:1,bi:[],d:[['stone',4,8],['ruby',0,2]],w:0},
  sandworm:{n:'沙漠蠕虫',hp:1500,dmg:22,spd:130,r:32,hostile:1,boss:1,worm:1,bi:[],d:[['wormfang',1,1],['dscale',5,6],['sand',8,14],['bone',4,8],['ruby',1,3],['au',2,4]],w:0},
  frostgiant:{n:'冰霜巨人',hp:1100,dmg:24,spd:50,r:18,hostile:1,boss:1,frost:1,bi:[],d:[['ice',4,8],['frostfist',1,1],['icecore',1,1],['ruby',1,3]],w:0},
@@ -1713,9 +1713,10 @@ function findHover(){const m=mWorld(),pc=pCenter();let best=null;
  if(best){best.dist=Math.hypot(best.cx-pc.x,best.cy-pc.y);best.inRange=best.dist<=REACH;}return best;}
 
 // ============ 交互 ============
+const SLASHK={sword:1,axe:1,dagger:1},SLASHO={6:1,13:1,14:1,16:1,22:1};
 function mineDmg(o,it){const d=OB[o];if(d.tool==='none')return 0;const mb=ST.mine||0;
  if(d.ham&&it&&it.tool==='hammer'&&it.tier>=(d.tier||0))return it.pow*2+1+mb;
- if(d.ham&&d.tool==='any')return 1+mb;if(d.tool==='any')return (it&&it.pow?it.pow:1)+mb;if(d.tool==='axe')return it&&it.tool==='axe'?it.pow+mb:(d.hand?1+mb:0);if(d.tool==='pick')return it&&it.tool==='pick'&&it.tier>=d.tier?it.pow+mb:0;return 1;}
+ if(d.ham&&d.tool==='any')return 1+mb;if(d.tool==='any')return (it&&it.pow?it.pow:1)+mb;if(d.tool==='axe'){if(it&&it.tool==='axe')return it.pow+mb;if(it&&it.wpn&&SLASHK[it.kind]&&!d.built)return Math.max(2,Math.round(it.dmg/5))+mb;return d.hand?1+mb:0;}if(d.tool==='pick')return it&&it.tool==='pick'&&it.tier>=d.tier?it.pow+mb:0;return 1;}
 const TIERN=['','石镐','铜镐','铁镐','银镐'];
 function hitObj(h,it){if(OB[h.o]&&OB[h.o].foot){const mn=footMain(h.tx,h.ty);if(!mn){mods.set(h.tx+','+h.ty,{o:0,hp:null});return;}h={...h,tx:mn[0],ty:mn[1],o:mn[2],cx:mn[0]*TS+8,cy:mn[1]*TS+10};}const o=h.o,d=OB[o],dmg=mineDmg(o,it);const k=h.tx+','+h.ty;if(o===78){if(it&&(it.tool==='pick'||it.tool==='hammer'))summonWorm(h);else{toastMsg('坑底黑漆漆的……用镐子或锤子敲一敲试试');sfx('deny');}return;}
  if(!dmg){sfx('deny');toastMsg(d.tool==='none'?(o===40||o===41||o===89||o===90?'右键或按 E 打开宝箱':o===76?'这把剑纹丝不动……靠近按 E 或右键试试':o===77?'一个浑身挂霜、一动不动的巨人……靠近按 E 或右键唤醒它':'这个打不动'):(o===70||o===71||o===72||o===75?'无法破坏':'需要'+TIERN[d.tier]+'或更好的镐子'+(d.ham?'（锤子效果更好）':'')));chips(h.cx,h.cy,'#888',2);return;}
@@ -1744,7 +1745,8 @@ function startSwing(){if(P.down>0||P.rest)return;const it=curItem(),sword=it&&it
   const boss=MD[e.type].boss;let dm=dmg,kb=sword?.15:.7;if(trt==='dagger'&&Math.random()<.25){dm*=2;floatText('暴击!',e.x,e.y-26-(e.z||0),'#ffd24a');}if(trt==='spear'&&dd>reach*.6){dm*=1.35;chips(e.x,e.y-8-(e.z||0),'#ffe8a0',4);}if(trt==='blunt'){kb=boss?.9:1.8;if(!boss&&!MD[e.type].npc){e.slowT=Math.max(e.slowT||0,.9);e.cd=Math.max(e.cd||0,.8);chips(e.x,e.y-16-(e.z||0),'#ffe066',4);}}if(trt==='axe'&&Math.random()<.25&&!MD[e.type].npc)e.bleedT=Math.max(e.bleedT||0,2.5);if(big&&!bigShown){bigShown=true;floatText('连斩!',e.x,e.y-28-(e.z||0),'#ffe08a');}
   dm=Math.round(dm);hurtMob(e,dm,Math.cos(ang)*kb,Math.sin(ang)*kb);hitAny=true;if(it&&it.en==='fire'&&e.dying==null&&!MD[e.type].npc){e.bleedT=Math.max(e.bleedT||0,3);for(let q2=0;q2<5;q2++)parts.push({x:e.x+rnd(-5,5),y:e.y,vx:rnd(-10,10),vy:0,z:rnd(4,16),vz:rnd(20,40),t:0,life:.5,c:'255,150,50',sm:1});}if(it&&it.en==='leech'&&!P.dead){const hl=Math.max(1,Math.round(dm*.1));P.hp=Math.min(ST.maxhp||100,P.hp+hl);}if(it&&it.bleed&&e.dying==null&&!MD[e.type].npc){e.bleedT=4;}if(it&&it.frost&&e.dying==null&&!MD[e.type].npc){e.slowT=2.5;chips(e.x,e.y-10,'#bfefff',5);}hitFx(e.x-Math.cos(ang)*4,e.y-6-(e.z||0),'#ffe8a0',sword?9:6,MD[e.type].boss);}
  if(hitAny&&it&&it.maxU)wearSel(1);
- const h=hover;if(h&&h.inRange&&h.k==='obj'){hitObj(h,it);if(!hitAny&&it&&it.maxU&&mineDmg(h.o,it))wearSel(1);}
+ const h=hover;if(it&&it.wpn&&SLASHK[it.kind]){const tx0=Math.floor(pc.x/TS),ty0=Math.floor(pc.y/TS),RR=Math.ceil(reach/TS)+1;let cut=0;for(let j=-RR;j<=RR;j++)for(let i=-RR;i<=RR;i++){const tx=tx0+i,ty=ty0+j,o=objAt(tx,ty);if(!o||!OB[o]||!(OB[o].tree||SLASHO[o]))continue;if(h&&h.k==='obj'&&h.tx===tx&&h.ty===ty)continue;const cx=tx*TS+8,cy=ty*TS+(OB[o].tree?4:10),ddx=cx-pc.x,ddy=cy-pc.y,dd=Math.hypot(ddx,ddy);if(dd>reach+6)continue;let da=Math.atan2(ddy,ddx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>arc&&dd>10)continue;if(!mineDmg(o,it))continue;hitObj({k:'obj',o,tx,ty,cx,cy,inRange:true},it);cut++;}if(cut&&!hitAny&&it.maxU)wearSel(1);}
+ if(h&&h.inRange&&h.k==='obj'){hitObj(h,it);if(!hitAny&&it&&it.maxU&&mineDmg(h.o,it))wearSel(1);}
  else if(h&&h.inRange&&h.k==='floor'&&h.fl<=2){const fl=h.fl;floors.delete(h.tx+','+h.ty);spawnDrop(FLN[fl][1],1,h.cx,h.cy);chips(h.cx,h.cy,'#a87244',8);}}
 function hurtMob(e,dmg,nx,ny,src){if(e.p2T>0){floatText('无敌',e.x,e.y-30,'#ffb0a0');return;}const D=MD[e.type];if(D.golem&&e.st==='sleep'&&NET.role!=='guest'){e.st='rise';e.stT=1.6;e.sink=26;quake=Math.max(quake,1.2);sfx('roar',e.x,e.y);splashFx(e.x,e.y,40,40);toastMsg('巨石睁开了眼睛……是巨石怪！',3);return;}if(D.boss&&(e.st==='rise'||e.st==='dive'||e.st==='defeat'||e.st==='drop'||e.st==='sleep'||e.st==='break'||D.worm&&(e.st==='burrow'||e.st==='mark'||e.st==='emerge'||e.st==='dive'&&(e.hs||0)<.3)))return;if(NET.role==='guest'){if(e.dying!=null||!e.nid)return;netSend({t:'hm',id:e.nid,dmg,nx:r2(nx||0),ny:r2(ny||0)});sfx('hit');e.hurt=.14;floatText('-'+Math.round(dmg),e.x,e.y-14,'#fff');chips(e.x,e.y-4,'#c83030',4);if(!D.water||D.whale)bloodFx(e.x,e.y-6-(e.z||0),D.boss?16:8);if(!D.water){HITSTOP=Math.max(HITSTOP,D.knight?.075:D.boss?.05:.03);if(D.knight)quake=Math.max(quake,.35);}return;}if(src){if(e.dying!=null)return;e.tgt=src;e.fleeSrc=src;}else e.fleeSrc=null;sfx('hit',src?e.x:undefined,src?e.y:undefined);dmg=Math.round(dmg*rnd(.9,1.1));e.hp-=dmg;e.hurt=.14;const kbm=D.boss?.08:1;e.kbx=nx*150*kbm;e.kby=ny*150*kbm;e.fleeT=D.scared?4.5:0;if(!D.scared&&!src)e.angry=D.cs?10:8;if(!src&&D.npc&&e.anchor)for(const o of mobs)if(MD[o.type].guard&&o.dying==null&&Math.hypot(o.x-e.x,o.y-e.y)<260)o.angry=10;if(D.herd&&!src)for(const o of mobs)if(o!==e&&o.type===e.type&&Math.hypot(o.x-e.x,o.y-e.y)<110)o.angry=8;floatText('-'+dmg,e.x,e.y-14,'#fff');chips(e.x,e.y-4,'#c83030',4);if(!D.water||D.whale)bloodFx(e.x,e.y-6-(e.z||0),D.boss?16:8);
  if(!src&&!D.water){HITSTOP=Math.max(HITSTOP,D.knight?.075:D.boss?.05:.03);if(D.knight){quake=Math.max(quake,.35);e.jolt=.2;}}
@@ -1752,11 +1754,11 @@ function hurtMob(e,dmg,nx,ny,src){if(e.p2T>0){floatText('无敌',e.x,e.y-30,'#ff
  if(e.hp<=0&&D.knight){e.hp=0;e.st='defeat';e.stT=3.4;e.vx=e.vy=0;e.z=0;DLG={who:D.n,s:'好吧···看来是你赢了',t:0,dur:3.4};sfx('erupt');quake=.8;return;}
  if(e.hp<=0&&D.worm){quake=4.5;WFOG=Math.max(WFOG,3.5);sfx('wormroar',e.x,e.y);let tx=Math.floor(e.x/TS),ty=Math.floor(e.y/TS);if(isWater(tx,ty)){for(let r=1;r<6&&isWater(tx,ty);r++)for(const [i,j] of [[r,0],[-r,0],[0,r],[0,-r]])if(!isWater(tx+i,ty+j)){tx+=i;ty+=j;break;}}wormWreck(tx*TS+8,ty*TS+8,3);mods.set(tx+','+ty,{o:79,hp:null});wormSmoke(e.x,e.y,60,90);}
  if(e.hp<=0&&D.boss){quake=Math.max(quake,1.5);toastMsg('击败了'+D.n+'！',4);sfx('erupt');for(let i=0;i<6;i++)chips(e.x+rnd(-20,20),e.y-rnd(10,40),D.whale?'#bfe2f8':'#4aa04a',12);}
- if(e.hp<=0){e.dying=D.boss?.9:.4;sfx('kill',src?e.x:undefined,src?e.y:undefined);chips(e.x,e.y-4,'#c83030',12);for(const [id,a,bb] of D.d){const n=ri(a,bb)*(e.elite?2:1)*(e.bm?2:1);if(n>0)spawnDrop(id,n,e.x,e.y-2);}
-  if(e.elite&&!src){if(Math.random()<.4)spawnDrop('ruby',ri(1,2),e.x,e.y-2);spawnDrop('au',ri(0,2),e.x,e.y-2);if(NET.ownG)netSend({t:'achadd',id:'elite'});else achAdd('elite');}
+ if(e.hp<=0){e.dying=D.boss?.9:.4;sfx('kill',src?e.x:undefined,src?e.y:undefined);chips(e.x,e.y-4,'#c83030',12);for(const [id,a,bb] of D.d){const n=ri(a,bb)*(e.elite?2:1);if(n>0)spawnDrop(id,n,e.x,e.y-2);}
+  if(e.elite&&!src){if(NET.ownG)netSend({t:'achadd',id:'elite'});else achAdd('elite');}
   if(D.boss){const id=e.type==='cactusboss'?'cactus':e.type==='whale'?'whale':D.frost?'frost':D.worm?'worm':null;if(id)achNear(id,e.x,e.y);}
   if(D.golem&&D.small&&!mobs.some(m=>m!==e&&MD[m.type].golem&&m.dying==null&&!m.dead)){spawnDrop('golemcore',1,e.x,e.y-2);spawnDrop('au',ri(5,8),e.x,e.y-2);spawnDrop('ruby',ri(3,5),e.x,e.y-2);toastMsg('巨石怪彻底碎裂了！',4);achNear('golem',e.x,e.y);}}}
-function hurtPlayer(d,sx,sy,poison){d*=BOSSDM;if(P&&P.down>0&&!(NET.role==='host'&&NET.rp&&P===NET.rp.p))return;if(P&&P.rest)wakeUp();if(NET.role==='host'&&NET.rp&&P===NET.rp.p){const G=P;if(G.iv>0||G.dead||G.roll>0)return;G.iv=.5;netSend({t:'hurt',d:Math.round(d),sx:r1(sx),sy:r1(sy),p:poison?1:0});bloodFx(G.x,G.y-10,8);return;}if(P.iv>0||P.dead){if(P.roll>0&&!P.dead&&!P.rolled){P.rolled=1;achAdd('dodge');floatText('闪避！',P.x,P.y-26,'#bfe6ff');}return;}const ar=ST.def;if(ST.poisonImm)poison=0;d=Math.max(1,Math.round(d-ar));P.hp-=d;P.iv=.6;P.dmgT=.35;sfx('hurt');wearArmor();const dx=P.x-sx,dy=P.y-sy,l=Math.hypot(dx,dy)||1;P.kbx=dx/l*160;P.kby=dy/l*160;floatText('-'+d,P.x,P.y-20,'#ff6a5a');bloodFx(P.x,P.y-10,10+Math.min(10,d));if(poison){P.poison=5;toastMsg('你中毒了');}if(P.hp<=0)die();}
+function hurtPlayer(d,sx,sy,poison){d*=BOSSDM;if(P&&P.down>0&&!(NET.role==='host'&&NET.rp&&P===NET.rp.p))return;if(P&&P.rest)wakeUp();if(NET.role==='host'&&NET.rp&&P===NET.rp.p){const G=P;if(G.iv>0||G.dead)return;G.iv=.5;netSend({t:'hurt',d:Math.round(d),sx:r1(sx),sy:r1(sy),p:poison?1:0});bloodFx(G.x,G.y-10,8);return;}if(P.iv>0||P.dead)return;const ar=ST.def;if(ST.poisonImm)poison=0;d=Math.max(1,Math.round(d-ar));P.hp-=d;P.iv=.6;P.dmgT=.35;sfx('hurt');wearArmor();const dx=P.x-sx,dy=P.y-sy,l=Math.hypot(dx,dy)||1;P.kbx=dx/l*160;P.kby=dy/l*160;floatText('-'+d,P.x,P.y-20,'#ff6a5a');bloodFx(P.x,P.y-10,10+Math.min(10,d));if(poison){P.poison=5;toastMsg('你中毒了');}if(P.hp<=0)die();}
 function die(force){if(P.dead)return;if(!force&&!P.down&&netLive()&&NET.rp&&NET.rp.p&&!NET.rp.p.dead&&!(NET.rp.p.down>0)){P.down=20;P.hp=0;P.vx=P.vy=0;P.boat=null;P.pass=null;P.rest=null;sfx('hurt');toastMsg('你倒下了！等队友过来救你',3);return;}if(P.down>0&&!force)return;P.down=0;P.rest=null;sfx('die');P.fish=null;container=null;trader=null;P.boat=null;P.pass=null;P.dead=true;P.hp=0;for(let i=0;i<36;i++)if(inv[i]){spawnDrop(inv[i].id,inv[i].n,P.x,P.y-4,true,undefined,inv[i].u);inv[i]=null;}for(const k of ['head','body','legs'])if(equip[k]){spawnDrop(equip[k].id,1,P.x,P.y-4,true,undefined,equip[k].u);equip[k]=null;}for(let i=0;i<equip.acc.length;i++)if(equip.acc[i]){spawnDrop(equip.acc[i].id,1,P.x,P.y-4,true,undefined,equip.acc[i].u);equip.acc[i]=null;}ST=calcStats();cursor=null;invOpen=false;state='dead';show('dead');}
 function respawn(){const sx=P.sx,sy=P.sy;P.x=sx*TS+8;P.y=sy*TS+12;if(objAt(sx,sy)===33)P.y+=16;P.hp=100;P.food=Math.max(P.food,60);P.water=Math.max(P.water,60);P.sta=100;P.dead=false;P.poison=0;P.iv=2;state='play';hide('dead');}
 // ============ 地图插旗 / 倒地救援 / 随机事件 / 家园 ============
@@ -1782,7 +1784,7 @@ function drawReviveUI(cx0,cy0){const R=NET.rp;if(P.down>0){T('你倒下了……
  if(netLive()&&R&&R.p.down>0){const sx=(R.p.x-cx0)*SCALE,sy=(R.p.y-40-cy0)*SCALE;tag('救我！'+Math.ceil(R.p.down)+'秒',sx,sy,'#ff9a8a',12);if(P.revT>0){const w=60;ctx.fillStyle='#1a0f08';ctx.fillRect(Math.round(sx-w/2)-1,Math.round(sy+12),w+2,7);ctx.fillStyle='#7ad050';ctx.fillRect(Math.round(sx-w/2),Math.round(sy+13),Math.round(w*P.revT/2.5),5);}
   else if(Math.hypot(P.x-R.p.x,P.y-R.p.y)<28)T(MOBILE?'按住屏幕救起队友':'按住 E 救起队友',sx,sy+20,'#f3dca4',11,'center');}}
 // ---- 随机事件 ----
-const EVTN={blood:'血月升起了……今晚的怪物格外凶猛，掉落也翻倍',sand:'沙暴来了！沙漠里看不清路，走路也变慢',wolves:'远处传来狼嚎……一群狼朝你来了！'};
+const EVTN={blood:'血月升起了……今晚的怪物格外凶猛',sand:'沙暴来了！沙漠里看不清路，走路也变慢',wolves:'远处传来狼嚎……一群狼朝你来了！'};
 function startEvent(k){EVT.k=k;EVT.t=k==='sand'?150:k==='blood'?9999:0;toastMsg(EVTN[k],4);if(k==='blood'||k==='wolves')sfx('roar');
  if(k==='wolves'){let n=0,a0=rnd(0,6.283);for(let t=0;t<80&&n<5;t++){if(t%10===9)a0=rnd(0,6.283);const a=a0+rnd(-.4,.4),d=rnd(20,26)*TS,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d,tx=Math.floor(x/TS),ty=Math.floor(y/TS);if(isWater(tx,ty)||(objAt(tx,ty)&&OB[objAt(tx,ty)].solid))continue;const m=newMob('wolf',x,y,1+Math.hypot(tx,ty)/3500);m.angry=60;mobs.push(m);n++;}EVT.k='';}
  if(k==='chest'){let best=null;for(let t=0;t<400&&!best;t++){const a=rnd(0,6.283),d=rnd(14,40),tx=Math.floor(P.x/TS+Math.cos(a)*d),ty=Math.floor(P.y/TS+Math.sin(a)*d);if(isWater(tx,ty)||objAt(tx,ty))continue;let wn=0;for(const [i,j] of [[1,0],[-1,0],[0,1],[0,-1]])if(isWater(tx+i,ty+j)&&tileAt(tx+i,ty+j)<=1)wn++;if(wn&&waterKind(tx+(isWater(tx+1,ty)?1:isWater(tx-1,ty)?-1:0),ty+(isWater(tx,ty+1)?1:isWater(tx,ty-1)?-1:0))==='sea')best=[tx,ty];}
@@ -1904,7 +1906,7 @@ function trySpawnAnimal(){let n=0;for(const e of mobs)if(MD[e.type].animal&&!e.h
  const t=tileAt(tx,ty),dist=Math.hypot(tx,ty);let nw=false;const cand=[];
  for(const k in MD){const D=MD[k];if(!D.animal||!D.bi.includes(t))continue;if(D.far&&dist<D.far)continue;if(D.nearW){if(!nw){for(let j=-3;j<=3&&!nw;j++)for(let i=-3;i<=3;i++)if(tileAt(tx+i,ty+j)<=1){nw=true;break;}}if(!nw)continue;}for(let i=0;i<D.w;i++)cand.push(k);}
  if(!cand.length)return;const type=cand[(Math.random()*cand.length)|0],D=MD[type],cnt=D.grp?ri(1,D.grp):1,sc=1+dist/5000;
- for(let i=0;i<cnt;i++){const px=x+rnd(-14,14),py=y+rnd(-10,10);if(!boxBlocked(px,py,D.r,'land'))mobs.push(newMob(type,px,py,sc));}}
+ for(let i=0;i<cnt;i++){const px=x+rnd(-14,14),py=y+rnd(-10,10);if(!boxBlocked(px,py,D.r,'land'))mobs.push(maybeElite(newMob(type,px,py,sc)));}}
 function nearWater(tx,ty){for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(tileAt(tx+i,ty+j)<=1)return true;return false;}
 let POPPED=new Set();
 function populateChunk(c){c.pop=true;const X0=c.cx*CH,Y0=c.cy*CH,key=c.cx+','+c.cy,restored=POPPED.delete(key);
@@ -2020,8 +2022,8 @@ function updMob(e,dt){const D=MD[e.type];if(D.boss){if(!e.ph2&&!D.small&&e.hp<e.
   if(e.p2T>0){e.p2T-=dt;e.hurt-=dt;e.vx=(e.vx||0)*.85;e.vy=(e.vy||0)*.85;e.flash=Math.floor(e.p2T*12)%2;if(Math.random()<dt*40)parts.push({x:e.x+rnd(-18,18),y:e.y,vx:0,vy:0,z:rnd(0,50),vz:rnd(20,50),t:0,life:.7,c:'255,80,50',sm:1});if(e.p2T<=0)e.flash=0;return;}
   if(e.ph2&&Math.random()<dt*5)parts.push({x:e.x+rnd(-16,16),y:e.y,vx:0,vy:0,z:rnd(0,40),vz:rnd(14,30),t:0,life:.8,c:'255,90,60',sm:1});
   {const np=projs.length;BOSSDM=D.worm?1.6:1.15;try{(D.whale?updWhale:D.knight?updKnight:D.golem?updGolem:D.frost?updFrost:D.worm?updWorm:updBoss)(e,D,dt);}finally{BOSSDM=1;}for(let i=np;i<projs.length;i++){const q=projs[i];if(q&&q.dmg&&!q.bsc){q.dmg=Math.round(q.dmg*1.15);q.bsc=1;}}}return;}e.cd-=dt;e.hurt-=dt;e.tt-=dt;e.angry-=dt;e.hop+=dt*6;if(D.animal)animalTick(e,D,dt);
- const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1;let mx=0,my=0,sp=D.spd;const pw=isWater(Math.floor(P.x/TS),Math.floor(P.y/TS));
- const hostile=(D.hostile||e.angry>0)&&!P.dead&&(D.water?pw:true);const ag=D.neutral&&(!D.npc||D.guard)&&e.angry>0?240:(D.aggro||0)*(isNight()?1.4:1)*(e.angry>0?2.5:1)*(D.animal||D.night?1.35:1)*wxFog();
+ const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1;let mx=0,my=0,sp=D.spd*(e.elite?.8:1);const pw=isWater(Math.floor(P.x/TS),Math.floor(P.y/TS));
+ const hostile=(D.hostile||e.angry>0)&&!P.dead&&(D.water?pw:true);let ag=D.neutral&&(!D.npc||D.guard)&&e.angry>0?240:(D.aggro||0)*(isNight()?1.4:1)*(e.angry>0?2.5:1)*(D.animal||D.night?1.35:1)*wxFog();if(D.hostile&&!D.water&&!D.npc)ag=Math.max(ag,170*wxFog());if(e.seenT>0)ag*=2.2;e.seenT=(e.seenT||0)-dt;
  e.fleeT-=dt;const runP=(keys.ShiftLeft||keys.ShiftRight)&&P.moving;const T=mobTarget(e,D,ag,hostile,dist,dt);let fdx=dx,fdy=dy,fd=dist;if(e.fleeSrc&&e.fleeT>0&&!e.fleeSrc.dead){fdx=e.fleeSrc.x-e.x;fdy=e.fleeSrc.y-e.y;fd=Math.hypot(fdx,fdy)||1;}
  const wary=(D.flee||D.scared)&&!(e.tame&&e.fleeT<=0);e.watch=0;
  const ad=e.anchor?Math.hypot(e.anchor.x-e.x,e.anchor.y-e.y):0,alim=D.guard?(e.angry>0?320:T?210:130):100;if(ad>900){e.x=e.anchor.x+rnd(-20,20);e.y=e.anchor.y+rnd(-14,14);}
@@ -2032,7 +2034,7 @@ function updMob(e,dt){const D=MD[e.type];if(D.boss){if(!e.ph2&&!D.small&&e.hp<e.
  else if(wary&&!P.dead&&dist<(D.flee?84:62)){mx=-dx/dist;my=-dy/dist;sp*=.42;e.watch=1;}
  else if(wary&&!P.dead&&dist<(D.flee?112:86)){e.watch=1;}
  else if(T){const tx=T.x-e.x,ty=T.y-e.y,tl=Math.hypot(tx,ty)||1;mx=tx/tl;my=ty/tl;if(D.guard)sp*=1.1;e.lunge=(e.lunge||0);if(tl<D.r+MD[T.type].r+7&&e.cd<=0){e.cd=1.1;e.lunge=.2;e.ldx=mx;e.ldy=my;hurtMob(T,e.dmg*(D.guard?1:.8),mx,my,e);}}
- else if(hostile&&dist<ag){mx=dx/dist;my=dy/dist;if(D.cs){sp=D.cs;if(e.angry>0)e.angry=Math.max(e.angry,2);}}
+ else if(hostile&&dist<ag){if(!(e.seenT>0)&&!e.home&&D.hostile)floatText('!',e.x,e.y-22,'#ff5a4a');e.seenT=4;mx=dx/dist;my=dy/dist;if(D.cs){sp=e.elite?Math.max(72,D.cs*.8):D.cs;if(e.angry>0)e.angry=Math.max(e.angry,2);}}
  else if(e.follow&&!e.follow.dead&&Math.hypot(e.follow.x-e.x,e.follow.y-e.y)>34){const fx=e.follow.x-e.x,fy=e.follow.y-e.y,fl=Math.hypot(fx,fy);mx=fx/fl;my=fy/fl;sp*=.5;}
  else{if(e.tt<=0){const calm=D.animal||D.npc?.55:.35;e.tt=rnd(1.2,4);let a=rnd(0,6.28);if(e.anchor&&Math.hypot(e.anchor.x-e.x,e.anchor.y-e.y)>80)a=Math.atan2(e.anchor.y-e.y,e.anchor.x-e.x);const st=Math.random()<calm&&!(e.anchor&&Math.hypot(e.anchor.x-e.x,e.anchor.y-e.y)>80);e.wx=st?0:Math.cos(a);e.wy=st?0:Math.sin(a);}mx=e.wx;my=e.wy;sp*=D.animal?.28:.35;}
  if(e.type==='slime'||e.type==='lavaslime')sp*=Math.max(0,Math.sin(e.hop))*1.8;
@@ -2160,7 +2162,7 @@ function render(){const now=performance.now()/1000;b.imageSmoothingEnabled=false
    if(D.golem&&e.dying==null){drawGolem(b,e,cx0,cy0,now);continue;}
    if(D.frost&&e.dying==null){drawFrost(b,e,cx0,cy0,now);continue;}
    if(D.worm&&e.dying==null){drawWorm(b,e,cx0,cy0,now);continue;}
-   const ksc=(e.baby?.6:1)*(e.elite?1.22:1);if(e.elite&&e.dying==null){const pu=.5+.5*Math.sin(now*4+e.hop);b.fillStyle=`rgba(255,190,40,${.18+.12*pu})`;b.beginPath();b.ellipse(e.x-cx0,e.y-cy0+1,c.width*.62+4,5+pu,0,0,6.283);b.fill();b.strokeStyle=`rgba(255,214,80,${.6+.35*pu})`;b.lineWidth=2;b.beginPath();b.ellipse(e.x-cx0,e.y-cy0+1,c.width*.62+4,5+pu,0,0,6.283);b.stroke();b.lineWidth=1;if(Math.random()<.15)parts.push({x:e.x+rnd(-8,8),y:e.y,vx:0,vy:0,z:rnd(2,c.height),vz:rnd(10,20),t:0,life:.6,c:'255,214,90',sm:1});}
+   const ksc=(e.baby?.6:1)*(e.elite?1.7:1);
    if(ksc!==1){b.save();b.translate(e.x-cx0,e.y-cy0);b.scale(ksc,ksc);b.translate(-(e.x-cx0),-(e.y-cy0));}
    if(e.dying!=null){const a=Math.max(0,e.dying/.4);b.save();b.globalAlpha=a;b.translate(Math.round(e.x-cx0),Math.round(e.y-cy0));b.scale(1+(1-a)*.35,Math.max(.1,a));b.drawImage(mobSpr(e.type,0,e.dir<0,a>.7),-c.width/2,-c.height+1);b.restore();}
    else if(D.whale){const al=e.al==null?1:e.al,sk=Math.round(e.sink||0),lvl=(e.oK||0)>.08?Math.max(0,Math.min(3,Math.round(e.oK*3+(e.open?Math.sin(now*7)*.7:0)))):-1,tf=Math.floor(now*5+e.hop)%4,fl=e.dir<0;
@@ -2290,7 +2292,7 @@ function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;if(state==='play'||
  if(hover&&hover.k==='obj'&&!objAt(hover.tx,hover.ty))hover=null;
  if(hover&&hover.k!=='water'||hover&&hover.k==='water'&&hover.inRange){let name='',hp='',ratio=-1;
   if(hover.k==='obj'){name=OB[hover.o].n;const hv=objHp(hover.tx,hover.ty),mx=maxHp(hover.o,hover.tx,hover.ty);hp=Math.ceil(hv)+'/'+mx;ratio=hv/mx;}
-  else if(hover.k==='mob'){name=(hover.e.elite?'精英·':'')+(hover.e.baby?'幼年':'')+MD[hover.e.type].n+(hover.e.tame&&!hover.e.baby?'（驯服）':'');hp=Math.max(0,Math.ceil(hover.e.hp))+'/'+hover.e.max;ratio=hover.e.hp/hover.e.max;}
+  else if(hover.k==='mob'){name=(hover.e.elite?'大型':'')+(hover.e.baby?'幼年':'')+MD[hover.e.type].n+(hover.e.tame&&!hover.e.baby?'（驯服）':'');hp=Math.max(0,Math.ceil(hover.e.hp))+'/'+hover.e.max;ratio=hover.e.hp/hover.e.max;}
   else if(hover.k==='drop'){name=IT[hover.d.id].n+(hover.d.n>1?' ×'+hover.d.n:'');}
   else if(hover.k==='floor'){name=FLN[hover.fl][0];}
   else if(hover.k==='boat'){name='小船';}
@@ -2562,7 +2564,7 @@ const ROLLD=.34;
 function startRoll(){if(state!=='play'||!P||P.dead||P.down>0||P.rest||P.boat||P.pass||invOpen||mapOpen||(P.roll||0)>0||(P.rollCd||0)>0||P.deep)return;
  let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+JOY.x,my=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+JOY.y;
  if(Math.hypot(mx,my)<.2){const m=mWorld(),pc=pCenter();mx=m.x-pc.x;my=m.y-pc.y;if(MOBILE&&P.fdx!=null){mx=P.fdx;my=P.fdy;}}const l=Math.hypot(mx,my)||1;
- P.rdx=mx/l;P.rdy=my/l;P.roll=ROLLD;P.rollCd=.8;P.iv=Math.max(P.iv,ROLLD+.04);P.rolled=0;P.fish=null;sfx('roll');kDust(P.x,P.y,8,10);if(P.rdx)P.flip=P.rdx<0;}
+ P.rdx=mx/l;P.rdy=my/l;P.roll=ROLLD;P.rollCd=.8;P.rolled=0;achAdd('dodge');P.fish=null;sfx('roll');kDust(P.x,P.y,8,10);if(P.rdx)P.flip=P.rdx<0;}
 function rollMove(dt){P.roll-=dt;const k=Math.max(0,P.roll/ROLLD),sp=(P.inW?170:265)*(.3+.7*k)*(ST.rollx||1);PDEEP=P.deep?1:0;moveEnt(P,P.rdx*sp*dt,P.rdy*sp*dt,4,'player');P.vx=P.rdx*sp*.5;P.vy=P.rdy*sp*.5;
  if(Math.random()<.5&&!P.inW)parts.push({x:P.x+rnd(-3,3),y:P.y,vx:-P.rdx*10,vy:0,z:0,vz:rnd(6,12),t:0,life:rnd(.3,.5),c:'200,186,160',sm:1});if(P.roll<=0){P.roll=0;kDust(P.x,P.y,5,8);}}
 // ---- 喂养与繁殖 ----
@@ -2607,8 +2609,8 @@ function drawWeather(b,cx0,cy0,now){const dt=Math.min(.05,now-(wxLast||now));wxL
  if(WX.bolt){const B0=WX.bolt,x1=B0.x-cx0,y1=B0.y-cy0;let x=x1+rnd(-30,30),y=-10;b.strokeStyle='rgba(255,250,210,.95)';b.lineWidth=2;b.beginPath();b.moveTo(x,y);let k=0;while(y<y1&&k<40){k++;y+=rnd(8,16);x+=(x1-x)*.25+rnd(-7,7);b.lineTo(Math.round(x),Math.round(Math.min(y,y1)));}b.stroke();b.lineWidth=1;}
  if(WX.fl>0){b.fillStyle=`rgba(235,240,255,${WX.fl*.55})`;b.fillRect(0,0,BW,BH);}}
 // ---- 精英怪 ----
-function makeElite(e){e.elite=1;e.max=Math.round(e.max*2.6);e.hp=e.max;e.dmg=(e.dmg||0)*1.5;return e;}
-function maybeElite(e){const D=MD[e.type];if(D.hostile&&!D.water&&!D.boss&&!D.npc&&Math.random()<.06+Math.min(.08,Math.hypot(e.x,e.y)/TS/20000))makeElite(e);return e;}
+function makeElite(e){e.elite=1;e.max=Math.round(e.max*3);e.hp=e.max;e.dmg=(e.dmg||0)*1.5;return e;}
+function maybeElite(e){const D=MD[e.type];if(D.cs&&!D.water&&!D.boss&&!D.npc&&!D.guard&&!e.baby&&Math.random()<.05+Math.min(.05,Math.hypot(e.x,e.y)/TS/20000))makeElite(e);return e;}
 // ---- 巨石怪 ----
 const GOLR=380;
 function golemEye(e){const D=MD[e.type],sc=D.small?.62:1,H=Math.round(60*sc);return {x:e.x,y:e.y+Math.round(9*sc)-H+H*.56-H*.53*.12+(e.sink||0)};}
@@ -2691,7 +2693,7 @@ function drawFrost(b,e,cx0,cy0,now){const mv=e.mv>5,wh=e.hurt>0,side=!(e.st==='b
  if(e.st==='slamW'||e.st==='throwW'||e.st==='spikesW'||e.st==='chargeW'||e.st==='punchW'){const p=tr(side?37.5:32,side?14.5:15.5);b.fillStyle=`rgba(160,240,255,${.5+.4*Math.sin(now*30)})`;b.fillRect(Math.round(p[0])-1,Math.round(p[1])-1,3,3);}}
 // ---- 成就 ----
 const ACH=[['tool','第一件工具','做出第一把工具','stone_axe'],['night','熬过第一夜','活到第 2 天','torch'],['tame','驯服动物','用食物喂一只动物','seed'],['breed','牧场主','让两只动物繁殖出幼崽','egg'],['fence','圈地为王','放置 10 段栅栏','fence',10],
- ['fish','钓鱼达人','钓到 10 条鱼','rod',10],['ruin','遗迹探险家','发现 5 处遗迹','moonstone',5],['dodge','闪避大师','用翻滚躲过 10 次攻击','leather',10],['elite','精英猎手','击败 5 只精英怪','ruby',5],
+ ['fish','钓鱼达人','钓到 10 条鱼','rod',10],['ruin','遗迹探险家','发现 5 处遗迹','moonstone',5],['dodge','翻滚达人','翻滚 100 次','leather',100],['elite','巨兽猎手','击败 5 只大型怪物','ruby',5],
  ['cactus','仙人掌克星','击败仙人掌怪','cflower'],['whale','深海猎人','击败蓝鲸','seaheart'],['knight','骑士之名','击败巨剑骑士','greatsword'],['golem','碎石者','击败两块碎裂的巨石怪','golemcore'],['frost','破冰者','击败冰霜巨人','frostfist'],['worm','沙海霸主','击败沙漠蠕虫','wormfang'],
  ['storm','雷雨旅人','在雷暴中坚持到天晴','bottle'],['sail','远航者','乘船驶离陆地 40 格','boat'],['ruby','红宝石收藏家','同时拥有 10 颗红宝石','ruby'],['coop','并肩作战','和朋友一起联机','fe_sword'],['biome','踏遍大陆','去过所有 8 种陆地群系','compass',8],['book','博物学家','图鉴里发现 20 种生物','herb',20]];
 let ACHS={done:{},cnt:{}};try{const o=JSON.parse(localStorage.getItem('mimang_ach')||'null');if(o&&o.done)ACHS={done:o.done,cnt:o.cnt||{}};}catch(e){}
@@ -2885,7 +2887,7 @@ const GUIDE=[
  ['操作',()=>`<h3>移动与视角</h3>${K('W')}${K('A')}${K('S')}${K('D')} 或 ${K('↑')}${K('←')}${K('↓')}${K('→')} 移动　${K('Shift')} 奔跑 / 游得更快（消耗体力）<br>角色始终面朝鼠标，镜头会轻轻朝鼠标方向偏移（暂停菜单可调强弱）。
 <h3>鼠标</h3><b>左键（可按住）</b>：指向目标采集；拿着武器时朝鼠标方向挥砍。只有目标出现<b>白色框</b>（在范围内）才挖得到，红色框表示太远。<br><b>右键</b>：放置建筑、吃喝、穿戴装备、打开储物箱和宝箱；拿着木碗/玻璃瓶指向水面舀水；指向床设置重生点。<br>鼠标悬停在任何东西上会显示名字和血量。
 <h3>手机</h3>左下摇杆移动，推到底会奔跑。右下两个按键：<b>剑</b>是摧毁（采集、攻击），<b>方块</b>是放置和交互（放建筑、吃喝、开箱子、上下船）。走到东西旁边会自动选中它，点一下画面也可以手动选。背包里拿起物品后点背包外面就能丢掉。
-<h3>地图与插旗</h3><p>按 <span class="k">M</span> 或点右上角小地图打开大地图：左键插旗，再点一次或右键拔旗，滚轮缩放。旗子会显示在小地图和屏幕边缘，联机时队友也能看到。</p><h3>家园与联机救援</h3><p>右键床：设为重生点并躺下休息（回血快，<b>不会跳过夜晚</b>）。工作台可以做桌子、椅子、花盆、灯笼、地毯、书架来布置你的家。<br>联机时血量归零会先<b>倒地</b> 20 秒，队友走到身边按住 <span class="k">E</span> 2.5 秒就能救起来。</p><h3>随机事件</h3><p>夜里偶尔会有<b>血月</b>（怪更多更强，掉落翻倍）或<b>狼群夜袭</b>；白天偶尔会有<b>沙暴</b>（沙漠里看不清、走得慢）。</p><h3>翻滚</h3>${K('空格')} 朝移动方向（不动时朝鼠标方向）翻滚，翻滚中不会受伤，冷却不到 1 秒。手机上是右下角的圆形按钮。<br>
+<h3>地图与插旗</h3><p>按 <span class="k">M</span> 或点右上角小地图打开大地图：左键插旗，再点一次或右键拔旗，滚轮缩放。旗子会显示在小地图和屏幕边缘，联机时队友也能看到。</p><h3>家园与联机救援</h3><p>右键床：设为重生点并躺下休息（回血快，<b>不会跳过夜晚</b>）。工作台可以做桌子、椅子、花盆、灯笼、地毯、书架来布置你的家。<br>联机时血量归零会先<b>倒地</b> 20 秒，队友走到身边按住 <span class="k">E</span> 2.5 秒就能救起来。</p><h3>随机事件</h3><p>夜里偶尔会有<b>血月</b>（怪更多更强）或<b>狼群夜袭</b>；白天偶尔会有<b>沙暴</b>（沙漠里看不清、走得慢）。</p><h3>翻滚</h3>${K('空格')} 朝移动方向（不动时朝鼠标方向）翻滚，翻滚能快速拉开距离，但<b>不会无敌</b>，冷却不到 1 秒。手机上是右下角的圆形按钮。<br>
 <h3>按键</h3>${K('E')} 交互（开宝箱、储物箱、工作台）　${K('Tab')} / ${K('C')} 背包与合成　${K('B')} 建造配方<br>${K('X')} 拆除指向的建筑　${K('Q')} 丢弃（${K('Ctrl')}+${K('Q')} 丢整组）　${K('1')}–${K('9')} 或滚轮 切换快捷栏<br>${K('F5')} 保存　${K('Esc')} 暂停
 <h3>背包里</h3>左键拿起/放下，右键拆分一半或放一个，${K('Shift')}+左键 在背包、快捷栏和箱子之间快速移动。`],
  ['新手教学',()=>`<ol class="steps">
@@ -2905,7 +2907,7 @@ const GUIDE=[
  ['牧场与天气',()=>`<h3>种子与喂养</h3>拔${icn('fiber')}高草有几率掉${icn('seed')}种子。手里拿着动物爱吃的食物，它们会跟着你走：<br>鸡、鸭吃${icn('seed')}种子，兔子吃${icn('berry')}浆果，鹿吃${icn('apple')}苹果，企鹅吃${icn('fish')}生鱼，骆驼吃${icn('cactus')}仙人掌肉，海龟吃${icn('kelp')}海带，猴子吃${icn('coconut')}椰子。<br>对着动物右键喂食，它会被驯服（不再逃跑、不会消失）并进入求偶状态（头上冒爱心）。两只求偶的同种动物会走到一起，生下一只幼崽，幼崽喂食长得更快。驯服的鸡和鸭会定期下蛋。
 <h3>栅栏</h3>工作台做${icn('fence')}木栅栏和${icn('gate')}栅栏门，相邻的栅栏会自动连起来。右键或按 ${K('E')} 开关栅栏门，动物出不去。
 <h3>天气</h3>天气会自己变化：<b>下雨</b>时口渴得慢；雪原里下的是雪。<b>雷暴</b>时天色很暗，会打雷闪电，别站在雷落下的地方。<b>大雾</b>时远处看不清，但怪物也更难发现你。
-<h3>精英怪</h3>危险生物偶尔会以<b>精英</b>形态出现：体型更大、脚下有金色光环，血量和伤害更高，掉落翻倍，还常掉红宝石。`],
+<h3>大型怪物</h3>野猪、狼、熊这类会追人的生物偶尔会长成<b>大型</b>个体：体型大得多，血更厚、打人更疼，跑得比普通个体慢一点但仍然比你快，打倒后掉落翻倍。`],
  ['生物图鉴',()=>{const g={flee:[],fight:[],hostile:[],water:[],npc:[],boss:[]};for(const t in MD){const D=MD[t];(D.boss?g.boss:D.npc?g.npc:D.water?g.water:D.hostile?g.hostile:D.neutral?g.fight:g.flee).push(t);}
   return `<h3>温顺动物（会逃跑）</h3><div class="cgrid">${g.flee.map(mobCard).join('')}</div><h3>会反击的动物</h3><div class="cgrid">${g.fight.map(mobCard).join('')}</div><h3>危险生物</h3><div class="cgrid">${g.hostile.map(mobCard).join('')}</div><h3>水中生物</h3><div class="cgrid">${g.water.map(mobCard).join('')}</div><h3>村民与商队</h3><div class="cgrid">${g.npc.map(mobCard).join('')}</div><h3>首领</h3><div class="cgrid">${g.boss.map(mobCard).join('')}</div>`;}],
  ['地形与遗迹',()=>{const bi=[[2,'海滩','椰子树、沙堆、贝壳、海龟和沙蟹'],[3,'草原','零散树丛、成片野花、鹿、野鸡、野牛'],[4,'森林','成片树林、浆果丛、蘑菇、狐狸'],[8,'丘陵（石头地）','岩石、铜/铁/银/煤矿脉、山羊'],[5,'丛林','巨树、草药、猴子、毒蛇'],[6,'沙漠','各种仙人掌和仙人掌花、金矿、骆驼、沙漠蝎、骆驼商队；白天口渴更快'],[7,'沼泽','沼泽树、黏土、鳄鱼、史莱姆'],[9,'雪原','雪松、冰晶、银矿、企鹅、雪原熊、雪怪，还有雪原村庄；饿得更快'],[10,'火山','火山口周围环绕着岩浆池，火山会定期喷发，抛出火山弹并带出岩浆怪；还有黑曜石、金矿、熔岩史莱姆']];
