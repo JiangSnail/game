@@ -428,6 +428,7 @@ function newGame(isPractice,ch){
   if(CH&&CH.id==='mom')initMomMode();
   else{applySkill(CH&&CH.id==='single'?CH.weapon:C.w);if(C.apply)C.apply();}
   if(CH&&CH.id==='glass'){P.maxHp=10;P.hp=10;}
+  if(CH&&CH.id==='survive'){P.lv+=3;pending=3;P.next=xpNeed(P.lv);} // 限时生存：开局先选 3 张卡
   $('momBtns').classList.toggle('hidden',!(CH&&CH.id==='mom'&&IS_TOUCH));cv.style.cursor=CH&&CH.id==='mom'?'none':'';aim.active=false;
   decos=[];for(let i=0;i<70;i++)decos.push({k:Math.random()<0.35?'rug':Math.random()<0.6?'ball':'doodle',x:rand(80,WORLD-80),y:rand(80,WORLD-80),s:rand(0.7,1.5),c:pick(['#e8a0a0','#a0c4e8','#b5dfa0','#f2d27a','#d0b0e8']),r:rand(0,6.28)});
   if(practice){
@@ -1509,7 +1510,7 @@ const CHALLENGES=[
   {id:'meeting',n:'家长会',i:'🏫',short:'噩梦难度，没有作业帮',d:'噩梦难度：怪物血量 +50%、伤害 +30%，没有作业帮，妈妈一登场就是暴怒状态。'},
   {id:'single',n:'单武器挑战',i:'🎯',short:'整局只有一件武器',d:'整局只会出现今天指定的武器「{w}」和被动卡，想办法把它进化吧。'},
   {id:'glass',n:'全高级卡',i:'💎',short:'卡牌效果翻倍，生命锁定 10',d:'所有普通卡都变成高级卡：选一张生效两次（武器一次升 2 级）！但生命上限锁定为 10。'},
-  {id:'survive',n:'限时生存',i:'⏱️',short:'撑过 5 分钟，再撑过妈妈 60 秒',d:'不分波次，怪越刷越多，期间三科考试会陆续出现。撑过 5 分钟后妈妈到家，再撑 60 秒（或直接打倒她）就赢。'},
+  {id:'survive',n:'限时生存',i:'⏱️',short:'撑过 5 分钟，再撑过妈妈 60 秒',d:'开局先选 3 张卡。不分波次，怪越刷越多，期间三科考试会陆续出现。撑过 5 分钟后妈妈到家，再撑 60 秒（或直接打倒她）就赢。'},
   {id:'hell',n:'地狱 · 初中家长会',i:'🔥',short:'普通怪都有技能，还有地理历史生物',d:'最难：数学作业会射击、语文作业会冲撞、英语作业会在你身边落单词；新增地理（地震减速眩晕）、历史（倒下后“历史重演”复活一次）、生物（召唤细胞，死后分裂）。怪物血量 +80%、伤害 +50%，没有作业帮，妈妈开场暴怒。'},
 ];
 let CH=null,glassInner=false,lastRun={practice:false,chId:null,daily:false,weapon:null};
