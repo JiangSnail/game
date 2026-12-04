@@ -39,6 +39,11 @@ input::placeholder{color:#7f9bb5}
 .help b{color:#ffe08a;font-weight:600}
 .foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 18px;font-family:var(--px);font-size:15px;letter-spacing:2px;color:#a9c8e2;text-shadow:2px 2px 0 var(--deep);pointer-events:none}
 .ttl{font-family:var(--px);font-size:clamp(40px,7vw,60px);letter-spacing:8px;margin:0 0 8px;color:#e8fbff;text-shadow:4px 0 var(--deep),-4px 0 var(--deep),0 4px var(--deep),0 -4px var(--deep),6px 8px 0 rgba(0,0,0,.45)}
+#mEditBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#22344a;box-shadow:0 0 0 3px #0b121c,inset 2px 2px 0 #3e5a78;font-family:var(--px);color:#ffe08a;font-size:13px;white-space:nowrap}
+#mEditBar button{min-width:0;min-height:30px;font-size:13px;padding:2px 10px;margin:0;letter-spacing:1px}
+#mEditBar.hide{display:none}
+#tc.edit #joy,#tc.edit .ib,#tc.edit #ttop{outline:2px dashed #ffe08a;outline-offset:3px;opacity:1}
+#tc.edit{z-index:11}
 #keysUI{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(4,10,20,.72);padding:16px;box-sizing:border-box}
 #keysUI .kbox{width:min(600px,100%);height:auto;max-height:100%}
 .khint{margin:0 18px 8px;color:#b8c8d8;font-size:14px}
@@ -95,7 +100,7 @@ html.rot canvas#c{width:100vh;height:100vw}
 #tc.inv #joy,#tc.inv #tbtns,#tc.inv #ttop button:not(:first-child){display:none}
 
 #ttop{position:absolute;left:8px;top:108px;display:flex;flex-direction:column;gap:6px}
-#ttop button{width:44px;height:28px;font-size:11px}
+#ttop button{width:auto!important;min-width:44px!important;height:28px!important;min-height:0!important;font-size:12px!important;padding:0 6px!important;white-space:nowrap;letter-spacing:0!important}
 html.mob #menu{padding-top:10px;gap:6px}
 html.mob #titleC{width:300px}
 html.mob .sub{font-size:13px;margin:0 0 4px;letter-spacing:3px}
@@ -250,6 +255,7 @@ button.sec{font-size:24px!important}
  <button id="pRes" class="prim">继续</button><button id="pSave">保存游戏</button>
  <button id="pGuide" class="sec">操作指南</button><button id="pKeys" class="sec">键位设置</button><button id="pSnd" class="sec">音效：开</button><button id="pMus" class="sec">音乐：开</button><button id="pFS" class="sec mobonly">全屏：关</button><button id="pCam" class="sec">视角偏移：中</button><button id="pMenu" class="sec">保存并返回主菜单</button>
 </div>
+<div id="mEditBar" class="hide"><span>拖动按钮调整位置</span><button id="meMinus" class="sec">缩小</button><button id="mePlus" class="sec">放大</button><button id="meReset" class="sec">恢复默认</button><button id="meDone" class="prim">完成</button></div>
 <div id="keysUI" class="hide" role="dialog" aria-label="键位设置">
  <div class="gbox kbox">
   <div class="ghead"><span class="gtitle">键位设置</span><button id="kClose" class="gx" aria-label="关闭">✕</button></div>
@@ -2928,7 +2934,7 @@ function kName(c){if(!c)return '—';const M={Space:'空格',ShiftLeft:'左 Shif
 const kEl=document.getElementById('keysUI');let kWait=null,kPass=false;
 function kOpen(){kWait=null;kRender();kEl.classList.remove('hide');}function kClose(){kWait=null;kEl.classList.add('hide');}
 function kRender(){const L=document.getElementById('kList');L.innerHTML='';for(const [a,n] of KACT){const r=document.createElement('div');r.className='krow';const sp=document.createElement('span');sp.textContent=n;const b=document.createElement('button');b.className='sec'+(kWait===a?' wait':'');b.textContent=kWait===a?'按下新键…':kName(KB[a]);b.onclick=()=>{kWait=kWait===a?null:a;kRender();};r.append(sp,b);L.append(r);}document.getElementById('kHint').textContent=kWait?'请按下新的键（Esc 取消）':'点一个按键，再按下新的键。Esc 取消。';}
-document.getElementById('pKeys').onclick=()=>{sfx('ui');kOpen();};document.getElementById('kClose').onclick=kClose;document.getElementById('kDone').onclick=kClose;
+document.getElementById('pKeys').onclick=()=>{sfx('ui');if(MOBILE)mlEdit(true);else kOpen();};document.getElementById('kClose').onclick=kClose;document.getElementById('kDone').onclick=kClose;
 document.getElementById('kReset').onclick=()=>{KB={...KDEF};kBuild();kWait=null;kRender();};
 const kFix=c=>c==='Tab'||c==='Space'||c.startsWith('Arrow')||c==='F5';
 function kHook(e){if(kPass)return;
@@ -2940,6 +2946,23 @@ function kHook(e){if(kPass)return;
  e.stopImmediatePropagation();if(kFix(e.code)||(KT[e.code]&&kFix(KT[e.code])))e.preventDefault();const m=KT[e.code];if(!m)return;
  kPass=true;try{window.dispatchEvent(new KeyboardEvent(e.type,{code:m,key:e.key,repeat:e.repeat}));}finally{kPass=false;}}
 window.addEventListener('keydown',kHook,true);window.addEventListener('keyup',kHook,true);
+
+// ============ 手机按键布局 ============
+const MLE=[['joy','#joy'],['tA','.ib.tA'],['tB','.ib.tB'],['tR','.ib.tR'],['ttop','#ttop']];let MLAY={s:1,o:{}};try{Object.assign(MLAY,JSON.parse(localStorage.getItem('mlh_mlay')||'{}'));}catch(e){}let MEDIT=false;
+function mlEl(k){return document.querySelector('#tc '+MLE.find(q=>q[0]===k)[1]);}
+function mlApply(){for(const [k] of MLE){const el=mlEl(k);if(!el)continue;const o=MLAY.o[k]||[0,0],sc=k==='ttop'?1:MLAY.s;el.style.transform=`translate(${o[0]}px,${o[1]}px) scale(${sc})`;el.style.transformOrigin='center';}}
+function mlSave(){try{localStorage.setItem('mlh_mlay',JSON.stringify(MLAY));}catch(e){}}
+function mlEdit(on){MEDIT=on;document.getElementById('mEditBar').classList.toggle('hide',!on);document.getElementById('pause').classList.toggle('hide',on);const tc=document.getElementById('tc');tc.classList.toggle('edit',on);if(on)tc.classList.remove('hide','inv');else mlSave();}
+{const tc=document.getElementById('tc');let md=null;
+ tc.addEventListener('pointerdown',e=>{if(!MEDIT)return;e.stopPropagation();e.preventDefault();let k=null;for(const [kk] of MLE){const el=mlEl(kk);if(el&&el.contains(e.target)){k=kk;break;}}if(!k)return;const o=MLAY.o[k]||[0,0];md={k,id:e.pointerId,x0:e.clientX,y0:e.clientY,o0:[...o]};try{tc.setPointerCapture(e.pointerId);}catch(_){}},true);
+ tc.addEventListener('pointermove',e=>{if(!MEDIT||!md||e.pointerId!==md.id)return;e.stopPropagation();e.preventDefault();const el=mlEl(md.k);const nx=md.o0[0]+e.clientX-md.x0,ny=md.o0[1]+e.clientY-md.y0;MLAY.o[md.k]=[nx,ny];mlApply();const r=el.getBoundingClientRect();let fx=0,fy=0;if(r.left<0)fx=-r.left;if(r.right>innerWidth)fx=innerWidth-r.right;if(r.top<0)fy=-r.top;if(r.bottom>innerHeight)fy=innerHeight-r.bottom;if(fx||fy){MLAY.o[md.k]=[nx+fx,ny+fy];mlApply();}},true);
+ const up=e=>{if(!MEDIT)return;e.stopPropagation();if(md&&e.pointerId===md.id)md=null;};tc.addEventListener('pointerup',up,true);tc.addEventListener('pointercancel',up,true);
+ for(const t of ['click','touchstart','touchend'])tc.addEventListener(t,e=>{if(MEDIT){e.stopPropagation();}},true);}
+document.getElementById('meMinus').onclick=()=>{MLAY.s=Math.max(.7,Math.round((MLAY.s-.1)*10)/10);mlApply();};
+document.getElementById('mePlus').onclick=()=>{MLAY.s=Math.min(1.6,Math.round((MLAY.s+.1)*10)/10);mlApply();};
+document.getElementById('meReset').onclick=()=>{MLAY={s:1,o:{}};mlApply();};
+document.getElementById('meDone').onclick=()=>{sfx('ui');mlEdit(false);};
+mlApply();if(MOBILE)document.getElementById('pKeys').textContent='按键布局';
 // ============ 操作指南 ============
 const gEl=document.getElementById('guide');let gTab=0,gFrom='menu';
 function guideOpen(){return !gEl.classList.contains('hide');}
@@ -3034,7 +3057,7 @@ requestAnimationFrame(loop);
    else{const n=Math.max(1,Math.min(3,Math.round(l/26))),tx=Math.floor((P.x+ux*n*TS)/TS),ty=Math.floor((P.y-4+uy*n*TS)/TS),[X,Y]=scr(tx*TS+8,ty*TS+8);mouse.x=X;mouse.y=Y;}});
   const up=e=>{b.classList.remove('dn');if(!isD)return;if(drg&&drg.id===e.pointerId){if(a==='use'){if(drg.mv)mouse.rp=true;else useTap();}if(drg.mv)tapT=performance.now()-1800;drg=null;}if(a==='act')mouse.l=false;};
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);if(!isD)b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault());}
- setInterval(()=>{const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on){const sp=Math.hypot(JOY.x,JOY.y)>.92;if(sp!==!!keys.ShiftLeft)keys.ShiftLeft=sp;}},150);}
+ setInterval(()=>{if(MEDIT)return;const on=MOBILE&&state==='play';tc.classList.toggle('hide',!on);tc.classList.toggle('inv',invOpen||mapOpen);if(on){const sp=Math.hypot(JOY.x,JOY.y)>.92;if(sp!==!!keys.ShiftLeft)keys.ShiftLeft=sp;}},150);}
 
 window.__mob=mobSpr;window.__net=NET;window.__cmp=()=>COMPASS;window.__x={get WX(){return WX},startRoll,makeElite,ach,ACHS,feedApply,spawnGolem,FEED,golemSplit,summonFrost:h=>summonFrost(h),summonWorm:h=>summonWorm(h),hurtMob,tileAt,isDes,objAt:(x,y)=>objAt(x,y),placeOk:(id,x,y)=>placeOk(IT[id],x,y),footSet,footMain,ruinAt:(a,b)=>ruinAt(a,b),startEvent,get FLAGS(){return FLAGS},get EVT(){return EVT},get HOME(){return HOME},get hover(){return hover},get stUI(){return stUI},get UI(){return UI},get cursor(){return cursor},IT,ENCH,cvOffers:c=>cvOffers(c),enchantApply,boardBoat:b=>boardBoat(b),passAct:()=>passAct(),get boats(){return boats},mkBoat:(x,y)=>{const bt={x,y,dir:1,bid:(NET.role||'s')+Date.now().toString(36)+((Math.random()*1e4)|0)};boats.push(bt);netSend({t:'bt',op:'add',b:bt});return bt;}};window.__bg=()=>!!BGW;window.__dbg={forced:()=>FORCED,expCount:()=>{let n=0;for(const e of EXP.values())for(const v of e.a)n+=v;return n;},waterKind,landDist,genTile,isWater,spawnWhale,get coneSt(){return coneSt},coneAt,caravanAt,cvOffers,IT,ICON,OB,O_SPR,MD,MOB_ART,RC,RUINS,FL_SPR,craft,stationsNear,canCraft,count,setObj,get mods(){return mods},get chests(){return chests},get boats(){return boats},get chunks(){return chunks}};
 window.__game={get P(){return P},get state(){return state},get mobs(){return mobs},get inv(){return inv},addItem:(i,n)=>addItem(i,n),setTime:v=>time=v,objAt,ruinAt,getChunk,chunkCanvas,get equip(){return equip},get ST(){return ST},get hover(){return hover},get cam(){return cam},get drops(){return drops},spawnMob:(t,x,y)=>mobs.push(newMob(t,x,y,1)),get projs(){return projs}};
