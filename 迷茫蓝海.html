@@ -1957,24 +1957,25 @@ function pushDrop(d){if(NET.role==='guest'&&netLive()){netSend({t:'dp',d:{id:d.i
 function dropSel(){const s=inv[sel];if(!s)return;const m=mWorld(),a=Math.atan2(m.y-P.y,m.x-P.x);const n=keys.ControlLeft?s.n:1;s.n-=n;pushDrop({id:s.id,n,u:s.u,x:P.x+Math.cos(a)*6,y:P.y+Math.sin(a)*6,vx:Math.cos(a)*90,vy:Math.sin(a)*90,z:6,vz:30,t:0,pick:1.2});if(!s.n)inv[sel]=null;}
 
 // ============ 怪物生成 ============
-function trySpawn(){const cap=Math.round((isNight()?14:6)*(netGhost()?1.7:1)*(EVT.k==='blood'&&isNight()?2:1));let nm=0;for(const e of mobs)if(!MD[e.type].animal&&!e.home)nm++;if(nm>=cap)return;const a=rnd(0,Math.PI*2),d=rnd(20,32)*TS;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);
+function trySpawn(){const cap=Math.round((isNight()?14:6)*(netGhost()?1.7:1)*(EVT.k==='blood'&&isNight()?2:1));let nm=0;for(const e of mobs)if(!MD[e.type].animal&&!e.home)nm++;if(nm>=cap)return;const a=rnd(0,Math.PI*2),d=rnd(20,32)*TS;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);if(crowdAt(x,y,16*TS)>=8)return;
  const t=tileAt(tx,ty),w=isWater(tx,ty),dist=Math.hypot(tx,ty);const night=isNight();
  const cand=[];let wk=null;for(const k in MD){const D=MD[k];if(D.animal)continue;if(!D.bi.includes(t)&&!(D.anyNight&&night&&!w&&t!==2))continue;if(D.night&&!night)continue;if(D.far&&dist<D.far)continue;if(!!D.water!==w)continue;if((D.sea||D.fresh)&&(wk||(wk=waterKind(tx,ty)))!==(D.sea?'sea':'fresh'))continue;if(D.minLD&&landDistC(tx,ty)<D.minLD)continue;for(let i=0;i<D.w;i++)cand.push(k);}
  if(!cand.length)return;if(!w&&objAt(tx,ty)&&OB[objAt(tx,ty)].solid)return;const type=cand[(Math.random()*cand.length)|0],D=MD[type];const sc=1+dist/3500;
  const n=D.grp?ri(1,D.grp+(night?1:0)):1;for(let i=0;i<n;i++){const hp=Math.round(D.hp*sc);const nm2=maybeElite(newMob(type,x+i*8,y+i*5,sc*(EVT.k==='blood'&&isNight()?1.3:1)));if(EVT.k==='blood'&&isNight())nm2.bm=1;mobs.push(nm2);}}
 function newMob(type,x,y,sc){const D=MD[type],hp=Math.round(D.hp*sc);return {nid:NET.role==='guest'?0:++NET.mid,type,x,y,vx:0,vy:0,hp,max:hp,dmg:(D.dmg||0)*sc,f:0,ft:0,tt:0,wx:0,wy:0,cd:1,hurt:0,angry:0,fleeT:0,kbx:0,kby:0,dir:Math.random()<.5?1:-1,hop:Math.random()*6};}
 function trySpawnAnimal(){let n=0;for(const e of mobs)if(MD[e.type].animal&&!e.home&&!e.tame)n++;if(n>=3||Math.random()>.4)return;
- const a=rnd(0,Math.PI*2),d=rnd(18,30)*TS,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d,tx=Math.floor(x/TS),ty=Math.floor(y/TS);if(isWater(tx,ty))return;const o=objAt(tx,ty);if(o&&OB[o].solid)return;
+ const a=rnd(0,Math.PI*2),d=rnd(18,30)*TS,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d,tx=Math.floor(x/TS),ty=Math.floor(y/TS);if(isWater(tx,ty))return;if(crowdAt(x,y,20*TS)>=6||crowdAt(P.x,P.y,32*TS)>=14)return;const o=objAt(tx,ty);if(o&&OB[o].solid)return;
  const t=tileAt(tx,ty),dist=Math.hypot(tx,ty);let nw=false;const cand=[];
  for(const k in MD){const D=MD[k];if(!D.animal||!D.bi.includes(t))continue;if(D.far&&dist<D.far)continue;if(D.nearW){if(!nw){for(let j=-3;j<=3&&!nw;j++)for(let i=-3;i<=3;i++)if(tileAt(tx+i,ty+j)<=1){nw=true;break;}}if(!nw)continue;}for(let i=0;i<D.w;i++)cand.push(k);}
  if(!cand.length)return;const type=cand[(Math.random()*cand.length)|0],D=MD[type],cnt=D.grp?ri(1,D.grp):1,sc=1+dist/5000;
  for(let i=0;i<cnt;i++){const px=x+rnd(-14,14),py=y+rnd(-10,10);if(!boxBlocked(px,py,D.r,'land'))mobs.push(maybeElite(newMob(type,px,py,sc)));}}
 function nearWater(tx,ty){for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(tileAt(tx+i,ty+j)<=1)return true;return false;}
 let POPPED=new Set();
+function crowdAt(x,y,r){let n=0;for(const m of mobs){if(m.dying!=null||m.dead)continue;const D=MD[m.type];if(D.npc||D.boss)continue;if(Math.abs(m.x-x)<r&&Math.abs(m.y-y)<r)n++;}return n;}
 function populateChunk(c){c.pop=true;const X0=c.cx*CH,Y0=c.cy*CH,key=c.cx+','+c.cy,restored=POPPED.delete(key);
  for(let gy=Math.floor(Y0/CVCELL);gy<=Math.floor((Y0+CH)/CVCELL);gy++)for(let gx=Math.floor(X0/CVCELL);gx<=Math.floor((X0+CH)/CVCELL);gx++){const cv=caravanAt(gx,gy);if(cv&&cv.cx>=X0&&cv.cx<X0+CH&&cv.cy>=Y0&&cv.cy<Y0+CH&&!mobs.some(m=>m.cv===cv)){const an={x:cv.cx*TS+8,y:cv.cy*TS+8},mm=newMob('merchant',an.x,an.y,1);mm.home=key;mm.anchor=an;mm.cv=cv;mobs.push(mm);for(let i=0;i<2;i++){const cm=newMob('pcamel',an.x-24-i*22,an.y+rnd(-6,6),1);cm.home=key;cm.follow=mm;cm.cv=cv;mobs.push(cm);}}}
  for(let gy=Math.floor(Y0/RCELL);gy<=Math.floor((Y0+CH)/RCELL);gy++)for(let gx=Math.floor(X0/RCELL);gx<=Math.floor((X0+CH)/RCELL);gx++){for(const r of [ruinAt(gx,gy),...(gx===Math.floor(X0/RCELL)&&gy===Math.floor(Y0/RCELL)?FORCED:[])])if(r&&RUINS[r.type].vil&&r.cx>=X0&&r.cx<X0+CH&&r.cy>=Y0&&r.cy<Y0+CH&&!mobs.some(m=>m.anchor&&m.anchor.x===r.cx*TS+8&&m.anchor.y===r.cy*TS+8))for(let i=0;i<RUINS[r.type].vil;i++){const m=newMob(i<RUINS[r.type].gd?'guard':'villager',r.cx*TS+rnd(-34,34),r.cy*TS+rnd(-22,22),1);m.home=key;m.anchor={x:r.cx*TS+8,y:r.cy*TS+8};mobs.push(m);}}
- for(let a=0;a<4;a++){if(restored||Math.random()<.42)continue;const tx=X0+ri(2,CH-3),ty=Y0+ri(2,CH-3);if(Math.hypot(tx*TS-P.x,ty*TS-P.y)<14*TS)continue;const w=isWater(tx,ty),t=tileAt(tx,ty),o=objAt(tx,ty);if(o&&OB[o].solid)continue;if(w&&Math.random()<.6)continue;
+ let own=0;for(const m of mobs)if(m.home===key&&!m.dead)own++;for(let a=0;a<4;a++){if(restored||own>=6||Math.random()<.42)continue;const tx=X0+ri(2,CH-3),ty=Y0+ri(2,CH-3);if(crowdAt(tx*TS,ty*TS,20*TS)>=6)continue;own+=2;if(Math.hypot(tx*TS-P.x,ty*TS-P.y)<14*TS)continue;const w=isWater(tx,ty),t=tileAt(tx,ty),o=objAt(tx,ty);if(o&&OB[o].solid)continue;if(w&&Math.random()<.6)continue;
   const dist=Math.hypot(tx,ty),nearSpawn=Math.hypot(tx-P.sx,ty-P.sy)<45;const cand=[];let wk=null;
   for(const k in MD){const D=MD[k];if(D.night||D.anyNight&&!D.bi.includes(t))continue;if(!!D.water!==w||!D.bi.includes(t))continue;if(D.far&&dist<D.far)continue;if(D.hostile&&!D.water&&nearSpawn)continue;if(D.nearW&&!nearWater(tx,ty))continue;if((D.sea||D.fresh)&&(wk||(wk=waterKind(tx,ty)))!==(D.sea?'sea':'fresh'))continue;if(D.minLD&&landDistC(tx,ty)<D.minLD)continue;const wt=D.animal?D.w*2:D.water?(D.hostile?1:D.w):Math.max(1,D.w*.5);for(let i=0;i<wt;i++)cand.push(k);}
   if(!cand.length)continue;const type=cand[(Math.random()*cand.length)|0],D=MD[type],cnt=D.grp?ri(1,D.grp):1,sc=1+dist/(D.animal?5000:3500);
@@ -2108,14 +2109,15 @@ function updMob(e,dt){const D=MD[e.type];if(D.boss){if(!e.ph2&&!D.small&&e.hp<e.
  if(!D.water&&!D.flee&&hostile&&dist<ag&&Math.abs(e.x-ox)+Math.abs(e.y-oy)<.01)e.tt=0;
  if(e.watch)e.dir=dx>0?1:-1;else if(Math.abs(e.vx)>4)e.dir=e.vx>0?1:-1;const mv=Math.hypot(e.x-ox,e.y-oy)/Math.max(dt,1e-4);e.mv=mv;if(mv>3){e.ft+=dt*Math.min(2.2,mv/25);if(e.ft>.16){e.ft=0;e.f^=1;}}else e.f=0;
  e.lunge=(e.lunge||0)-dt;if(hostile&&!T&&D.dmg&&dist<D.r+9&&e.cd<=0){e.cd=1.1;e.lunge=.2;e.ldx=dx/dist;e.ldy=dy/dist;hurtPlayer(e.dmg,e.x,e.y,D.poison);}
- if(!e.tame&&dist>(e.home?100:60)*TS){e.dead=true;if(e.home){const c=chunks.get(e.home);if(c)c.pop=false;}}}
+ if(!e.tame&&dist>(e.home?100:60)*TS){e.dead=true;if(e.home&&!mobs.some(m=>m!==e&&!m.dead&&m.home===e.home)){const c=chunks.get(e.home);if(c)c.pop=false;}}}
 
 // ============ 更新 ============
+let THIN=0;function thinCrowds(){if(NET.role==='guest')return;const R0=10*TS;for(const e of mobs){if(e.dead||e.dying!=null||e.tame)continue;const D=MD[e.type];if(D.npc||D.boss||e.elite&&D.slime)continue;if(Math.abs(e.x-P.x)<BW/2+40&&Math.abs(e.y-P.y)<BH/2+40)continue;let n=0;for(const m of mobs){if(m===e||m.dead||m.dying!=null)continue;const M=MD[m.type];if(M.npc||M.boss)continue;if(Math.abs(m.x-e.x)<R0&&Math.abs(m.y-e.y)<R0)n++;}if(n>=8)e.dead=true;}}
 let last=performance.now();
 function update(dt){menuT+=dt;
  if(state==='menu'){time=(time+dt/480)%1;cam.x+=dt*12;cam.y+=Math.sin(menuT*.1)*dt*4;return;}
  if(state!=='play'&&!(NET.on&&(state==='pause'||state==='dead')))return;
- netTick(dt);updWeather(dt);cookTick(dt);furnTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
+ THIN-=dt;if(THIN<=0){THIN=4;thinCrowds();}netTick(dt);updWeather(dt);cookTick(dt);furnTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
  P.achT=(P.achT||0)-dt;if(P.achT<=0){P.achT=2;if(count('ruby')>=10)ach('ruby');if(SEEN.size>=20)ach('book');}
  time+=dt/480;if(time>=1){time-=1;day++;toastMsg('第 '+day+' 天');ach('night');}
  ST=calcStats();P.cd-=dt;P.swing-=dt;P.iv-=dt;P.rcd-=dt;P.dmgT-=dt;P.rollCd=(P.rollCd||0)-dt;P.lzCd=Math.max(0,(P.lzCd||0)-dt);P.gwCd=(P.gwCd||0)-dt;if(P.lz){P.lz.t-=dt;if(P.lz.t<=0)P.lz=null;}if(ST.seaRegen&&P.inW&&!P.dead)P.hp=Math.min(ST.maxhp,P.hp+dt*1.2);if(P.slowT>0){P.slowT-=dt;if(Math.random()<.2)parts.push({x:P.x+rnd(-4,4),y:P.y-rnd(2,16),vx:0,vy:0,z:0,vz:rnd(4,10),t:0,life:.5,c:'200,240,255',sm:1});}if(toast.t>0)toast.t-=dt;if(helpT>0)helpT-=dt;
