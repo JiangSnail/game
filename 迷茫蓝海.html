@@ -39,6 +39,16 @@ input::placeholder{color:#7f9bb5}
 .help b{color:#ffe08a;font-weight:600}
 .foot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 18px;font-family:var(--px);font-size:15px;letter-spacing:2px;color:#a9c8e2;text-shadow:2px 2px 0 var(--deep);pointer-events:none}
 .ttl{font-family:var(--px);font-size:clamp(40px,7vw,60px);letter-spacing:8px;margin:0 0 8px;color:#e8fbff;text-shadow:4px 0 var(--deep),-4px 0 var(--deep),0 4px var(--deep),0 -4px var(--deep),6px 8px 0 rgba(0,0,0,.45)}
+#keysUI{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(4,10,20,.72);padding:16px;box-sizing:border-box}
+#keysUI .kbox{width:min(600px,100%);height:auto;max-height:100%}
+.khint{margin:0 18px 8px;color:#b8c8d8;font-size:14px}
+.klist{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:4px 18px 10px;overflow:auto}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#eaf2ff;font-size:16px}
+#keysUI .krow button{width:120px;min-width:0;min-height:32px;font-size:15px;letter-spacing:1px;padding:2px 8px;margin:0}
+#keysUI .kfoot button{min-width:0;min-height:40px;font-size:17px;padding:4px 22px;margin:0}
+.krow button.wait,#keysUI .krow button.wait{background:#c89a20;color:#201400}
+.kfoot{display:flex;justify-content:flex-end;gap:10px;padding:8px 18px 16px}
+@media (max-width:560px){.klist{grid-template-columns:1fr}}
 #guide{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(4,10,20,.72);padding:16px;box-sizing:border-box}
 .gbox{width:min(880px,100%);height:min(640px,100%);display:flex;flex-direction:column;background:#22344a;box-shadow:0 0 0 3px #0b121c,inset 3px 3px 0 #3e5a78,inset -3px -3px 0 #141f2b,0 10px 0 3px rgba(0,0,0,.35);font-family:var(--px)}
 .ghead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px}
@@ -238,7 +248,15 @@ button.sec{font-size:24px!important}
  <h1 class="ttl">暂停</h1>
  <p id="pRoom" class="mpmsg hide"></p>
  <button id="pRes" class="prim">继续</button><button id="pSave">保存游戏</button>
- <button id="pGuide" class="sec">操作指南</button><button id="pSnd" class="sec">音效：开</button><button id="pMus" class="sec">音乐：开</button><button id="pFS" class="sec mobonly">全屏：关</button><button id="pCam" class="sec">视角偏移：中</button><button id="pMenu" class="sec">保存并返回主菜单</button>
+ <button id="pGuide" class="sec">操作指南</button><button id="pKeys" class="sec">键位设置</button><button id="pSnd" class="sec">音效：开</button><button id="pMus" class="sec">音乐：开</button><button id="pFS" class="sec mobonly">全屏：关</button><button id="pCam" class="sec">视角偏移：中</button><button id="pMenu" class="sec">保存并返回主菜单</button>
+</div>
+<div id="keysUI" class="hide" role="dialog" aria-label="键位设置">
+ <div class="gbox kbox">
+  <div class="ghead"><span class="gtitle">键位设置</span><button id="kClose" class="gx" aria-label="关闭">✕</button></div>
+  <p class="khint" id="kHint">点一个按键，再按下新的键。Esc 取消。</p>
+  <div class="klist" id="kList"></div>
+  <div class="kfoot"><button id="kReset" class="sec">恢复默认</button><button id="kDone" class="prim">完成</button></div>
+ </div>
 </div>
 <div id="guide" class="hide" role="dialog" aria-label="操作指南">
  <div class="gbox">
@@ -1410,7 +1428,7 @@ for(const k in IT){const f=IT[k].food;if(f){f[0]=Math.round(f[0]*.6);f[1]=Math.r
 const STN={bench:'工作台',furnace:'熔炉',fire:'篝火'};
 const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[2],d:[['meat',1,1],['shell',0,2]],w:1},
  rabbit:{n:'野兔',hp:6,spd:52,r:4,flee:1,animal:1,bi:[3,4],d:[['meat',1,1],['hide',0,1]],w:3},
- boar:{cs:100,n:'野猪',hp:22,dmg:9,spd:42,r:6,hostile:1,aggro:140,animal:1,bi:[3,4,8],d:[['meat',1,3],['hide',1,2]],w:3},
+ boar:{cs:88,n:'野猪',hp:22,dmg:9,spd:42,r:6,hostile:1,aggro:140,animal:1,bi:[3,4,8],d:[['meat',1,3],['hide',1,2]],w:3},
  deer:{n:'鹿',hp:18,spd:62,r:6,scared:1,animal:1,bi:[3,4],d:[['meat',1,2],['hide',1,2]],w:3,grp:3},
  chicken:{n:'野鸡',hp:5,spd:44,r:3,scared:1,animal:1,bi:[3],d:[['meat',1,1],['egg',0,2]],w:3,grp:2},
  duck:{wade:1,n:'野鸭',hp:6,spd:40,r:4,scared:1,animal:1,nearW:1,bi:[2,3,4,7],d:[['meat',1,1],['egg',0,1]],w:3,grp:2},
@@ -1419,7 +1437,7 @@ const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[
  monkey:{n:'猴子',hp:10,spd:58,r:4,scared:1,animal:1,bi:[5],d:[['meat',1,1],['berry',0,2]],w:3,grp:2},
  penguin:{wade:1,n:'企鹅',hp:10,spd:22,r:4,scared:1,animal:1,bi:[9],d:[['meat',1,1],['egg',0,1]],w:3,grp:3},
  camel:{cs:86,n:'骆驼',hp:40,dmg:10,spd:36,r:8,neutral:1,animal:1,bi:[6],d:[['hide',2,3],['meat',2,3]],w:2},
- bison:{cs:96,n:'野牛',hp:50,dmg:14,spd:48,r:8,hostile:1,aggro:150,herd:1,animal:1,bi:[3],d:[['hide',2,4],['meat',2,4]],w:2,grp:3},
+ bison:{cs:86,n:'野牛',hp:50,dmg:14,spd:48,r:8,hostile:1,aggro:150,herd:1,animal:1,bi:[3],d:[['hide',2,4],['meat',2,4]],w:2,grp:3},
  goat:{cs:98,n:'山羊',hp:22,dmg:8,spd:52,r:6,hostile:1,aggro:120,herd:1,animal:1,bi:[8],d:[['meat',1,2],['hide',1,1]],w:3,grp:2},
  moose:{cs:94,n:'驼鹿',hp:70,dmg:16,spd:46,r:9,hostile:1,aggro:150,animal:1,bi:[9,4],far:900,d:[['hide',3,4],['meat',3,4]],w:1},
  crocodile:{wade:1,n:'鳄鱼',hp:40,dmg:13,spd:42,r:8,aggro:26,hostile:1,animal:1,nearW:1,bi:[7],d:[['hide',2,3],['meat',1,2]],w:2},
@@ -2901,6 +2919,27 @@ const PENTA=[196,220,262,294,330,392,440,523];let musT=4;
 function audioTick(dt){if(!SFX.ctx)return;if(SFX.on){P.ambT=(P.ambT||2)-dt;if(P.ambT<=0){P.ambT=rnd(2.5,6);const tx=Math.floor(P.x/TS),ty=Math.floor(P.y/TS),t=tileAt(tx,ty),ch=getChunk(Math.floor(tx/CH),Math.floor(ty/CH)),nw=ch.nearW&&ch.nearW[(ty-ch.cy*CH)*CH+(tx-ch.cx*CH)];
   if(nw||t===2)sfx('wave');else if(isNight())sfx('cricket');else if(t===9)sfx('wind');else if(t===10||t===11)sfx('rumble');else if(t>=3&&t<=5&&Math.random()<.8)sfx('bird');}}
  if(SFX.music&&state==='play'){musT-=dt;if(musT<=0){const night=isNight(),n=4+((Math.random()*4)|0);let k=(Math.random()*5)|0,d=0;for(let i=0;i<n;i++){k=clamp(k+((Math.random()*5)|0)-2,0,PENTA.length-1);const len=rnd(.35,.7);const f=PENTA[k]*(night?.5:1);tone(f,len*1.6,'triangle',.05,0,d,SFX.mus);if(Math.random()<.3)tone(f/2,len*2,'sine',.04,0,d,SFX.mus);d+=len;}musT=d+rnd(5,11);}}}
+
+// ============ 键位设置 ============
+const KACT=[['up','向上移动','KeyW'],['down','向下移动','KeyS'],['left','向左移动','KeyA'],['right','向右移动','KeyD'],['run','奔跑（按住）','ShiftLeft'],['roll','翻滚','Space'],['act','交互 / 下船','KeyE'],['drop','丢弃','KeyQ'],['all','整组丢弃（按住）','ControlLeft'],['inv','背包','Tab'],['map','地图','KeyM'],['build','建造','KeyB'],['rm','拆除','KeyX']];
+const KDEF={};for(const [a,,c] of KACT)KDEF[a]=c;let KB={...KDEF};try{Object.assign(KB,JSON.parse(localStorage.getItem('mlh_keys')||'{}'));}catch(e){}
+let KT={};function kBuild(){KT={};for(const [a] of KACT){if(KB[a]!==KDEF[a]){KT[KB[a]]=KDEF[a];if(!(KDEF[a] in KT))KT[KDEF[a]]=null;}}for(const [a] of KACT)if(KB[a]===KDEF[a]&&KT[KDEF[a]]===null)delete KT[KDEF[a]];try{localStorage.setItem('mlh_keys',JSON.stringify(KB));}catch(e){}}kBuild();
+function kName(c){if(!c)return '—';const M={Space:'空格',ShiftLeft:'左 Shift',ShiftRight:'右 Shift',ControlLeft:'左 Ctrl',ControlRight:'右 Ctrl',AltLeft:'左 Alt',AltRight:'右 Alt',Tab:'Tab',Enter:'回车',Backspace:'退格',CapsLock:'大写锁',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backslash:'\\'};if(M[c])return M[c];if(c.startsWith('Key'))return c.slice(3);if(c.startsWith('Digit'))return c.slice(5);if(c.startsWith('Numpad'))return '小键盘'+c.slice(6);return c;}
+const kEl=document.getElementById('keysUI');let kWait=null,kPass=false;
+function kOpen(){kWait=null;kRender();kEl.classList.remove('hide');}function kClose(){kWait=null;kEl.classList.add('hide');}
+function kRender(){const L=document.getElementById('kList');L.innerHTML='';for(const [a,n] of KACT){const r=document.createElement('div');r.className='krow';const sp=document.createElement('span');sp.textContent=n;const b=document.createElement('button');b.className='sec'+(kWait===a?' wait':'');b.textContent=kWait===a?'按下新键…':kName(KB[a]);b.onclick=()=>{kWait=kWait===a?null:a;kRender();};r.append(sp,b);L.append(r);}document.getElementById('kHint').textContent=kWait?'请按下新的键（Esc 取消）':'点一个按键，再按下新的键。Esc 取消。';}
+document.getElementById('pKeys').onclick=()=>{sfx('ui');kOpen();};document.getElementById('kClose').onclick=kClose;document.getElementById('kDone').onclick=kClose;
+document.getElementById('kReset').onclick=()=>{KB={...KDEF};kBuild();kWait=null;kRender();};
+const kFix=c=>c==='Tab'||c==='Space'||c.startsWith('Arrow')||c==='F5';
+function kHook(e){if(kPass)return;
+ if(!kEl.classList.contains('hide')){e.stopImmediatePropagation();e.preventDefault();if(e.type!=='keydown')return;
+  if(kWait){if(e.code==='Escape'){kWait=null;kRender();return;}if(e.code==='F5'||e.code==='Enter'||e.code==='NumpadEnter'||/^Digit[1-9]$/.test(e.code)){document.getElementById('kHint').textContent='这个键不能用来绑定，请换一个';return;}
+   const other=KACT.find(([a])=>a!==kWait&&KB[a]===e.code);if(other)KB[other[0]]=KB[kWait];KB[kWait]=e.code;kWait=null;kBuild();kRender();sfx('ui');}
+  else if(e.code==='Escape')kClose();return;}
+ if(e.target&&e.target.tagName==='INPUT')return;if(!(e.code in KT))return;
+ e.stopImmediatePropagation();if(kFix(e.code)||(KT[e.code]&&kFix(KT[e.code])))e.preventDefault();const m=KT[e.code];if(!m)return;
+ kPass=true;try{window.dispatchEvent(new KeyboardEvent(e.type,{code:m,key:e.key,repeat:e.repeat}));}finally{kPass=false;}}
+window.addEventListener('keydown',kHook,true);window.addEventListener('keyup',kHook,true);
 // ============ 操作指南 ============
 const gEl=document.getElementById('guide');let gTab=0,gFrom='menu';
 function guideOpen(){return !gEl.classList.contains('hide');}
