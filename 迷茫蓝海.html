@@ -765,7 +765,7 @@ O_SPR[24]=spr(16,12,g=>{blob(g,8,8,6.5,3.5,['#b8984a','#dcc07a','#ecd498','#fff0
 O_SPR[35]=wallSpr(35,0);O_SPR[36]=wallSpr(36,0);
 const BOAT=spr(36,18,g=>{blob(g,18,10.4,17,6.4,['#3a2414','#6a4426','#8a5a32','#b07a48'],3);blob(g,18,9.2,13.4,3.9,['#2a1a0e','#4a2e18','#553620','#62402a'],4);R(g,16,6,5,7,'#a87244');R(g,16,6,5,1,'#c89060');R(g,16,12,5,1,'#6a4426');for(let x=5;x<32;x+=6){g.globalAlpha=.5;R(g,x,12,1,4,'#3a2414');g.globalAlpha=1;}R(g,2,8,3,2,'#b07a48');R(g,31,8,3,2,'#b07a48');R(g,4,13,28,1,'#c89060');}),BOATL=flipC(BOAT);
 ic('boat',fit(BOAT));
-// ============ 家园装饰（v1.90） ============
+// ============ 家园装饰（v1.91） ============
 O_SPR[93]=kPaint(14,18,(set)=>{ // 木桶
  for(let y=1;y<=16;y++){const bul=Math.sin((y-1)/15*Math.PI)*1.2,x0=Math.round(1.6-bul),x1=Math.round(12.4+bul);for(let x=x0;x<=x1;x++){const u=(x-x0)/(x1-x0);let L=u<.25?4.6:u<.5?4:u<.75?3.2:2.2;if((x-x0)%3===0)L-=.8;set(x,y,wsh(L));}}
  for(const yy of [3,13])for(let x=1;x<=13;x++){set(x,yy,x<5?'#7a7a86':x<10?'#5a5a66':'#44444e');}
@@ -1939,7 +1939,7 @@ function hurtMob(e,dmg,nx,ny,src){if(e.p2T>0){floatText('无敌',e.x,e.y-30,'#ff
  if(e.hp<=0&&D.boss){quake=Math.max(quake,1.5);toastMsg('击败了'+D.n+'！',4);sfx('erupt');for(let i=0;i<6;i++)chips(e.x+rnd(-20,20),e.y-rnd(10,40),D.whale?'#bfe2f8':'#4aa04a',12);}
  if(e.hp<=0&&D.slime&&e.elite&&NET.role!=='guest'){for(let k=0;k<2;k++){const m=newMob(e.type,e.x+(k?8:-8),e.y+rnd(-3,3),1);m.mini=1;m.max=Math.max(4,Math.round(D.hp*.6));m.hp=m.max;m.dmg=Math.max(2,Math.round((m.dmg||D.dmg)*.6));m.kbx=(k?1:-1)*120;m.kby=rnd(-40,40);m.seenT=4;mobs.push(m);}for(let i=0;i<14;i++)parts.push({x:e.x+rnd(-6,6),y:e.y,vx:rnd(-50,50),vy:rnd(-20,20),z:4,vz:rnd(30,80),t:0,life:.6,c:D.fire?'255,140,60':'90,200,100'});floatText('分裂！',e.x,e.y-26,'#8ae07a');}
  if(e.hp<=0){e.dying=D.boss?.9:.4;sfx('kill',src?e.x:undefined,src?e.y:undefined);chips(e.x,e.y-4,'#c83030',12);for(const [id,a,bb] of D.d){const n=ri(a,bb)*(e.elite?2:1);if(n>0)spawnDrop(id,n,e.x,e.y-2);}
-  if(e.elite&&!src){if(NET.ownG)netSend({t:'achadd',id:'elite'});else achAdd('elite');if(D.slime)achAdd('split');}if(!src&&!D.npc)achAdd('hunter');if(NET.role!=='guest')qOnKill(e.type);
+  if(e.elite&&!src){if(NET.ownG)netSend({t:'achadd',id:'elite'});else achAdd('elite');if(D.slime)achAdd('split');}if(!src&&!D.npc)achAdd('hunter');if(NET.role!=='guest')qOnKill(e.type,e);
   if(D.boss){const id=e.type==='cactusboss'?'cactus':e.type==='whale'?'whale':D.kraken?'kraken':D.frost?'frost':D.worm?'worm':null;if(id)achNear(id,e.x,e.y);}
   if(D.golem&&D.small&&!mobs.some(m=>m!==e&&MD[m.type].golem&&m.dying==null&&!m.dead)){spawnDrop('golemcore',1,e.x,e.y-2);spawnDrop('au',ri(5,8),e.x,e.y-2);spawnDrop('ruby',ri(3,5),e.x,e.y-2);toastMsg('巨石怪彻底碎裂了！',4);achNear('golem',e.x,e.y);}}}
 function hurtPlayer(d,sx,sy,poison){d*=BOSSDM;if(P&&P.down>0&&!(NET.role==='host'&&NET.rp&&P===NET.rp.p))return;if(P&&P.rest)wakeUp();if(NET.role==='host'&&NET.rp&&P===NET.rp.p){const G=P;if(G.iv>0||G.dead)return;G.iv=.5;netSend({t:'hurt',d:Math.round(d),sx:r1(sx),sy:r1(sy),p:poison?1:0});bloodFx(G.x,G.y-10,8);return;}if(P.iv>0||P.dead)return;const ar=ST.def;if(ST.poisonImm)poison=0;d=Math.max(1,Math.round(d-ar));P.hp-=d;P.iv=.6;P.dmgT=.35;sfx('hurt');wearArmor();const dx=P.x-sx,dy=P.y-sy,l=Math.hypot(dx,dy)||1;P.kbx=dx/l*160;P.kby=dy/l*160;floatText('-'+d,P.x,P.y-20,'#ff6a5a');bloodFx(P.x,P.y-10,10+Math.min(10,d));if(poison){P.poison=5;toastMsg('你中毒了');}if(P.hp<=0)die();}
@@ -2320,12 +2320,12 @@ function updMob(e,dt){const D=MD[e.type];if(D.boss){if(!e.ph2&&!D.small&&e.hp<e.
  if(!e.tame&&dist>(e.home?100:60)*TS){e.dead=true;if(e.home&&!mobs.some(m=>m!==e&&!m.dead&&m.home===e.home)){const c=chunks.get(e.home);if(c)c.pop=false;}}}
 
 // ============ 更新 ============
-let THIN=0;function thinCrowds(){if(NET.role==='guest')return;const R0=10*TS;for(const e of mobs){if(e.dead||e.dying!=null||e.tame)continue;const D=MD[e.type];if(D.npc||D.boss||e.elite&&D.slime)continue;if(Math.abs(e.x-P.x)<BW/2+40&&Math.abs(e.y-P.y)<BH/2+40)continue;let n=0;for(const m of mobs){if(m===e||m.dead||m.dying!=null)continue;const M=MD[m.type];if(M.npc||M.boss)continue;if(Math.abs(m.x-e.x)<R0&&Math.abs(m.y-e.y)<R0)n++;}if(n>=8)e.dead=true;}}
+let THIN=0;function thinCrowds(){if(NET.role==='guest')return;const R0=10*TS;for(const e of mobs){if(e.dead||e.dying!=null||e.tame)continue;const D=MD[e.type];if(D.npc||D.boss||e.elite&&D.slime||e.qk)continue;if(Math.abs(e.x-P.x)<BW/2+40&&Math.abs(e.y-P.y)<BH/2+40)continue;let n=0;for(const m of mobs){if(m===e||m.dead||m.dying!=null)continue;const M=MD[m.type];if(M.npc||M.boss)continue;if(Math.abs(m.x-e.x)<R0&&Math.abs(m.y-e.y)<R0)n++;}if(n>=8)e.dead=true;}}
 let last=performance.now();
 function update(dt){menuT+=dt;
  if(state==='menu'){time=(time+dt/480)%1;cam.x+=dt*12;cam.y+=Math.sin(menuT*.1)*dt*4;return;}
  if(state!=='play'&&!(NET.on&&(state==='pause'||state==='dead')))return;
- THIN-=dt;if(THIN<=0){THIN=4;thinCrowds();}netTick(dt);updWeather(dt);cookTick(dt);furnTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
+ THIN-=dt;if(THIN<=0){THIN=4;thinCrowds();}netTick(dt);updWeather(dt);cookTick(dt);furnTick(dt);qTick(dt);eventTick(dt);homeTick(dt);reviveTick(dt);if(NET.role==='host'&&netLive()){flagT-=dt;if(flagT<=0){flagT=10;netFlags();}}
  P.achT=(P.achT||0)-dt;if(P.achT<=0){P.achT=2;if(count('ruby')>=10)ach('ruby');if(SEEN.size>=20)ach('book');}
  time+=dt/480;if(time>=1){time-=1;day++;toastMsg('第 '+day+' 天');ach('night');if(day>=30)ach('survivor');}
  ST=calcStats();P.cd-=dt;P.swing-=dt;P.iv-=dt;P.rcd-=dt;P.dmgT-=dt;P.rollCd=(P.rollCd||0)-dt;P.lzCd=Math.max(0,(P.lzCd||0)-dt);P.gwCd=(P.gwCd||0)-dt;if(P.lz){P.lz.t-=dt;if(P.lz.t<=0)P.lz=null;}if(ST.seaRegen&&P.inW&&!P.dead)P.hp=Math.min(ST.maxhp,P.hp+dt*1.2);if(P.inkT>0){P.inkT-=dt;P.slowT=Math.max(P.slowT||0,.08);}if(P.slowT>0){P.slowT-=dt;if(Math.random()<.2)parts.push({x:P.x+rnd(-4,4),y:P.y-rnd(2,16),vx:0,vy:0,z:0,vz:rnd(4,10),t:0,life:.5,c:'200,240,255',sm:1});}if(toast.t>0)toast.t-=dt;if(helpT>0)helpT-=dt;
@@ -2610,7 +2610,7 @@ function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,
  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const ec=expCanvas(pcx+i,pcy+j);if(!ec)continue;ctx.drawImage(ec,Math.round(cx+((pcx+i)*CH-ptx)*s),Math.round(cy+((pcy+j)*CH-pty)*s),CH*s,CH*s);}
  if(!mini){for(const r of [...ruinCache.values(),...FORCED]){if(!r)continue;if(!isExp(r.cx,r.cy)&&!ST.compass)continue;const mx=Math.round(cx+(r.cx-ptx)*s),my=Math.round(cy+(r.cy-pty)*s);if(Math.hypot(mx-cx,my-cy)>w/2-4)continue;const op=mods.get(r.chx+','+r.chy);ctx.fillStyle='#1a1020';ctx.fillRect(mx-3,my-3,7,7);ctx.fillStyle=op&&op.o===41?'#9a9a9a':'#ffd24a';ctx.fillRect(mx-2,my-2,5,5);}
   if(isExp(Math.floor(P.sx),Math.floor(P.sy))){ctx.fillStyle='#ffe08a';ctx.fillRect(Math.round(cx+(P.sx-ptx)*s)-2,Math.round(cy+(P.sy-pty)*s)-2,4,4);}}
- drawCompass(cx,cy,w,s,ptx,pty);drawFlagsOnMap(cx,cy,w,s,ptx,pty,mini);
+ drawCompass(cx,cy,w,s,ptx,pty);drawFlagsOnMap(cx,cy,w,s,ptx,pty,mini);drawQuestTargets(cx,cy,w,s,ptx,pty);
  if(netLive()&&NET.rp){const Q=NET.rp.p;let mx=(Q.x/TS-ptx)*s,my=(Q.y/TS-pty)*s;const L=Math.hypot(mx,my),lim=w/2-5;if(L>lim){mx*=lim/L;my*=lim/L;}ctx.fillStyle='#0b121c';ctx.fillRect(Math.round(cx+mx)-3,Math.round(cy+my)-3,7,7);ctx.fillStyle='#3aa8ff';ctx.fillRect(Math.round(cx+mx)-2,Math.round(cy+my)-2,5,5);}
  const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
  ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
@@ -2686,7 +2686,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!=='play')return;if(invOpen){rcScroll+=e.deltaY>0?1:-1;return;}if(mapOpen){mapZ=clamp(mapZ+(e.deltaY<0?1:-1),1,8);return;}sel=(sel+(e.deltaY>0?1:-1)+9)%9;},{passive:false});
 
 // ============ 存档 ============
-function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});{const fg=mobs.find(m=>m.type==='frostgiant'&&m.home&&m.dying==null);if(fg&&!objAt(fg.home.tx,fg.home.ty))mods.set(fg.home.tx+','+fg.home.ty,{o:77,hp:null});const sw=mobs.find(m=>m.type==='sandworm'&&m.home&&m.dying==null);if(sw&&!objAt(sw.home.tx,sw.home.ty))mods.set(sw.home.tx+','+sw.home.ty,{o:78,hp:null});}const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,guests:[...GUESTS],flags:FLAGS,furn:[...FURNS],sach:[...SACH],scnt:SCNT,quests:[...QUESTS],popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null,tm:m.tame?1:0,bb:m.baby?1:0,gt:m.growT||0,el:m.elite?1:0,mi:m.mini?1:0,dm:m.dmg}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
+function save(quiet){if(state!=='play'&&state!=='pause')return;if(NET.role==='guest')return;try{const kn=mobs.find(m=>m.type==='knight'&&m.home&&m.st!=='defeat');if(kn&&!objAt(kn.home.tx,kn.home.ty))mods.set(kn.home.tx+','+kn.home.ty,{o:76,hp:null});{const fg=mobs.find(m=>m.type==='frostgiant'&&m.home&&m.dying==null);if(fg&&!objAt(fg.home.tx,fg.home.ty))mods.set(fg.home.tx+','+fg.home.ty,{o:77,hp:null});const sw=mobs.find(m=>m.type==='sandworm'&&m.home&&m.dying==null);if(sw&&!objAt(sw.home.tx,sw.home.ty))mods.set(sw.home.tx+','+sw.home.ty,{o:78,hp:null});}const o={v:1,seed:SEED,p:{x:P.x,y:P.y,hp:P.hp,food:P.food,water:P.water,sta:P.sta,sx:P.sx,sy:P.sy},inv,equip,time,day,mods:[...mods],floors:[...floors],chests:[...chests],cvStock:[...cvStock],coneSt:[...coneSt],boats:boats.map(b2=>({x:b2.x,y:b2.y,dir:b2.dir})),ride:boats.indexOf(P.boat),exp:[...EXP].map(([k,e])=>[k,expRle(e.a)]),forced:FORCED,testz:TESTZ,tw:P.testWhale||0,guests:[...GUESTS],flags:FLAGS,furn:[...FURNS],sach:[...SACH],scnt:SCNT,quests:[...QUESTS],popped:[...chunks.values()].filter(c=>c.pop).map(c=>c.cx+','+c.cy),mobs:mobs.filter(m=>m.dying==null&&!MD[m.type].boss&&!m.cv&&!m.follow&&!m.qk).map(m=>({t:m.type,x:Math.round(m.x),y:Math.round(m.y),hp:m.hp,mx:m.max,home:m.home||null,an:m.anchor||null,tm:m.tame?1:0,bb:m.baby?1:0,gt:m.growT||0,el:m.elite?1:0,mi:m.mini?1:0,dm:m.dmg}))};localStorage.setItem(KEY,JSON.stringify(o));if(!quiet)toastMsg('游戏已保存');}catch(err){if(!quiet)toastMsg('无法保存（浏览器不允许本地存储）');}}
 function loadSave(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
 function loadGame(o){initWorld(o.seed);try{GUESTS=new Map((o.guests||[]).filter(g=>Array.isArray(g)&&typeof g[0]==='string'));}catch(e){GUESTS=new Map();}FORCED=o.forced||[];TESTZ=o.testz||null;POPPED=new Set(o.popped||[]);mods=new MMap(o.mods);floors=new MMap(o.floors);P=newPlayer(o.p.sx,o.p.sy);Object.assign(P,o.p);inv=o.inv;equip=o.equip||newEquip();chests=new Map(o.chests||[]);boats=o.boats||[];cvStock=new Map(o.cvStock||[]);coneSt=new Map(o.coneSt||[]);P.boat=o.ride>=0&&boats[o.ride]?boats[o.ride]:null;if(o.armor)addItem(o.armor.id,1);time=o.time;day=o.day;cam.x=P.x;cam.y=P.y;sel=0;for(const [k,r] of (o.exp||[]))EXP.set(k,{a:expUnrle(r),cv:null,dirty:1});expLast='';P.testWhale=o.tw||0;FLAGS=Array.isArray(o.flags)?o.flags:[];FURNS=new Map(Array.isArray(o.furn)?o.furn:[]);SACH=new Set(Array.isArray(o.sach)?o.sach:Object.keys(ACHS.done));SCNT=o.scnt||{};QUESTS=new Map(Array.isArray(o.quests)?o.quests:[]);
  for(const q of (o.mobs||[])){if(!MD[q.t])continue;const m=newMob(q.t,q.x,q.y,1);m.max=q.mx||m.max;m.hp=Math.min(q.hp,m.max);if(q.home)m.home=q.home;if(q.an)m.anchor=q.an;if(q.tm)m.tame=1;if(q.bb){m.baby=1;m.growT=q.gt||60;}if(q.el){m.elite=1;if(q.dm)m.dmg=q.dm;}if(q.mi){m.mini=1;if(q.dm)m.dmg=q.dm;}mobs.push(m);}}
@@ -3150,40 +3150,78 @@ function audioTick(dt){if(!SFX.ctx)return;if(SFX.on){P.ambT=(P.ambT||2)-dt;if(P.
 
 // ============ 村民支线任务 ============
 let QUESTS=new Map(),QOFF=null;
-const QPOOL={
- 9:[['bring','hide',5],['bring','csalmon',2],['kill','wolf',3],['kill','yeti',1],['bring','cbear',1]],
- 6:[['bring','cactus',8],['bring','glass',4],['kill','scorpion',3],['kill','snake',2]],
- 3:[['bring','wood',12],['bring','cvenison',3],['kill','boar',3],['kill','slime',4],['bring','apple',5]],
- 4:[['bring','wood',10],['bring','cpork',2],['kill','wolf',2],['bring','berry',8]],
- 2:[['bring','shell',6],['bring','cfish',4],['kill','crab',3]],
- 7:[['kill','crocodile',2],['bring','gel',6],['bring','herb',4]],
- 8:[['bring','cmutton',2],['kill','goat',2],['bring','stone',15]]};
-const QREW=[['ruby',2,4],['fe',3,6],['csalmon',2,3],['au',1,3],['eb_eff',1,1],['eb_sharp',1,1],['cmeat',4,6],['plank',10,16]];
+const QPOOL={ // [类型, 目标, 数量, 发布者职业]
+ 9:[['bring','hide',5,'hunter'],['bring','csalmon',2,'fisher'],['kill','wolf',3,'hunter'],['bring','cbear',1,'hunter'],['bring','coal',6,'smith'],['bring','herb',3,'herbalist']],
+ 6:[['bring','cactus',8,'farmer'],['bring','glass',4,'smith'],['kill','scorpion',3,'hunter'],['kill','snake',2,'herbalist'],['bring','sand',15,'smith'],['bring','herb',3,'herbalist']],
+ 3:[['bring','wood',12,'farmer'],['bring','cvenison',3,'hunter'],['kill','boar',3,'farmer'],['kill','slime',4,'herbalist'],['bring','apple',5,'farmer'],['bring','stone',15,'smith'],['bring','gel',4,'herbalist']],
+ 4:[['bring','wood',10,'farmer'],['bring','cpork',2,'hunter'],['kill','wolf',2,'hunter'],['bring','berry',8,'farmer'],['bring','herb',4,'herbalist'],['bring','coal',5,'smith']],
+ 2:[['bring','shell',6,'fisher'],['bring','cfish',4,'fisher'],['kill','crab',3,'fisher'],['bring','coconut',4,'farmer'],['bring','rope',3,'fisher']],
+ 7:[['kill','crocodile',2,'hunter'],['bring','gel',6,'herbalist'],['bring','herb',4,'herbalist'],['bring','cfish',3,'fisher']],
+ 8:[['bring','cmutton',2,'hunter'],['kill','goat',2,'hunter'],['bring','stone',15,'smith'],['bring','feore',5,'smith'],['bring','coal',6,'smith']]};
+const QROLE={ // 职业：称呼、报酬（都是他自己干活攒下的东西）、闲聊
+ hunter:{t:'猎户',rw:[['hide',3,5],['cmeat',3,5],['fe',2,4],['bone',4,6]],idle:['今天打到了两只兔子，没什么要麻烦你的。','林子里最近很安静，挺好。','我在磨箭头呢，改天再聊吧。']},
+ farmer:{t:'农夫',rw:[['seed',4,8],['apple',3,6],['juice',2,3],['rope',2,4]],idle:['地里的活刚忙完，今天没什么事。','今年收成还行，谢谢关心！','你要是饿了，路边的浆果可以吃哦。']},
+ fisher:{t:'渔夫',rw:[['cfish',3,5],['csalmon',1,3],['fsoup',1,2],['rope',3,5]],idle:['今天鱼不咬钩，我也懒得出海了。','海上起风了，最好别走太远。','网刚补好，没什么要帮忙的。']},
+ smith:{t:'铁匠',rw:[['fe',2,4],['cu',3,5],['au',1,2],['coal',4,8]],idle:['炉子还没烧旺，今天先歇着。','好铁要慢慢打，我这儿暂时不缺人手。','改天带点矿石来，我们再聊。']},
+ herbalist:{t:'草药师',rw:[['bandage',2,3],['herb',3,5],['juice',1,2]],idle:['草药都晒上了，今天没什么事。','受伤了记得包扎，别硬撑。','这几天草药够用，谢谢你。']}};
+const QROLEB={2:['fisher','fisher','farmer','herbalist'],3:['farmer','farmer','hunter','smith','herbalist'],4:['hunter','farmer','herbalist','smith'],6:['smith','herbalist','hunter'],7:['herbalist','fisher','hunter'],8:['smith','hunter','farmer'],9:['hunter','hunter','smith','fisher']};
+const QHUNT={3:['boar','bison','wolf'],4:['boar','wolf','moose'],8:['goat','boar','wolf'],9:['bear','yeti','wolf','moose'],6:['scorpion','camel'],7:['crocodile','slime'],2:['crab']};
+const QWHY={hunter:['我布的陷阱全被它毁了','它已经伤了好几个过路人','我追了它三天都没得手'],smith:['它把我运矿石的路堵了','它撞坏了我的矿车'],farmer:['它天天来糟蹋庄稼','它把我的篱笆拱倒了'],fisher:['它老在岸边抢我的鱼'],herbalist:['我采药时差点被它伤到']};
 const VNAMES=['阿福','小梅','老张','石头','阿秀','大壮','小草','老李','春花','铁柱','阿香','老周'];
+const DIR8=['东','东南','南','西南','西','西北','北','东北'];
 function qKey(a){return Math.round(a.x)+','+Math.round(a.y);}
-function qName(k){const h=hsh(k.length*7,k.charCodeAt(0)||1,SEED+91);return VNAMES[(hsh(...k.split(',').map(Number),SEED+92)*VNAMES.length)|0];}
-function qMake(a){const tx=Math.floor(a.x/TS),ty=Math.floor(a.y/TS);let t=tileAt(tx,ty);if(!QPOOL[t]){const c={};for(let j=-6;j<=6;j+=3)for(let i=-6;i<=6;i+=3){const u=tileAt(tx+i,ty+j);if(QPOOL[u])c[u]=(c[u]||0)+1;}t=+Object.keys(c).sort((x,y)=>c[y]-c[x])[0]||3;}
- const pool=QPOOL[t].filter(([k,id])=>k==='bring'?IT[id]:MD[id]),q=pool[(Math.random()*pool.length)|0],r=QREW[(Math.random()*QREW.length)|0].filter(()=>1);const rw=[r[0],ri(r[1],r[2])];if(!IT[rw[0]])rw[0]='ruby';
- return {k:q[0],id:q[1],n:q[2],have:0,st:'offer',rw,ruby:ri(1,3)};}
-function qText(q){const nm=q.k==='bring'?IT[q.id].n:MD[q.id].n;return q.k==='bring'?`帮我带 ${q.n} 个${nm}来`:`帮我打倒 ${q.n} 只${nm}`;}
-function qRewTxt(q){return `${IT[q.rw[0]].n} ×${q.rw[1]}`+(q.rw[0]!=='ruby'?`、红宝石 ×${q.ruby}`:'');}
+function qName(k){return VNAMES[(hsh(...k.split(',').map(Number),SEED+92)*VNAMES.length)|0];}
+function qBiome(a){const tx=Math.floor(a.x/TS),ty=Math.floor(a.y/TS);let t=tileAt(tx,ty);if(QPOOL[t])return t;const c={};for(let j=-6;j<=6;j+=3)for(let i=-6;i<=6;i+=3){const u=tileAt(tx+i,ty+j);if(QPOOL[u])c[u]=(c[u]||0)+1;}return +Object.keys(c).sort((x,y)=>c[y]-c[x])[0]||3;}
+function qRole(k,a){const L=QROLEB[qBiome(a)]||QROLEB[3];return L[(hsh(...k.split(',').map(Number),SEED+93)*L.length)|0];}
+function qTitle(k,a){return QROLE[qRole(k,a)].t+' '+qName(k);}
+// 不是每天都有事情：按天数决定今天有没有委托（双人两边算出来一样）
+function qAvail(k){const [x,y]=k.split(',').map(Number);return hsh(x+day*131,y-day*71,SEED+94)<.5;}
+function qLand(px,py){if(waterAt(px,py))return false;const o=objAt(Math.floor(px/TS),Math.floor(py/TS));return !(o&&OB[o]&&OB[o].solid);}
+function qMake(a,k){const b=qBiome(a),role=qRole(k,a),R=QROLE[role];
+ const mine=(QPOOL[b]||QPOOL[3]).filter(e=>e[3]===role&&(e[0]==='bring'?IT[e[1]]:MD[e[1]]));
+ let q=null;const hl=(QHUNT[b]||[]).filter(t=>MD[t]);
+ if(hl.length&&(role==='hunter'?Math.random()<.55:role==='smith'||role==='farmer'?Math.random()<.25:Math.random()<.12)||!mine.length&&hl.length){
+  const id=hl[(Math.random()*hl.length)|0];
+  for(let tries=0;tries<40&&!q;tries++){const ang=Math.random()*6.283,d=rnd(45,85)*TS,x=a.x+Math.cos(ang)*d,y=a.y+Math.sin(ang)*d;if(!qLand(x,y)||!qLand(x+20,y)||!qLand(x-20,y))continue;
+   const di=DIR8[((Math.round(ang/(Math.PI/4))%8)+8)%8],W=QWHY[role]||QWHY.hunter;q={k:'hunt',id,n:1,have:0,tx:Math.round(x),ty:Math.round(y),dir:di,dist:Math.round(d/TS/5)*5,why:W[(Math.random()*W.length)|0]};}}
+ if(!q){const e=mine.length?mine[(Math.random()*mine.length)|0]:['bring','wood',10];q={k:e[0],id:e[1],n:e[2],have:0};}
+ const hard=q.k==='hunt'?1.8:q.k==='kill'?1.2:1,pick=R.rw[(Math.random()*R.rw.length)|0],rw=[[pick[0],Math.max(1,Math.round(ri(pick[1],pick[2])*hard))]];
+ if(q.k==='hunt'){let p2=R.rw[(Math.random()*R.rw.length)|0];if(p2[0]===pick[0])p2=R.rw.find(r=>r[0]!==pick[0])||p2;if(p2[0]!==pick[0])rw.push([p2[0],ri(p2[1],p2[2])]);rw.push(['ruby',ri(1,2)]);}
+ else if(Math.random()<.3)rw.push(['ruby',1]);
+ for(const r of rw)if(!IT[r[0]])r[0]='ruby';
+ return Object.assign(q,{st:'offer',rw,role});}
+function qText(q){const nm=q.k==='bring'?IT[q.id].n:MD[q.id].n;if(q.k==='hunt')return `${q.dir}边大约 ${q.dist} 米外有一只大型${nm}，${q.why}。帮我除掉它吧`;return q.k==='bring'?`帮我带 ${q.n} 个${nm}来`:`附近的${nm}太多了，帮我打倒 ${q.n} 只`;}
+function qShort(q){const nm=q.k==='bring'?IT[q.id].n:MD[q.id].n;return q.k==='hunt'?`去${q.dir}边除掉大型${nm}`:q.k==='bring'?`带 ${q.n} 个${nm}`:`打倒 ${q.n} 只${nm}`;}
+function qRewList(q){if(Array.isArray(q.rw[0]))return q.rw;const L=[[q.rw[0],q.rw[1]]];if(q.ruby&&q.rw[0]!=='ruby')L.push(['ruby',q.ruby]);return L;}
+function qRewTxt(q){return qRewList(q).map(([id,n])=>`${IT[id].n} ×${n}`).join('、');}
 function qSync(k){if(netLive())netSend({t:'qs',k,q:QUESTS.get(k)||null});}
-function qOnKill(type){for(const [k,q] of QUESTS){if(q.st!=='active'||q.k!=='kill'||q.id!==type)continue;q.have++;if(q.have>=q.n){q.have=q.n;q.st='ready';toastMsg('支线任务完成：回村子找'+qName(k)+'领奖励',3.5);}else floatText(q.have+'/'+q.n,P.x,P.y-30,'#ffe08a');qSync(k);}}
+function qOnKill(type,e){for(const [k,q] of QUESTS){if(q.st!=='active')continue;
+  if(q.k==='hunt'){if(!e||e.qk!==k)continue;q.have=1;q.st='ready';toastMsg(`大型${MD[q.id].n}被打倒了！回村子找${qName(k)}领报酬`,3.5);qSync(k);continue;}
+  if(q.k!=='kill'||q.id!==type)continue;q.have++;if(q.have>=q.n){q.have=q.n;q.st='ready';toastMsg('支线任务完成：回村子找'+qName(k)+'领报酬',3.5);}else floatText(q.have+'/'+q.n,P.x,P.y-30,'#ffe08a');qSync(k);}}
+let QT=0;
+function qTick(dt){if(NET.role==='guest')return;QT-=dt;if(QT>0)return;QT=1;
+ for(const [k,q] of QUESTS){if(q.k!=='hunt'||q.st!=='active')continue;if(mobs.some(m=>m.qk===k&&!m.dead&&m.dying==null))continue;
+  const ps=[P];if(netLive()&&NET.rp&&NET.rp.p)ps.push(NET.rp.p);if(!ps.some(p=>Math.hypot(p.x-q.tx,p.y-q.ty)<30*TS))continue;
+  let x=q.tx,y=q.ty;if(!qLand(x,y)){let f=null;for(let r=1;r<10&&!f;r++)for(let a=0;a<8;a++){const xx=x+Math.cos(a*.785)*r*TS,yy=y+Math.sin(a*.785)*r*TS;if(qLand(xx,yy)){f=[xx,yy];break;}}if(!f)continue;[x,y]=f;}
+  const m=makeElite(newMob(q.id,x,y,1));m.qk=k;m.angry=0;mobs.push(m);}}
 function qGiver(a){let g=null;for(const m of mobs)if(m.type==='villager'&&m.dying==null&&m.anchor&&m.anchor.x===a.x&&m.anchor.y===a.y&&(!g||m.nid<g.nid))g=m;return g;}
-function talkVillager(e){if(!e.anchor){toastMsg('村民冲你笑了笑');return;}const k=qKey(e.anchor);let q=QUESTS.get(k);const nm=qName(k);
- if(q&&q.st==='claimed'&&q.day!==day){QUESTS.delete(k);q=null;}
- if(!q){q=qMake(e.anchor);q.day=day;QUESTS.set(k,q);qSync(k);}
+function qState(k){let q=QUESTS.get(k);if(q&&(q.st==='claimed'||q.st==='offer')&&q.day!==day){QUESTS.delete(k);q=null;}return q;}
+function talkVillager(e){if(!e.anchor){toastMsg('村民冲你笑了笑');return;}const k=qKey(e.anchor);let q=qState(k);const nm=qTitle(k,e.anchor),R=QROLE[qRole(k,e.anchor)];
  const dlg=(txt,btns)=>qDialog(nm,txt,btns);
- if(q.st==='offer')dlg(`${qText(q)}，好吗？\n报酬：${qRewTxt(q)}`,[['接受',()=>{q.st='active';qSync(k);toastMsg('接到支线任务：'+qText(q),3);sfx('ui');}],['算了',null]]);
+ if(!q){if(!qAvail(k)){dlg(R.idle[(hsh(day,k.length,SEED+95)*R.idle.length)|0],[['好的',null]]);return;}q=qMake(e.anchor,k);q.day=day;QUESTS.set(k,q);qSync(k);}
+ if(q.st==='offer')dlg(`${qText(q)}${q.k==='hunt'?'！':'，好吗？'}\n报酬：${qRewTxt(q)}`,[['接受',()=>{q.st='active';qSync(k);toastMsg('接到委托：'+qShort(q)+(q.k==='hunt'?'（已在地图上标出）':''),3);sfx('ui');}],['算了',null]]);
  else if(q.st==='active'){if(q.k==='bring'){const have=count(q.id);if(have>=q.n)dlg(`哇，${IT[q.id].n}带来了！`,[['交给他',()=>{if(count(q.id)<q.n){toastMsg('东西不够了');return;}take(q.id,q.n);q.st='ready';qSync(k);qClaim(k);}],['再等等',null]]);else dlg(`${qText(q)}（你现在有 ${have}/${q.n}）`,[['好的',null]]);}
+  else if(q.k==='hunt')dlg(`它就在${q.dir}边大约 ${q.dist} 米的地方，地图上有红色标记。小心，它比一般的${MD[q.id].n}壮得多！`,[['好的',null]]);
   else dlg(`${qText(q)}（已经打倒 ${q.have}/${q.n}）`,[['好的',null]]);}
- else if(q.st==='ready')dlg(`谢谢你们！这是说好的报酬。`,[['领取',()=>qClaim(k)]]);
- else dlg('多亏了你们，村子安稳多了。明天再来看看吧！',[['好的',null]]);}
-function qClaim(k){const q=QUESTS.get(k);if(!q||q.st!=='ready')return;q.st='claimed';q.day=day;qSync(k);const give=(id,n)=>{const l=addItem(id,n);if(l)spawnDrop(id,l,P.x,P.y,false);feedAdd(id,n);};give(q.rw[0],q.rw[1]);if(q.rw[0]!=='ruby')give('ruby',q.ruby);sfx('trade');toastMsg('领到了报酬：'+qRewTxt(q),3);achAdd('quester');}
-function qDialog(name,txt,btns){const el=document.getElementById('qDlg');document.getElementById('qName').textContent='村民 '+name;document.getElementById('qTxt').textContent=txt;const bx=document.getElementById('qBtns');bx.innerHTML='';
+ else if(q.st==='ready')dlg(q.k==='hunt'?`真的把那只大家伙除掉了？太厉害了！这是说好的报酬。`:`谢谢你们！这是说好的报酬。`,[['领取',()=>qClaim(k)]]);
+ else dlg('多亏了你们，今天没别的事了。改天再来看看吧！',[['好的',null]]);}
+function qClaim(k){const q=QUESTS.get(k);if(!q||q.st!=='ready')return;q.st='claimed';q.day=day;qSync(k);const give=(id,n)=>{const l=addItem(id,n);if(l)spawnDrop(id,l,P.x,P.y,false);feedAdd(id,n);};for(const [id,n] of qRewList(q))give(id,n);sfx('trade');toastMsg('领到了报酬：'+qRewTxt(q),3);achAdd('quester');}
+function drawQuestTargets(cx,cy,w,s,ptx,pty){const t=performance.now()/1000;for(const q of QUESTS.values()){if(q.k!=='hunt'||q.st!=='active')continue;let mx=(q.tx/TS-ptx)*s,my=(q.ty/TS-pty)*s;const L=Math.hypot(mx,my),lim=w/2-6;if(L>lim){mx*=lim/L;my*=lim/L;}const x=Math.round(cx+mx),y=Math.round(cy+my),p=Math.sin(t*5)>0?1:0;
+ ctx.fillStyle='#1a0808';ctx.fillRect(x-4-p,y-4-p,9+2*p,9+2*p);ctx.fillStyle='#e83a3a';ctx.fillRect(x-3-p,y-3-p,7+2*p,7+2*p);ctx.fillStyle='#fff';ctx.fillRect(x-2,y-2,1,1);ctx.fillRect(x+2,y-2,1,1);ctx.fillRect(x-1,y-1,3,3);ctx.fillRect(x-2,y+2,1,1);ctx.fillRect(x+2,y+2,1,1);}}
+function qDialog(name,txt,btns){const el=document.getElementById('qDlg');document.getElementById('qName').textContent=name;document.getElementById('qTxt').textContent=txt;const bx=document.getElementById('qBtns');bx.innerHTML='';
  for(const [lb,fn] of btns){const b2=document.createElement('button');b2.className=fn?'prim':'sec';b2.textContent=lb;b2.onclick=()=>{el.classList.add('hide');if(fn)fn();};bx.append(b2);}el.classList.remove('hide');}
-function drawQuestMarks(b,cx0,cy0,now){const seen=new Set();for(const m of mobs){if(m.type!=='villager'||m.dying!=null||!m.anchor)continue;const k=qKey(m.anchor);if(seen.has(k))continue;const g=qGiver(m.anchor);if(g!==m)continue;seen.add(k);const q=QUESTS.get(k);
-  let c=null,ch='';if(!q||q.st==='offer'||(q.st==='claimed'&&q.day!==day)){c='#ffd24a';ch='!';}else if(q.st==='ready'||(q.st==='active'&&q.k==='bring'&&count(q.id)>=q.n)){c='#7ae07a';ch='?';}else if(q.st==='active'){c='#b8c8d8';ch='…';}if(!c)continue;
+function drawQuestMarks(b,cx0,cy0,now){const seen=new Set();for(const m of mobs){if(m.type!=='villager'||m.dying!=null||!m.anchor)continue;const k=qKey(m.anchor);if(seen.has(k))continue;const g=qGiver(m.anchor);if(g!==m)continue;seen.add(k);const q=qState(k);
+  let c=null,ch='';if(!q?qAvail(k):q.st==='offer'){c='#ffd24a';ch='!';}else if(!q){}else if(q.st==='ready'||(q.st==='active'&&q.k==='bring'&&count(q.id)>=q.n)){c='#7ae07a';ch='?';}else if(q.st==='active'){c='#b8c8d8';ch='…';}if(!c)continue;
   const x=Math.round(m.x-cx0),y=Math.round(m.y-cy0-30+Math.sin(now*4)*1.5);b.fillStyle='#2a1a08';b.fillRect(x-4,y-7,9,11);b.fillStyle=c;b.fillRect(x-3,y-6,7,9);b.fillStyle='#2a1a08';if(ch==='!'){b.fillRect(x,y-5,1,4);b.fillRect(x,y,1,1);}else if(ch==='?'){b.fillRect(x-1,y-5,3,1);b.fillRect(x+1,y-4,1,1);b.fillRect(x,y-3,1,2);b.fillRect(x,y,1,1);}else{b.fillRect(x-2,y-1,1,1);b.fillRect(x,y-1,1,1);b.fillRect(x+2,y-1,1,1);}}}
 // ============ 键位设置 ============
 const KACT=[['up','向上移动','KeyW'],['down','向下移动','KeyS'],['left','向左移动','KeyA'],['right','向右移动','KeyD'],['run','奔跑（按住）','ShiftLeft'],['roll','翻滚','Space'],['act','交互 / 下船','KeyE'],['drop','丢弃','KeyQ'],['all','整组丢弃（按住）','ControlLeft'],['inv','背包','Tab'],['map','地图','KeyM'],['build','建造','KeyB'],['rm','拆除','KeyX']];
