@@ -765,7 +765,7 @@ O_SPR[24]=spr(16,12,g=>{blob(g,8,8,6.5,3.5,['#b8984a','#dcc07a','#ecd498','#fff0
 O_SPR[35]=wallSpr(35,0);O_SPR[36]=wallSpr(36,0);
 const BOAT=spr(36,18,g=>{blob(g,18,10.4,17,6.4,['#3a2414','#6a4426','#8a5a32','#b07a48'],3);blob(g,18,9.2,13.4,3.9,['#2a1a0e','#4a2e18','#553620','#62402a'],4);R(g,16,6,5,7,'#a87244');R(g,16,6,5,1,'#c89060');R(g,16,12,5,1,'#6a4426');for(let x=5;x<32;x+=6){g.globalAlpha=.5;R(g,x,12,1,4,'#3a2414');g.globalAlpha=1;}R(g,2,8,3,2,'#b07a48');R(g,31,8,3,2,'#b07a48');R(g,4,13,28,1,'#c89060');}),BOATL=flipC(BOAT);
 ic('boat',fit(BOAT));
-// ============ 家园装饰（v1.91） ============
+// ============ 家园装饰（v1.92） ============
 O_SPR[93]=kPaint(14,18,(set)=>{ // 木桶
  for(let y=1;y<=16;y++){const bul=Math.sin((y-1)/15*Math.PI)*1.2,x0=Math.round(1.6-bul),x1=Math.round(12.4+bul);for(let x=x0;x<=x1;x++){const u=(x-x0)/(x1-x0);let L=u<.25?4.6:u<.5?4:u<.75?3.2:2.2;if((x-x0)%3===0)L-=.8;set(x,y,wsh(L));}}
  for(const yy of [3,13])for(let x=1;x<=13;x++){set(x,yy,x<5?'#7a7a86':x<10?'#5a5a66':'#44444e');}
@@ -2571,7 +2571,7 @@ function drawUI(cx0,cy0,now){ctx.imageSmoothingEnabled=false;if(state==='play'||
  if(hover&&hover.k==='obj'&&!objAt(hover.tx,hover.ty))hover=null;
  if(hover&&hover.k!=='water'||hover&&hover.k==='water'&&hover.inRange){let name='',hp='',ratio=-1;
   if(hover.k==='obj'){name=OB[hover.o].n;const hv=objHp(hover.tx,hover.ty),mx=maxHp(hover.o,hover.tx,hover.ty);hp=Math.ceil(hv)+'/'+mx;ratio=hv/mx;}
-  else if(hover.k==='mob'){name=(hover.e.elite?'大型':'')+(hover.e.mini?'小':'')+(hover.e.baby?'幼年':'')+MD[hover.e.type].n+(hover.e.tame&&!hover.e.baby?'（驯服）':'');hp=Math.max(0,Math.ceil(hover.e.hp))+'/'+hover.e.max;ratio=hover.e.hp/hover.e.max;}
+  else if(hover.k==='mob'){name=hover.e.type==='villager'&&hover.e.anchor&&qGiver(hover.e.anchor)===hover.e?qTitle(qKey(hover.e.anchor),hover.e.anchor):(hover.e.elite?'大型':'')+(hover.e.mini?'小':'')+(hover.e.baby?'幼年':'')+MD[hover.e.type].n+(hover.e.tame&&!hover.e.baby?'（驯服）':'');hp=Math.max(0,Math.ceil(hover.e.hp))+'/'+hover.e.max;ratio=hover.e.hp/hover.e.max;}
   else if(hover.k==='drop'){name=IT[hover.d.id].n+(hover.d.n>1?' ×'+hover.d.n:'');}
   else if(hover.k==='floor'){name=FLN[hover.fl][0];}
   else if(hover.k==='boat'){name='小船';}
@@ -2795,7 +2795,7 @@ function netRecv(o){const H=NET.role==='host';
  case 'pj':if(H&&o.p)projs.push(Object.assign(o.p,{mir:1}));break;
  case 'bt':if(o.op==='add'&&o.b&&!boats.some(x=>x.bid===o.b.bid))boats.push({x:+o.b.x,y:+o.b.y,dir:o.b.dir||1,bid:o.b.bid});else if(o.op==='del'){const i=boats.findIndex(x=>x.bid===o.bid);if(i>=0&&boats[i]!==P.boat)boats.splice(i,1);}break;
  case 'chat':if(NET.rp&&typeof o.s==='string'){const t=o.s.slice(0,40);NET.rp.bub={s:t,t:5};chatLog(NET.rp.ch.name,t,'#bfe6ff');sfx('ui');}break;
- case 'qs':if(typeof o.k==='string'){if(o.q)QUESTS.set(o.k,o.q);else QUESTS.delete(o.k);}break;
+ case 'qs':if(typeof o.k==='string'){const old=QUESTS.get(o.k);if(o.q){QUESTS.set(o.k,o.q);if(o.q.st==='ready'&&old&&old.st==='active')toastMsg((o.q.k==='hunt'?`大型${MD[o.q.id].n}被打倒了！`:'支线任务完成：')+'回村子找'+qName(o.k)+'领报酬',3.5);}else QUESTS.delete(o.k);}break;
  case 'acht':{const a=ACH.find(x=>x[0]===o.id);if(a&&NET.rp){ACHQ.push({a,t:0,who:NET.rp.ch.name});chatLog('系统',NET.rp.ch.name+' 达成了成就「'+a[1]+'」','#ffe08a');}}break;
  case 'bye':netLost();break;}}
 function mobDelta(near){const out=[],cur=new Set(),eq=(a,c)=>a===c||(typeof a==='object'&&a&&c&&JSON.stringify(a)===JSON.stringify(c));
@@ -3197,16 +3197,21 @@ function qRewTxt(q){return qRewList(q).map(([id,n])=>`${IT[id].n} ×${n}`).join(
 function qSync(k){if(netLive())netSend({t:'qs',k,q:QUESTS.get(k)||null});}
 function qOnKill(type,e){for(const [k,q] of QUESTS){if(q.st!=='active')continue;
   if(q.k==='hunt'){if(!e||e.qk!==k)continue;q.have=1;q.st='ready';toastMsg(`大型${MD[q.id].n}被打倒了！回村子找${qName(k)}领报酬`,3.5);qSync(k);continue;}
-  if(q.k!=='kill'||q.id!==type)continue;q.have++;if(q.have>=q.n){q.have=q.n;q.st='ready';toastMsg('支线任务完成：回村子找'+qName(k)+'领报酬',3.5);}else floatText(q.have+'/'+q.n,P.x,P.y-30,'#ffe08a');qSync(k);}}
+  if(q.k!=='kill'||q.id!==type)continue;q.have++;if(q.have>=q.n){q.have=q.n;q.st='ready';toastMsg('支线任务完成：回村子找'+qName(k)+'领报酬',3.5);}else floatText(q.have+'/'+q.n,e?e.x:P.x,(e?e.y:P.y)-30,'#ffe08a');qSync(k);}}
 let QT=0;
 function qTick(dt){if(NET.role==='guest')return;QT-=dt;if(QT>0)return;QT=1;
- for(const [k,q] of QUESTS){if(q.k!=='hunt'||q.st!=='active')continue;if(mobs.some(m=>m.qk===k&&!m.dead&&m.dying==null))continue;
+ for(const [k,q] of QUESTS){if(q.k!=='hunt'||q.st!=='active')continue;const tg=mobs.find(m=>m.qk===k&&!m.dead&&m.dying==null);if(tg){if(Math.hypot(tg.x-q.tx,tg.y-q.ty)>3*TS){q.tx=Math.round(tg.x);q.ty=Math.round(tg.y);qSync(k);}continue;}
   const ps=[P];if(netLive()&&NET.rp&&NET.rp.p)ps.push(NET.rp.p);if(!ps.some(p=>Math.hypot(p.x-q.tx,p.y-q.ty)<30*TS))continue;
   let x=q.tx,y=q.ty;if(!qLand(x,y)){let f=null;for(let r=1;r<10&&!f;r++)for(let a=0;a<8;a++){const xx=x+Math.cos(a*.785)*r*TS,yy=y+Math.sin(a*.785)*r*TS;if(qLand(xx,yy)){f=[xx,yy];break;}}if(!f)continue;[x,y]=f;}
   const m=makeElite(newMob(q.id,x,y,1));m.qk=k;m.angry=0;mobs.push(m);}}
 function qGiver(a){let g=null;for(const m of mobs)if(m.type==='villager'&&m.dying==null&&m.anchor&&m.anchor.x===a.x&&m.anchor.y===a.y&&(!g||m.nid<g.nid))g=m;return g;}
 function qState(k){let q=QUESTS.get(k);if(q&&(q.st==='claimed'||q.st==='offer')&&q.day!==day){QUESTS.delete(k);q=null;}return q;}
-function talkVillager(e){if(!e.anchor){toastMsg('村民冲你笑了笑');return;}const k=qKey(e.anchor);let q=qState(k);const nm=qTitle(k,e.anchor),R=QROLE[qRole(k,e.anchor)];
+const VCHAT=['今天天气真不错。','晚上记得点火把，狼会来的。','听说海里有很大很大的鱿鱼……','我们村子虽小，住着挺舒服。','你是从哪儿来的旅人呀？'];
+function vName(e){return VNAMES[((e.nid||0)*7+3)%VNAMES.length];}
+function talkVillager(e){if(!e.anchor){toastMsg('村民冲你笑了笑');return;}const k=qKey(e.anchor);
+ const giver=qGiver(e.anchor);if(giver&&giver!==e){const q0=qState(k),tt=qTitle(k,e.anchor);let nm=vName(e);if(nm===qName(k))nm=VNAMES[(VNAMES.indexOf(nm)+5)%VNAMES.length];
+  const busy=q0?q0.st!=='claimed':qAvail(k);qDialog('村民 '+nm,busy?`想帮忙的话去找${tt}吧，头上有标记的就是。`:VCHAT[((e.nid||0)+day)%VCHAT.length],[['好的',null]]);return;}
+ let q=qState(k);const nm=qTitle(k,e.anchor),R=QROLE[qRole(k,e.anchor)];
  const dlg=(txt,btns)=>qDialog(nm,txt,btns);
  if(!q){if(!qAvail(k)){dlg(R.idle[(hsh(day,k.length,SEED+95)*R.idle.length)|0],[['好的',null]]);return;}q=qMake(e.anchor,k);q.day=day;QUESTS.set(k,q);qSync(k);}
  if(q.st==='offer')dlg(`${qText(q)}${q.k==='hunt'?'！':'，好吗？'}\n报酬：${qRewTxt(q)}`,[['接受',()=>{q.st='active';qSync(k);toastMsg('接到委托：'+qShort(q)+(q.k==='hunt'?'（已在地图上标出）':''),3);sfx('ui');}],['算了',null]]);
