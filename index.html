@@ -67,6 +67,29 @@ main{max-width:980px;margin:0 auto;display:grid;gap:26px}
 @media (max-width:720px){.cell .info{border-left:0;border-top:1px solid #1e3a3c}}
 
 footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
+
+.fb{max-width:980px;margin:34px auto 0;background:#241b14;border:3px solid #4a3a2a;box-shadow:0 6px 0 #0c0805;padding:22px 24px;position:relative}
+.fb h3{font-family:PixelZH,sans-serif;font-size:22px;color:#ffd166;letter-spacing:3px;display:flex;align-items:center;gap:10px}
+.fb h3 i{display:inline-block;width:26px;height:20px;background:#c8343a;box-shadow:inset 0 -6px 0 #8a2228,inset 0 4px 0 #e05a50;position:relative}
+.fb h3 i:after{content:"";position:absolute;left:8px;top:-4px;width:10px;height:3px;background:#1a120c}
+.fb .sub{color:#b9a98f;font-size:13px;margin:6px 0 14px;line-height:1.6}
+.fb .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fb select,.fb input,.fb textarea{background:#16110d;color:#f3ead8;border:2px solid #4a3a2a;padding:9px 11px;font-size:15px;font-family:inherit;outline:none}
+.fb select:focus,.fb input:focus,.fb textarea:focus{border-color:#ffd166}
+.fb input{flex:1;min-width:140px}.fb select{min-width:150px}
+.fb .kinds{display:flex;gap:6px;flex-wrap:wrap}
+.fb .kinds label{cursor:pointer;padding:7px 12px;border:2px solid #4a3a2a;font-size:14px;user-select:none}
+.fb .kinds input{display:none}
+.fb .kinds input:checked+span{color:#16110d}
+.fb .kinds label:has(input:checked){background:#ffd166;border-color:#ffd166;color:#16110d}
+.fb textarea{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fb .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.fb button{font-family:PixelZH,sans-serif;font-size:16px;padding:9px 20px;border:0;cursor:pointer;background:#ffd166;color:#16110d;box-shadow:0 4px 0 #a8802a}
+.fb button.s{background:#3a2e22;color:#f3ead8;box-shadow:0 4px 0 #120c08}
+.fb button:active{transform:translateY(3px);box-shadow:0 1px 0 #a8802a}
+.fb .msg{font-size:13px;color:#8fd18a;min-height:18px}
+.fb .cnt{margin-left:auto;font-size:12px;color:#7a6a58}
+@media(max-width:640px){.fb{padding:18px 16px}.fb button{flex:1}}
 </style>
 </head>
 <body>
@@ -102,6 +125,26 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
     </div>
   </a>
 </main>
+
+<section class="fb" id="fb">
+  <h3><i></i>意见箱</h3>
+  <p class="sub">发现 bug、想要新玩法、觉得哪里太难？写下来投进来吧。点“投递”会打开 GitHub 的留言页，内容已经帮你填好，登录后点 Submit 就送达了；没有 GitHub 账号就点“复制”，发给作者也行。</p>
+  <div class="row">
+    <select id="fbGame"><option>迷茫蓝海</option><option>大战妈妈</option><option>细胞实验室</option><option>整个网站</option></select>
+    <input id="fbName" maxlength="20" placeholder="你的昵称（可不填）">
+  </div>
+  <div class="row kinds">
+    <label><input type="radio" name="fbK" value="Bug" checked><span>🐞 Bug</span></label>
+    <label><input type="radio" name="fbK" value="建议"><span>💡 建议</span></label>
+    <label><input type="radio" name="fbK" value="平衡"><span>⚖️ 太难/太简单</span></label>
+    <label><input type="radio" name="fbK" value="夸夸"><span>❤️ 夸夸</span></label>
+  </div>
+  <textarea id="fbTxt" maxlength="1500" placeholder="例如：双人模式里，我在沙漠打完沙虫后……"></textarea>
+  <div class="acts">
+    <button id="fbSend">投递</button><button class="s" id="fbCopy">复制</button>
+    <span class="msg" id="fbMsg"></span><span class="cnt" id="fbCnt">0 / 1500</span>
+  </div>
+</section>
 <footer>手机、电脑都能玩 · 在手机浏览器里选择“添加到主屏幕”，下次一点就能打开</footer>
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -220,6 +263,23 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
   // 标注
   g.font=`${11*d}px sans-serif`;g.fillStyle='rgba(122,230,190,.8)';g.fillText('× 400',14*d,H-14*d);g.textAlign='right';g.fillText('● REC',W-14*d,22*d);g.textAlign='left';}
  let lt=0;const loop=ts=>{const t=ts/1000,dt=lt?Math.min(.05,t-lt):0;lt=t;if(vis(c)||!c._d){c._d=1;draw(RM?1:t,RM?0:dt);}if(!RM)requestAnimationFrame(loop);};requestAnimationFrame(loop);addEventListener('resize',()=>RM&&draw(1,0));})();
+
+(()=>{const $=i=>document.getElementById(i),T=$('fbTxt');
+ try{const d=JSON.parse(localStorage.getItem('fbDraft')||'{}');if(d.t)T.value=d.t;if(d.n)$('fbName').value=d.n;if(d.g)$('fbGame').value=d.g;}catch(e){}
+ const kind=()=>document.querySelector('input[name=fbK]:checked').value;
+ const save=()=>{$('fbCnt').textContent=T.value.length+' / 1500';try{localStorage.setItem('fbDraft',JSON.stringify({t:T.value,n:$('fbName').value,g:$('fbGame').value}));}catch(e){}};
+ [T,$('fbName'),$('fbGame')].forEach(e=>e.addEventListener('input',save));save();
+ const msg=(m,c)=>{$('fbMsg').style.color=c||'#8fd18a';$('fbMsg').textContent=m;};
+ const pack=()=>{const t=T.value.trim();if(t.length<4){msg('多写几个字再投递吧','#ff8a7a');T.focus();return null;}
+  const g=$('fbGame').value,n=$('fbName').value.trim()||'匿名玩家';
+  return {title:'['+kind()+'] '+g+'：'+t.replace(/\s+/g,' ').slice(0,30),body:'**游戏**：'+g+'\n**类型**：'+kind()+'\n**昵称**：'+n+'\n**设备**：'+(/Mobi|Android|iPhone/.test(navigator.userAgent)?'手机':'电脑')+'\n\n'+t};};
+ $('fbSend').onclick=()=>{const p=pack();if(!p)return;
+  window.open('https://github.com/JiangSnail/game/issues/new?title='+encodeURIComponent(p.title)+'&body='+encodeURIComponent(p.body)+'&labels='+encodeURIComponent('意见箱'),'_blank');
+  msg('已打开留言页，登录 GitHub 后点 Submit 就送达啦');};
+ $('fbCopy').onclick=async()=>{const p=pack();if(!p)return;const txt=p.title+'\n'+p.body;
+  try{await navigator.clipboard.writeText(txt);}catch(e){T.select();document.execCommand('copy');}
+  msg('已复制，发给作者就行');};
+})();
 </script>
 </body>
 </html>
