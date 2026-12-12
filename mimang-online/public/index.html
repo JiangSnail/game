@@ -189,17 +189,21 @@ button.sec{font-size:24px!important}
 .gbody{line-height:2!important}
 .gbody h3,.gtitle{font-size:24px!important}
 .ttl{font-size:48px!important}
-/* 右上角游戏帮助 */
-#hudHelp{position:fixed;top:14px;right:150px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+/* 左上角游戏帮助 */
+#hudHelp{position:fixed;top:18px;left:208px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+#hudHelp.at-menu{top:14px;left:16px}
 #hudHelp.hide{display:none}
-html.mob #hudHelp{right:124px;top:12px}
+html.mob #hudHelp{top:14px;left:204px}
+html.mob #hudHelp.at-menu{top:12px;left:12px}
 #hudHelp button{pointer-events:auto;min-width:0!important;min-height:0!important;font-size:12px!important;letter-spacing:1px!important;line-height:1.2!important;transform:none}
 #hudHelp button::before{content:none!important}
 #qHelpBtn{padding:6px 10px!important;background:#7a4e2a;color:#f3dca4;box-shadow:inset 0 -3px 0 #4a2c16,inset 0 2px 0 #a8723f,0 0 0 2px #1a0f08,0 4px 0 rgba(0,0,0,.35);text-shadow:1px 1px 0 #1a0f08}
 #qHelpBtn:hover,#qHelpBtn.on{background:#946234;color:#ffe69a}
 #qHelpBtn.on{box-shadow:inset 0 -3px 0 #5a3818,inset 0 2px 0 #c89658,0 0 0 2px #1a0f08,0 0 0 4px #ffe08a}
-#qHelpPop{pointer-events:auto;width:min(292px,calc(100vw - 166px));max-height:70vh;overflow-y:auto;background:#7a4e2a;padding:7px;box-shadow:0 0 0 3px #1a0f08,inset 0 0 0 2px #a8723f,0 8px 0 rgba(0,0,0,.38);box-sizing:border-box}
-html.mob #qHelpPop{width:min(268px,calc(100vw - 136px))}
+#qHelpPop{pointer-events:auto;width:min(292px,calc(100vw - 224px));max-height:70vh;overflow-y:auto;background:#7a4e2a;padding:7px;box-shadow:0 0 0 3px #1a0f08,inset 0 0 0 2px #a8723f,0 8px 0 rgba(0,0,0,.38);box-sizing:border-box}
+#hudHelp.at-menu #qHelpPop{width:min(292px,calc(100vw - 32px))}
+html.mob #qHelpPop{width:min(268px,calc(100vw - 216px))}
+html.mob #hudHelp.at-menu #qHelpPop{width:min(268px,calc(100vw - 24px))}
 .qhhead{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px}
 .qhhead span{font-size:12px!important;color:#f3dca4;text-shadow:1px 1px 0 #1a0f08;letter-spacing:2px}
 #qHelpX{padding:2px 7px!important;background:#8a3a24;color:#fff;box-shadow:inset 0 -2px 0 #5a2214,inset 0 1px 0 #b85a3a,0 0 0 2px #1a0f08}
@@ -3789,12 +3793,12 @@ const gEl=document.getElementById('guide');let gTab=0,gFrom='menu';
 function guideOpen(){return !gEl.classList.contains('hide');}
 function closeGuide(){gEl.classList.add('hide');if(gFrom==='pause')show('pause');else if(gFrom==='menu')show('menu');}
 function openGuide(from){gFrom=from;hide('menu');hide('pause');toggleQuickHelp(false);gEl.classList.remove('hide');renderGuide();document.getElementById('gClose').focus();}
-// ============ 右上角简要帮助 ============
+// ============ 左上角简要帮助 ============
 const qhWrap=document.getElementById('hudHelp'),qhBtn=document.getElementById('qHelpBtn'),qhPop=document.getElementById('qHelpPop');
 function quickHelpOpen(){return !!(qhPop&&!qhPop.classList.contains('hide'));}
 function toggleQuickHelp(on){if(!qhPop||!qhBtn)return;const next=on===undefined?!quickHelpOpen():!!on;qhPop.classList.toggle('hide',!next);qhBtn.classList.toggle('on',next);qhBtn.setAttribute('aria-expanded',next?'true':'false');}
 if(!window.__SERVER&&qhWrap){
- const qhb=document.getElementById('qHelpBody');
+ const qhb=document.getElementById('qHelpBody'),menuEl=document.getElementById('menu');
  const row=(k,t)=>`<div class="qhrow"><span class="qhk">${k}</span>${t}</div>`;
  qhb.innerHTML=MOBILE
   ?[row('摇杆','移动，推到底奔跑'),row('剑键','采集、砍树、攻击（可按住）'),row('方块键','交互、放置建筑、上下船'),row('圆键','向移动方向翻滚闪避'),row('点物品栏','直接吃喝/穿戴装备或切换物品'),row('点小地图','打开大地图并插旗标记')].join('')
@@ -3802,8 +3806,9 @@ if(!window.__SERVER&&qhWrap){
  ['mousedown','pointerdown','touchstart','wheel'].forEach(ev=>qhWrap.addEventListener(ev,e=>e.stopPropagation()));
  qhBtn.onclick=()=>{sfx('ui');toggleQuickHelp();};
  document.getElementById('qHelpX').onclick=()=>{sfx('ui');toggleQuickHelp(false);};
- document.getElementById('qHelpFull').onclick=()=>{sfx('ui');openGuide('play');};
- setInterval(()=>{const vis=state==='play'&&!guideOpen();qhWrap.classList.toggle('hide',!vis);if((!vis||invOpen||mapOpen)&&quickHelpOpen())toggleQuickHelp(false);},150);}
+ document.getElementById('qHelpFull').onclick=()=>{sfx('ui');openGuide(state==='menu'?'menu':'play');};
+ const syncQH=()=>{const inMenu=state==='menu'&&menuEl&&!menuEl.classList.contains('hide');const vis=(state==='play'||inMenu)&&!guideOpen();qhWrap.classList.toggle('hide',!vis);qhWrap.classList.toggle('at-menu',inMenu);if((!vis||(state==='play'&&(invOpen||mapOpen)))&&quickHelpOpen())toggleQuickHelp(false);};
+ syncQH();setInterval(syncQH,150);}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let SEEN=new Set();try{SEEN=new Set(JSON.parse(localStorage.getItem('mimang_seen')||'[]'));}catch(e){}
 let seenDirty=0;function markSeen(t){if(t==='whaleO'||SEEN.has(t))return;SEEN.add(t);seenDirty=1;if(SEEN.size>=20)ach('book');}
