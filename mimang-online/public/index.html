@@ -189,11 +189,39 @@ button.sec{font-size:24px!important}
 .gbody{line-height:2!important}
 .gbody h3,.gtitle{font-size:24px!important}
 .ttl{font-size:48px!important}
+/* 右上角游戏帮助 */
+#hudHelp{position:fixed;top:14px;right:150px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#hudHelp.hide{display:none}
+html.mob #hudHelp{right:124px;top:12px}
+#hudHelp button{pointer-events:auto;min-width:0!important;min-height:0!important;font-size:12px!important;letter-spacing:1px!important;line-height:1.2!important;transform:none}
+#hudHelp button::before{content:none!important}
+#qHelpBtn{padding:6px 10px!important;background:#7a4e2a;color:#f3dca4;box-shadow:inset 0 -3px 0 #4a2c16,inset 0 2px 0 #a8723f,0 0 0 2px #1a0f08,0 4px 0 rgba(0,0,0,.35);text-shadow:1px 1px 0 #1a0f08}
+#qHelpBtn:hover,#qHelpBtn.on{background:#946234;color:#ffe69a}
+#qHelpBtn.on{box-shadow:inset 0 -3px 0 #5a3818,inset 0 2px 0 #c89658,0 0 0 2px #1a0f08,0 0 0 4px #ffe08a}
+#qHelpPop{pointer-events:auto;width:min(292px,calc(100vw - 166px));max-height:70vh;overflow-y:auto;background:#7a4e2a;padding:7px;box-shadow:0 0 0 3px #1a0f08,inset 0 0 0 2px #a8723f,0 8px 0 rgba(0,0,0,.38);box-sizing:border-box}
+html.mob #qHelpPop{width:min(268px,calc(100vw - 136px))}
+.qhhead{display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px}
+.qhhead span{font-size:12px!important;color:#f3dca4;text-shadow:1px 1px 0 #1a0f08;letter-spacing:2px}
+#qHelpX{padding:2px 7px!important;background:#8a3a24;color:#fff;box-shadow:inset 0 -2px 0 #5a2214,inset 0 1px 0 #b85a3a,0 0 0 2px #1a0f08}
+.qhbody{background:#e9d6a6;color:#3a2414;padding:8px 10px;box-shadow:0 0 0 2px #1a0f08,inset 0 -2px 0 #c9ae78,inset 0 2px 0 #f8ecc8;font-size:12px!important;line-height:1.9}
+.qhrow{padding:3px 0;border-bottom:1px dashed #c9ae78}.qhrow:last-child{border-bottom:0}
+.qhk{display:inline-block;padding:0 5px;margin-right:4px;background:#5a3e28;color:#f3dca4;box-shadow:0 0 0 1px #1a0f08,inset 0 -1px 0 #3e2818;line-height:18px}
+.qhfoot{margin-top:6px;display:flex;justify-content:flex-end}
+#qHelpFull{padding:5px 10px!important;background:#4a7a2a;color:#fff6d8;box-shadow:inset 0 -3px 0 #2e5418,inset 0 2px 0 #7ab04a,0 0 0 2px #1a0f08;text-shadow:1px 1px 0 #1a0f08}
+#qHelpFull:hover{background:#5a8c34}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tc" class="hide"><div id="joy"><div id="knob"></div></div>
  <div id="ttop"><button class="sec" data-a="Tab">背包</button><button class="sec" id="tChat">聊天</button><button class="sec" data-a="Escape">暂停</button></div>
  <div id="tbtns"><button class="ib tB" data-a="use" aria-label="放置/交互"><canvas id="icB" width="16" height="16"></canvas></button><button class="ib tR" data-a="Space" aria-label="翻滚"><canvas id="icR" width="16" height="16"></canvas></button><button class="ib tA" data-a="act" aria-label="摧毁"><canvas id="icA" width="16" height="16"></canvas></button></div></div>
+<div id="hudHelp" class="hide">
+ <button id="qHelpBtn" type="button" aria-expanded="false" title="游戏帮助 (H)">? 帮助</button>
+ <div id="qHelpPop" class="hide" role="dialog" aria-label="游戏帮助">
+  <div class="qhhead"><span>操作帮助</span><button id="qHelpX" type="button" aria-label="关闭">✕</button></div>
+  <div class="qhbody" id="qHelpBody"></div>
+  <div class="qhfoot"><button id="qHelpFull" type="button">完整指南</button></div>
+ </div>
+</div>
 <div id="menu" class="ov">
  <canvas id="titleC" role="img" aria-label="迷茫蓝海"></canvas>
  <p class="sub">无边大陆 · 河流与海 · 生存探索</p>
@@ -2855,8 +2883,9 @@ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'&&e.code!=
   else if(e.code==='KeyQ'&&!invOpen)dropSel();
   else if(e.code==='KeyE'&&!invOpen){if(P.boat)leaveBoat();else interact(hover);}
   else if(e.code==='KeyX'&&!invOpen)removeBuilt();
+  else if(e.code==='KeyH'&&!invOpen&&!mapOpen){sfx('ui');toggleQuickHelp();}
   else if(e.code==='F5')save();
-  else if(e.code==='Escape'){if(invOpen)closeInv();else if(mapOpen)mapOpen=false;else{state='pause';show('pause');}}}
+  else if(e.code==='Escape'){if(invOpen)closeInv();else if(mapOpen)mapOpen=false;else if(quickHelpOpen()){sfx('ui');toggleQuickHelp(false);}else{state='pause';show('pause');}}}
  else if(state==='pause'&&e.code==='Escape'){state='play';hide('pause');}});
 addEventListener('keyup',e=>{keys[e.code]=false;});addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.l=mouse.r=false;});
 cv.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
@@ -3758,8 +3787,23 @@ mlApply();if(MOBILE)document.getElementById('pKeys').textContent='按键布局';
 // ============ 操作指南 ============
 const gEl=document.getElementById('guide');let gTab=0,gFrom='menu';
 function guideOpen(){return !gEl.classList.contains('hide');}
-function closeGuide(){gEl.classList.add('hide');if(gFrom==='pause')show('pause');else show('menu');}
-function openGuide(from){gFrom=from;hide('menu');hide('pause');gEl.classList.remove('hide');renderGuide();document.getElementById('gClose').focus();}
+function closeGuide(){gEl.classList.add('hide');if(gFrom==='pause')show('pause');else if(gFrom==='menu')show('menu');}
+function openGuide(from){gFrom=from;hide('menu');hide('pause');toggleQuickHelp(false);gEl.classList.remove('hide');renderGuide();document.getElementById('gClose').focus();}
+// ============ 右上角简要帮助 ============
+const qhWrap=document.getElementById('hudHelp'),qhBtn=document.getElementById('qHelpBtn'),qhPop=document.getElementById('qHelpPop');
+function quickHelpOpen(){return !!(qhPop&&!qhPop.classList.contains('hide'));}
+function toggleQuickHelp(on){if(!qhPop||!qhBtn)return;const next=on===undefined?!quickHelpOpen():!!on;qhPop.classList.toggle('hide',!next);qhBtn.classList.toggle('on',next);qhBtn.setAttribute('aria-expanded',next?'true':'false');}
+if(!window.__SERVER&&qhWrap){
+ const qhb=document.getElementById('qHelpBody');
+ const row=(k,t)=>`<div class="qhrow"><span class="qhk">${k}</span>${t}</div>`;
+ qhb.innerHTML=MOBILE
+  ?[row('摇杆','移动，推到底奔跑'),row('剑键','采集、砍树、攻击（可按住）'),row('方块键','交互、放置建筑、上下船'),row('圆键','向移动方向翻滚闪避'),row('点物品栏','直接吃喝/穿戴装备或切换物品'),row('点小地图','打开大地图并插旗标记')].join('')
+  :[row('WASD','移动（Shift 奔跑）'),row('右键','自动寻迹移动；点远处目标自动走近交互；近处放置/交互'),row('左键','采集、挖矿或挥砍攻击（可按住）'),row('点物品栏','直接使用食物/药水/装备，或切换工具（1-9/滚轮也可）'),row('空格 / E','翻滚闪避 ／ 交互与上下船'),row('Tab / M','背包合成 ／ 大地图插旗'),row('Q / X','丢弃物品 ／ 拆除建筑'),row('回车 / H','聊天 ／ 开关本帮助（Esc 暂停）')].join('');
+ ['mousedown','pointerdown','touchstart','wheel'].forEach(ev=>qhWrap.addEventListener(ev,e=>e.stopPropagation()));
+ qhBtn.onclick=()=>{sfx('ui');toggleQuickHelp();};
+ document.getElementById('qHelpX').onclick=()=>{sfx('ui');toggleQuickHelp(false);};
+ document.getElementById('qHelpFull').onclick=()=>{sfx('ui');openGuide('play');};
+ setInterval(()=>{const vis=state==='play'&&!guideOpen();qhWrap.classList.toggle('hide',!vis);if((!vis||invOpen||mapOpen)&&quickHelpOpen())toggleQuickHelp(false);},150);}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let SEEN=new Set();try{SEEN=new Set(JSON.parse(localStorage.getItem('mimang_seen')||'[]'));}catch(e){}
 let seenDirty=0;function markSeen(t){if(t==='whaleO'||SEEN.has(t))return;SEEN.add(t);seenDirty=1;if(SEEN.size>=20)ach('book');}
