@@ -89,6 +89,16 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
 .fb button:active{transform:translateY(3px);box-shadow:0 1px 0 #a8802a}
 .fb .msg{font-size:13px;color:#8fd18a;min-height:18px}
 .fb .cnt{margin-left:auto;font-size:12px;color:#7a6a58}
+.fbv{margin-top:18px;border-top:2px dashed #4a3a2a;padding-top:14px}
+.fbv .lk{font-size:14px;padding:7px 14px}
+#fbLock{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}#fbLock[hidden],#fbBox[hidden]{display:none}
+#fbBox{margin-top:12px}
+.fbi{background:#16110d;border:2px solid #4a3a2a;padding:10px 12px;margin-top:10px}
+.fbi .h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:#b9a98f}
+.fbi .h b{color:#ffd166;font-weight:400;font-family:PixelZH,sans-serif;font-size:15px}
+.fbi .tg{padding:1px 7px;background:#3a2e22;color:#f3ead8}.fbi .tg.c{background:#2f5a34}
+.fbi .h a{margin-left:auto;color:#8fc8ff}
+.fbi p{white-space:pre-wrap;word-break:break-word;color:#f3ead8;font-size:14px;line-height:1.6;margin:6px 0 0}
 @media(max-width:640px){.fb{padding:18px 16px}.fb button{flex:1}}
 @font-face{font-family:"ZJPX";src:url(data:font/woff2;base64,d09GMk9UVE8AAAMUAAwAAAAAByQAAALJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYUlGyAGYAA8ATYCJAMcBAYFhBQHIBckGBobTgYgnoNxm5wsVSr5bm5i8uVXPT/cL3vzk00BYQrEClCt3K4ukWKyLFyFrbBHQvbO5Th/eercogRfl+cbDqzxc12IRTCet937u008gwQCzSwwCL53F2ZB8ucnEmjU/BA+QvMnEEXN++te092XdAtmfMWTUICjsQDtvE3bn16tUmla23gsWsEDHL+CR3DAp2ftsCQ0KnXz5/zb2ogsUMNeLc3db5y197zzc/xZ0WHn53Z6w2Fa3LlnJJqegKiQiopPycwrLq9pbFurq2sYSMbGOqiHBmiEJmiGFmiFtg9tByjHkYguEId8TpPbByVSNy3TPX2xIrPlW6z9jXM1RfsM/ZyIjxqipbJ+jvZGioF9KE7Vfmlmn1nZ8qwUHVhsi7VWqzLlkYrp4QvdmDdosa2X9Fojd6Kmwmp+nf2+NVGmgOttsT+3FnxOdT2qDBZr0m9E0olOdQfQ+3+QI/STpYYxQ8MQeMUrUJjOS5u0k/2iSdB5ypbyuFsciLe0jxvqYVY+pJsR9rmP4M3ExmnD4eKGt7EwKuoNHql5jDNq4BeLGjrRigpwQjz/KQgQKVsu2iOjs9BIAEIhAACIfqYbOEjTgTt/iz2hvQSjldonOXgApKmKZraOOGjls2BQ0UomEDRJZVTliSUiHOKJ1D0NfQt9Qo78HoKM+3ph6/pXhXwDgI+X1B0A+D40fQVAv4DoAUDgFG4QgVgFEzeim+5AN5tvTuKiAWGcRNQRAFy4V0a6uJgl1hMTXD4mjSaWOSTHKZXpp+bhG4wus0qhtALKzNHla1CnQYMq+WZhjdSgldOQ/no1Wrhq1VodmuM7HXMGHd2IzaIy6AGTKqdMC6jXYNFpkPOg419uK0ElrLcIZAqbFjaLWdo6W2fbsjfZNeQF+Pu1qFGnTY169e5uAHXmI5YfREI0nYYeuHUTiOV/P59rbr/4AUAX6MHdAQA=) format("woff2");unicode-range:U+20-7E}
 @font-face{font-family:"ZJPX";src:url(data:font/woff2;base64,d09GMk9UVE8AAAI8AAwAAAAABOAAAAHxAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYERGyAGYAA0ATYCJAMIBAYFhBQHIBckGAgbDAQALgpsY2rwRRBYRiOtlhxgUs/xJ0F8rr37klx+icACSkR1E11XjygUCHnji8KgEa1EvFrbgpfEXHyXiGSx+CIKMUMxufuWU6JSIyBSgyvO/78/lbMxQo8ikotgNCJjTPwWgehsleql6rKxxPZ5wQrWbzt7VScxP3VLMIKIDFSUs9jIzXnu5qaxVlTovvTD9zPvInbzvTjhJp6liI2cFbm6elihARBZFbSIl9mVtQ5iEN2/TycfRaX2PqXX39Ol5FqPjPX7WbJilzKypSn3muyR95RgzZLZT/H+1BgEiCDLwaLr0j3MHgPwHwBocyB7eBiEqOsFK2CtC4G66pSX9Be0M0sVgACo8dUSkGcJKEADSVYIkGRNHsBgEKib/6irca8QQIP9n/Wt2KZXViYAuD1MmQO467pv3OslCkCjABDI5o4mwM2RvJAKZNgRcHzQDzQQYtIKMeGAD2wQmrigiGEfNL4/GLqLAY+kJh27bjUDR5XaVysRifUQjAeHCDgCAQV5cmQ+Krkwbnms16t1DCxWP6npHzM8lQLuYtBJVErIVWIWyCE8QW2GXLUqNeQnZok5Sp27QGSQc7S38WmGZmgheh5NgVnh51MwOBoGj893DqLOb4xfRbZCSP7jfKOAzvsZJlBHuO0G+GlyXKqOAAA=) format("woff2");unicode-range:U+3000-303F}
@@ -183,6 +193,16 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <div class="acts">
     <button id="fbSend">投递</button><button class="s" id="fbCopy">复制</button>
     <span class="msg" id="fbMsg"></span><span class="cnt" id="fbCnt">0 / 1500</span>
+  </div>
+  <div class="fbv">
+    <button class="s lk" id="fbView">🔒 查看意见（创作者）</button>
+    <div id="fbLock" hidden><input id="fbPw" type="password" inputmode="numeric" autocomplete="off" placeholder="输入创作者密码"><button id="fbPwGo">解锁</button><span class="msg" id="fbPwMsg"></span></div>
+    <div id="fbBox" hidden>
+      <div class="row"><select id="fbF"><option value="">全部游戏</option><option>迷茫蓝海</option><option>大战妈妈</option><option>细胞实验室</option><option>造剑</option><option>整个网站</option></select>
+        <select id="fbS"><option value="open">未处理</option><option value="all">全部</option><option value="closed">已处理</option></select>
+        <button class="s" id="fbRe">刷新</button><button class="s" id="fbOut">上锁</button></div>
+      <div class="msg" id="fbVMsg"></div><div id="fbList"></div>
+    </div>
   </div>
 </section>
 <footer>手机、电脑都能玩 · 在手机浏览器里选择“添加到主屏幕”，下次一点就能打开</footer>
@@ -347,6 +367,29 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
  $('fbCopy').onclick=async()=>{const p=pack();if(!p)return;const txt=p.title+'\n'+p.body;
   try{await navigator.clipboard.writeText(txt);}catch(e){T.select();document.execCommand('copy');}
   msg('已复制，发给作者就行');};
+ // ---------- 创作者查看 ----------
+ const PH='20b6be233c8fb110a179152e6c0d70c49f8266905f5192b3c1a66c51bf6e0a8b';
+ const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let ok=false;try{ok=sessionStorage.getItem('fbOk')===PH;}catch(e){}
+ const vm=(m,c)=>{$('fbVMsg').style.color=c||'#8fd18a';$('fbVMsg').textContent=m;};
+ async function load(){
+  vm('读取中……');$('fbList').innerHTML='';
+  try{let all=[];for(let pg=1;pg<=5;pg++){const r=await fetch('https://api.github.com/repos/JiangSnail/game/issues?state='+$('fbS').value+'&per_page=100&page='+pg);if(!r.ok)throw new Error(r.status===403?'GitHub 访问次数暂时用完，过几分钟再试':'读取失败（'+r.status+'）');const a=await r.json();all=all.concat(a);if(a.length<100)break;}
+   const f=$('fbF').value;
+   const items=all.filter(i=>!i.pull_request&&/\*\*游戏\*\*：/.test(i.body||'')).map(i=>{const b=i.body||'',g=(b.match(/\*\*游戏\*\*：(.*)/)||[])[1]||'',k=(b.match(/\*\*类型\*\*：(.*)/)||[])[1]||'',n=(b.match(/\*\*昵称\*\*：(.*)/)||[])[1]||'',dv=(b.match(/\*\*设备\*\*：(.*)/)||[])[1]||'',t=b.split(/\n\n/).slice(1).join('\n\n');return {g:g.trim(),k:k.trim(),n:n.trim(),dv:dv.trim(),t,url:i.html_url,d:new Date(i.created_at),closed:i.state==='closed'};}).filter(i=>!f||i.g===f);
+   if(!items.length){vm('暂时没有意见');return;}
+   vm('共 '+items.length+' 条');
+   $('fbList').innerHTML=items.map(i=>`<div class="fbi"><div class="h"><b>${esc(i.g)}</b><span class="tg">${esc(i.k)}</span>${i.closed?'<span class="tg c">已处理</span>':''}<span>${esc(i.n)} · ${esc(i.dv)} · ${i.d.toLocaleString()}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">在 GitHub 打开</a></div><p>${esc(i.t)}</p></div>`).join('');
+  }catch(e){vm(e.message||'读取失败，检查一下网络','#ff8a7a');}
+ }
+ const open=()=>{$('fbLock').hidden=true;$('fbBox').hidden=false;$('fbView').textContent='🔓 创作者查看';load();};
+ $('fbView').onclick=()=>{if(ok){$('fbBox').hidden?open():($('fbBox').hidden=true);return;}$('fbLock').hidden=!$('fbLock').hidden;if(!$('fbLock').hidden)$('fbPw').focus();};
+ const tryPw=async()=>{const v=$('fbPw').value.trim();if(!v)return;let h='';try{h=await sha(v);}catch(e){$('fbPwMsg').style.color='#ff8a7a';$('fbPwMsg').textContent='这个浏览器不支持，请用网址打开';return;}
+  if(h===PH){ok=true;try{sessionStorage.setItem('fbOk',PH);}catch(e){}$('fbPw').value='';$('fbPwMsg').textContent='';open();}else{$('fbPwMsg').style.color='#ff8a7a';$('fbPwMsg').textContent='密码不对';$('fbPw').select();}};
+ $('fbPwGo').onclick=tryPw;$('fbPw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
+ $('fbRe').onclick=load;$('fbF').onchange=load;$('fbS').onchange=load;
+ $('fbOut').onclick=()=>{ok=false;try{sessionStorage.removeItem('fbOk');}catch(e){}$('fbBox').hidden=true;$('fbView').textContent='🔒 查看意见（创作者）';};
 })();
 </script>
 </body>
