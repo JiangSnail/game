@@ -903,7 +903,7 @@ function update(dt){
   if(P.dashT>0){P.dashT-=dt;const da=P.dashAng??P.faceAng;P.x+=Math.cos(da)*760*dt;P.y+=Math.sin(da)*760*dt;
     for(const e of enemies){if(e.dead||!e.kid||P.dashHit.has(e))continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;if(d<e.r+P.r+12){P.dashHit.add(e);e.stun=Math.max(e.stun,1.0);hurtEnemy(e,55,dx/d*500,dy/d*500);}}
     if(Math.random()<0.7)parts.push({x:P.x+rand(-10,10),y:P.y+16,vx:rand(-30,30),vy:rand(-40,-10),life:0.4,max:0.4,c:'rgba(200,170,130,.75)',s:rand(6,10),rot:0,vr:0,kind:'cloud'});}
-  P.moving=!!(ix||iy)&&!(P.stun>0)&&!(P.knockT>0)&&!(P.dashT>0);
+  P.moving=!!(ix||iy)&&!(P.stun>0)&&!(P.knockT>0)&&!(P.dashT>0)&&!P.cast;
   if(P.moving){const spd=P.speed*(P.slowT>0?0.55:1);P.x+=ix*spd*dt;P.y+=iy*spd*dt;P.faceAng=Math.atan2(iy,ix);if(ix)P.face=ix<0?-1:1;P.anim+=dt;}
   P.x=clamp(P.x,20,WORLD-20);P.y=clamp(P.y,20,WORLD-20);
   P.inv-=dt;hurtFlash-=dt;P.shield=Math.max(0,P.shield-dt);flashT=Math.max(0,flashT-dt);
@@ -1212,7 +1212,7 @@ function momPose(e,calm){
 function drawMom(e,calm){
   const z=e.z||0;
   {const m0=(e.r||72)/44,sr=43*m0*(z>0?Math.max(0.3,1-z/900):1);shadow(e.x,e.y+51*m0,sr);}
-  if(!calm&&e.act)drawMomWarn(e);
+  if(!calm&&e.act&&!e.noWarn)drawMomWarn(e);
   const pz=momPose(e,calm);
   ctx.save();ctx.translate(e.x,e.y-z);
   if(pz.shake)ctx.translate(rand(-pz.shake,pz.shake),rand(-pz.shake,pz.shake)*0.5);
@@ -1506,7 +1506,7 @@ function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%
 
 /* ================= 每日挑战 ================= */
 const CHALLENGES=[
-  {id:'mom',n:'扮演妈妈',i:'👩',short:'3 分钟内抓回 50 个孩子！',d:'这次你是妈妈！3 分钟内抓回 50 个到处乱跑的孩子。妈妈会自动扔书，另有 4 个固定冷却的技能：冲撞、扇形怒吼、追踪拖鞋、天降书（砸晕一片）。晕倒的孩子碰一下就能抓走。孩子会逃跑、冲刺溜走，武器还会随时间升级：铅笔 Lv1→Lv3，后期还有拿直尺近身抽你的。<br>电脑：鼠标瞄准，空格冲撞、E 怒吼、Q 拖鞋、R 天降书。手机：按住技能按钮拖动瞄准，松手释放（点一下自动瞄准最近的孩子）。'},
+  {id:'mom',n:'扮演妈妈',i:'👩',short:'3 分钟内抓回 55 个孩子！',d:'这次你是妈妈！3 分钟内抓回 55 个到处乱跑的孩子。妈妈会自动扔书，另有 4 个固定冷却、带前摇的技能（蓄力时地上会出现红色预警，孩子看到会躲）：冲撞、扇形怒吼、追踪拖鞋、天降书（砸晕一片）。晕倒的孩子碰一下就能抓走。孩子会逃跑、冲刺溜走，武器还会随时间升级：铅笔 Lv1→Lv3，后期还有拿直尺近身抽你的。<br>电脑：鼠标瞄准，空格冲撞、E 怒吼、Q 拖鞋、R 天降书。手机：按住技能按钮拖动瞄准，松手释放（点一下自动瞄准最近的孩子）。'},
   {id:'meeting',n:'家长会',i:'🏫',short:'噩梦难度，没有作业帮',d:'噩梦难度：怪物血量 +50%、伤害 +30%，没有作业帮，妈妈一登场就是暴怒状态。'},
   {id:'single',n:'单武器挑战',i:'🎯',short:'整局只有一件武器',d:'整局只会出现今天指定的武器「{w}」和被动卡，想办法把它进化吧。'},
   {id:'glass',n:'全高级卡',i:'💎',short:'卡牌效果翻倍，生命锁定 10',d:'所有普通卡都变成高级卡：选一张生效两次（武器一次升 2 级）！但生命上限锁定为 10。'},
@@ -1523,7 +1523,7 @@ function makeCH(id,daily,weapon){
   const ch={...base,daily:!!daily,weapon:weapon||todayChallenge().weapon,hpMul:1,dmgMul:1};
   if(id==='meeting'){ch.hpMul=1.5;ch.dmgMul=1.3;ch.noHelper=true;ch.momRage=true;}
   if(id==='hell'){ch.hpMul=1.8;ch.dmgMul=1.5;ch.noHelper=true;ch.momRage=true;}
-  if(id==='mom'){ch.caught=0;ch.target=50;ch.limit=180;ch.bookT=0.6;}
+  if(id==='mom'){ch.caught=0;ch.target=55;ch.limit=180;ch.bookT=0.6;}
   if(id==='survive'){ch.momT=0;ch.examDone={};ch.ringN=0;}
   return ch;
 }
@@ -1599,7 +1599,7 @@ function initMomMode(){
 function kidWeapon(){const t=kidTier();if(t>=3&&Math.random()<0.35)return {wep:'ruler',wl:t>=4?2:1};return {wep:'pen',wl:t>=4?3:t>=2?2:1};}
 function makeKid(){
   const [x,y]=spawnPos(),r=Math.random(),k=r<0.55?'normal':r<0.8?'nerd':'imp';
-  const S={normal:[66,150,2.2],nerd:[54,135,2.6],imp:[48,205,3.4]}[k],sc=1+time/100;
+  const S={normal:[76,158,2.0],nerd:[62,142,2.4],imp:[55,215,3.1]}[k],sc=1+time/80;
   const pal=k==='nerd'?CHARS.hong:k==='imp'?CHARS.gang:pick([CHARS.ming,CHARS.zhuang]);
   const e={kid:true,kk:k,type:'kid',name:'',color:pal.shirt,pal,x,y,r:13,hp:S[0]*sc,maxHp:S[0]*sc,spd:S[1]*rand(0.92,1.08),dmg:0,xp:0,kx:0,ky:0,flash:0,eraserCD:0,slow:0,seed:Math.random()*10,face:1,age:1,res:0,stun:0,
     shootT:rand(1,S[2]),cd:S[2],wx:x,wy:y,wT:0,spT:0,spCD:rand(1,3),swCD:rand(0.5,1.5),sw:null,...kidWeapon()};
@@ -1614,7 +1614,10 @@ function kidAI(e,dt,dx,dy,d){
       fx.push({k:'kswing',x:e.x,y:e.y,a:ang,r:110,t:0,dur:0.18,steel:e.wl>=2});play('swing');
       if(ok&&hurtPlayer(e.wl>=2?18:13))knockPlayer(dx,dy,320,0.2);e.sw=null;e.swCD=e.wl>=2?1.8:2.3;e.spT=0.8;}
     return;}
+  if(P.cast&&!e.dodged&&inCastArea(e)){e.dodged=P.cast;if(Math.random()<(e.kk==='normal'?0.55:0.8)){e.spT=0.9;e.spCD=rand(3,5);e.dodge=P.cast.a+(Math.random()<0.5?1:-1)*Math.PI/2;addText(e.x,e.y-34,'快躲！','#ffffff',13);}}
+  if(e.dodged&&e.dodged!==P.cast)e.dodged=null;
   let vx,vy,sp=e.spd*(e.slow>0?0.5:1);
+  if(e.spT>0&&e.dodge!==undefined&&e.dodge!==null){vx=Math.cos(e.dodge);vy=Math.sin(e.dodge);sp*=1.8;e.x=clamp(e.x+vx*sp*dt,15,WORLD-15);e.y=clamp(e.y+vy*sp*dt,15,WORLD-15);e.run=true;if(e.spT<0.05)e.dodge=null;return;}
   const brave=e.wep==='ruler'&&e.swCD<=0&&d<320;
   if(brave){vx=dx/d;vy=dy/d;sp*=1.15;e.run=true;if(d<95){e.sw={t:0.35,ang:Math.atan2(dy,dx)};return;}}
   else if(d<300){vx=-dx/d;vy=-dy/d;const side=Math.sin(time*2+e.seed*5)*0.6,ox=vx;vx+=-vy*side;vy+=ox*side;e.run=true;
@@ -1654,16 +1657,17 @@ function drawKid(e){
 }
 function drawMomPlayer(){
   const p=P;if(p.inv>0&&!(p.dashT>0)&&Math.floor(time*22)%2===0)ctx.globalAlpha=0.5;
-  drawMom({x:p.x,y:p.y-8,r:36,face:p.face,z:0,phase2:false,sayT:p.sayT||0,act:p.dashT>0?{k:'dash',ang:p.dashAng??p.faceAng}:null,pose:p.pose,flash:hurtFlash>0?0.1:0},false);ctx.globalAlpha=1;
+  drawMom({x:p.x,y:p.y-8,r:36,face:p.face,z:0,phase2:false,sayT:p.sayT||0,act:p.dashT>0?{k:'dash',ang:p.dashAng??p.faceAng}:p.cast?{k:MOM_POSE[p.cast.id],t:p.cast.t,max:p.cast.max,ang:p.cast.a}:null,noWarn:true,pose:p.pose,flash:hurtFlash>0?0.1:0},false);ctx.globalAlpha=1;
 }
 function momModeUpdate(dt){
   const c=CH;P.sayT=Math.max(0,(P.sayT||0)-dt);if(P.pose)P.pose.t-=dt;
   if(c.won){winT-=dt;if(winT<=0)showWin();return;}
   if(time>=c.limit){gameOver();return;}
   const t=kidTier();if(t>c.tier){c.tier=t;banner(TIER_MSG[t][0],TIER_MSG[t][1],'#ffd84d',2.2);play('stinger2');for(const e of enemies)if(e.kid&&!e.dead&&e.wep==='pen')e.wl=t>=4?3:2;else if(e.kid&&!e.dead&&t>=4)e.wl=2;}
-  const kids=enemies.reduce((n,e)=>n+(e.kid&&!e.dead?1:0),0),want=Math.min(24,10+Math.floor(time/14));
+  const kids=enemies.reduce((n,e)=>n+(e.kid&&!e.dead?1:0),0),want=Math.min(28,11+Math.floor(time/12));
   spawnT-=dt;if(spawnT<=0&&kids<want){spawnT=0.5;makeKid();}
   for(const k in c.cd)c.cd[k]=Math.max(0,c.cd[k]-dt);
+  if(P.cast){if(P.stun>0){P.cast=null;}else{P.cast.t-=dt;if(P.cast.t<=0){const k=P.cast;P.cast=null;momExec(k.id,k.a,k.tg);}}}
   // 普通攻击：自动扔书
   c.bookT-=dt;if(c.bookT<=0){const tg=nearestEnemy(P.x,P.y,560);if(tg){c.bookT=0.75;const a=Math.atan2(tg.y-P.y,tg.x-P.x);for(let i=0;i<3;i++){const aa=a+(i-1)*0.18;pbul.push({k:'mbook',x:P.x,y:P.y-10,vx:Math.cos(aa)*430,vy:Math.sin(aa)*430,r:12,dmg:26,life:1.3,pierce:0,hit:new Set(),rot:0,c:pick(['#e74c3c','#3498db','#27ae60','#f39c12'])});}play('throw');}else c.bookT=0.1;}
   // 键盘释放（鼠标瞄准）
@@ -1674,14 +1678,26 @@ function momModeUpdate(dt){
   c.rains=c.rains.filter(r=>r.t>-0.3);
   if(IS_TOUCH)for(const s of MOM_SK){const b=$('mb_'+s.id),v=c.cd[s.id];b.textContent=v>0?s.n+' '+v.toFixed(1):s.n;b.classList.toggle('cd',v>0);}
 }
+const MOM_WIND={dash:0.4,roar:0.55,slip:0.3,rain:0.45};
+const MOM_POSE={dash:'charge',roar:'roar',slip:'slipper',rain:'rain'};
 function momCast(id,tg){
-  const c=CH;if(c.cd[id]>0||P.stun>0||(id==='dash'&&P.dashT>0))return;
+  const c=CH;if(c.cd[id]>0||P.stun>0||P.dashT>0||P.cast)return;
   const a=Math.atan2(tg.y-P.y,tg.x-P.x);c.cd[id]=MOM_SK.find(s=>s.id===id).cd;P.face=Math.cos(a)<0?-1:1;
+  let rx=0,ry=0;if(id==='rain'){const d=Math.min(RAIN_RANGE,Math.hypot(tg.x-P.x,tg.y-P.y));rx=clamp(P.x+Math.cos(a)*d,20,WORLD-20);ry=clamp(P.y+Math.sin(a)*d,20,WORLD-20);}
+  P.cast={id,a,tg:{x:id==='rain'?rx:tg.x,y:id==='rain'?ry:tg.y},t:MOM_WIND[id],max:MOM_WIND[id]};
+  P.sayT=0.6;P.say={dash:'你给我站住……',roar:'深吸一口气……',slip:'脱拖鞋……',rain:'看我的……'}[id];
+}
+function inCastArea(e){const c=P.cast;if(!c)return false;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);
+  if(c.id==='roar')return d<90||(d<ROAR_R&&Math.abs(angDiff(Math.atan2(dy,dx),c.a))<ROAR_HALF);
+  if(c.id==='rain')return Math.hypot(e.x-c.tg.x,e.y-c.tg.y)<RAIN_R+e.r;
+  const along=dx*Math.cos(c.a)+dy*Math.sin(c.a),side=Math.abs(-dx*Math.sin(c.a)+dy*Math.cos(c.a));return along>0&&along<300&&side<34;}
+function momExec(id,a,tg){
+  const c=CH;
   if(id==='dash'){P.dashT=0.38;P.dashAng=a;P.dashHit=new Set();P.inv=Math.max(P.inv,0.45);play('swing');shake=Math.max(shake,5);P.sayT=0.8;P.say='站住！';}
   else if(id==='roar'){play('roar');shake=12;fx.push({k:'mroar',x:P.x,y:P.y,r:ROAR_R,a,t:0,dur:0.6});P.sayT=1.2;P.say='写——作——业——！';P.pose={k:'roar',t:0.32,max:0.32};
     for(const e of enemies){if(e.dead||!e.kid)continue;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy);if(d<90||(d<ROAR_R&&Math.abs(angDiff(Math.atan2(dy,dx),a))<ROAR_HALF)){e.stun=1.8;hurtEnemy(e,30,0,0);}}}
   else if(id==='slip'){pbul.push({k:'mslip',x:P.x,y:P.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,r:14,dmg:45,life:2.6,pierce:3,hit:new Set(),rot:0,stun:0.8});play('throw');P.pose={k:'slipper',t:0.32,max:0.32};P.sayT=0.8;P.say='看拖鞋！';}
-  else if(id==='rain'){const d=Math.min(RAIN_RANGE,Math.hypot(tg.x-P.x,tg.y-P.y));const x=clamp(P.x+Math.cos(a)*d,20,WORLD-20),y=clamp(P.y+Math.sin(a)*d,20,WORLD-20);
+  else if(id==='rain'){const x=tg.x,y=tg.y;
     c.rains.push({x,y,t:0.8,max:0.8,books:Array.from({length:7},()=>({ox:rand(-RAIN_R,RAIN_R)*0.7,oy:rand(-RAIN_R,RAIN_R)*0.7,c:pick(['#e74c3c','#3498db','#27ae60','#f39c12']),d:rand(0,0.2)}))});
     P.pose={k:'rain',t:0.4,max:0.4};P.sayT=1;P.say='书山题海！';play('throw');}
 }
@@ -1707,8 +1723,17 @@ function bindAim(btn,kind){
   btn.addEventListener('touchend',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===aim.id&&aim.active){aim.active=false;if(CH&&P&&P.isMom&&state==='play')momCast(kind,aim.manual?{x:aim.tx,y:aim.ty}:autoTarget());}},{passive:false});
   btn.addEventListener('touchcancel',()=>{aim.active=false;},{passive:false});
 }
+function drawCastWarn(){
+  const c=P.cast;if(!c)return;const p=1-c.t/c.max,pl=0.5+0.5*Math.sin(time*30);ctx.save();
+  const edge=()=>{ctx.strokeStyle='rgba(224,40,40,'+(0.6+0.35*pl)+')';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.lineDashOffset=-time*50;ctx.stroke();ctx.setLineDash([]);};
+  if(c.id==='dash'||c.id==='slip'){ctx.translate(P.x,P.y);ctx.rotate(c.a);const w=c.id==='dash'?34:16;ctx.fillStyle='rgba(255,40,40,.15)';ctx.fillRect(0,-w,300,w*2);ctx.fillStyle='rgba(255,40,40,.3)';ctx.fillRect(0,-w,300*p,w*2);ctx.beginPath();ctx.rect(0,-w,300,w*2);edge();}
+  else if(c.id==='roar'){ctx.translate(P.x,P.y);ctx.fillStyle='rgba(255,40,40,.15)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,ROAR_R,c.a-ROAR_HALF,c.a+ROAR_HALF);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,40,40,.3)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,ROAR_R*p,c.a-ROAR_HALF,c.a+ROAR_HALF);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,ROAR_R,c.a-ROAR_HALF,c.a+ROAR_HALF);ctx.closePath();edge();}
+  else if(c.id==='rain'){ctx.fillStyle='rgba(255,40,40,.15)';circ(c.tg.x,c.tg.y,RAIN_R);ctx.fill();ctx.fillStyle='rgba(255,40,40,.3)';circ(c.tg.x,c.tg.y,RAIN_R*p);ctx.fill();ctx.beginPath();ctx.arc(c.tg.x,c.tg.y,RAIN_R,0,Math.PI*2);edge();}
+  ctx.restore();
+}
 function drawAimInd(){
-  if(!P.isMom||state!=='play')return;let k=null,tg=null;
+  drawCastWarn();
+  if(!P.isMom||state!=='play'||P.cast)return;let k=null,tg=null;
   if(aim.active){k=aim.kind;tg={x:aim.tx,y:aim.ty};}else if(mouse.in){k='cursor';tg=mouseTarget();}
   if(!k)return;const a=Math.atan2(tg.y-P.y,tg.x-P.x);ctx.save();
   const dashed=(c)=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.stroke();ctx.setLineDash([]);};
