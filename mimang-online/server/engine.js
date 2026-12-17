@@ -20,7 +20,7 @@ function engStart(){NET.role='host';NET.c={ok:true,send(){}};NET.on=true;let o=n
  save(true);SRV.log('世界就绪：种子 '+SEED+'，第 '+day+' 天，出生点 '+SPX+','+SPY);}
 function engTick(dt){
  THIN-=dt;if(THIN<=0){THIN=4;thinCrowds();}
- updWeather(dt);cookTick(dt);furnTick(dt);qTick(dt);golemTick(dt);cropTick(dt);vTick(dt);caulRain(dt);eventTick(dt);
+ updWeather(dt);cookTick(dt);furnTick(dt);qTick(dt);golemTick(dt);cropTick(dt);trapTick(dt);vTick(dt);caulRain(dt);eventTick(dt);
  time+=dt/480;if(time>=1){time-=1;day++;dryFarmland();}
  spawnT-=dt;if(spawnT<=0){spawnT=1.6;netAt(trySpawn);}
  netAt(()=>{P.aniT=(P.aniT||0)-dt;if(P.aniT<=0){P.aniT=8;trySpawnAnimal();}});
