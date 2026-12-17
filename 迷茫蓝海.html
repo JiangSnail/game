@@ -3634,38 +3634,39 @@ for(const k in POTS)ic(k,btlI(POTS[k].c));
 
 // ================= 新物体、树精的像素图 =================
 let TREANT_B=null,TREANT_W=null;
-function treantBody(){if(TREANT_B)return TREANT_B;return TREANT_B=spr(58,54,g=>{
- const BK=['#24160c','#3e2614','#5a3a20','#7a5230','#9a6c40'],LF=['#18321a','#264e22','#3a6e2c','#558f3a','#78b04c'];
- // 树根：往两边伸
- [[14,46,2,53],[20,48,10,53],[38,48,48,53],[44,46,56,52],[26,49,22,53],[33,49,37,53]].forEach(([a,b2,c,d])=>{ln(g,a,b2,c,d,BK[1]);ln(g,a,b2-1,c,d-1,BK[2]);});
- // 横向粗壮的树干
- for(let y=24;y<=49;y++){const k=(y-24)/25,w=20+Math.sin(k*Math.PI)*3+(y>44?(y-44)*1.2:0);for(let x=Math.round(29-w);x<=Math.round(29+w);x++){const e=(x-(29-w))/(2*w);let ci=e<.12?1:e<.3?2:e<.75?3:e<.9?2:1;if(y>46)ci=Math.max(1,ci-1);if(((x*7+y*3)%11===0)||((x+Math.floor(y/3))%9===0&&y%3!==0))ci=Math.max(0,ci-1);R(g,x,y,1,1,BK[ci]);}}
- // 树皮纹路
- [[12,28,14,46],[18,26,17,47],[41,26,42,47],[46,29,45,45],[24,43,26,49],[34,43,33,49]].forEach(([a,b2,c,d])=>ln(g,a,b2,c,d,BK[0]));
- // 枝杈伸进树冠
- ln(g,16,26,8,16,BK[2]);ln(g,42,26,50,15,BK[2]);ln(g,29,25,29,12,BK[2]);ln(g,22,25,18,14,BK[1]);ln(g,36,25,40,13,BK[1]);
- // 宽树冠
- blob(g,29,15,25,11,LF,5);blob(g,11,20,10,7,LF,6);blob(g,47,19,10,7,LF,7);blob(g,29,7,15,7,LF,8);blob(g,18,10,9,6,LF,9);blob(g,40,10,9,6,LF,10);
- // 青苔
- [[10,33],[11,34],[47,36],[48,37],[20,46],[38,46],[39,45]].forEach(([x,y])=>R(g,x,y,1,1,'#5a8a3a'));
- // 眼窝（凹进去的深色）
- for(let y=28;y<=41;y++)for(let x=19;x<=39;x++){const dx=(x-29)/10.5,dy=(y-34.5)/6.5;if(dx*dx+dy*dy<=1)R(g,x,y,1,1,dx*dx+dy*dy>.72?BK[1]:BK[0]);}
+function treantBody(){if(TREANT_B)return TREANT_B;return TREANT_B=spr(58,72,g=>{
+ const BK=['#24160c','#3e2614','#5a3a20','#7a5230','#9a6c40'],LF=['#163018','#244a20','#36682a','#4f8a38','#72aa48'],LF2=['#1a381a','#2a5624','#3e7630','#5a9a40','#84bc56'];
+ // 树根
+ [[20,66,6,71],[23,68,14,71],[35,68,44,71],[38,66,53,70],[27,69,24,71],[31,69,34,71]].forEach(([a,b2,c,d])=>{ln(g,a,b2,c,d,BK[1]);ln(g,a,b2-1,c,d-1,BK[2]);});
+ // 树干：比之前窄，往上略收
+ for(let y=34;y<=68;y++){const k=(y-34)/34,w=10.5+k*2+(y>62?(y-62)*1.1:0);for(let x=Math.round(29-w);x<=Math.round(29+w);x++){const e=(x-(29-w))/(2*w);let ci=e<.14?1:e<.32?2:e<.74?3:e<.9?2:1;if(y>65)ci=Math.max(1,ci-1);if(((x*7+y*3)%11===0)||((x+Math.floor(y/3))%8===0&&y%3!==0))ci=Math.max(0,ci-1);R(g,x,y,1,1,BK[ci]);}}
+ [[20,38,21,64],[24,36,23,66],[35,36,36,66],[38,40,37,63],[27,60,28,68],[31,60,30,68]].forEach(([a,b2,c,d])=>ln(g,a,b2,c,d,BK[0]));
+ // 枝杈
+ ln(g,22,36,10,24,BK[2]);ln(g,36,36,48,23,BK[2]);ln(g,29,35,29,16,BK[2]);ln(g,25,35,18,18,BK[1]);ln(g,33,35,40,17,BK[1]);ln(g,12,26,6,22,BK[1]);ln(g,46,25,52,21,BK[1]);
+ // 茂盛的树冠：多层叶团
+ blob(g,29,22,26,14,LF,5);blob(g,9,27,9,8,LF,6);blob(g,49,26,9,8,LF,7);blob(g,29,11,19,10,LF2,8);blob(g,15,15,11,8,LF2,9);blob(g,43,15,11,8,LF2,10);blob(g,29,4,11,5,LF2,11);blob(g,20,30,10,6,LF,12);blob(g,38,30,10,6,LF,13);blob(g,5,21,5,5,LF2,14);blob(g,53,20,5,5,LF2,15);
+ for(let n=0;n<60;n++){const x=(hsh(n,3,71)*56)|0,y=(hsh(n,5,72)*36)|0;const id=g.getImageData(x,y,1,1).data;if(id[3]>200)R(g,x,y,1,1,n%3?'#8cc85c':'#1a381a');}
+ // 垂下的藤和青苔
+ [[12,30,36],[46,30,37],[18,32,39],[41,32,38]].forEach(([x,y0,y1])=>{for(let y=y0;y<=y1;y++)R(g,x+(y%3===0?1:0),y,1,1,y%2?'#3e7630':'#2a5624');});
+ [[18,48],[19,49],[40,52],[39,51],[22,64],[36,64],[37,63]].forEach(([x,y])=>R(g,x,y,1,1,'#5a8a3a'));
+ // 眼窝
+ for(let y=41;y<=52;y++)for(let x=19;x<=39;x++){const dx=(x-29)/9.2,dy=(y-46.5)/5.6;if(dx*dx+dy*dy<=1)R(g,x,y,1,1,dx*dx+dy*dy>.7?BK[1]:BK[0]);}
 });}
 // 眼睛：open 0~1，pupil 偏移 px,py
-function treantEye(b,X,Y,open,px,py,wh){if(open<=.05){b.fillStyle=wh?'#fff':'#6a4428';b.fillRect(X-9,Y,18,1);b.fillStyle=wh?'#fff':'#9a6c40';b.fillRect(X-7,Y+1,14,1);return;}
- const h=Math.max(1,Math.round(5.5*open));for(let dy=-h;dy<=h;dy++){const w=Math.round(9.5*Math.sqrt(Math.max(0,1-(dy/(h+.6))**2)));if(w<=0)continue;for(let dx=-w;dx<=w;dx++){const r=Math.hypot(dx/9.5,dy/5.5);b.fillStyle=wh?'#ffffff':r>.82?'#a86a08':r>.55?'#e8b818':'#fff07a';b.fillRect(X+dx,Y+dy,1,1);}}
+function treantEye(b,X,Y,open,px,py,wh){if(open<=.05){b.fillStyle=wh?'#fff':'#6a4428';b.fillRect(X-8,Y,16,1);b.fillStyle=wh?'#fff':'#9a6c40';b.fillRect(X-6,Y+1,12,1);return;}
+ const h=Math.max(1,Math.round(4.8*open));for(let dy=-h;dy<=h;dy++){const w=Math.round(8*Math.sqrt(Math.max(0,1-(dy/(h+.6))**2)));if(w<=0)continue;for(let dx=-w;dx<=w;dx++){const r=Math.hypot(dx/8,dy/4.8);b.fillStyle=wh?'#ffffff':r>.82?'#a86a08':r>.55?'#e8b818':'#fff07a';b.fillRect(X+dx,Y+dy,1,1);}}
  if(!wh){const ph=Math.max(1,Math.round(h*1.1));b.fillStyle='#120a04';b.fillRect(X+px,Y+py-ph+1,1,ph*2-1);if(ph>2){b.fillRect(X+px,Y+py-ph+2,1,1);}b.fillStyle='rgba(18,10,4,.55)';b.fillRect(X+px-1,Y+py-ph+2,1,Math.max(1,ph*2-3));b.fillRect(X+px+1,Y+py-ph+2,1,Math.max(1,ph*2-3));b.fillStyle='#ffffff';b.fillRect(X+px+3,Y-Math.max(1,h-2),1,1);
-  b.fillStyle='#3e2614';for(let dx=-9;dx<=9;dx++){const w=Math.round(h*Math.sqrt(Math.max(0,1-(dx/10)**2)));b.fillRect(X+dx,Y-w-1,1,1);b.fillRect(X+dx,Y+w+1,1,1);}}}
+  b.fillStyle='#3e2614';for(let dx=-8;dx<=8;dx++){const w=Math.round(h*Math.sqrt(Math.max(0,1-(dx/8.6)**2)));b.fillRect(X+dx,Y-w-1,1,1);b.fillRect(X+dx,Y+w+1,1,1);}}}
 function drawTreant(b,e,cx0,cy0,now){const c=treantBody(),W=c.width,H=c.height,mv=Math.hypot(e.vx||0,e.vy||0)>3;const bob=e.dorm?0:mv?Math.round(Math.abs(Math.sin(now*5+e.hop))*1.5):0,sw=e.dorm?0:Math.sin(now*1.6+e.hop)*.03;
- const X=Math.round(e.x-cx0),Y=Math.round(e.y-cy0);softShadow(X,Y+1,24,.32);
+ const X=Math.round(e.x-cx0),Y=Math.round(e.y-cy0);softShadow(X,Y+1,19,.32);
  // 树根攻击
  if(e.rt){const t=e.rt.t,rx=Math.round(e.rt.x-cx0),ry=Math.round(e.rt.y-cy0);if(t<.9){const k=t/.9;b.fillStyle=`rgba(40,24,10,${.25+.4*k})`;b.beginPath();b.ellipse(rx,ry,6+k*12,(6+k*12)*.5,0,0,6.283);b.fill();b.fillStyle='#5a3a20';for(let i=0;i<8;i++){const a=i*.785+e.rt.x;const r=k*14;b.fillRect(Math.round(rx+Math.cos(a)*r),Math.round(ry+Math.sin(a)*r*.5),1,1);}}
   else if(t<1.5){const k=Math.min(1,(t-.9)/.12),f=t>1.3?(1.5-t)/.2:1;for(let i=0;i<7;i++){const a=i*.9+1,r=i?7+(i%3)*3:0,bx=rx+Math.round(Math.cos(a)*r),by=ry+Math.round(Math.sin(a)*r*.5),h=Math.round((12-(i%3)*2)*k*f);b.fillStyle='#3e2614';b.fillRect(bx-1,by-h,3,h);b.fillStyle='#7a5230';b.fillRect(bx,by-h,1,h);b.fillStyle='#9a6c40';b.fillRect(bx,by-h-1,1,1);}}}
  b.save();b.translate(X+Math.round(sw*30),Y-bob);const wh=e.hurt>0&&Math.floor(now*20)%2===0;b.drawImage(wh?(TREANT_W||(TREANT_W=whiteC(c))):c,-W/2,-H+2);
  // 眼睛
  let op=e.dorm?0:e.wake>0?clamp(1-e.wake/1.2,0,1):1;if(!e.dorm&&e.wake<=0){const bl=(now*.37+e.hop)%4;if(bl<.12)op=Math.abs(bl-.06)/.06;}
- const dx=P?P.x-e.x:0,dy=P?P.y-e.y-20:0,dl=Math.hypot(dx,dy)||1,px=Math.round(dx/dl*3),py=Math.round(dy/dl*1.2);treantEye(b,0,-(H-2)+34.5,op,px,py,wh);
- if(e.dorm&&Math.sin(now*.5+e.hop)>.97){b.fillStyle='rgba(255,230,120,.5)';b.fillRect(-1,-(H-2)+34,3,1);}
+ const dx=P?P.x-e.x:0,dy=P?P.y-e.y-20:0,dl=Math.hypot(dx,dy)||1,px=Math.round(dx/dl*2.6),py=Math.round(dy/dl*1);treantEye(b,0,-(H-2)+46.5,op,px,py,wh);
+ if(e.dorm&&Math.sin(now*.5+e.hop)>.97){b.fillStyle='rgba(255,230,120,.5)';b.fillRect(-1,-(H-2)+46,3,1);}
  b.restore();}
 // 木门
 const DCACHE={};
