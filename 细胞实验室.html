@@ -196,34 +196,67 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost img{width:40px;height:30px;border-radius:5px;object-fit:cover}
 [hidden]{display:none!important}
 
+#mTabs,#mHud{display:none}
 @media (max-width:980px){
-  #app{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
-  #center{order:1;height:74vh;height:74dvh}
-  #left{order:2;border-right:0;border-top:1px solid var(--line)}
-  #right{order:3;border-left:0;border-top:1px solid var(--line)}
+  #app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 42vh;grid-template-rows:minmax(0,1fr) auto 42dvh;height:100vh;height:100dvh;overflow:hidden}
+  #center{display:contents}
+  #stage{grid-row:1;grid-column:1}
+  #mTabs{grid-row:2;grid-column:1;display:flex;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #mTabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:13.5px;padding:9px 4px 7px;position:relative}
+  #mTabs button.on{color:var(--text);border-bottom-color:var(--acc);font-weight:700}
+  #mTabs .bd{position:absolute;top:4px;margin-left:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:#062018;font-size:10.5px;line-height:16px;font-weight:700}
+  #left,#right,#log,#mHud{grid-row:3;grid-column:1;min-height:0;height:auto;overflow-y:auto;border:0!important;-webkit-overflow-scrolling:touch}
+  #left,#right{padding:10px 12px 16px}
+  #app:not([data-t=lib]) #left,#app:not([data-t=rg]) #right,#app:not([data-t=log]) #log,#app:not([data-t=hud]) #mHud{display:none!important}
+  #mHud{display:block}
+  #mHud #hud{position:static;transform:none!important;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;padding:12px 12px 18px;transition:none}
+  #log .lh{position:sticky;top:0;background:var(--panel)}
+  .brand{margin:0 0 8px;gap:8px}.brand .logo{width:22px;height:22px}.brand h1{font-size:14px}.brand p{font-size:11px}.brand>div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
   .cards{grid-template-columns:repeat(3,1fr)}
   .reagents{grid-template-columns:repeat(3,1fr)}
-  #log{height:150px}
-  #selCard{width:210px;top:auto;bottom:12px;right:12px}
-  #guide{top:auto;bottom:12px;width:calc(100% - 240px)}
-  #hud{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:40%;transform:translateY(calc(100% + 24px))}
-  #cuPill{display:none}
-  #toolbar{flex-wrap:nowrap;overflow-x:auto;right:12px;scrollbar-width:none;padding-bottom:2px}
+  .drag-tip .tx,#rgHint,#right .hint,#cuPill,#intro .keys{display:none}
+  .drag-tip{margin-top:6px}
+  #selCard{left:8px;right:8px;width:auto;top:auto;bottom:8px;padding:8px 10px}
+  #selCard h3{font-size:14px;display:inline-flex;margin:0 8px 0 0}
+  #selCard .st{display:inline}
+  #selCard .bar,#selCard .bar+div,#selCard .envl{display:none}
+  #selCard .btn-row{display:inline-flex;margin:6px 6px 0 0}
+  #guide{left:8px;right:8px;top:50px;width:auto;padding:6px 10px;font-size:12.5px}
+  #guide p{display:none}
+  #guide.open p{display:block}
+  #guide b{cursor:pointer}
+  #guide b::after{content:' ▾';color:var(--faint);font-weight:400}
+  #guide.open b::after{content:' ▴'}
+  #armHint{bottom:8px;padding:5px 6px 5px 10px;font-size:12px}
+  #armHint .ad{display:none}
+  #toolbar{flex-wrap:nowrap;overflow-x:auto;left:8px;right:8px;top:8px;scrollbar-width:none;padding-bottom:2px}
   #toolbar::-webkit-scrollbar{display:none}
   #toolbar>*{flex:none}
   .count{display:none}
-  #stage.closeup #toast{bottom:auto;top:90px}
+  #toast{bottom:10px}
+  .tst{font-size:12px;padding:5px 12px}
+  #stage:has(#selCard:not([hidden])) #toast,#stage:has(#armHint:not([hidden])) #toast{bottom:auto;top:52px}
+  #selCard .btn-row .btn{white-space:nowrap;padding:4px 9px}
+  #guide .gx{padding:2px 10px}
+}
+@media (max-width:980px) and (orientation:landscape) and (max-height:520px){
+  #app{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr)}
+  #stage{grid-row:1 / 3;grid-column:1}
+  #mTabs{grid-row:1;grid-column:2;border-top:0;border-left:1px solid var(--line)}
+  #left,#right,#log,#mHud{grid-row:2;grid-column:2;border-left:1px solid var(--line)!important}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .reagents{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" data-t="lib">
   <aside id="left" class="panel">
     <div class="brand"><div class="logo"></div><div><h1>细胞实验室</h1><p>3D 交互细胞图鉴 · 教学模拟 · <a href="./" style="color:var(--acc);text-decoration:none">← 全部作品</a></p></div></div>
     <div id="catalogView">
       <div class="sec">细胞图鉴 <small id="discTotal"></small></div>
       <div id="catalog" class="cards"></div>
-      <p class="drag-tip">点击卡片查看详情；也可以直接把卡片拖进培养皿。双击培养皿里的细胞进入特写。<button id="discReset" class="linkbtn">重置图鉴进度</button></p>
+      <p class="drag-tip"><span class="tx">点击卡片查看详情；也可以直接把卡片拖进培养皿。双击培养皿里的细胞进入特写。</span><button id="discReset" class="linkbtn">重置图鉴进度</button></p>
     </div>
     <div id="detail" hidden></div>
   </aside>
@@ -256,8 +289,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           <h2>欢迎来到细胞实验室</h2>
           <p class="sub">在 3D 培养皿里观察不同细胞对食物和刺激的反应</p>
           <ol>
-            <li>在左侧<b>图鉴</b>选择一种细胞，点「放入培养皿」，或把卡片直接拖进来。</li>
-            <li>在右侧选一种<b>食物或刺激源</b>，再点击培养皿中的位置投放。</li>
+            <li>在<b>细胞图鉴</b>里选择一种细胞，点「放入培养皿」，或把卡片直接拖进来。</li>
+            <li>在<b>试剂</b>里选一种<b>食物或刺激源</b>，再点击培养皿中的位置投放。</li>
             <li><b>双击</b>任意细胞进入特写：镜头会推近并跟随它，显示实时状态和结构标注。</li>
             <li>想安静地看清一个细胞？点顶部的<b>「标本观察」</b>：细胞固定在载玻片上不动，可以看科普、结构，并逐个试验它对各种刺激的反应。</li>
           </ol>
@@ -274,6 +307,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div id="logList"><div class="empty">投放食物或刺激源后，细胞的反应和原理会记录在这里。</div></div>
     </section>
   </main>
+  <nav id="mTabs"><button data-t="lib" class="on">🧫 图鉴</button><button data-t="rg">🧪 试剂</button><button data-t="log">📋 记录<span class="bd" hidden></span></button><button data-t="hud" hidden>🔬 观察</button></nav>
+  <section id="mHud"></section>
 
   <aside id="right" class="panel">
     <div class="sec">食物</div>
@@ -304,6 +339,7 @@ const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function wrapA(a){a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI;}
 function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/0.5;}
 
+const MOB=matchMedia('(max-width:980px)');let logUnread=0;
 const R_DISH=20, R_SAFE=18.4, Y_CELL=0.6, MAX_CELLS=72, MAX_SRC=36, MAX_FOOD=650;
 
 /* ================= stimuli ================= */
@@ -1414,7 +1450,7 @@ function updateCamera(dt){
   const {theta,phi,dist,target}=orbit;camera.position.set(target.x+dist*Math.sin(phi)*Math.cos(theta),target.y+dist*Math.cos(phi),target.z+dist*Math.sin(phi)*Math.sin(theta));camera.lookAt(target);
   // shift the projection centre so the close-up subject sits in the free area beside the HUD
   const w=canvas.clientWidth,h=canvas.clientHeight,hud=HUD_EL;let tx=0,ty=0;
-  if(closeup){if(w>640)tx=(hud.offsetWidth+16)/2;else ty=(hud.offsetHeight+12)/2;}
+  if(closeup&&hud.parentNode===stage){if(w>640)tx=(hud.offsetWidth+16)/2;else ty=(hud.offsetHeight+12)/2;}
   viewOff.x+=(tx-viewOff.x)*damp(6,dt);viewOff.y+=(ty-viewOff.y)*damp(6,dt);
   if(Math.abs(viewOff.x)>0.5||Math.abs(viewOff.y)>0.5)camera.setViewOffset(w,h,viewOff.x,viewOff.y,w,h);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();
   const ox=viewOff.x.toFixed(0),oy=viewOff.y.toFixed(0);if(ox!==lastOx||oy!==lastOy){lastOx=ox;lastOy=oy;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--oy',oy+'px');}
@@ -1509,9 +1545,9 @@ function updateCallouts(){if(!closeup||!showCallouts){return;}const c=closeup;co
   const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);cv2.copy(cv1).addScaledVector(right,c.def.calloutR||c.radius*1.25).project(camera);const Rpx=Math.max(40,Math.abs((cv2.x*0.5+0.5)*W-cx));
   const items=list.map(([name,obj])=>{obj.getWorldPosition(cv2);cv2.project(camera);return {name,x:(cv2.x*0.5+0.5)*W,y:(-cv2.y*0.5+0.5)*H,ok:cv2.z<1};}).filter(i=>i.ok);
   const L=items.filter(i=>i.x<cx).sort((a,b)=>a.y-b.y),R=items.filter(i=>i.x>=cx).sort((a,b)=>a.y-b.y);
-  const hudW=W>640?HUD_EL.offsetWidth+24:0,hudH=W>640?0:HUD_EL.offsetHeight+16;
-  const topL=W>640?20:62;const place=(arr,side)=>{let last=-1e9;for(const it of arr){it.ly=Math.max(it.y,last+26,topL);last=it.ly;}const over=last-(H-20-hudH);if(over>0)for(const it of arr)it.ly-=over;
-    for(const it of arr){it.lx=side<0?Math.max(90,cx-Rpx-50):Math.min(W-hudW-90,cx+Rpx+50);it.side=side;}};
+  const hIn=HUD_EL.parentNode===stage,hudW=hIn&&W>640?HUD_EL.offsetWidth+24:0,hudH=hIn&&W<=640?HUD_EL.offsetHeight+16:0;
+  const topL=W>640?20:52;const place=(arr,side)=>{let last=-1e9;for(const it of arr){it.ly=Math.max(it.y,last+26,topL);last=it.ly;}const over=last-(H-20-hudH);if(over>0)for(const it of arr)it.ly-=over;
+    for(const it of arr){const mg=W>640?90:124;it.lx=side<0?Math.max(mg,cx-Rpx-50):Math.min(W-hudW-mg,cx+Rpx+50);it.side=side;}};
   place(L,-1);place(R,1);const all=L.concat(R);
   while(coPool.length<all.length){const el=document.createElement('div');el.className='co';el.innerHTML='<span></span>';coEl.appendChild(el);const ln=document.createElementNS('http://www.w3.org/2000/svg','path');ln.setAttribute('fill','none');ln.setAttribute('stroke','#7be0b0');ln.setAttribute('stroke-width','1.2');ln.setAttribute('stroke-opacity','0.75');
     const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','3');dot.setAttribute('fill','#c9ffe6');coSvg.appendChild(ln);coSvg.appendChild(dot);coPool.push({el,ln,dot});}
@@ -1532,11 +1568,11 @@ function updateLabels(dtReal){const w=canvas.clientWidth,h=canvas.clientHeight;
 
 /* ================= UI: toast, log ================= */
 function toast(msg,small){const el=document.createElement('div');el.className='tst';if(small){el.style.background='#162226ee';el.style.borderColor='#2c4a4a';}el.textContent=msg;$('#toast').appendChild(el);
-  while($('#toast').children.length>3)$('#toast').firstChild.remove();setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.remove(),500);},small?1500:3000);}
+  const mx=MOB.matches?1:3;while($('#toast').children.length>mx)$('#toast').firstChild.remove();setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.remove(),500);},(small?1500:3000)*(MOB.matches?0.7:1));}
 function addLog(c,stim,label,text){const list=$('#logList');const em=list.querySelector('.empty');if(em)em.remove();
   const el=document.createElement('div');el.className='le';
   el.innerHTML=`<div class="ic" style="--c:${STIM[stim].color}">${STIM[stim].icon}</div><div><div class="t1">${c.def.name} · <b>${label}</b><span class="tm">${STIM[stim].name} · t=${simTime.toFixed(0)}s</span></div><div class="t2">${text}</div></div>`;
-  list.prepend(el);while(list.children.length>40)list.lastChild.remove();}
+  list.prepend(el);while(list.children.length>40)list.lastChild.remove();if(MOB.matches&&$('#app').dataset.t!=='log'){logUnread++;const bd=$('#mTabs .bd');bd.hidden=false;bd.textContent=logUnread>99?'99+':logUnread;}}
 $('#logClear').onclick=()=>{$('#logList').innerHTML='<div class="empty">记录已清空。</div>';};
 
 /* ================= UI: catalog / detail ================= */
@@ -1600,7 +1636,7 @@ function renderReagents(){for(const s of STIM_ORDER){const d=STIM[s];const b=doc
   bindDraggable(b,{stim:s},()=>mode==='spec'?specApply(s):setArmed(armed===s?null:s),()=>`<span class="ic" style="--c:${d.color}">${d.icon}</span>${d.name}`);
   $(d.group==='food'?'#foods':'#stims').appendChild(b);}}
 function setArmed(s){armed=s;document.querySelectorAll('.rg').forEach(b=>b.classList.toggle('armed',b.dataset.s===s));stage.classList.toggle('armed',!!s);
-  const h=$('#armHint');if(s){h.hidden=false;h.style.setProperty('--c',STIM[s].color);h.innerHTML=`<span class="ic" style="--c:${STIM[s].color}">${STIM[s].icon}</span><span>点击培养皿投放「${STIM[s].name}」· ${STIM[s].desc}</span><button class="btn" style="padding:2px 8px">取消</button>`;h.querySelector('button').onclick=()=>setArmed(null);}
+  const h=$('#armHint');if(s){h.hidden=false;h.style.setProperty('--c',STIM[s].color);h.innerHTML=`<span class="ic" style="--c:${STIM[s].color}">${STIM[s].icon}</span><span>点击培养皿投放「${STIM[s].name}」<span class="ad">· ${STIM[s].desc}</span></span><button class="btn" style="padding:2px 8px">取消</button>`;h.querySelector('button').onclick=()=>setArmed(null);}
   else{h.hidden=true;showGhost(null);}}
 
 /* ================= selection card ================= */
@@ -1685,7 +1721,7 @@ function renderExps(){const el=$('#exps');EXPS.forEach((x,i)=>{const b=document.
 let curTip='';
 function startExp(i){if(mode==='spec')leaveSpecimen();const x=EXPS[i];clearAll();setArmed(null);if(paused)togglePause();curTip=x.tip;x.run();
   for(const [at,fn] of x.steps)pending.push({t:simTime+at,fn});
-  const g=$('#guide');g.hidden=false;g.innerHTML=`<button class="btn gx">结束</button><b>实验：${x.t}</b><p>${x.tip}</p>`;g.querySelector('.gx').onclick=()=>endExp();
+  const g=$('#guide');g.hidden=false;g.innerHTML=`<button class="btn gx">结束</button><b>实验：${x.t}</b><p>${x.tip}</p>`;g.querySelector('.gx').onclick=()=>endExp();g.classList.remove('open');g.querySelector('b').onclick=()=>g.classList.toggle('open');
   toast('实验已布置：'+x.t,true);}
 function endExp(){$('#guide').hidden=true;curTip='';pending.length=0;const t=document.querySelector('#hud .htip');if(t)t.remove();}
 
@@ -1772,6 +1808,21 @@ $('#introFree').onclick=hideIntro;
 $('#introExp').onclick=()=>{hideIntro();startExp(0);};
 $('#bHelp').onclick=()=>{$('#intro').hidden=false;};
 try{if(localStorage.getItem('cellLab.introSeen'))$('#intro').hidden=true;}catch(e){}
+if(MOB.matches)$('#intro').hidden=true;
+/* ---- phone layout: tabbed bottom panel; close-up info lives there instead of over the 3D view ---- */
+let mPrevTab='lib';
+function setTab(t){const app=$('#app');app.dataset.t=t;document.querySelectorAll('#mTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='log'){logUnread=0;$('#mTabs .bd').hidden=true;}const p={lib:'#left',rg:'#right',log:'#logList',hud:'#mHud'}[t];if(p&&$(p))$(p).scrollTop=0;}
+document.querySelectorAll('#mTabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+function placeHud(){const tgt=MOB.matches?$('#mHud'):stage;if(HUD_EL.parentNode!==tgt)tgt.appendChild(HUD_EL);}
+let mWasCu=false;
+function syncCu(){const cu=stage.classList.contains('closeup');$('#mTabs [data-t=hud]').hidden=!cu;
+  if(cu&&!mWasCu&&MOB.matches){const t=$('#app').dataset.t;mPrevTab=t==='hud'?'lib':t;setTab('hud');}
+  if(!cu&&$('#app').dataset.t==='hud')setTab(mPrevTab||'lib');mWasCu=cu;}
+new MutationObserver(syncCu).observe(stage,{attributes:true,attributeFilter:['class']});
+const onMob=()=>{placeHud();if(!MOB.matches&&$('#app').dataset.t!=='lib')setTab('lib');};
+if(MOB.addEventListener)MOB.addEventListener('change',onMob);else if(MOB.addListener)MOB.addListener(onMob);
+placeHud();
 requestAnimationFrame(tick);
 window.__lab={get cells(){return cells;},enterSpecimen,specApply,leaveSpecimen,get mode(){return mode;},get specCell(){return specCell;},get sources(){return sources;},startExp,addSource,spawnCell,select,openDetail,enterCloseup,exitCloseup,discovered,get simTime(){return simTime;},setSpeed,get pr(){return pr;},renderer,camera};
 })();
