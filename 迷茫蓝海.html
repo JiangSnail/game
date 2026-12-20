@@ -3889,14 +3889,14 @@ function phTick(dt){if(!P||state!=='play')return;const t=tileAt(Math.floor(P.x/T
  PHANT=PHANT.filter(e=>{e.t+=dt;e.hurt-=dt;const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;if(P.dead||d>520||e.hp<=0)return false;
   if(e.bl>0){e.bl-=dt;if(e.bl<=.25&&!e.bm){e.bm=1;const a=rnd(0,6.28);e.x=P.x+Math.cos(a)*40;e.y=P.y+Math.sin(a)*28;}if(e.bl<=0)e.bm=0;return true;}
   e.blT-=dt;if(e.blT<=0&&d>50){e.blT=rnd(3,4.5);e.bl=.5;e.bm=0;return true;}
-  if(d>14){e.x+=dx/d*44*dt;e.y+=dy/d*44*dt;}e.cd-=dt;if(d<18&&e.cd<=0){e.cd=1.2;e.lg=.2;hurtPlayer(13,e.x,e.y);}if(e.lg>0)e.lg-=dt;return true;});}
-function phHit(pc,ang,reach,arc,dmg){let hit=false;for(const e of PHANT){if(e.bl>0)continue;const dx=e.x-pc.x,dy=e.y-10-pc.y,d=Math.hypot(dx,dy);if(d>reach+8)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>arc/2+.3)continue;e.hp-=dmg;e.hurt=.18;hit=true;floatText('-'+Math.round(dmg),e.x,e.y-30,'#f4d08a');for(let i=0;i<6;i++)chips(e.x+rnd(-6,6),e.y-12,'#f4d08a',1);
+  if(d>20){e.x+=dx/d*44*dt;e.y+=dy/d*44*dt;}e.cd-=dt;if(d<26&&e.cd<=0){e.cd=1.2;e.lg=.2;hurtPlayer(13,e.x,e.y);}if(e.lg>0)e.lg-=dt;return true;});}
+function phHit(pc,ang,reach,arc,dmg){let hit=false;for(const e of PHANT){if(e.bl>0)continue;const dx=e.x-pc.x,dy=e.y-18-pc.y,d=Math.hypot(dx,dy);if(d>reach+14)continue;let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>arc/2+.3)continue;e.hp-=dmg;e.hurt=.18;hit=true;floatText('-'+Math.round(dmg),e.x,e.y-52,'#f4d08a');for(let i=0;i<6;i++)chips(e.x+rnd(-6,6),e.y-12,'#f4d08a',1);
   if(e.hp<=0){for(let i=0;i<20;i++)chips(e.x+rnd(-10,10),e.y-rnd(0,26),i%2?'#f4d08a':'#c8a8f0',2);const n=ri(1,2);const l=addItem('psand',n);if(l)spawnDrop('psand',l,P.x,P.y,false);toastMsg('幻影消散了，手里只剩一捧幻影之沙',3);sfx('pick');}}PHANT=PHANT.filter(e=>e.hp>0);return hit;}
-function drawPhantoms(b,now){if(!PHANT.length)return;const cx0=Math.round(cam.x-BW/2),cy0=Math.round(cam.y-BH/2);for(const e of PHANT){const c=mobSpr('mirdemon',Math.floor(now*4)%2,P.x<e.x),fade=e.bl>0?Math.abs(e.bl-.25)/.25:1,al=(.72+.12*Math.sin(now*5))*fade;const X=Math.round(e.x-cx0-c.width/2),Y=Math.round(e.y-cy0-c.height+2-Math.sin(now*3)*2-(e.lg>0?2:0));
-  b.globalAlpha=.3*fade;b.fillStyle='#a86c30';b.beginPath();b.ellipse(Math.round(e.x-cx0),Math.round(e.y-cy0+1),9,3,0,0,6.283);b.fill();
-  b.globalAlpha=al;const wh=e.hurt>0;for(let r=0;r<c.height;r++){const o=Math.round(Math.sin(now*6+r*.45)*(r>c.height*.6?2:1));b.drawImage(wh?whiteC(c):c,0,r,c.width,1,X+o,Y+r,c.width,1);}
-  b.globalAlpha=fade*.8;for(let i=0;i<8;i++){const a=now*2+i*.785,rr=12+Math.sin(now+i)*3;b.fillStyle=i%2?'#f4d08a':'#ece0ff';b.fillRect(Math.round(e.x-cx0+Math.cos(a)*rr),Math.round(e.y-cy0-14+Math.sin(a)*rr*.5),1,1);}
-  b.globalAlpha=1;if(e.hp<e.max){b.fillStyle='#000';b.fillRect(X+4,Y-5,c.width-8,2);b.fillStyle='#f4d08a';b.fillRect(X+4,Y-5,Math.round((c.width-8)*e.hp/e.max),2);}}}
+function drawPhantoms(b,now){if(!PHANT.length)return;const cx0=Math.round(cam.x-BW/2),cy0=Math.round(cam.y-BH/2);for(const e of PHANT){const c=mobSpr('mirdemon',Math.floor(now*4)%2,P.x<e.x),fade=e.bl>0?Math.abs(e.bl-.25)/.25:1,al=(.72+.12*Math.sin(now*5))*fade;const K=1.7,CW=Math.round(c.width*K),CH2=Math.round(c.height*K),X=Math.round(e.x-cx0-CW/2),Y=Math.round(e.y-cy0-CH2+3-Math.sin(now*3)*2-(e.lg>0?3:0));
+  b.globalAlpha=.3*fade;b.fillStyle='#a86c30';b.beginPath();b.ellipse(Math.round(e.x-cx0),Math.round(e.y-cy0+1),15,4,0,0,6.283);b.fill();
+  b.globalAlpha=al;const wh=e.hurt>0;const sc=wh?whiteC(c):c;for(let r=0;r<c.height;r++){const o=Math.round(Math.sin(now*6+r*.45)*(r>c.height*.6?3:1.5));b.drawImage(sc,0,r,c.width,1,X+o,Math.round(Y+r*K),CW,Math.ceil(K));}
+  b.globalAlpha=fade*.8;for(let i=0;i<8;i++){const a=now*2+i*.785,rr=12+Math.sin(now+i)*3;b.fillStyle=i%2?'#f4d08a':'#ece0ff';b.fillRect(Math.round(e.x-cx0+Math.cos(a)*rr*1.6),Math.round(e.y-cy0-24+Math.sin(a)*rr*.8),1,1);}
+  b.globalAlpha=1;if(e.hp<e.max){b.fillStyle='#000';b.fillRect(X+8,Y-5,CW-16,2);b.fillStyle='#f4d08a';b.fillRect(X+8,Y-5,Math.round((CW-16)*e.hp/e.max),2);}}}
 // ================= 机关：铜线、拉杆、铁门、日光感应器、反向能量器、炸药、传送漏斗 =================
 const DIRV=[[1,0],[0,1],[-1,0],[0,-1]];
 let POW=new Set(),INVON=new Map(),CIRT=0,LITSEEN=new Map();const LIT=new Map();
