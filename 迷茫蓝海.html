@@ -1131,11 +1131,11 @@ function cacLaunch(e,k){e['as'+k]=3;e['at'+k]=0;e['cg'+k]=0;e['tx'+k]=P.x;e['ty'
 function cacArms(e,dt){cacArmInit(e);const now=e.hop||0;
  for(const k of [0,1]){const sd=k?1:-1,s=e['as'+k];let tx,ty,tz,K,Dm;e['at'+k]+=dt;
   if(s===0){tx=e.x+sd*46+Math.sin(now*.8+k)*3;ty=e.y+3+Math.cos(now*.7+k*2)*2;tz=(e.z||0)+30+Math.sin(now*1.1+k*1.7)*4;K=38;Dm=9;e['cl'+k]+=((.45+.25*Math.sin(now*2.3+k*3))-e['cl'+k])*Math.min(1,dt*6);}
-  else if(s===3){if(e['at'+k]<.45){e['tx'+k]=P.x;e['ty'+k]=P.y;}tx=e.x+(e['tx'+k]-e.x)*.4+sd*14;ty=e.y+(e['ty'+k]-e.y)*.4;tz=52;K=70;Dm=12;e['cl'+k]=Math.max(0,e['cl'+k]-dt*4);if(e['at'+k]>.8){e['as'+k]=1;e['at'+k]=0;sfx('dash',e['ax'+k],e['ay'+k]);}}
+  else if(s===3){if(e['at'+k]<.52){e['tx'+k]=P.x;e['ty'+k]=P.y;}tx=e.x+(e['tx'+k]-e.x)*.4+sd*14;ty=e.y+(e['ty'+k]-e.y)*.4;tz=52;K=70;Dm=12;e['cl'+k]=Math.max(0,e['cl'+k]-dt*4);if(e['at'+k]>.98){e['as'+k]=1;e['at'+k]=0;sfx('dash',e['ax'+k],e['ay'+k]);}}
   else if(s===4){tx=e['tx'+k];ty=e['ty'+k];tz=5;K=95;Dm=16;e['cl'+k]=1;if(Math.random()<dt*10)chips(tx+rnd(-6,6),ty,'#c8a868',1);if(e['at'+k]>1){e['as'+k]=2;e['at'+k]=0;}}
   else if(s===1){tx=e['tx'+k];ty=e['ty'+k];tz=11;K=95;Dm=12;const d=Math.hypot(e['ax'+k]-tx,e['ay'+k]-ty);
    if(!e['hx'+k]){e['cl'+k]=Math.max(0,e['cl'+k]-dt*6);if(d<9||e['at'+k]>.5){e['hx'+k]=1;e['at'+k]=0;sfx('bite',e['ax'+k],e['ay'+k]);chips(e['ax'+k],e['ay'+k]-10,'#4aa04a',4);
-     eachPlayer(p=>{if(p.dead)return;if(Math.hypot(p.x-e['ax'+k],p.y-e['ay'+k])<16){if(p===P){const iv0=P.iv||0;hurtPlayer(14,e['ax'+k],e['ay'+k]);if(!(iv0>0)&&P.iv>0&&!P.dead&&!(P.roll>0)){e['cg'+k]=1;floatText('被抓住了！',P.x,P.y-26,'#ff8a7a');}}else pHit(p,14,e['ax'+k],e['ay'+k]);}});}}
+     eachPlayer(p=>{if(p.dead)return;if(Math.hypot(p.x-e['ax'+k],p.y-e['ay'+k])<16){if(p===P){const iv0=P.iv||0;hurtPlayer(20,e['ax'+k],e['ay'+k]);if(!(iv0>0)&&P.iv>0&&!P.dead&&!(P.roll>0)){e['cg'+k]=1;floatText('被抓住了！',P.x,P.y-26,'#ff8a7a');}}else pHit(p,20,e['ax'+k],e['ay'+k]);}});}}
    else{e['cl'+k]=Math.min(1,e['cl'+k]+dt*14);if(e['at'+k]>.12){e['as'+k]=e['cg'+k]?2:4;e['at'+k]=0;if(!e['cg'+k]){sfx('hammer',tx,ty);chips(tx,ty,'#c8a868',8);}}}}
   else{tx=e.x+sd*46;ty=e.y+3;tz=(e.z||0)+30;K=150;Dm=8.5;e['cl'+k]=1;const d=Math.hypot(e['ax'+k]-tx,e['ay'+k]-ty),v=Math.hypot(e['avx'+k],e['avy'+k]);
    if(e['cg'+k]&&(d<44||e['at'+k]>1.1||P.dead)){e['cg'+k]=0;const a=Math.atan2(P.y-e.y,P.x-e.x);P.kbx=Math.cos(a)*190;P.kby=Math.sin(a)*190;}
@@ -1625,7 +1625,7 @@ const MD={crab:{wade:1,n:'沙蟹',hp:10,dmg:4,spd:22,r:5,aggro:34,hostile:1,bi:[
  guard:{cs:84,n:'村民守卫',hp:120,dmg:20,spd:46,r:5,neutral:1,herd:1,npc:1,guard:1,bi:[9,4],d:[],w:0},
  merchant:{n:'商队商人',hp:30,spd:26,r:5,scared:1,npc:1,trader:1,bi:[6],d:[],w:0},
  pcamel:{n:'驮货骆驼',hp:40,spd:30,r:8,scared:1,npc:1,bi:[6],d:[],w:0},
- cactusboss:{n:'仙人掌怪',hp:640,dmg:18,spd:70,r:20,aggro:999,hostile:1,boss:1,fly:1,bi:[],d:[['cdart',1,1],['cspine',6,9],['cactus',3,5],['cflower',0,1],['ruby',2,3]],w:0},
+ cactusboss:{n:'仙人掌怪',hp:640,dmg:26,spd:70,r:20,aggro:999,hostile:1,boss:1,fly:1,bi:[],d:[['cdart',1,1],['cspine',6,9],['cactus',3,5],['cflower',0,1],['ruby',2,3]],w:0},
  shark:{n:'鲨鱼',hp:70,dmg:16,spd:66,r:9,aggro:150,hostile:1,water:1,bi:[0],sea:1,minLD:8,d:[['stooth',1,2],['fish',1,2]],w:1},
  swordfish:{n:'剑鱼',hp:45,dmg:20,spd:92,r:8,aggro:170,hostile:1,water:1,bi:[0],sea:1,minLD:18,d:[['swordfish',1,1]],w:1},
  kraken:{n:'巨型鱿鱼',hp:900,dmg:18,spd:58,r:26,aggro:999,hostile:1,boss:1,water:1,kraken:1,bi:[],d:[['squid',6,10],['pearl',2,4],['ruby',1,3],['seaheart',0,1]],w:0},
@@ -2286,14 +2286,14 @@ let projs=[];
 function bossShoot(e,ang,n,spread,spd){ang=Math.atan2(P.y-10-(e.y-(e.z||0)-26),P.x-e.x);for(let i=0;i<n;i++){const a=ang+(n>1?(i/(n-1)-.5)*spread:0);projs.push({x:e.x,y:e.y-(e.z||0)-26,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,t:0,life:2.2,dmg:8});}sfx('dart',e.x,e.y);}
 // 仙人掌怪：每招都先预警（地上的红线、红圈，身体鼓起），看清楚就能躲；冲刺完会撞晕，是主要的输出机会
 const CACL=185;
-function cacFan(e,n,half,spd){const oy=e.y-(e.z||0)-26,a0=Math.atan2(P.y-10-oy,P.x-e.x),st=.29;for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2+(half?.5:0))*st;projs.push({x:e.x,y:oy,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,t:0,life:2.2,dmg:8,cac:1});}sfx('dart',e.x,e.y);}
-function cacRing(e,spd){const oy=e.y-(e.z||0)-26,n=16,g=Math.atan2(P.y-10-oy,P.x-e.x)+(Math.random()<.5?-1:1)*rnd(.35,.75);for(let i=0;i<n;i++){const a=g+(i+.5)/n*6.283;if(i<2||i>n-3)continue;projs.push({x:e.x,y:oy,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,t:0,life:2.6,dmg:8,cac:1});}sfx('dart',e.x,e.y);}
+function cacFan(e,n,half,spd){const oy=e.y-(e.z||0)-26,a0=Math.atan2(P.y-10-oy,P.x-e.x),st=.29;for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2+(half?.5:0))*st;projs.push({x:e.x,y:oy,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,t:0,life:2.2,dmg:12,cac:1});}sfx('dart',e.x,e.y);}
+function cacRing(e,spd){const oy=e.y-(e.z||0)-26,n=16,g=Math.atan2(P.y-10-oy,P.x-e.x)+(Math.random()<.5?-1:1)*rnd(.35,.75);for(let i=0;i<n;i++){const a=g+(i+.5)/n*6.283;if(i<2||i>n-3)continue;projs.push({x:e.x,y:oy,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,t:0,life:2.6,dmg:12,cac:1});}sfx('dart',e.x,e.y);}
 function cacNext(e){e.an=(e.an||0)+1;e.shots=0;let k;if(e.an>=3){k='dash';}else{const L=e.ph2?['grab','volley','ring','far','dash']:['grab','volley','far','dash'];do k=L[(Math.random()*L.length)|0];while(k===e.lk);}e.lk=k;
- if(k==='dash'){e.an=0;e.nd=e.ph2?2:1;cacAim(e,.95);}
+ if(k==='dash'){e.an=0;e.nd=e.ph2?2:1;cacAim(e,1.15);}
  else if(k==='grab'){e.st='grab';e.stT=e.ph2?2.7:2.3;e.agk=(e.agk||0)^1;cacLaunch(e,e.agk);}
  else if(k==='far'){e.st='retreat';e.stT=1.1;const a=Math.atan2(e.y-P.y,e.x-P.x)+rnd(-.6,.6);e.rtx=P.x+Math.cos(a)*150;e.rty=P.y+Math.sin(a)*105;}
- else if(k==='volley'){e.st='volleyW';e.stT=.6;sfx('charge',e.x,e.y);}
- else{e.st='ringW';e.stT=.7;sfx('charge',e.x,e.y);}}
+ else if(k==='volley'){e.st='volleyW';e.stT=.8;sfx('charge',e.x,e.y);}
+ else{e.st='ringW';e.stT=.9;sfx('charge',e.x,e.y);}}
 function cacAim(e,t){e.st='windup';e.stT=t;e.wT=t;e.la=Math.atan2(P.y-e.y,P.x-e.x);sfx('charge',e.x,e.y);}
 function updBoss(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*4;e.stT=(e.stT||0)-dt;e.ft+=dt;if(e.ft>.25){e.ft=0;e.f^=1;}
  const dx=P.x-e.x,dy=P.y-e.y,dist=Math.hypot(dx,dy)||1,rage=e.ph2?1.15:1,slow=k=>{const q=Math.pow(k,dt*60);e.vx*=q;e.vy*=q;},rest=(a,b)=>{e.st='float';e.stT=rnd(a,b)/rage;};
@@ -2306,18 +2306,18 @@ function updBoss(e,D,dt){e.cd-=dt;e.hurt-=dt;e.hop+=dt*4;e.stT=(e.stT||0)-dt;e.f
  else if(e.st==='volley'){slow(.9);const k=Math.floor((e.wT-e.stT)/.48)+1;if(k>e.shots&&e.shots<(e.ph2?4:3)){cacFan(e,e.ph2?7:5,e.shots%2===1,130*rage);e.shots++;}if(e.stT<=0)rest(.8,1.4);}
  else if(e.st==='ringW'){slow(.86);e.flash=Math.floor(e.stT*12)%2;if(e.stT<=0){e.st='ring';e.stT=2.1;e.shots=0;}}
  else if(e.st==='ring'){slow(.9);const k=Math.floor((2.1-e.stT)/.8)+1;if(k>e.shots&&e.shots<2){e.shots++;cacRing(e,105);}if(e.stT<=0)rest(.8,1.3);}
- else if(e.st==='windup'){slow(.85);e.flash=Math.floor(e.stT*14)%2;if(e.stT>.46)e.la=Math.atan2(dy,dx);if(e.stT<=0){e.st='dash';e.stT=.52;e.vx=Math.cos(e.la)*CACL/.52;e.vy=Math.sin(e.la)*CACL/.52;e.hitD=0;sfx('dash',e.x,e.y);}}
- else if(e.st==='dash'){if(Math.random()<.6)parts.push({x:e.x+rnd(-8,8),y:e.y,vx:0,vy:0,z:0,vz:6,t:0,life:.6,c:'220,200,150',sm:1});if(e.stT<=0){e.vx*=.15;e.vy*=.15;e.nd=(e.nd||1)-1;if(e.nd>0)cacAim(e,.8);else{e.st='stun';e.stT=e.ph2?2:2.4;quake=Math.max(quake,.8);sfx('hammer',e.x,e.y);kDust(e.x,e.y,16,26);floatText('撞晕了！',e.x,e.y-70,'#ffe066');}}}
+ else if(e.st==='windup'){slow(.85);e.flash=Math.floor(e.stT*14)%2;if(e.stT>.52)e.la=Math.atan2(dy,dx);if(e.stT<=0){e.st='dash';e.stT=.52;e.vx=Math.cos(e.la)*CACL/.52;e.vy=Math.sin(e.la)*CACL/.52;e.hitD=0;sfx('dash',e.x,e.y);}}
+ else if(e.st==='dash'){if(Math.random()<.6)parts.push({x:e.x+rnd(-8,8),y:e.y,vx:0,vy:0,z:0,vz:6,t:0,life:.6,c:'220,200,150',sm:1});if(e.stT<=0){e.vx*=.15;e.vy*=.15;e.nd=(e.nd||1)-1;if(e.nd>0)cacAim(e,.98);else{e.st='stun';e.stT=e.ph2?2:2.4;quake=Math.max(quake,.8);sfx('hammer',e.x,e.y);kDust(e.x,e.y,16,26);floatText('撞晕了！',e.x,e.y-70,'#ffe066');}}}
  else if(e.st==='stun'){slow(.8);if(e.stT<=0)rest(.6,1);}
  else rest(.5,1);
  if(e.st!=='windup'&&e.st!=='volleyW'&&e.st!=='ringW')e.flash=0;
  e.x+=e.vx*dt;e.y+=e.vy*dt;cacArms(e,dt);if(e.st==='stun')e.z=Math.max(3,(e.z||0)-70*dt);else if(e.st!=='rise'){const tz=16+Math.sin(e.hop)*4;e.z+=(tz-e.z)*Math.min(1,dt*9);}if(Math.abs(e.vx)>4&&e.st!=='stun')e.dir=e.vx>0?1:-1;e.mv=0;
  if(e.st==='dash'){eachPlayer(p=>{if(Math.hypot(p.x-e.x,p.y-e.y)<D.r+7)pHit(p,D.dmg,e.x,e.y);});}
- else if(e.st!=='rise'&&e.st!=='stun'&&dist<D.r-3&&e.cd<=0){e.cd=1.6;hurtPlayer(7,e.x,e.y);}}
+ else if(e.st!=='rise'&&e.st!=='stun'&&dist<D.r-3&&e.cd<=0){e.cd=1.6;hurtPlayer(9,e.x,e.y);}}
 // 预警：冲刺路线、钳子落点
 function drawCacTel(b,cx0,cy0,now){for(const e of mobs){if(e.type!=='cactusboss'||e.dying!=null)continue;const pu=.5+.5*Math.sin(now*16);
-  if(e.st==='windup'&&e.la!=null){const lock=e.stT<=.46,w=26,L=CACL+18;b.save();b.translate(Math.round(e.x-cx0),Math.round(e.y-cy0));b.rotate(e.la);b.fillStyle=lock?`rgba(255,60,40,${.34+.16*pu})`:'rgba(255,120,60,.2)';b.fillRect(0,-w,L,w*2);b.fillStyle=lock?'rgba(255,90,60,.95)':'rgba(255,150,90,.7)';b.fillRect(0,-w,L,1);b.fillRect(0,w-1,L,1);b.fillRect(L-1,-w,1,w*2);const o=(now*70)%30;for(let x=o;x<L-8;x+=30)for(let k=0;k<9;k++){b.fillRect(Math.round(x+8-k),k,2,1);b.fillRect(Math.round(x+8-k),-k,2,1);}b.restore();}
-  for(const k of [0,1]){const s=e['as'+k];if(s!==3&&!(s===1&&!e['hx'+k]))continue;const x=Math.round(e['tx'+k]-cx0),y=Math.round(e['ty'+k]-cy0),lock=s===1||e['at'+k]>.45,f=s===1?1:clamp(e['at'+k]/.8,0,1);
+  if(e.st==='windup'&&e.la!=null){const lock=e.stT<=.52,w=26,L=CACL+18;b.save();b.translate(Math.round(e.x-cx0),Math.round(e.y-cy0));b.rotate(e.la);b.fillStyle=lock?`rgba(255,60,40,${.34+.16*pu})`:'rgba(255,120,60,.2)';b.fillRect(0,-w,L,w*2);b.fillStyle=lock?'rgba(255,90,60,.95)':'rgba(255,150,90,.7)';b.fillRect(0,-w,L,1);b.fillRect(0,w-1,L,1);b.fillRect(L-1,-w,1,w*2);const o=(now*70)%30;for(let x=o;x<L-8;x+=30)for(let k=0;k<9;k++){b.fillRect(Math.round(x+8-k),k,2,1);b.fillRect(Math.round(x+8-k),-k,2,1);}b.restore();}
+  for(const k of [0,1]){const s=e['as'+k];if(s!==3&&!(s===1&&!e['hx'+k]))continue;const x=Math.round(e['tx'+k]-cx0),y=Math.round(e['ty'+k]-cy0),lock=s===1||e['at'+k]>.52,f=s===1?1:clamp(e['at'+k]/.98,0,1);
    b.fillStyle=lock?`rgba(255,60,40,${.32+.18*pu})`:'rgba(255,120,60,.2)';b.beginPath();b.ellipse(x,y,18,13,0,0,6.283);b.fill();b.fillStyle='rgba(255,70,40,.4)';b.beginPath();b.ellipse(x,y,18*f,13*f,0,0,6.283);b.fill();b.fillStyle=lock?'#ff5a3c':'#ffa070';for(let i=0;i<36;i++){const a=i/36*6.283+now;if(!lock&&i%3===2)continue;b.fillRect(Math.round(x+Math.cos(a)*18),Math.round(y+Math.sin(a)*13),1,1);}}}}
 // 离玩家最近的可打部位：身体，或插在地上的钳子
 function cacPt(e,x,y){let r=[e.x,e.y],d=Math.hypot(e.x-x,e.y-(e.z||0)*.6-4-y);for(const k of [0,1])if(e['as'+k]===4){const q=Math.hypot(e['ax'+k]-x,e['ay'+k]-y)+6;if(q<d){d=q;r=[e['ax'+k],e['ay'+k]+(e.z||0)*.6+4-4];r.claw=1;}}return r;}
