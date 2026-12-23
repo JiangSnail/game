@@ -40,6 +40,13 @@ header p{color:#b9a98f;margin-top:10px;font-size:14px;letter-spacing:2px}
 .log li time{color:#8a7a62;flex:none;font-variant-numeric:tabular-nums}
 .log li b{flex:none;font-weight:700;padding:0 7px;font-size:12px;line-height:22px;height:22px;align-self:flex-start;margin-top:1px;background:#3a2e22;color:#f3ead8}
 .log li b.lmom{background:#e0312f}.log li b.lsea{background:#4a7a2a}.log li b.lcell{background:#1f6b58}.log li b.lsword{background:#8a3a12}.log li b.lweb{background:#5a4ab0}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ltabs button{font-family:inherit;font-size:13px;padding:5px 12px;border:2px solid #4a3a2a;background:#16110d;color:#b9a98f;cursor:pointer}
+.ltabs button.on{color:#fff;border-color:transparent}
+.ltabs button.on.lsea{background:#4a7a2a}.ltabs button.on.lmom{background:#e0312f}.ltabs button.on.lcell{background:#1f6b58}.ltabs button.on.lsword{background:#8a3a12}.ltabs button.on.lweb{background:#5a4ab0}
+.ltabs button i{font-style:normal;margin-left:5px;font-size:11px;padding:0 5px;background:#ffd166;color:#16110d;border-radius:8px}
+.log li b{display:none}
+.lnone{color:#8a7a62;font-size:13px;margin-top:10px}.lnone[hidden]{display:none}
 .log .more{margin-top:12px;font-family:inherit;font-size:13px;padding:6px 14px;border:2px solid #4a3a2a;background:#16110d;color:#b9a98f;cursor:pointer}
 .ins{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#ffd166;color:#16110d;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 4px 0 #a8802a,0 10px 30px rgba(0,0,0,.5);max-width:92vw;z-index:9}
 .ins[hidden]{display:none}
@@ -99,7 +106,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
 .fb h3 i:after{content:"";position:absolute;left:8px;top:-4px;width:10px;height:3px;background:#1a120c}
 .fb .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .fb .top .sub{flex:1;margin:0;min-width:200px}
-#fbOpen{margin-left:auto}
+#fbOpen{margin-left:auto;white-space:nowrap}
 #fbBody[hidden]{display:none}#fbBody{margin-top:14px}
 .fb .sub{color:#b9a98f;font-size:13px;margin:6px 0 14px;line-height:1.6}
 .fb .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -210,7 +217,9 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
 
 <section class="log" id="log">
   <h3>更新日志</h3>
+  <div class="ltabs" id="logTabs"></div>
   <ul id="logList">
+    <li><time>12-23</time><b class="lweb">网站</b><span>更新日志按游戏分开，只显示最近两周的</span></li>
     <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.56 仙人掌怪伤害更高，出招前摇稍微变长</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>钱老板每天固定送三件，偶尔混进一件怪东西</span></li>
     <li><time>12-23</time><b class="lweb">网站</b><span>改名“我不要写作业”，换新背景，加更新日志，意见箱收起，可装到手机桌面</span></li>
@@ -219,28 +228,28 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
     <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.54 走到新地方不再卡顿</span></li>
     <li><time>12-22</time><b class="lcell">细胞实验室</b><span>12 种细胞的内部结构精细建模，可看剖面和比例尺</span></li>
     <li><time>12-22</time><b class="lsword">造剑</b><span>开场剧情“怪炉子”，三种回答影响开局和结局</span></li>
-    <li hidden><time>12-21</time><b class="lsword">造剑</b><span>统一像素画风，后期神兵全部重画</span></li>
-    <li hidden><time>12-20</time><b class="lsea">迷茫蓝海</b><span>v2.51–2.53 沙漠蜃妖变成只有一个人看得见的幻觉；工具图标重画</span></li>
-    <li hidden><time>12-19</time><b class="lsea">迷茫蓝海</b><span>v2.40–2.50 蘑菇圈和蘑菇人、8 种新作物；怪物不再破坏方块</span></li>
-    <li hidden><time>12-19</time><b class="lsword">造剑</b><span>每种武器出手快慢不同</span></li>
-    <li hidden><time>12-18</time><b class="lsea">迷茫蓝海</b><span>v2.20–2.30 机关系统（铜线、拉杆、铁门、炸药）；沙漠、雪原大改</span></li>
-    <li hidden><time>12-18</time><b class="lsword">造剑</b><span>第 20 天起每十天一届比武大会</span></li>
-    <li hidden><time>12-18</time><b class="lcell">细胞实验室</b><span>手机版界面</span></li>
-    <li hidden><time>12-17</time><b class="lmom">大战妈妈</b><span>扮演妈妈：怒吼全范围，新增狂暴（按 F），天降书范围加大</span></li>
-    <li hidden><time>12-17</time><b class="lsea">迷茫蓝海</b><span>v2.10 四季轮换、陷阱和弩塔、树精、萤火虫</span></li>
-    <li hidden><time>12-17</time><b class="lsword">造剑</b><span>五万欠债主线、日夜循环、技能有前摇</span></li>
-    <li hidden><time>12-15</time><b class="lmom">大战妈妈</b><span>扮演妈妈：技能有前摇和红色预警，孩子会躲，难度提高</span></li>
-    <li hidden><time>12-15</time><b class="lsword">造剑</b><span>变成能走动的横版铁匠铺</span></li>
-    <li hidden><time>12-15</time><b class="lweb">网站</b><span>意见箱加入创作者查看</span></li>
-    <li hidden><time>12-14</time><b class="lsword">造剑</b><span>试刀场、顾客委托、咬人剑进化路线</span></li>
-    <li hidden><time>12-13</time><b class="lsword">造剑</b><span>新游戏上线</span></li>
-    <li hidden><time>12-13</time><b class="lsea">迷茫蓝海</b><span>v2.00 拿武器的战斗姿势，挥剑更立体</span></li>
-    <li hidden><time>12-12</time><b class="lsea">迷茫蓝海</b><span>在线版上线，最多 10 人联机</span></li>
-    <li hidden><time>12-05</time><b class="lmom">大战妈妈</b><span>每日挑战、四个角色、图鉴、手机横屏</span></li>
-    <li hidden><time>12-05</time><b class="lsea">迷茫蓝海</b><span>v1.90–1.99 村庄发展、种田做饭、可以驯服的狗</span></li>
-    <li hidden><time>11-28</time><b class="lcell">细胞实验室</b><span>上线</span></li>
+    <li><time>12-21</time><b class="lsword">造剑</b><span>统一像素画风，后期神兵全部重画</span></li>
+    <li><time>12-20</time><b class="lsea">迷茫蓝海</b><span>v2.51–2.53 沙漠蜃妖变成只有一个人看得见的幻觉；工具图标重画</span></li>
+    <li><time>12-19</time><b class="lsea">迷茫蓝海</b><span>v2.40–2.50 蘑菇圈和蘑菇人、8 种新作物；怪物不再破坏方块</span></li>
+    <li><time>12-19</time><b class="lsword">造剑</b><span>每种武器出手快慢不同</span></li>
+    <li><time>12-18</time><b class="lsea">迷茫蓝海</b><span>v2.20–2.30 机关系统（铜线、拉杆、铁门、炸药）；沙漠、雪原大改</span></li>
+    <li><time>12-18</time><b class="lsword">造剑</b><span>第 20 天起每十天一届比武大会</span></li>
+    <li><time>12-18</time><b class="lcell">细胞实验室</b><span>手机版界面</span></li>
+    <li><time>12-17</time><b class="lmom">大战妈妈</b><span>扮演妈妈：怒吼全范围，新增狂暴（按 F），天降书范围加大</span></li>
+    <li><time>12-17</time><b class="lsea">迷茫蓝海</b><span>v2.10 四季轮换、陷阱和弩塔、树精、萤火虫</span></li>
+    <li><time>12-17</time><b class="lsword">造剑</b><span>五万欠债主线、日夜循环、技能有前摇</span></li>
+    <li><time>12-15</time><b class="lmom">大战妈妈</b><span>扮演妈妈：技能有前摇和红色预警，孩子会躲，难度提高</span></li>
+    <li><time>12-15</time><b class="lsword">造剑</b><span>变成能走动的横版铁匠铺</span></li>
+    <li><time>12-15</time><b class="lweb">网站</b><span>意见箱加入创作者查看</span></li>
+    <li><time>12-14</time><b class="lsword">造剑</b><span>试刀场、顾客委托、咬人剑进化路线</span></li>
+    <li><time>12-13</time><b class="lsword">造剑</b><span>新游戏上线</span></li>
+    <li><time>12-13</time><b class="lsea">迷茫蓝海</b><span>v2.00 拿武器的战斗姿势，挥剑更立体</span></li>
+    <li><time>12-12</time><b class="lsea">迷茫蓝海</b><span>在线版上线，最多 10 人联机</span></li>
+    <li><time>12-05</time><b class="lmom">大战妈妈</b><span>每日挑战、四个角色、图鉴、手机横屏</span></li>
+    <li><time>12-05</time><b class="lsea">迷茫蓝海</b><span>v1.90–1.99 村庄发展、种田做饭、可以驯服的狗</span></li>
+    <li><time>11-28</time><b class="lcell">细胞实验室</b><span>上线</span></li>
   </ul>
-  <button class="more" id="logMore">展开全部 ▾</button>
+  <p class="lnone" id="logNone" hidden>最近两周没有更新，下面是上一次的</p>
 </section>
 
 <section class="fb" id="fb">
@@ -306,9 +315,17 @@ function openFb(o){fbB.hidden=!o;fbO.textContent=o?'收起 ▴':'💬 提意见'
 fbO.onclick=()=>openFb(fbB.hidden);
 $('goFb').onclick=()=>{openFb(true);$('fb').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fbTxt').focus({preventScroll:true}),500);};
 $('goLog').onclick=()=>$('log').scrollIntoView({behavior:'smooth'});
-const more=$('logMore'),hid=[...document.querySelectorAll('#logList li[hidden]')];
-if(!hid.length)more.hidden=true;let open=false;
-more.onclick=()=>{open=!open;hid.forEach(l=>l.hidden=!open);more.textContent=open?'收起 ▴':'展开全部 ▾';};
+// 更新日志：按游戏分开，只显示最近 14 天（每个游戏最多 6 条）
+(()=>{const lis=[...document.querySelectorAll('#logList li')],now=new Date(),G=[['lsea','迷茫蓝海'],['lmom','大战妈妈'],['lcell','细胞实验室'],['lsword','造剑'],['lweb','网站']];
+ const age=li=>{const[m,d]=li.querySelector('time').textContent.split('-').map(Number);let t=new Date(now.getFullYear(),m-1,d);if(t-now>864e5*31)t=new Date(now.getFullYear()-1,m-1,d);return(now-t)/864e5;};
+ const tabs=$('logTabs'),none=$('logNone');let first=null;
+ function show(k){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const mine=lis.filter(l=>l.querySelector('b').className===k);let rec=mine.filter(l=>age(l)<=14).slice(0,6);
+  none.hidden=rec.length>0||!mine.length;if(!rec.length)rec=mine.slice(0,1);
+  lis.forEach(l=>l.hidden=!rec.includes(l));}
+ G.forEach(([k,n])=>{const mine=lis.filter(l=>l.querySelector('b').className===k);if(!mine.length)return;
+  const fresh=mine.filter(l=>age(l)<=1).length,b=document.createElement('button');b.className=k;b.dataset.k=k;b.innerHTML=n+(fresh?'<i>新</i>':'');b.onclick=()=>show(k);tabs.appendChild(b);});
+ first=lis[0]&&lis[0].querySelector('b').className;show(first);})();
 try{if(sessionStorage.getItem('fbOk'))openFb(true);}catch(e){}
 // 安装
 const tip=$('insTip'),insB=$('goIns');let dp=null,tt;
