@@ -20,7 +20,7 @@ function engStart(){NET.role='host';NET.c={ok:true,send(){}};NET.on=true;let o=n
  save(true);SRV.log('世界就绪：种子 '+SEED+'，第 '+day+' 天，出生点 '+SPX+','+SPY);}
 function engTick(dt){
  THIN-=dt;if(THIN<=0){THIN=4;thinCrowds();}
- updWeather(dt);cookTick(dt);furnTick(dt);qTick(dt);golemTick(dt);cropTick(dt);trapTick(dt);circuitTick(dt);ringTick(dt);vTick(dt);caulRain(dt);eventTick(dt);
+ updWeather(dt);cookTick(dt);furnTick(dt);qTick(dt);golemTick(dt);cropTick(dt);trapTick(dt);circuitTick(dt);ringTick(dt);farmScare(dt);vTick(dt);caulRain(dt);eventTick(dt);
  time+=dt/480;if(time>=1){time-=1;day++;dryFarmland();}
  spawnT-=dt;if(spawnT<=0){spawnT=1.6;netAt(trySpawn);}
  netAt(()=>{P.aniT=(P.aniT||0)-dt;if(P.aniT<=0){P.aniT=8;trySpawnAnimal();}});
@@ -34,7 +34,7 @@ function engTick(dt){
  EPS-=dt;if(EPS<=0){EPS=30;for(const c of CL.values())if(c.dirty)engSavePlayer(c);}
  ESAVE-=dt;if(ESAVE<=0){ESAVE=60;engSaveWorld();}}
 function engNet(dt){if(NET.mq.length){bcast({t:'mod',a:NET.mq});NET.mq=[];}
- for(const c of CL.values()){if(!c.R)continue;const R=c.R,p=R.p,k=Math.min(1,dt*14);if(R.tx!=null){p.x+=(R.tx-p.x)*k;p.y+=(R.ty-p.y)*k;}p.swing-=dt;p.iv-=dt;if(p.roll>0)p.roll-=dt;}
+ for(const c of CL.values()){if(!c.R)continue;const R=c.R,p=R.p,k=Math.min(1,dt*14);if(R.tx!=null){if(Math.abs(R.tx-p.x)+Math.abs(R.ty-p.y)>900){p.x=R.tx;p.y=R.ty;}p.x+=(R.tx-p.x)*k;p.y+=(R.ty-p.y)*k;}p.swing-=dt;p.iv-=dt;if(p.roll>0)p.roll-=dt;}
  NACC+=dt;if(NACC<1/15)return;NACC=0;
  for(const c of CL.values()){if(!c.R)continue;const g=c.R.p,near=(x,y)=>Math.abs(x-g.x)<560&&Math.abs(y-g.y)<440;NET.sm=c.sm;
   const ps=[];for(const o2 of CL.values())if(o2!==c&&o2.R&&o2.last)ps.push({id:o2.id,name:o2.name,ch:o2.ch,s:o2.last});
