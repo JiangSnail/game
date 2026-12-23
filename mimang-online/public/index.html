@@ -597,7 +597,7 @@ function rshape(g,cx,cy,a,b2,ang,pw,C,seed){const ca=Math.cos(ang),sa=Math.sin(a
 function maskDraw(g,inn,C,lx,ly,seed){for(let y=0;y<16;y++)for(let x=0;x<16;x++){if(!inn(x,y))continue;if(!inn(x-1,y)||!inn(x+1,y)||!inn(x,y-1)||!inn(x,y+1)){R(g,x,y,1,1,C[0]);continue;}const l=lx(x,y)+(hsh(x,y,seed)-.5)*.15;R(g,x,y,1,1,l>.55?C[3]:l>.2?C[2]:C[1]);}}
 function tone4(C){return [lerpC(C[0],'#140c08',.45),C[0],C[1],C[2]];}
 function hndl(g,x0,y0,x1,y1){ln(g,x0,y0,x1,y1,'#3a2210');ln(g,x0+1,y0,x1+1,y1,'#8a5a32');R(g,x0,y0,2,1,'#3a2210');}
-const TOOLT={"sword": ["..............OO", ".............O4O", "............O43O", "...........O432O", "..........O432O.", ".........O432O..", "........O432O...", ".......O432O....", "......O432O.....", "..OO.O432O......", ".OGGOO32O.......", ".OgGGOO1O.......", "..OOgGGGO.......", "...OHOggO.......", "..OHwOOO........", ".OpHO..........."], "pick": ["....OOOOOO......", "..OO443333OO....", ".O4433222211O...", "O433OOOOO1221O..", "O33O....OHO111O.", "O3O....OHwO.O11O", ".OO...OHHO...O1O", "......OHwO....OO", ".....OHHO.......", "....OHwO........", "...OHHO.........", "..OHwO..........", ".OHHO...........", "OHwO............", "OHO.............", "OO.............."], "axe": ["..OOO...........", ".O443O..........", "O44333O.........", "O433332O..OO....", "O4333321OOHO....", "O433221OHHwO....", ".O3221OHwOO.....", ".O221OHHO.......", "..O1OOHwO.......", "...OOHHO........", "....OHwO........", "...OHHO.........", "..OHwO..........", ".OHHO...........", "OHwO............", "OOO............."], "hammer": ["........OOOOOOOO", "........O444443O", "........O433332O", "........O332221O", "........O222111O", "........OOOHHOOO", ".........OHwO...", "........OHHO....", ".......OHwO.....", "......OHHO......", ".....OHwO.......", "....OHHO........", "...OHwO.........", "..OHHO..........", ".OHwO...........", ".OOO............"], "spear": ["............OOO.", "...........O44O.", "..........O443O.", ".........O4432O.", "........O4432O..", ".........O321O..", "........OgO1O...", ".......OHGOO....", "......OHwO......", ".....OHHO.......", "....OHwO........", "...OHHO.........", "..OHwO..........", ".OHHO...........", "OHwO............", "OOO............."], "dagger": ["................", "................", "..........OO....", ".........O4O....", "........O43O....", ".......O432O....", "......O432O.....", ".....O432O......", "..OO.O32O.......", ".OGGOO1O........", "..OgGGOO........", "..OOOgGO........", "..OHwOOO........", ".OHHO...........", ".OpO............", "................"], "hoe": ["........OOOOOOO.", ".......O4443332O", "........OOOO221O", "..........OHOO1O", ".........OHwO.OO", "........OHHO....", ".......OHwO.....", "......OHHO......", ".....OHwO.......", "....OHHO........", "...OHwO.........", "..OHHO..........", ".OHwO...........", "OHHO............", "OHO.............", "OO.............."]};
+const TOOLT={"sword": ["..............OO", ".............O4O", "............O43O", "...........O432O", "..........O432O.", ".........O432O..", "........O432O...", ".......O432O....", "......O432O.....", "..OO.O432O......", ".OGGOO32O.......", ".OgGGOO1O.......", "..OOgGGGO.......", "...OHOggO.......", "..OHwOOO........", ".OpHO..........."], "pick": ["....OOOO........", "...O3344OOO.....", "....OO33344OO...", "......OO33333O..", "........O3223O..", ".........O2223O.", "........OHH223O.", ".......OwHOO21O.", "......OHHO..O12O", ".....OHHO...O12O", "....OwHO.....O1O", "...OHHO......O1O", "..OHHO........O.", ".OwHO...........", "OHHO............", ".OO............."], "axe": ["..OOO...........", ".O443O..........", "O44333O.........", "O433332O..OO....", "O4333321OOHO....", "O433221OHHwO....", ".O3221OHwOO.....", ".O221OHHO.......", "..O1OOHwO.......", "...OOHHO........", "....OHwO........", "...OHHO.........", "..OHwO..........", ".OHHO...........", "OHwO............", "OOO............."], "hammer": ["........O.......", ".......O4O......", "......O444O.....", ".....O44334O....", ".....O423334O...", "......O223334O..", ".......O223324O.", ".......Ow222211O", "......OHHO2211O.", ".....OHHO.O11O..", "....OwHO...OO...", "...OHHO.........", "..OHHO..........", ".OwHO...........", "OHHO............", ".OO............."], "spear": ["............OOO.", "...........O44O.", "..........O443O.", ".........O4432O.", "........O4432O..", ".........O321O..", "........OgO1O...", ".......OHGOO....", "......OHwO......", ".....OHHO.......", "....OHwO........", "...OHHO.........", "..OHwO..........", ".OHHO...........", "OHwO............", "OOO............."], "dagger": ["................", "................", "..........OO....", ".........O4O....", "........O43O....", ".......O432O....", "......O432O.....", ".....O432O......", "..OO.O32O.......", ".OGGOO1O........", "..OgGGOO........", "..OOOgGO........", "..OHwOOO........", ".OHHO...........", ".OpO............", "................"], "hoe": [".......O4OO.....", "......O3344O....", ".......OO344O...", ".........O242O..", "..........O22O..", ".........OHHO...", "........OHHO....", ".......OwHO.....", "......OHHO......", ".....OHHO.......", "....OwHO........", "...OHHO.........", "..OHHO..........", ".OwHO...........", "OHHO............", ".OO............."]};
 function toolIc(kind,C3){const C=tone4(C3||['#6b6b72','#8e8e96','#c4c4cc']);const isStone=C3&&C3[0]==='#6b6b70';
  if(TOOLT[kind]){const dk=h=>{const n=parseInt(h.slice(1),16),r=(n>>16)&255,g2=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*.32)+','+Math.round(g2*.28)+','+Math.round(b*.3)+')';};
   const P={O:lerpC((C3||['#6b6b72'])[0],'#0a0604',.72),'1':C[0],'2':C[1],'3':C[2],'4':C[3],g:isStone?'#5a3a1e':'#8a6010',G:isStone?'#8a5c34':'#e8b830',p:isStone?'#8a5c34':'#f0c840',h:'#4a2c14',H:'#8a5a30',w:'#c89a64'};
@@ -1646,12 +1646,13 @@ function genTile(x,y){const t=genTileBase(x,y);if(t!==10&&t!==11)return t;const 
  for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const c=coneAt(gx+i,gy+j);if(!c)continue;const dx=x-c.x,dy=y-c.y,d=Math.hypot(dx,dy*1.15);if(d<=4.6)return 10;if(d<13){const n=fbm(x*.16,y*.16,SEED+720,2);if(d>5.6+n*2.5&&d<8.5+n*5)return 11;if(d<=5.6+n*2.5)return 10;}}return t;}
 function genTileBase(x,y){const s=SEED;
  const wx=x+fbm(x*.01,y*.01,s+7,2)*40,wy=y+fbm(x*.01,y*.01,s+9,2)*40;
- const jm=fbm(x*.03,y*.03,s+31,2),jt=fbm(x*.03,y*.03,s+32,2);
- const h=fbm(wx*.0035,wy*.0035,s+1,5),m=fbm(x*.004,y*.004,s+2,3)+jm*.075+fbm(x*.09,y*.09,s+33,1)*.02,t=fbm(x*.003,y*.003,s+3,3)+jt*.075+fbm(x*.09,y*.09,s+34,1)*.02;
+ const h=fbm(wx*.0035,wy*.0035,s+1,5);
  const r0=Math.hypot(x,y),dn=fbm(x*.01,y*.01,s+4,2),d=r0+dn*250,dm=r0+dn*60;
  const oc=fbm(x*.0011,y*.0011,s+12,4);
  if(oc<-.23)return oc<-.28||h<-.40?0:1;
  if(h<-.33)return h<-.40?0:1;
+ const jm=fbm(x*.03,y*.03,s+31,2),jt=fbm(x*.03,y*.03,s+32,2);
+ const m=fbm(x*.004,y*.004,s+2,3)+jm*.075+fbm(x*.09,y*.09,s+33,1)*.02,t=fbm(x*.003,y*.003,s+3,3)+jt*.075+fbm(x*.09,y*.09,s+34,1)*.02;
  const rv=Math.abs(fbm(wx*.0045,wy*.0045,s+5,3)),rw=.016*(m>-.15?1:.45);
  if(rv<rw)return rv<rw*.35?0:1;
  const lk=fbm(x*.02,y*.02,s+6,3),lt=.40+(m<-.1?.08:0);
@@ -1718,11 +1719,12 @@ function cvOffers(cv){if(cvStock.has(cv.id))return cvStock.get(cv.id);if(cv.vill
  if(q(3)<.18){const [id,n,c]=CV_RARE[(q(4)*CV_RARE.length)|0];offs.push({give:[['ruby',Math.round(c*mul)]],get:[id,n],stock:1});}
  for(const [id,n,c] of pick(CV_BUY,2,50))offs.push({give:[[id,Math.round(n*mul)]],get:['ruby',c],stock:3});cvStock.set(cv.id,offs);return offs;}
 let FORCED=[],TESTZ=null;
-function ruinAt(gx,gy){const k=gx+','+gy;if(ruinCache.has(k))return ruinCache.get(k);let r=null;
+function ruinAt(gx,gy){const k=gx+','+gy;if(ruinCache.has(k))return ruinCache.get(k);const g=ruinG(gx,gy);let r;while(!(r=g.next()).done);return r.value;}
+function* ruinG(gx,gy){const k=gx+','+gy;if(ruinCache.has(k))return ruinCache.get(k);let r=null;
  if(hsh(gx,gy,SEED+501)<.36){const cx=gx*RCELL+12+Math.floor(hsh(gx,gy,SEED+502)*(RCELL-24)),cy=gy*RCELL+12+Math.floor(hsh(gy,gx,SEED+503)*(RCELL-24));
   let type=Math.hypot(cx,cy)>40?BI_RUIN[genTile(cx,cy)]:null;if(type==='altar'&&hsh(gx,gy,SEED+505)<.62)type='village';if(type==='shrine'&&hsh(gx,gy,SEED+506)<.56)type='fvillage';if(type==='village'||type==='fvillage'){const z=hsh(gx,gy,SEED+507);type+=z<.33?'_s':z>.7?'_l':'';}
   if(type){const tpl=RTPL[RUINS[type].tpl||type],h=tpl.length,w=tpl[0].length,x0=cx-(w>>1),y0=cy-(h>>1);let water=0,n=0,chx=0,chy=0;
-   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const c=tpl[j][i];if(c===' ')continue;n++;if(genTile(x0+i,y0+j)<=1)water++;if(c==='C'){chx=x0+i;chy=y0+j;}}
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const c=tpl[j][i];if(c===' ')continue;if((++n&15)===0)yield;if(genTile(x0+i,y0+j)<=1)water++;if(c==='C'){chx=x0+i;chy=y0+j;}}
    if(water<=n*(RUINS[type].wt||.08)&&genTile(chx,chy)>1&&!(TESTZ&&Math.abs(cx-TESTZ.x)<TESTZ.R+20&&Math.abs(cy-TESTZ.y)<TESTZ.R+20))r={type,x0,y0,w,h,cx,cy,chx,chy};}}
  ruinCache.set(k,r);return r;}
 function houseCover(tpl,i,j){for(let dj=0;dj<=2;dj++){const row=tpl[j+dj];if(!row)continue;for(let di=-2;di<=2;di++)if(row[i+di]==='G')return true;}return false;}
@@ -1762,16 +1764,20 @@ function openChest(h){const k=h.tx+','+h.ty;let a=chests.get(k);const r=ruinNear
    if(h.o===89){put('apple',2+Math.floor(q(1)*3));put('wood',3+Math.floor(q(2)*4));if(q(3)<.5)put('bread',1);if(q(4)<.07)put('ruby',1);}
    else{put('feore',2+Math.floor(q(1)*3));put('cuore',2+Math.floor(q(2)*3));put('coal',3+Math.floor(q(3)*4));if(q(4)<.4)put('fe',1+Math.floor(q(5)*2));if(q(6)<.7){const E2=['cu_sword','cu_axe','cu_pick','leather_helm','leather_legs','leather'];put(E2[Math.floor(q(7)*E2.length)],1);}if(q(8)<.1)put('ruby',1);}}}
  if(h.o===40)setObj(h.tx,h.ty,41);sfx('chest');container={key:k,tx:h.tx,ty:h.ty,arr:a,title:h.o===89?'村民的箱子':h.o===90?'铁匠的箱子':L.n+'的宝箱'};netChest();invOpen=true;mapOpen=false;}
-function genChunk(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH*CH);let water=0;
- for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;obj[j*CH+i]=genObj(x,y,t);}
+function genChunk(cx,cy){const g=genChunkG(cx,cy);let r;while(!(r=g.next()).done);return r.value;}
+// 分帧生成：每算一小段就让出，预加载时不会卡住画面
+const GENP=new Map();
+function stepGen(cx,cy,ms){const k=cx+','+cy;if(chunks.has(k))return true;let g=GENP.get(k);if(!g){if(GENP.size>60)GENP.clear();GENP.set(k,g=genChunkG(cx,cy));}const t0=performance.now();do{const r=g.next();if(r.done){GENP.delete(k);chunks.set(k,r.value);return true;}}while(performance.now()-t0<ms);return false;}
+function* genChunkG(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH*CH);let water=0;
+ for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;obj[j*CH+i]=genObj(x,y,t);if((i&15)===15)yield;}
  const flo=new Uint8Array(CH*CH),X0=cx*CH,Y0=cy*CH;
- for(let gy=Math.floor((Y0-4)/CONEC);gy<=Math.floor((Y0+CH+4)/CONEC);gy++)for(let gx=Math.floor((X0-4)/CONEC);gx<=Math.floor((X0+CH+4)/CONEC);gx++){const c=coneAt(gx,gy);if(!c)continue;for(let dj=-2;dj<=0;dj++)for(let di=-3;di<=3;di++){if(!(Math.abs(di)<=3-(dj+2)||dj===0))continue;const lx=c.x+di-X0,ly=c.y+dj-Y0;if(lx<0||ly<0||lx>=CH||ly>=CH)continue;obj[ly*CH+lx]=di===0&&dj===0?70:71;}}for(let gy=Math.floor((Y0-14)/RCELL);gy<=Math.floor((Y0+CH+14)/RCELL);gy++)for(let gx=Math.floor((X0-14)/RCELL);gx<=Math.floor((X0+CH+14)/RCELL);gx++){const r=ruinAt(gx,gy);if(r)stampRuin(r,X0,Y0,tiles,obj,flo);}
+ for(let gy=Math.floor((Y0-4)/CONEC);gy<=Math.floor((Y0+CH+4)/CONEC);gy++)for(let gx=Math.floor((X0-4)/CONEC);gx<=Math.floor((X0+CH+4)/CONEC);gx++){const c=coneAt(gx,gy);if(!c)continue;for(let dj=-2;dj<=0;dj++)for(let di=-3;di<=3;di++){if(!(Math.abs(di)<=3-(dj+2)||dj===0))continue;const lx=c.x+di-X0,ly=c.y+dj-Y0;if(lx<0||ly<0||lx>=CH||ly>=CH)continue;obj[ly*CH+lx]=di===0&&dj===0?70:71;}}for(let gy=Math.floor((Y0-14)/RCELL);gy<=Math.floor((Y0+CH+14)/RCELL);gy++)for(let gx=Math.floor((X0-14)/RCELL);gx<=Math.floor((X0+CH+14)/RCELL);gx++){const r=yield* ruinG(gx,gy);yield;if(r)stampRuin(r,X0,Y0,tiles,obj,flo);}
  for(const r of FORCED)if(r.x0<X0+CH&&r.x0+r.w>X0&&r.y0<Y0+CH&&r.y0+r.h>Y0)stampRuin(r,X0,Y0,tiles,obj,flo);
  const mini=mk(CH,CH),mg=mini.getContext('2d'),id=mg.createImageData(CH,CH);
  for(let i=0;i<CH*CH;i++){const c=MAPC[tiles[i]];let r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),bl=parseInt(c.slice(5,7),16);const o=obj[i];if(o&&OB[o].solid){r*=.72;g*=.72;bl*=.72;}if(flo[i]){r=168;g=162;bl=150;}id.data[i*4]=r;id.data[i*4+1]=g;id.data[i*4+2]=bl;id.data[i*4+3]=255;}
  mg.putImageData(id,0,0);return {cx,cy,tiles,obj,flo,water,canvas:null,mini,seen:false};}
 let gcA=null,gcB=null;
-function getChunk(cx,cy){if(gcA&&gcA.cx===cx&&gcA.cy===cy)return gcA;if(gcB&&gcB.cx===cx&&gcB.cy===cy){const t=gcA;gcA=gcB;gcB=t;return gcA;}const k=cx+','+cy;let c=chunks.get(k);if(!c){c=genChunk(cx,cy);chunks.set(k,c);}gcB=gcA;gcA=c;return c;}
+function getChunk(cx,cy){if(gcA&&gcA.cx===cx&&gcA.cy===cy)return gcA;if(gcB&&gcB.cx===cx&&gcB.cy===cy){const t=gcA;gcA=gcB;gcB=t;return gcA;}const k=cx+','+cy;let c=chunks.get(k);if(!c){const pg=GENP.get(k);if(pg){GENP.delete(k);let r;while(!(r=pg.next()).done);c=r.value;}else c=genChunk(cx,cy);chunks.set(k,c);}gcB=gcA;gcA=c;return c;}
 function tileAt(x,y){const cx=Math.floor(x/CH),cy=Math.floor(y/CH);return getChunk(cx,cy).tiles[(y-cy*CH)*CH+(x-cx*CH)];}
 function objAt(x,y){const cx=Math.floor(x/CH),cy=Math.floor(y/CH);if(mods.ck.has(cx*131071+cy)){const m=mods.get(x+','+y);if(m)return m.o;}return getChunk(cx,cy).obj[(y-cy*CH)*CH+(x-cx*CH)];}
 function maxHp(o,x,y){const d=OB[o];if(d.tree){const c=objSpr(o,x,y);return Math.max(d.hp,Math.round(d.hp*c.height/44));}return d.hp;}
@@ -1787,14 +1793,15 @@ function* buildChunk(c){if(!TEXD){TEXD={};for(const t in TEX)TEXD[t]=TEX[t].map(
  const N=CH+2,tt=new Uint8Array(N*N),X0=c.cx*CH,Y0=c.cy*CH,Wp=CH*TS;let anyW=false;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const v=tileAt(X0+i-1,Y0+j-1);tt[j*N+i]=v;if(v<=1)anyW=true;}
  yield;
- const T=(i,j)=>tt[(j+1)*N+(i+1)];const nearL=new Uint8Array(CH*CH);let anyL=false;const nearW=new Uint8Array(CH*CH),bndA=new Uint8Array(CH*CH),coast=new Uint8Array(CH*CH);
+ let bn=0;const T=(i,j)=>tt[(j+1)*N+(i+1)];const nearL=new Uint8Array(CH*CH);let anyL=false;const nearW=new Uint8Array(CH*CH),bndA=new Uint8Array(CH*CH),coast=new Uint8Array(CH*CH);
  const img=new ImageData(Wp,Wp),D=img.data,src=new Uint8Array(Wp*Wp);
  for(let j=0;j<CH;j++){for(let i=0;i<CH;i++){const t=T(i,j);let bnd=0,nw=t<=1?1:0,nl=t>1?1:0,dif=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const u=T(i+di,j+dj);if(u!==t)bnd=1;if(u<=1)nw=1;else nl=1;if(u<=1&&u!==t)dif=1;if(u===11){nearL[j*CH+i]=1;anyL=true;}}
   nearW[j*CH+i]=nw;bndA[j*CH+i]=bnd;coast[j*CH+i]=(nw&&nl)||dif?1:0;const x=X0+i,y=Y0+j;
   if(!bnd){if(t>1&&t!==11){const td=TXD[t][(hsh(x,y,5)*4)|0];for(let py=0;py<16;py++){let o=((j*16+py)*Wp+i*16)*4,ti=py*64;for(let px=0;px<16;px++,o+=4,ti+=4){D[o]=td[ti];D[o+1]=td[ti+1];D[o+2]=td[ti+2];D[o+3]=255;}}}
    for(let py=0;py<16;py++)src.fill(t,(j*16+py)*Wp+i*16,(j*16+py)*Wp+i*16+16);continue;}
   for(let py=0;py<16;py++)for(let px=0;px<16;px++){const pi=(j*16+py)*Wp+i*16+px,wx=x*16+px,wy=y*16+py,fx=wx+warpD(wx,wy,SEED+201)+(hsh(wx,wy,7)-.5)*4,fy=wy+warpD(wx,wy,SEED+202)+(hsh(wy,wx,8)-.5)*4,sx=Math.floor(fx/16),sy=Math.floor(fy/16),di=sx-X0,dj=sy-Y0;
-   const st=(di>=-1&&di<=CH&&dj>=-1&&dj<=CH)?T(di,dj):tileAt(sx,sy);src[pi]=st;if(st>1&&st!==11){const td=TXD[st][(hsh(sx,sy,5)*4)|0],ti=(py*16+px)*4,o=pi*4;D[o]=td[ti];D[o+1]=td[ti+1];D[o+2]=td[ti+2];D[o+3]=255;}}}
+   const st=(di>=-1&&di<=CH&&dj>=-1&&dj<=CH)?T(di,dj):tileAt(sx,sy);src[pi]=st;if(st>1&&st!==11){const td=TXD[st][(hsh(sx,sy,5)*4)|0],ti=(py*16+px)*4,o=pi*4;D[o]=td[ti];D[o+1]=td[ti+1];D[o+2]=td[ti+2];D[o+3]=255;}}
+  if((++bn&1)===0)yield;}
   yield;}
  c.nearW=nearW;c.nearL=nearL;let deepC=null,foam1=null,foam2=null;
  if(anyL){const at=(x,y)=>x<0||y<0||x>=Wp||y>=Wp?0:src[y*Wp+x];for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){if(!nearL[j*CH+i])continue;for(let py=0;py<16;py++)for(let px=0;px<16;px++){const x=i*16+px,y=j*16+py,pi=y*Wp+x,st=src[pi];if(st<=1||st===11)continue;let w=0;for(let d=1;d<=3&&!w;d++)if(at(x+d,y)===11||at(x-d,y)===11||at(x,y+d)===11||at(x,y-d)===11)w=d;if(w){const o=pi*4,k=[0,.45,.62,.8][w];D[o]=Math.min(255,D[o]*k+(w===1?70:30));D[o+1]=D[o+1]*k;D[o+2]=D[o+2]*k;}}}yield;}
@@ -1807,11 +1814,11 @@ function* buildChunk(c){if(!TEXD){TEXD={};for(const t in TEX)TEXD[t]=TEX[t].map(
       if(w){const k=w===1?(st===2?.84:.78):(st===2?.92:.9);D[o]=D[o]*k;D[o+1]=D[o+1]*k;D[o+2]=D[o+2]*k*(st===2?.96:1);}}
      else{let dl=0;for(let d=1;d<=5&&!dl;d++){if(isL(at(x+d,y))||isL(at(x-d,y))||isL(at(x,y+d))||isL(at(x,y-d)))dl=d;}
       if(dl&&dl<=2){F1[o]=F1[o+1]=242;F1[o+2]=255;F1[o+3]=dl===1?230:150;}else if(dl>=3&&hsh(x,y,41)<.55){F2[o]=F2[o+1]=236;F2[o+2]=252;F2[o+3]=dl===3?160:90;}
-      if(st===0){let sh=0;for(let d=1;d<=4&&!sh;d++)if(at(x+d,y)===1||at(x-d,y)===1||at(x,y+d)===1||at(x,y-d)===1)sh=d;DP[o]=16;DP[o+1]=46;DP[o+2]=104;DP[o+3]=sh?40+sh*22:132;}}}}
+      if(st===0){let sh=0;for(let d=1;d<=4&&!sh;d++)if(at(x+d,y)===1||at(x-d,y)===1||at(x,y+d)===1||at(x,y-d)===1)sh=d;DP[o]=16;DP[o+1]=46;DP[o+2]=104;DP[o+3]=sh?40+sh*22:132;}}}if((++bn&3)===0)yield;}
    yield;}
-  const mkC=d=>{const cv=mk(Wp,Wp);cv.getContext('2d').putImageData(d,0,0);return cv;};deepC=mkC(dp);foam1=mkC(f1);foam2=mkC(f2);yield;}
- const cnv=mk(Wp,Wp),g=cnv.getContext('2d');g.putImageData(img,0,0);
- for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const t=T(i,j);if(t<=1||t===11)continue;if(bndA[j*CH+i]&&(nearW[j*CH+i]||nearL[j*CH+i])&&t!==12)continue;flowers(g,X0+i,Y0+j,t,i*TS,j*TS);}
+  const mkC=d=>{const cv=mk(Wp,Wp);cv.getContext('2d').putImageData(d,0,0);return cv;};deepC=mkC(dp);yield;foam1=mkC(f1);yield;foam2=mkC(f2);yield;}
+ const cnv=mk(Wp,Wp),g=cnv.getContext('2d');g.putImageData(img,0,0);yield;
+ for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){if((i&7)===7)yield;const t=T(i,j);if(t<=1||t===11)continue;if(bndA[j*CH+i]&&(nearW[j*CH+i]||nearL[j*CH+i])&&t!==12)continue;flowers(g,X0+i,Y0+j,t,i*TS,j*TS);}
  c.deepC=deepC;c.foam1=foam1;c.foam2=foam2;c.canvas=cnv;}
 const FLOWER=[['#fdfdf6','#f2f0dc'],['#f6d84a','#ffe98a'],['#ec7aa6','#f8b0cc'],['#a27ae2','#c8acf4'],['#e8585a','#ff9a8a'],['#78b0f0','#b6d8ff']];
 const FTH={3:.06,4:.16,5:.2,8:.24};
@@ -1854,7 +1861,7 @@ function openStore(tx,ty){const k=tx+','+ty;let a=chests.get(k);if(!a){a=new Arr
 let stUI=null,COOKING=new Map(),cam={x:0,y:0},invOpen=false,mapOpen=false,cursor=null,rcScroll=0,rcCat='全部',hover=null,menuT=0,autosave=0,spawnT=0,helpT=0,statT=0;
 const mouse={x:W/2,y:H/2,l:false,r:false},keys={};
 function newPlayer(x,y){return {x:x*TS+8,y:y*TS+12,hp:100,food:100,water:100,sta:100,dir:0,flip:false,f:0,ft:0,moving:false,swing:0,swDur:.22,swAng:0,swItem:null,cd:0,iv:0,poison:0,sx:x,sy:y,dead:false,ripT:0,rcd:0,dmgT:0};}
-function initWorld(seed){GUESTS=new Map();FLAGS=[];FURNS=new Map();SACH=new Set();SCNT={};QUESTS=new Map();GDEAD=new Set();CROPS=new Map();SIEGE={on:false};VILLS=new Map();RKNOWN=new Set(['hpot']);GIFT=null;CAULW=new Map();EVT={k:'',t:0,wasN:null};HOME=null;projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
+function initWorld(seed){GUESTS=new Map();FLAGS=[];FURNS=new Map();SACH=new Set();SCNT={};QUESTS=new Map();GDEAD=new Set();CROPS=new Map();SIEGE={on:false};VILLS=new Map();RKNOWN=new Set(['hpot']);GIFT=null;CAULW=new Map();EVT={k:'',t:0,wasN:null};HOME=null;projs=[];FORCED=[];TESTZ=null;POPPED=new Set();EXP.clear();expLast='';gcA=gcB=null;LDC.clear();SEED=seed;chunks.clear();GENP.clear();chests=new Map();container=null;boats=[];ruinCache.clear();ruinFound.clear();cvCache.clear();cvStock.clear();coneCache.clear();coneSt.clear();mods=new MMap();floors=new MMap();mobs=[];drops=[];parts=[];texts=[];ripples=[];feed=[];}
 function newGame(seed){CURSLOT=null;initWorld(seed);const [sx,sy]=findSpawn();P=newPlayer(sx,sy);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(objAt(sx+dx,sy+dy))setObj(sx+dx,sy+dy,0);
  inv=new Array(36).fill(null);equip=newEquip();sel=0;time=.05;day=1;cam.x=P.x;cam.y=P.y;helpT=0;}
 function newEquip(){return {head:null,body:null,legs:null,acc:[null,null,null,null,null]};}
@@ -2548,7 +2555,11 @@ function update(dt){menuT+=dt;
  // 回收远处区块画布
  if(Math.random()<.02){const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH);for(const c of chunks.values())if(c.canvas&&(Math.abs(c.cx-pcx)>2||Math.abs(c.cy-pcy)>2)){c.canvas=null;c.deepC=c.foam1=c.foam2=null;}}
  if(NET.role!=='guest'){netAt(()=>{const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH);for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const c=getChunk(pcx+i,pcy+j);if(!c.pop){populateChunk(c);return;}}});const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH);let popd=false;for(let j=-2;j<=2&&!popd;j++)for(let i=-2;i<=2;i++){const c=chunks.get((pcx+i)+','+(pcy+j));if(c&&!c.pop){populateChunk(c);popd=true;break;}}}
- {const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH);let pre=false;for(let j=-3;j<=3&&!pre;j++)for(let i=-3;i<=3;i++){if(!chunks.has((pcx+i)+','+(pcy+j))){getChunk(pcx+i,pcy+j);pre=true;break;}}let budget=pre?3:6;const t0=performance.now();for(let r=1;r<=2;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const left=budget-(performance.now()-t0);if(left<=.5)break;const c=getChunk(pcx+i,pcy+j);if(!c.canvas)stepChunk(c,left);}}}
+ {const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH),t0=performance.now();let ok=true;
+  // 先近后远；每帧总共只花约 4 毫秒
+  for(let r=0;r<=3&&ok;r++)for(let j=-r;j<=r&&ok;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const left=2.5-(performance.now()-t0);if(chunks.has((pcx+i)+','+(pcy+j)))continue;if(left<=.2||!stepGen(pcx+i,pcy+j,left)){ok=false;break;}}
+  const rdy=(x,y)=>{for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++)if(!chunks.has((x+p)+','+(y+q)))return false;return true;};
+  for(let r=1;r<=2;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const left=4-(performance.now()-t0);if(left<=.4)break;const c=chunks.get((pcx+i)+','+(pcy+j));if(c&&!c.canvas&&rdy(pcx+i,pcy+j))stepChunk(c,left);}}}
 
 // ============ 渲染 ============
 let vig=null;
@@ -3249,7 +3260,7 @@ function placeTestRuins(sx,sy){const types=Object.keys(RUINS).filter(k=>!RUINS[k
   for(let j=-1;j<=h;j++)for(let i=-1;i<=w;i++){const g=genTile(x0+i,y0+j);if(g<=1||g===11)return null;const c=(tpl[j]||'')[i];if(c==='C'){chx=x0+i;chy=y0+j;}}return {w,h,chx,chy};};
  for(const t of types){let done=false;for(let rad=10;rad<90&&!done;rad+=3){const n=Math.max(8,Math.round(rad*.9));for(let k=0;k<n&&!done;k++){const a=k/n*6.283+rad*.37,cx=Math.round(sx+Math.cos(a)*rad),cy=Math.round(sy+Math.sin(a)*rad*.8);
   const tpl=RTPL[RUINS[t].tpl||t],x0=cx-(tpl[0].length>>1),y0=cy-(tpl.length>>1),q=ok(t,x0,y0);if(q){FORCED.push({type:t,x0,y0,w:q.w,h:q.h,cx,cy,chx:q.chx,chy:q.chy});rects.push([x0,y0,q.w,q.h]);done=true;}}}}
- chunks.clear();gcA=gcB=null;ruinCache.clear();mobs=[];}
+ chunks.clear();GENP.clear();gcA=gcB=null;ruinCache.clear();mobs=[];}
 function testSetup(){placeTestRuins(Math.floor(P.x/TS),Math.floor(P.y/TS));{const sx=Math.floor(P.x/TS),sy=Math.floor(P.y/TS);for(let j=-1;j<=1;j++)for(let i=3;i<=5;i++)setObj(sx+i-1,sy-3+j,0);setObj(sx+3,sy-3,76);for(let j=-1;j<=1;j++)for(let i=-6;i<=-4;i++)setObj(sx+i,sy-3+j,0);setObj(sx-5,sy-3,77);for(let j=1;j<=3;j++)for(let i=-10;i<=-7;i++)setObj(sx+i,sy+j,0);setObj(sx-8,sy+2,78);for(let k=0;k<3;k++)setObj(sx-2+k,sy+4,80);setObj(sx+1,sy+4,81);}P.testGolem=1;spawnDrop('seed',8,P.x-12,P.y+10,true,1);spawnDrop('fence',12,P.x+10,P.y+12,true,1);P.testWhale=1;spawnDrop('cflower',1,P.x+18,P.y+4,true,1);spawnDrop('fe',12,P.x-16,P.y+6,true,1);addItem('fe_sword',1,IT.fe_sword.maxU);addItem('fe_pick',1,IT.fe_pick.maxU);addItem('coconut',20);for(const id of ['fe_helm','fe_armor','fe_legs'])equip[IT[id].slot]={id,n:1,u:IT[id].maxU};equip.acc[0]={id:'fe_plate',n:1,u:IT.fe_plate.maxU};calcStats();toastMsg('测试世界：铁剑、铁镐、20 个椰子和一整套铁护具已经给你了；全部遗迹都在附近，仙人掌花、铁锭和绷带在脚边，往东边海里游远一点会遇到蓝鲸',6);}
 // ---- 角色界面 ----
 let chEdit=CHARS.cur,chIv=null;const bChar=document.getElementById('bChar');
