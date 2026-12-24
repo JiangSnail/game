@@ -267,6 +267,98 @@ button{font:inherit;color:inherit;cursor:pointer}
   .cards{grid-template-columns:repeat(2,1fr)}
   .reagents{grid-template-columns:repeat(2,1fr)}
 }
+/* ---- comparison and mitosis modes ---- */
+#altPanel,#altOv,#mitBar{display:none}
+#modeTabs button{white-space:nowrap}
+#modeTabs .sm{display:none}
+#app.alt{grid-template-columns:minmax(0,1fr) 360px}
+#app.alt #left,#app.alt #right,#app.alt #log,#app.alt #selCard,#app.alt #guide,#app.alt #armHint,#app.alt #labels,#app.alt #cuPill,#app.alt #bWash,#app.alt #bClear,#app.alt #count,#app.alt #hud,#app.alt #callouts{display:none!important}
+#app.alt #altPanel{display:block;border-left:1px solid var(--line)}
+#app.alt #altOv{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#app.mit #mitBar{display:block}
+#app.mit #bPause,#app.mit #speeds{display:none}
+.pane{position:absolute;overflow:hidden;box-sizing:border-box}
+.pane+.pane{border-left:1px solid #2c4a46}
+.pane.below{border-left:0!important;border-top:1px solid #2c4a46}
+.pane svg{position:absolute;inset:0;width:100%;height:100%}
+.pane line{stroke:#7fc9b0;stroke-width:1;opacity:.75}
+.pchip{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;background:var(--glass);border:1px solid #2c5646;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.pchip b{color:var(--gold);margin-right:4px}
+.pchip small{margin-left:8px;color:var(--muted);font-weight:400;font-size:11px}
+.plbl{position:absolute;left:0;top:0}
+.plbl span{display:block;transform:translate(-50%,-100%);white-space:nowrap;padding:2px 8px;border-radius:6px;background:#0b1416e8;border:1px solid #3f7d68;font-size:12px;color:#eafff6}
+.pbadge{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);text-align:center;background:var(--glass);border:1px solid #2c5646;border-radius:10px;padding:5px 12px;font-size:12px;color:#cfdcd6;line-height:1.55}
+.pbadge b{display:block;font-size:13.5px;color:var(--acc)}
+.pbadge.n{border-color:#7a4030}.pbadge.n b{color:var(--warn)}
+.pbadge.a b{color:var(--gold)}
+.ah{margin:0 0 10px;font-size:17px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.picks label{display:flex;align-items:center;gap:6px;min-width:0}
+.picks b{color:var(--gold)}
+.picks select{flex:1;min-width:0;font:inherit;font-size:13px;background:var(--panel3);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 4px}
+.cmpt,.cmpf{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.cmpt th{color:var(--muted);font-weight:500;padding:4px 2px;font-size:11.5px}
+.cmpt th:first-child{width:74px}
+.cmpt tbody tr{cursor:pointer;border-top:1px solid #1b2a2e}
+.cmpt tbody tr:hover{background:var(--panel2)}
+.cmpt tbody tr.on{background:#2a2410;outline:1px solid var(--gold);outline-offset:-1px}
+.cmpt td{padding:5px 4px;text-align:center}
+.cmpt td:first-child{text-align:left}
+.cmpt tr.diff td:first-child{color:var(--gold)}
+.cmpt tr.diff td:first-child::after{content:' ●';font-size:8px;vertical-align:2px}
+.cmpt td.y,.cmpt td.h{color:var(--acc)}.cmpt td.n{color:var(--warn)}.cmpt td.a{color:var(--gold)}
+.cmpf th{width:38px;text-align:left;vertical-align:top;color:var(--muted);font-weight:500;font-size:11.5px;padding:4px 0}
+.cmpf td{padding:4px 5px;vertical-align:top;color:#cfdcd6;border-top:1px solid #1b2a2e;font-size:12px}
+.szr{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.szr b{color:var(--gold);width:10px}
+.szr div{flex:1;height:10px;background:#0c1719;border-radius:3px;overflow:hidden}
+.szr i{display:block;height:100%;background:var(--acc);border-radius:0 3px 3px 0;min-width:2px}
+.szr span{font-family:var(--mono);font-size:11px;color:var(--muted);width:76px;text-align:right}
+.mview{display:flex}.mview button{flex:1;font-family:inherit!important}
+#mCard h3{margin:12px 0 4px;font-size:16px;color:var(--gold)}
+#mCard h3 small{margin-left:8px;font-size:11px;color:var(--faint);font-family:var(--mono)}
+#mCard p{margin:4px 0;font-size:13px;color:#cfdcd6;line-height:1.7}
+#mCard .who{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12.5px;margin-top:6px}
+#mCard .who b{display:block;font-size:11px;color:var(--acc);letter-spacing:.08em}
+.mc{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;align-items:center;gap:6px;font-size:12px;margin:3px 0}
+.mc i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.mc svg{width:100%;height:36px;cursor:ew-resize;touch-action:none}
+.mc path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mc line{vector-effect:non-scaling-stroke}
+.mc .ax{stroke:#3a5258}.mc .gr{stroke:#1e2f34}.mc .cur{stroke:#e4eee9;stroke-width:1.5}
+.mc b{font-family:var(--mono);font-size:13px;text-align:right;font-weight:500;white-space:nowrap}
+#mitBar{border-top:1px solid var(--line);background:var(--panel);padding:8px 14px 10px}
+.mrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+#mPlay{width:38px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel3)}
+#mRange{width:100%;accent-color:var(--acc);margin:0;height:28px}
+.mph{grid-column:2;display:flex;gap:2px}
+.mph button{flex-basis:0;min-width:0;padding:4px 0;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+.mph button.on{background:var(--acc-d);border-color:var(--acc);color:#dffff0;font-weight:700}
+@media (max-width:980px){
+  #app.alt{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto 43vh;grid-template-rows:minmax(0,1fr) auto 43dvh}
+  #app.alt #stage{grid-row:1;grid-column:1}
+  #app.alt #mTabs,#app.alt #mHud{display:none!important}
+  #app.alt #mitBar{grid-row:2;grid-column:1;padding:6px 8px 8px}
+  #app.alt #altPanel{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--line);min-height:0;overflow-y:auto;padding:10px 12px 18px}
+  #app.cmp #speeds{display:none}
+  #modeTabs .lg{display:none}#modeTabs .sm{display:inline}
+  .ah{display:none}
+  .presets{margin-top:0}
+  .mrow{gap:4px 8px}
+  .mph{grid-column:1 / -1}
+  #mSpd button{padding:5px 6px}
+  .pchip{font-size:11.5px;padding:2px 9px}
+  .pchip small{margin-left:5px}
+  .plbl span{font-size:11px;padding:1px 6px}
+  .pbadge{font-size:11px;bottom:4px;padding:3px 8px}.pbadge b{font-size:12px}
+}
+@media (max-width:980px) and (orientation:landscape) and (max-height:520px){
+  #app.alt{grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr)}
+  #app.alt #stage{grid-row:1 / 3;grid-column:1}
+  #app.alt #mitBar{grid-row:1;grid-column:2}
+  #app.alt #altPanel{grid-row:2;grid-column:2}
+  #app.cmp #altPanel{grid-row:1 / 3}
+}
 </style>
 </head>
 <body>
@@ -287,8 +379,9 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div id="vignette"></div>
       <div id="callouts"><svg></svg></div>
       <div id="labels"></div>
+      <div id="altOv"></div>
       <div id="toolbar">
-        <div class="seg" id="modeTabs"><button data-m="lab" class="on">培养皿实验</button><button data-m="spec">🔬 标本观察</button></div>
+        <div class="seg" id="modeTabs"><button data-m="lab" class="on"><span class="lg">培养皿实验</span><span class="sm">实验</span></button><button data-m="spec"><span class="lg">🔬 标本观察</span><span class="sm">标本</span></button><button data-m="cmp"><span class="lg">⚖ 对比观察</span><span class="sm">对比</span></button><button data-m="mit"><span class="lg">🧬 有丝分裂</span><span class="sm">分裂</span></button></div>
         <button class="tb" id="bPause">⏸ 暂停</button>
         <div class="seg" id="speeds"><button data-s="0.25">¼×</button><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></div>
         <button class="tb" id="bView">⟲ 视角</button>
@@ -313,6 +406,7 @@ button{font:inherit;color:inherit;cursor:pointer}
             <li>在<b>试剂</b>里选一种<b>食物或刺激源</b>，再点击培养皿中的位置投放。</li>
             <li><b>双击</b>任意细胞进入特写：镜头会推近并跟随它，显示实时状态和结构标注。</li>
             <li>想安静地看清一个细胞？点顶部的<b>「标本观察」</b>：细胞固定在载玻片上不动，可以看科普、结构，并逐个试验它对各种刺激的反应。</li>
+            <li>点顶部的<b>「对比观察」</b>把两种细胞并排看结构差异，或进<b>「有丝分裂」</b>拖时间轴看细胞怎样一分为二。</li>
           </ol>
           <div class="keys">拖动旋转 · 滚轮缩放（朝鼠标位置）· 右键或 Shift+拖动平移 · 空格暂停 · Esc 取消 / 退出特写</div>
           <div class="btn-row">
@@ -322,6 +416,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         </div>
       </div>
     </div>
+    <div id="mitBar"><div class="mrow"><button id="mPlay" aria-label="暂停">⏸</button><input type="range" id="mRange" min="0" max="600" step="1" value="0" aria-label="分裂进程">
+      <div class="seg" id="mSpd"><button data-s="0.5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button></div><div class="mph"></div></div></div>
     <section id="log">
       <div class="lh"><span>观察记录</span><button id="logClear">清空记录</button></div>
       <div id="logList"><div class="empty">投放食物或刺激源后，细胞的反应和原理会记录在这里。</div></div>
@@ -329,6 +425,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   </main>
   <nav id="mTabs"><button data-t="lib" class="on">🧫 图鉴</button><button data-t="rg">🧪 试剂</button><button data-t="log">📋 记录<span class="bd" hidden></span></button><button data-t="hud" hidden>🔬 观察</button></nav>
   <section id="mHud"></section>
+
+  <aside id="altPanel" class="panel"></aside>
 
   <aside id="right" class="panel">
     <div class="sec">食物</div>
@@ -527,7 +625,7 @@ function fibSphere(n){const pts=[],ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<n;i
 function makeLine(n,color,opacity,segments){const arr=new Float32Array(n*3),geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(arr,3));geo.userData.own=true;
   const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity:opacity||0.8});const l=segments?new THREE.LineSegments(geo,mat):new THREE.Line(geo,mat);l.frustumCulled=false;return {line:l,arr,n};}
 /* LOD: skip some cosmetic updates for small/far cells (not for the one in close-up) */
-function lodSkip(c,every){if(c===closeup||c===selected)return false;const d=camera.position.distanceTo(c.group.position);if(d<16)return false;return (frameNo+c.id)%(d>40?every+1:every)!==0;}
+function lodSkip(c,every){if(c===closeup||c===selected||c.preview)return false;const d=camera.position.distanceTo(c.group.position);if(d<16)return false;return (frameNo+c.id)%(d>40?every+1:every)!==0;}
 
 const rollK=c=>c===closeup?(focusId?0:0.18):1;
 /* ---- blob (amoeba / macrophage) ---- */
@@ -1455,7 +1553,7 @@ function separate(){const n=cells.length;for(let i=0;i<n;i++){const a=cells[i];i
 const orbit={theta:Math.PI/2,phi:0.92,dist:46,tTheta:Math.PI/2,tPhi:0.92,tDist:46,target:new THREE.Vector3(),tTarget:new THREE.Vector3()};
 let camTween=null,orbitHold=0,autoSpin=false,lastOx='',lastOy='';const viewOff={x:0,y:0};const HUD_EL=$('#hud');
 function flyTo(o,dur){camTween={t:0,dur:dur||1.1,from:{t:orbit.target.clone(),dist:orbit.dist,phi:orbit.phi,theta:orbit.theta},to:o};}
-function resetView(){if(mode==='spec'){if(specCell&&!specCell.removed)enterCloseup(specCell);return;}if(closeup)exitCloseup(true);following=null;flyTo({target:new THREE.Vector3(0,0,0),dist:46,phi:0.92,theta:Math.PI/2},1.0);updateSelCard(true);}
+function resetView(){if(isAlt()){altResetView();return;}if(mode==='spec'){if(specCell&&!specCell.removed)enterCloseup(specCell);return;}if(closeup)exitCloseup(true);following=null;flyTo({target:new THREE.Vector3(0,0,0),dist:46,phi:0.92,theta:Math.PI/2},1.0);updateSelCard(true);}
 const goalV=new THREE.Vector3();
 function updateCamera(dt){
   if(following&&!following.removed){const it=focusId&&following===closeup&&following.detail&&following.detail.byId(focusId);if(it)it.anchor.getWorldPosition(goalV);else following.visCenter(goalV);orbit.tTarget.copy(goalV);}
@@ -1495,7 +1593,7 @@ canvas.addEventListener('pointermove',e=>{
   if(armed){const p=planeHit(e.clientX,e.clientY);showGhost(p&&Math.hypot(p.x,p.z)<R_DISH-0.4?p:null);}
   if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    orbit.tDist=clamp(orbit.tDist*pinch.d/Math.max(d,1),closeup?1.5:3,90);panBy(mx-pinch.mx,my-pinch.my);pinch={d,mx,my};orbitHold=4;return;}
+    orbit.tDist=clamp(orbit.tDist*pinch.d/Math.max(d,1),closeup?1.5:isAlt()?9:3,isAlt()?36:90);panBy(mx-pinch.mx,my-pinch.my);pinch={d,mx,my};orbitHold=4;return;}
   if(drag){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
     if(drag.moved>5){camTween=null;orbitHold=4;if(drag.pan||e.shiftKey)panBy(dx,dy);else{const rk=Math.PI*1.1/Math.max(500,canvas.clientWidth);orbit.tTheta+=dx*rk;orbit.tPhi=clamp(orbit.tPhi-dy*rk*0.8,0.18,1.38);}}}});
 function endPtr(e){const wasClick=drag&&ptrs.size===1&&drag.moved<6;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
@@ -1503,10 +1601,10 @@ function endPtr(e){const wasClick=drag&&ptrs.size===1&&drag.moved<6;ptrs.delete(
 canvas.addEventListener('pointerup',endPtr);canvas.addEventListener('pointercancel',endPtr);
 canvas.addEventListener('pointerleave',()=>{showGhost(null);});
 canvas.addEventListener('wheel',e=>{e.preventDefault();camTween=null;orbitHold=4;const old=orbit.tDist;const f=Math.exp(clamp(e.deltaY,-120,120)*0.0018);
-  orbit.tDist=clamp(old*f,closeup?1.5:3,90);
+  orbit.tDist=clamp(old*f,closeup?1.5:isAlt()?9:3,isAlt()?36:90);
   if(!following&&!closeup&&f<1){const p=planeHit(e.clientX,e.clientY);if(p&&Math.hypot(p.x,p.z)<R_DISH+2){const k=1-orbit.tDist/old;orbit.tTarget.x+=(p.x-orbit.tTarget.x)*k;orbit.tTarget.z+=(p.z-orbit.tTarget.z)*k;}}},{passive:false});
 let lastClick={t:0,x:0,y:0,cell:null};
-function handleClick(cx,cy){const p=planeHit(cx,cy);if(!p)return;
+function handleClick(cx,cy){if(isAlt())return;const p=planeHit(cx,cy);if(!p)return;
   if(armed){if(Math.hypot(p.x,p.z)<R_DISH-0.5){const t=armed;addSource(t,p.x,p.z);toast('已投放：'+STIM[t].name,true);setArmed(null);}return;}
   const c=pickCell(p);const now=performance.now();const dbl=now-lastClick.t<380&&Math.hypot(cx-lastClick.x,cy-lastClick.y)<28;
   const prevCell=lastClick.cell;lastClick={t:dbl?0:now,x:cx,y:cy,cell:c};
@@ -1688,7 +1786,7 @@ function drawTrace(){const c=closeup;if(!c||!c.def.trace)return;const cv=$('#hud
 
 /* ================= toolbar ================= */
 $('#bPause').onclick=togglePause;
-document.querySelectorAll('#modeTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='spec')enterSpecimen(detailKind||(selected&&!selected.removed&&selected.kind)||specKind);else leaveSpecimen();});
+document.querySelectorAll('#modeTabs button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='spec')enterSpecimen(detailKind||(selected&&!selected.removed&&selected.kind)||specKind);else if(m==='cmp'||m==='mit')altEnter(m);else{altLeave();leaveSpecimen();}});
 function togglePause(){paused=!paused;$('#bPause').textContent=paused?'▶ 继续':'⏸ 暂停';}
 function setSpeed(v){speedMul=v;$('#speeds').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.s===v));}
 $('#speeds').querySelectorAll('button').forEach(b=>b.onclick=()=>{setSpeed(+b.dataset.s);if(cuSlow){cuSlow=false;const hs=$('#hSlow');if(hs)hs.classList.remove('on');}});
@@ -1705,8 +1803,8 @@ $('#bClear').onclick=()=>{clearAll();toast('培养皿已清空',true);};
 function clearAll(){if(closeup)exitCloseup(true);for(const c of cells.slice())removeCell(c);foods.length=0;dye.length=0;for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);
   for(const f of fx){scene.remove(f.obj);disposeObj(f.obj);}fx=[];pending=[];endExp();select(null);following=null;}
 window.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
-  if(e.key==='Escape'){if(armed)setArmed(null);else if(mode==='spec')leaveSpecimen();else if(closeup)exitCloseup();}
-  if(e.code==='Space'&&document.activeElement!==document.body&&document.activeElement!==canvas)return;if(e.code==='Space'){e.preventDefault();togglePause();}});
+  if(e.key==='Escape'){if(armed)setArmed(null);else if(isAlt())altLeave();else if(mode==='spec')leaveSpecimen();else if(closeup)exitCloseup();}
+  if(e.code==='Space'&&document.activeElement!==document.body&&document.activeElement!==canvas)return;if(e.code==='Space'){e.preventDefault();if(mode==='mit')mitPlay();else togglePause();}});
 
 /* ================= experiments ================= */
 function cluster(kind,n,cx,cz,spread,opts){const out=[];for(let i=0;i<n;i++){const a=rand(0,TAU),r=Math.sqrt(Math.random())*spread;const c=spawnCell(kind,cx+Math.cos(a)*r,cz+Math.sin(a)*r,opts);if(c)out.push(c);}return out;}
@@ -1743,7 +1841,7 @@ const EXPS=[
 ];
 function renderExps(){const el=$('#exps');EXPS.forEach((x,i)=>{const b=document.createElement('button');b.className='exp';b.innerHTML=`<b>${i+1}. ${x.t}</b><span>${x.s}</span>`;b.onclick=()=>startExp(i);el.appendChild(b);});}
 let curTip='';
-function startExp(i){if(mode==='spec')leaveSpecimen();const x=EXPS[i];clearAll();setArmed(null);if(paused)togglePause();curTip=x.tip;x.run();
+function startExp(i){altLeave();if(mode==='spec')leaveSpecimen();const x=EXPS[i];clearAll();setArmed(null);if(paused)togglePause();curTip=x.tip;x.run();
   for(const [at,fn] of x.steps)pending.push({t:simTime+at,fn});
   const g=$('#guide');g.hidden=false;g.innerHTML=`<button class="btn gx">结束</button><b>实验：${x.t}</b><p>${x.tip}</p>`;g.querySelector('.gx').onclick=()=>endExp();g.classList.remove('open');g.querySelector('b').onclick=()=>g.classList.toggle('open');
   toast('实验已布置：'+x.t,true);}
@@ -1765,9 +1863,9 @@ function saveWorld(w){Object.assign(w,{cells,foods,sources,fx,dye,simTime,pendin
 function loadWorld(w){cells=w.cells;foods=w.foods;sources=w.sources;fx=w.fx;dye=w.dye;simTime=w.simTime;pending=w.pending;selected=w.selected;following=w.following;scene=w.scene;
   if(w.orbit){const o=w.orbit;Object.assign(orbit,{theta:o.theta,phi:o.phi,dist:o.dist,tTheta:o.tTheta,tPhi:o.tPhi,tDist:o.tDist});orbit.target.copy(o.target);orbit.tTarget.copy(o.tTarget);}
   camTween=null;for(const o of SHARED())scene.add(o);labels.forEach(l=>l.el.remove());labels=[];showGhost(null);}
-function setModeUI(){stage.classList.toggle('spec',mode==='spec');document.querySelectorAll('#modeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+function setModeUI(){const ap=$('#app');ap.classList.toggle('alt',isAlt());ap.classList.toggle('cmp',mode==='cmp');ap.classList.toggle('mit',mode==='mit');stage.classList.toggle('spec',mode==='spec');document.querySelectorAll('#modeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   $('#bClear').hidden=mode==='spec';$('#rgHint').textContent=mode==='spec'?'标本模式：点一下试剂，就会自动加到样本旁边；再点另一种会先把上一种清掉。':'点一下试剂卡片，再点击培养皿中的位置投放；溶液会慢慢扩散，颜色深浅代表浓度。';$('#cuPill').textContent=mode==='spec'?'🔬 标本观察 · 样本固定不动 · 点右侧试剂或面板里的按钮观察反应 · Esc 返回实验区':'🔬 特写观察 · 拖动旋转 · 滚轮缩放 · 双击空白处或按 Esc 退出';}
-function enterSpecimen(kind){kind=kind||specKind;
+function enterSpecimen(kind){kind=kind||specKind;altLeave();
   if(mode!=='spec'){if(closeup)exitCloseup(true);setArmed(null);saveWorld(WORLDS.lab);if(!WORLDS.spec.orbit)WORLDS.spec.orbit=snapOrbit();loadWorld(WORLDS.spec);mode='spec';setModeUI();}
   specLoad(kind);}
 function specClear(){detachDetail();closeup=null;for(const c of cells.slice())removeCell(c);foods.length=0;dye.length=0;for(let i=sources.length-1;i>=0;i--)removeSourceAt(i);for(const f of fx){scene.remove(f.obj);disposeObj(f.obj);}fx.length=0;specCell=null;}
@@ -2158,7 +2256,7 @@ DETAIL.rbc=function(D,c){const P=c.parts,S=c.state;const g=D.sub(P.mesh);D.g=g;
   const hp=[];const N=nq(3200,1400);for(let i=0;i<N;i++){const a=rand(0,TAU),r=Math.sqrt(Math.random())*0.95,h=0.5*Math.sqrt(1-r*r)*(0.207+2.003*r*r-1.123*r*r*r*r)*0.86;hp.push(Math.cos(a)*r,rand(-h,h),Math.sin(a)*r);}
   const hb=D.dots(hp,'#ff6a4a',0.038,0.85);
   /* one molecule, drawn enormously enlarged */
-  const x=D.sub(c.group);const mol=new THREE.Group();mol.position.set(-0.78,1.0,-0.7);x.add(mol);
+  const x=D.sub(c.group);x.userData.decor=true;const mol=new THREE.Group();mol.position.set(-0.78,1.0,-0.7);x.add(mol);
   const subs=[[-0.11,0.09,0.06,'#ff7a8a'],[0.11,-0.09,0.06,'#ff7a8a'],[0.11,0.09,-0.06,'#ffb04a'],[-0.11,-0.09,-0.06,'#ffb04a']];const glob=new Bake(),hem=new Bake(),fe=new Bake();
   for(const [sx,sy,sz,col] of subs){for(let i=0;i<11;i++){const u=inBall();glob.add(GS,mx(V3(sx+u[0]*0.065,sy+u[1]*0.065,sz+u[2]*0.065),rand(0.047,0.068)),col);}
     const out=V3(sx,sy,sz).normalize(),p=V3(sx,sy,sz).addScaledVector(out,0.105),q=qTo(Y_UP,out);hem.add(GCy,mx(p,[0.052,0.012,0.052],q),'#c01030');for(let k=0;k<4;k++){const a=k*TAU/4;hem.add(GSs,mx(p.clone().add(V3(Math.cos(a)*0.038,0.008,Math.sin(a)*0.038).applyQuaternion(q).sub(V3(0,0,0))),0.013),'#ff4060');}
@@ -2178,7 +2276,7 @@ DETAIL.rbc=function(D,c){const P=c.parts,S=c.state;const g=D.sub(P.mesh);D.g=g;
 DETAIL.plant=function(D,c){const P=c.parts,S=c.state;const inner=D.sub(c.root);D.g=inner;
   const fit=()=>inner.scale.set(S.h[0]/1.2,S.h[1]/0.42,S.h[2]/0.66);fit();
   /* neighbouring cells and the plasmodesmata that cross the shared walls */
-  const x=D.sub(c.root);const nb=[];const box=(cx,cz,w,d)=>{const y=0.5,h=[[-w,-d],[w,-d],[w,d],[-w,d]];for(let i=0;i<4;i++){const a=h[i],b=h[(i+1)%4];nb.push(cx+a[0],y,cz+a[1],cx+b[0],y,cz+b[1],cx+a[0],-y,cz+a[1],cx+b[0],-y,cz+b[1],cx+a[0],-y,cz+a[1],cx+a[0],y,cz+a[1]);}};
+  const x=D.sub(c.root);x.userData.decor=true;const nb=[];const box=(cx,cz,w,d)=>{const y=0.5,h=[[-w,-d],[w,-d],[w,d],[-w,d]];for(let i=0;i<4;i++){const a=h[i],b=h[(i+1)%4];nb.push(cx+a[0],y,cz+a[1],cx+b[0],y,cz+b[1],cx+a[0],-y,cz+a[1],cx+b[0],-y,cz+b[1],cx+a[0],-y,cz+a[1],cx+a[0],y,cz+a[1]);}};
   box(-2.64,0,1.28,0.73);box(2.64,0,1.28,0.73);box(-1.32,-1.52,1.28,0.73);box(1.32,-1.52,1.28,0.73);box(-1.32,1.52,1.28,0.73);box(1.32,1.52,1.28,0.73);
   const nbl=D.lines(nb,'#9fe8a8',0.2,x);
   const pd=new Bake();for(const s of [-1,1]){for(let i=0;i<8;i++)pd.add(GCy,mx(V3(s*1.32,(i%2?0.2:-0.14),-0.52+i*0.15),[0.007,0.075,0.007],qTo(Y_UP,X_AX)),'#b8dc98');
@@ -2471,6 +2569,413 @@ function updateScale(){const c=closeup;if(!c)return;const u=umPerPx(c),L=[0.1,0.
   sbar.children[0].style.width=w+'px';sbar.children[1].textContent=L<1?Math.round(L*1000)+' nm':L+' µm';sbar.children[2].textContent=264.6/u>1600?'超出光学显微镜极限 · 细节为示意':'';}
 function detailFrame(dt){const c=detailCell;if(c&&c.detail){c.detail.frame(simTime,dt);updateCut();hideOccluders();}updateScale();}
 coEl.addEventListener('wheel',e=>{e.preventDefault();canvas.dispatchEvent(new WheelEvent('wheel',e));},{passive:false});
+/* ================= two extra modes (side-by-side comparison, mitosis): shared switching ================= */
+const altPanel=$('#altPanel'),altOv=$('#altOv'),REF_DIST=20;
+const isAlt=()=>mode==='cmp'||mode==='mit';
+WORLDS.alt={scene:new THREE.Scene(),cells:[],foods:[],sources:[],fx:[],dye:[],simTime:0,pending:[],orbit:null,selected:null,following:null};
+function altOrbit(phi){Object.assign(orbit,{theta:Math.PI/2,phi,dist:REF_DIST,tTheta:Math.PI/2,tPhi:phi,tDist:REF_DIST});orbit.target.set(0,0,0);orbit.tTarget.set(0,0,0);camTween=null;following=null;}
+function altEnter(kind){
+  if(mode===kind)return;
+  if(isAlt())altLeave();else if(mode==='spec')leaveSpecimen();else if(closeup)exitCloseup(true);
+  setArmed(null);select(null);hideIntro();
+  saveWorld(WORLDS.lab);loadWorld(WORLDS.alt);mode=kind;setModeUI();altPanel.scrollTop=0;
+  if(kind==='cmp')cmpEnter();else mitEnter();
+  resize();
+}
+function altLeave(){
+  if(!isAlt())return;
+  if(mode==='cmp')cmpLeave();else mitLeave();
+  altOv.innerHTML='';altPanel.innerHTML='';
+  for(const f of fx){scene.remove(f.obj);disposeObj(f.obj);}fx.length=0;
+  renderer.setScissorTest(false);loadWorld(WORLDS.lab);mode='lab';setModeUI();resize();updateSelCard(true);
+}
+function altResetView(){altOrbit(mode==='cmp'?0.82:1.36);}
+const altZoom=()=>clamp(orbit.dist/REF_DIST,0.45,1.8);
+function altScene(){const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xd8f3ff,0x0a1416,0.92));
+  const a=new THREE.DirectionalLight(0xffffff,0.85);a.position.set(10,25,12);s.add(a);const b=new THREE.DirectionalLight(0x7fe0ff,0.32);b.position.set(-12,8,-10);s.add(b);return s;}
+/* draw one scene into a rectangle of the stage (CSS pixels, origin top-left) */
+function altRender(views){const W=stage.clientWidth,H=stage.clientHeight;
+  renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);renderer.clear();renderer.setScissorTest(true);
+  for(const v of views){const r=v.rect;renderer.setViewport(r.x,H-r.y-r.h,r.w,r.h);renderer.setScissor(r.x,H-r.y-r.h,r.w,r.h);renderer.render(v.scene,v.cam);}
+  renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);}
+/* split the stage under the toolbar into one or two panes */
+function altRects(n){const W=stage.clientWidth,H=stage.clientHeight,top=44,h=Math.max(40,H-top);
+  if(n<2)return [{x:0,y:top,w:W,h}];
+  if((W/2)/h>=0.6){const w=Math.floor(W/2);return [{x:0,y:top,w,h},{x:w,y:top,w:W-w,h}];}
+  const hh=Math.floor(h/2);return [{x:0,y:top,w:W,h:hh},{x:0,y:top+hh,w:W,h:h-hh}];}
+function aimCamera(cam,rect,dist,theta,phi,tx,ty,tz){cam.aspect=rect.w/rect.h;cam.updateProjectionMatrix();
+  cam.position.set(tx+dist*Math.sin(phi)*Math.cos(theta),ty+dist*Math.cos(phi),tz+dist*Math.sin(phi)*Math.sin(theta));cam.lookAt(tx,ty,tz);cam.updateMatrixWorld();}
+const altV=new THREE.Vector3();
+function toScreen(obj,cam,rect){obj.getWorldPosition(altV);altV.project(cam);return {x:(altV.x*0.5+0.5)*rect.w,y:(-altV.y*0.5+0.5)*rect.h,ok:altV.z<1};}
+function placePane(el,r){el.style.left=r.x+'px';el.style.top=r.y+'px';el.style.width=r.w+'px';el.style.height=r.h+'px';}
+
+/* ================= comparison: two cells side by side, the same structure lit up in both ================= */
+const CMP_CATS=[['mem','细胞膜'],['wall','细胞壁'],['nuc','细胞核'],['mito','线粒体'],['chl','叶绿体'],['vac','液泡'],['er','内质网'],['golgi','高尔基体'],['ribo','核糖体'],['cent','中心体'],['move','运动结构']];
+const ST_TXT={y:'有',h:'有',a:'特殊',n:'无'};
+/* per structure: [state, modelled items to light up, note]. y shown, h present but not drawn, a no typical one but something related, n absent.
+   '_skin' means the outer outline of the model. */
+const H=['h'],CMP_INFO={
+  paramecium:{type:'真核生物',food:'异养：用口沟吞食细菌',um:220,c:{mem:['y',['pellicle'],'细胞膜和下面的膜泡一起构成表膜'],wall:['n',0,'没有细胞壁'],nuc:['y',['macro','micro'],'有两种核：大核管代谢，小核管生殖'],mito:['y',['mito']],chl:['n'],vac:['a',['fv','cv'],'没有中央大液泡，有食物泡和伸缩泡'],er:H,golgi:H,ribo:H,cent:['n',0,'没有典型中心体，纤毛基部有基体'],move:['y',['cilia'],'靠纤毛摆动游动']}},
+  amoeba:{type:'真核生物',food:'异养：伸出伪足吞噬食物',um:500,c:{mem:['y',['mem']],wall:['n',0,'没有细胞壁，所以能任意变形'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['n'],vac:['a',['fv','cv'],'没有中央大液泡，有食物泡和伸缩泡'],er:H,golgi:['y',['golgi']],ribo:H,cent:['n',0,'没有典型中心体'],move:['y',['pseudo'],'靠伪足做变形运动']}},
+  euglena:{type:'真核生物',food:'兼性营养：既能光合作用，也能吸收有机物',um:50,c:{mem:['y',['pel'],'细胞膜和下面的蛋白条带构成表膜'],wall:['n',0,'没有细胞壁，所以能扭动变形'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['y',['chl']],vac:['a',['cv','res'],'没有中央大液泡，有伸缩泡和储蓄泡'],er:H,golgi:['y',['golgi']],ribo:H,cent:['n',0,'没有典型中心体，鞭毛基部有基体'],move:['y',['fl'],'靠鞭毛游动']}},
+  yeast:{type:'真核生物',food:'异养：有氧呼吸或酒精发酵',um:7,c:{mem:['y',['pm']],wall:['y',['wall'],'主要是葡聚糖和甘露聚糖'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['n',0,'真菌没有叶绿体'],vac:['y',['vac']],er:['y',['er']],golgi:['y',['golgi']],ribo:['y',['ribo']],cent:['a',0,'没有中心体，分裂时靠核膜上的纺锤极体'],move:['n',0,'不能主动运动']}},
+  ecoli:{type:'原核生物',food:'异养：吸收环境中的有机物',um:2,c:{mem:['y',['im'],'细胞壁外面还有一层外膜'],wall:['y',['pg'],'主要成分是肽聚糖'],nuc:['a',['dna'],'没有成形的细胞核，DNA 集中在拟核区'],mito:['n',0,'有氧呼吸在细胞膜上进行'],chl:['n'],vac:['n'],er:['n',0,'原核细胞没有膜包围的细胞器'],golgi:['n',0,'原核细胞没有膜包围的细胞器'],ribo:['y',['ribo'],'有核糖体（70S），比真核细胞的小'],cent:['n'],move:['y',['fl','motor'],'靠鞭毛旋转游动']}},
+  rbc:{type:'真核生物（成熟后无核）',food:'从血浆吸收葡萄糖，无氧呼吸供能',um:7.5,c:{mem:['y',['mem']],wall:['n',0,'动物细胞没有细胞壁'],nuc:['n',0,'成熟过程中细胞核排出，腾出空间装血红蛋白'],mito:['n',0,'没有线粒体，不消耗自己运输的氧气'],chl:['n'],vac:['n'],er:['n'],golgi:['n'],ribo:['n',0,'成熟后核糖体消失'],cent:['n'],move:['n',0,'随血液流动']}},
+  plant:{type:'真核生物',food:'自养：光合作用',um:80,c:{mem:['y',['proto'],'细胞膜紧贴细胞壁，图中连同原生质层一起显示'],wall:['y',['wall'],'主要成分是纤维素和果胶'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['y',['chl']],vac:['y',['vac'],'成熟植物细胞有中央大液泡'],er:['y',['er']],golgi:['y',['golgi']],ribo:H,cent:['n',0,'高等植物细胞没有中心体'],move:['n',0,'固定在组织里，只有细胞质环流']}},
+  macrophage:{type:'真核生物',food:'异养：由体液供给养分，还能吞噬病菌',um:30,c:{mem:['y',['_skin']],wall:['n',0,'动物细胞没有细胞壁'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['n',0,'动物细胞没有叶绿体'],vac:['a',['phag','lyso'],'没有中央大液泡，有吞噬体和溶酶体'],er:['y',['er']],golgi:['y',['golgi']],ribo:H,cent:['y',['cent'],'与细胞分裂有关'],move:['y',['pseudo','_skin'],'靠伪足爬行']}},
+  neuron:{type:'真核生物',food:'异养：主要消耗葡萄糖',um:20,sizeNote:'这里按胞体计，轴突可长达 1 米',c:{mem:['y',['_skin']],wall:['n',0,'动物细胞没有细胞壁'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['n',0,'动物细胞没有叶绿体'],vac:['n'],er:['y',['nissl'],'尼氏体就是成堆的粗面内质网和核糖体'],golgi:['y',['golgi']],ribo:['y',['nissl']],cent:['h',0,'有中心体，但成熟神经元不再分裂'],move:['n',0,'细胞本身不游动，靠轴突传导信号']}},
+  cardio:{type:'真核生物',food:'异养：靠大量线粒体供能',um:100,c:{mem:['y',['mem']],wall:['n',0,'动物细胞没有细胞壁'],nuc:['y',['nuc']],mito:['y',['mito'],'线粒体特别多，因为一直在收缩'],chl:['n',0,'动物细胞没有叶绿体'],vac:['n'],er:['y',['sr'],'肌浆网是特化的内质网，储存钙离子'],golgi:H,ribo:H,cent:['a',0,'出生后中心体逐渐解体，细胞基本不再分裂'],move:['a',['mf'],'肌原纤维让细胞收缩，但细胞不游走']}},
+  vorticella:{type:'真核生物',food:'异养：用纤毛把细菌卷进口里',um:80,c:{mem:['y',['rings'],'细胞膜和下面的结构构成表膜'],wall:['n',0,'没有细胞壁'],nuc:['y',['mac','mic'],'有大核和小核'],mito:['y',['mito']],chl:['n'],vac:['a',['fv','cv'],'没有中央大液泡，有食物泡和伸缩泡'],er:H,golgi:H,ribo:H,cent:['n',0,'没有典型中心体，纤毛基部有基体'],move:['y',['cil','spas'],'纤毛摆动取食，柄里的收缩丝让它瞬间缩回']}},
+  diatom:{type:'真核生物',food:'自养：光合作用',um:50,c:{mem:['h',0,'细胞膜紧贴在硅质壳内侧'],wall:['y',['shell'],'硅质壳，主要成分是二氧化硅而不是纤维素'],nuc:['y',['nuc']],mito:['y',['mito']],chl:['y',['chl'],'黄褐色的色素体'],vac:['y',['vac']],er:H,golgi:['y',['golgi']],ribo:H,cent:['n',0,'没有中心粒，由别的结构组织纺锤体'],move:['y',['raphe'],'从壳缝分泌黏液滑行']}},
+};
+const CMP_PRESETS=[['动物 vs 植物','macrophage','plant'],['细菌 vs 真菌','ecoli','yeast'],['草履虫 vs 眼虫','paramecium','euglena'],['两种“没有核”','rbc','ecoli']];
+const CMP={pick:['macrophage','plant'],cat:null,slots:[],ui:null};
+/* extent of what is actually on screen: hidden helpers (rings, halos, unused parts) must not shrink the framing */
+function visibleBox(root){const box=new THREE.Box3(),b=new THREE.Box3();
+  (function walk(o){if(!o.visible)return;const m=o.material;
+    if((o.isMesh||o.isLine)&&!(m&&m.transparent&&m.opacity<0.04)&&o.geometry.attributes.position){o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);if(isFinite(b.min.x)&&isFinite(b.max.x))box.union(b);}
+    for(const k of o.children)walk(k);})(root);
+  return box;}
+function cmpBuild(kind,i){
+  const c=new Cell(kind,0,0,{preview:true,heading:0,energy:0.7});c.preview=true;c.pin={x:0,z:0,h:c.heading,rot:c.root.rotation.clone()};
+  const sc=altScene();c.group.position.set(0,c.def.groundY!=null?c.def.groundY:Y_CELL,0);sc.add(c.group);
+  /* frame on the cell itself: the detail layer adds neighbours and enlarged insets around it */
+  /* let moving parts (flagella, pseudopods, the stalk) take their shape before measuring */
+  c.env=sampleEnv(0,0);for(let k=0;k<24;k++){c.def.update(c,1/30,c.env,simTime+k/30);c.pos.set(0,Y_CELL,0);c.heading=c.pin.h;c.speed=Math.min(c.speed,1);c.root.rotation.copy(c.pin.rot);}
+  c.group.position.x=0;c.group.position.z=0;
+  if(c.def.pose)c.def.pose(c,simTime);sc.updateMatrixWorld(true);
+  HQ=!(MOB.matches||(navigator.hardwareConcurrency||8)<=4);
+  const D=new Detail(c);try{DETAIL[kind](D,c);}catch(err){console.error('detail',kind,err);}c.detail=D;
+  D.frame(simTime,0);
+  /* side by side we want the two cells themselves, not the neighbouring tissue or enlarged insets */
+  for(const g of D.groups)if(g.userData.decor)g.visible=false;
+  sc.updateMatrixWorld(true);
+  const box=visibleBox(c.group),size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
+  /* one combined entry per table row, so a single highlight call can light several structures */
+  for(const [cat] of CMP_CATS){const e=CMP_INFO[kind].c[cat],objs=[];
+    for(const id of (e[1]||[])){if(id==='_skin'){for(const m of D.shells)if(m.userData.rim)objs.push({material:m});}else{const it=D.byId(id);if(it)objs.push(...it.objs);else console.warn('no item',kind,id);}}
+    D.items.push({id:'_c_'+cat,name:'',desc:'',objs,anchor:null,zoom:1,label:false});}
+  const el=document.createElement('div');el.className='pane';el.innerHTML='<div class="pchip"></div><svg></svg><div class="pbadge" hidden></div>';altOv.appendChild(el);
+  const tag=CMP_INFO[kind].type.slice(0,2);
+  el.querySelector('.pchip').innerHTML=`<b>${i?'B':'A'}</b> ${c.def.name}<small>${tag}生物</small>`;
+  return {kind,cell:c,D,scene:sc,cam:new THREE.PerspectiveCamera(36,1,0.05,300),size,ctr,el,labels:[],plane:new THREE.Plane(new THREE.Vector3(0,-1,0),0),cut:false,rect:{x:0,y:0,w:1,h:1}};
+}
+function cmpDrop(s){slotCut(s,false);s.D.dispose();s.cell.detail=null;disposeObj(s.cell.group);s.el.remove();}
+function slotCut(s,on){if(on===s.cut)return;s.cut=on;
+  for(const m of s.D.shells){if(m.userData.side0===undefined)m.userData.side0=m.side;m.clippingPlanes=on?[s.plane]:null;if(!m.isShaderMaterial)m.side=on?THREE.DoubleSide:m.userData.side0;m.needsUpdate=true;}}
+function cmpLoad(){for(const s of CMP.slots)cmpDrop(s);CMP.slots=CMP.pick.map(cmpBuild);cmpApply();}
+function cmpApply(){
+  const cat=CMP.cat;
+  for(const s of CMP.slots){const e=cat&&CMP_INFO[s.kind].c[cat],badge=s.el.querySelector('.pbadge');
+    s.D.highlight(!cat||e[0]==='h'?null:'_c_'+cat);
+    slotCut(s,!!(e&&(e[1]||[]).some(id=>{const it=id!=='_skin'&&s.D.byId(id);return it&&it.cut;})));
+    for(const l of s.labels){l.el.remove();l.line.remove();}s.labels=[];
+    if(!cat){badge.hidden=true;continue;}
+    const nm=CMP_CATS.find(c=>c[0]===cat)[1],st=e[0];badge.hidden=false;badge.className='pbadge '+st;
+    badge.innerHTML=`<b>${st==='n'?'无'+nm:st==='a'?nm+'：特殊情况':'有'+nm}</b>${st==='h'?(e[2]?e[2]+'（图中没有单独画出）':'有，但图中没有单独画出'):e[2]||''}`;
+    for(const id of (e[1]||[])){if(id==='_skin')continue;const it=s.D.byId(id);if(!it||!it.anchor)continue;
+      const el=document.createElement('div');el.className='plbl';el.innerHTML='<span></span>';el.firstChild.textContent=it.name;s.el.appendChild(el);
+      const line=document.createElementNS('http://www.w3.org/2000/svg','line');s.el.querySelector('svg').appendChild(line);
+      s.labels.push({el,line,anchor:it.anchor});}
+  }
+  cmpTable();
+}
+function cmpSelect(cat){CMP.cat=CMP.cat===cat?null:cat;cmpApply();}
+function cmpEnter(){
+  altOrbit(0.82);
+  const opts=KIND_ORDER.map(k=>`<option value="${k}">${CELL_DEFS[k].name}</option>`).join('');
+  altPanel.innerHTML=`<h2 class="ah">对比观察</h2>
+    <div class="sx presets">${CMP_PRESETS.map((p,i)=>`<button class="sxc" data-p="${i}">${p[0]}</button>`).join('')}</div>
+    <div class="picks"><label><b>A</b><select id="cmpA">${opts}</select></label><label><b>B</b><select id="cmpB">${opts}</select></label></div>
+    <div class="sec">结构对照 <small>点一行，两边一起看</small></div><table class="cmpt" id="cmpT"></table>
+    <div class="sec">基本信息</div><table class="cmpf" id="cmpF"></table>
+    <div class="sec">真实大小 <small>同一比例</small></div><div id="cmpS"></div>
+    <p class="hint">两边的模型各自放大到便于观察的大小，真实大小看上面的比例条。拖动画面可以同时旋转两个细胞。</p>`;
+  altPanel.querySelectorAll('.presets .sxc').forEach(b=>b.onclick=()=>{const p=CMP_PRESETS[+b.dataset.p];CMP.pick=[p[1],p[2]];cmpLoad();});
+  ['#cmpA','#cmpB'].forEach((q,i)=>{$(q).onchange=e=>{CMP.pick[i]=e.target.value;cmpLoad();};});
+  CMP.cat=null;cmpLoad();
+}
+function cmpLeave(){for(const s of CMP.slots)cmpDrop(s);CMP.slots=[];}
+function cmpTable(){
+  const [a,b]=CMP.pick,A=CMP_INFO[a],B=CMP_INFO[b],na=CELL_DEFS[a].name,nb=CELL_DEFS[b].name,has=s=>s!=='n';
+  $('#cmpA').value=a;$('#cmpB').value=b;
+  altPanel.querySelectorAll('.presets .sxc').forEach(x=>{const p=CMP_PRESETS[+x.dataset.p];x.classList.toggle('on',p[1]===a&&p[2]===b);});
+  $('#cmpT').innerHTML=`<thead><tr><th></th><th>A ${na}</th><th>B ${nb}</th></tr></thead><tbody>${CMP_CATS.map(([k,n])=>{const x=A.c[k][0],y=B.c[k][0];
+    return `<tr data-c="${k}" tabindex="0" class="${has(x)!==has(y)?'diff':''}${CMP.cat===k?' on':''}"><td>${n}</td><td class="${x}">${ST_TXT[x]}</td><td class="${y}">${ST_TXT[y]}</td></tr>`;}).join('')}</tbody>`;
+  $('#cmpT').querySelectorAll('tbody tr').forEach(tr=>{tr.onclick=()=>cmpSelect(tr.dataset.c);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cmpSelect(tr.dataset.c);$(`#cmpT tr[data-c="${tr.dataset.c}"]`).focus();}};});
+  const row=(n,x,y)=>`<tr><th>${n}</th><td>${x}</td><td>${y}</td></tr>`;
+  $('#cmpF').innerHTML=row('类型',A.type,B.type)+row('类别',CELL_DEFS[a].cat,CELL_DEFS[b].cat)+row('营养',A.food,B.food)+row('大小',CELL_DEFS[a].size,CELL_DEFS[b].size);
+  const big=Math.max(A.um,B.um),ratio=big/Math.min(A.um,B.um);
+  $('#cmpS').innerHTML=[[a,A,'A'],[b,B,'B']].map(([k,I,t])=>`<div class="szr"><b>${t}</b><div><i style="width:${Math.max(0.6,I.um/big*100)}%"></i></div><span>约 ${I.um} µm</span></div>`).join('')+
+    (ratio>=1.4?`<p class="hint">${A.um>B.um?na:nb}的长度大约是${A.um>B.um?nb:na}的 ${ratio>=10?Math.round(ratio):ratio.toFixed(1)} 倍</p>`:'<p class="hint">两者大小差不多</p>')+
+    (A.sizeNote||B.sizeNote?`<p class="hint">${A.sizeNote||B.sizeNote}</p>`:'');
+}
+function cmpFrame(dtReal,dt){
+  const rects=altRects(2),z=altZoom(),t=Math.tan(36*Math.PI/360),views=[];
+  CMP.slots.forEach((s,i)=>{const c=s.cell,r=rects[i];
+    if(dt>0){const e=sampleEnv(0,0);c.env=e;c.def.update(c,dt,e,simTime);c.pos.set(0,Y_CELL,0);c.heading=c.pin.h;c.speed=Math.min(c.speed,1);c.root.rotation.copy(c.pin.rot);}
+    if(c.def.pose)c.def.pose(c,simTime);s.D.frame(simTime,dt);
+    const a=r.w/r.h,narrowN=s.kind==='neuron'&&a<1.2,phi=s.kind==='neuron'?orbit.phi*0.7:orbit.phi,theta=orbit.theta+(narrowN?Math.PI/2+0.06:0),sz=s.size;
+    const wx=narrowN?sz.z:Math.max(sz.x,sz.z*0.9),wz=narrowN?sz.x:sz.z,halfW=wx*0.5,halfH=wz*0.5*Math.cos(phi)+sz.y*0.5*Math.sin(phi);
+    const free=clamp(1-(CMP.cat?78:48)/r.h,0.6,0.82),d=Math.max(halfW*1.16/(t*a),halfH*1.08/(t*free))+Math.min(sz.x,sz.z)*0.2;
+    aimCamera(s.cam,r,d*z,theta,phi,s.ctr.x,s.ctr.y,s.ctr.z);
+    s.plane.constant=s.kind==='vorticella'?0.02:c.group.position.y+(CUT_DY[s.kind]||0.05);
+    if(s.kind==='vorticella')s.plane.normal.set(-Math.cos(theta),0,-Math.sin(theta));
+    if(s.rect.w!==r.w||s.rect.h!==r.h||s.rect.x!==r.x||s.rect.y!==r.y){s.rect=r;placePane(s.el,r);s.el.classList.toggle('below',i===1&&r.x===0);}
+    views.push({rect:r,scene:s.scene,cam:s.cam});});
+  altRender(views);
+  for(const s of CMP.slots){const r=s.rect,used=[];
+    for(const l of s.labels){const p=toScreen(l.anchor,s.cam,r),side=p.x<r.w/2?-1:1,w=l.el.firstChild.offsetWidth||80;
+      let x=clamp(p.x+side*(34+w/2),w/2+4,r.w-w/2-4),y=clamp(p.y-34,48,r.h-74);
+      for(const q of used)if(Math.abs(q.y-y)<24&&Math.abs(q.x-x)<(q.w+w)/2)y=q.y+(q.y>r.h-100?-26:26);
+      used.push({x,y,w});l.el.style.transform=`translate(${x}px,${y}px)`;
+      l.line.setAttribute('x1',p.x);l.line.setAttribute('y1',p.y);l.line.setAttribute('x2',x);l.line.setAttribute('y2',y);}}
+}
+/* ================= mitosis: a draggable timeline, animal and plant cells (2n = 4) ================= */
+const sm=(a,b,t)=>{const k=clamp((t-a)/(b-a),0,1);return k*k*(3-2*k);};
+const MIT_END=6;
+const MPH=[
+  {n:'间期',t0:0,t1:1.6,at:1.35,d:'占细胞周期的绝大部分时间。细胞完成 DNA 复制和有关蛋白质的合成，并适度长大。复制后每条染色体含两条姐妹染色单体，但此时呈细丝状的染色质，看不清。',an:'中心体在间期完成复制。',pl:'细胞里没有中心体。'},
+  {n:'前期',t0:1.6,t1:2.6,at:2.3,d:'染色质螺旋缠绕、缩短变粗，成为染色体。核仁逐渐解体，核膜逐渐消失，纺锤体开始形成。',an:'两组中心粒移向细胞两极，发出星射线形成纺锤体。',pl:'从细胞两极发出纺锤丝，形成纺锤体。'},
+  {n:'中期',t0:2.6,t1:3.38,at:3.05,d:'每条染色体的着丝粒两侧都有纺锤丝附着，着丝粒排列在赤道板上（细胞中央的一个假想平面）。染色体形态稳定、数目清晰，最适合观察和计数。'},
+  {n:'后期',t0:3.38,t1:4.2,at:3.78,d:'着丝粒分裂，姐妹染色单体分开成为两条子染色体，染色体数目加倍。纺锤丝牵引它们分别移向两极。'},
+  {n:'末期',t0:4.2,t1:5.3,at:4.78,d:'到达两极的染色体解螺旋变回染色质，纺锤体消失，核膜、核仁重新出现，形成两个细胞核。',an:'细胞膜从中部向内凹陷，把细胞缢裂成两个。',pl:'赤道板位置出现细胞板，向四周扩展，形成新的细胞壁。'},
+  {n:'子细胞',t0:5.3,t1:6,at:6,d:'得到两个子细胞，各有 4 条染色体、4 个核 DNA 分子，和原来的细胞一样。复制后的遗传物质平均分给两个子细胞，保证了遗传的稳定。',an:'两个子细胞彼此分开。',pl:'两个子细胞由新的细胞壁隔开，仍然连在一起。'},
+];
+const mitPhase=t=>{for(let i=MPH.length-1;i>=0;i--)if(t>=MPH[i].t0)return i;return 0;};
+/* per-cell counts along the timeline */
+const MIT_SERIES=[
+  {k:'dna',n:'核 DNA 分子',col:'#338ced',f:t=>t<0.5?4:t<1.2?4+4*(t-0.5)/0.7:t<5.3?8:4},
+  {k:'chr',n:'染色体',col:'#e76624',f:t=>t<3.38?4:t<5.3?8:4},
+  {k:'ctd',n:'染色单体',col:'#00a888',f:t=>t<0.5?0:t<1.2?8*(t-0.5)/0.7:t<3.38?8:0},
+];
+const MIT={t:0,playing:true,speed:1,view:MOB.matches?'animal':'both',labels:true,cells:{},phase:-1,ui:false};
+
+const SEG=40,RAD=8;
+function tubeMesh(col){const n=SEG*RAD,pos=new Float32Array(n*3),nor=new Float32Array(n*3),idx=[];
+  for(let i=0;i<SEG-1;i++)for(let j=0;j<RAD;j++){const a=i*RAD+j,b=i*RAD+(j+1)%RAD,c=a+RAD,d=b+RAD;idx.push(a,b,c,b,d,c);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setIndex(idx);
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:0.42,emissive:col,emissiveIntensity:0.32}));m.frustumCulled=false;return m;}
+const tT=new THREE.Vector3(),tN=new THREE.Vector3(),tB=new THREE.Vector3();
+function setTube(mesh,pts,rads){const P=mesh.geometry.attributes.position.array,N=mesh.geometry.attributes.normal.array;tN.set(0,0,1);
+  for(let i=0;i<SEG;i++){tT.copy(pts[Math.min(SEG-1,i+1)]).sub(pts[Math.max(0,i-1)]).normalize();tN.addScaledVector(tT,-tN.dot(tT));if(tN.lengthSq()<1e-6)tN.set(tT.y,-tT.x,0);tN.normalize();tB.crossVectors(tT,tN);
+    for(let j=0;j<RAD;j++){const a=j/RAD*TAU,c=Math.cos(a),s=Math.sin(a),k=(i*RAD+j)*3,nx=tN.x*c+tB.x*s,ny=tN.y*c+tB.y*s,nz=tN.z*c+tB.z*s,r=rads[i],p=pts[i];
+      N[k]=nx;N[k+1]=ny;N[k+2]=nz;P[k]=p.x+nx*r;P[k+1]=p.y+ny*r;P[k+2]=p.z+nz*r;}}
+  mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.attributes.normal.needsUpdate=true;}
+/* a random but smooth thread of chromatin inside a ball */
+function threadPath(cx,R){const ctl=[];let p=V3(...inBall()).multiplyScalar(0.7);for(let i=0;i<9;i++){ctl.push(p.clone().multiplyScalar(R).add(V3(cx,0,0)));
+    const q=V3(...inBall()).multiplyScalar(0.95);p=p.clone().lerp(q,0.75);}
+  const c=new THREE.CatmullRomCurve3(ctl);const out=[];for(let i=0;i<SEG;i++)out.push(c.getPoint(i/(SEG-1)));return out;}
+/* two pairs: a long and a short one, one of each from each parent. Order top to bottom on the metaphase plate. */
+const CHR=[{L:1.26,cen:0,col:'#ff6f61',y:1.62,z:0.32},{L:0.84,cen:-0.3,col:'#4fa8ff',y:0.52,z:-0.38},{L:1.26,cen:0,col:'#4fa8ff',y:-0.55,z:0.36},{L:0.84,cen:-0.3,col:'#ff6f61',y:-1.62,z:-0.3}];
+
+function memMesh(color,op,o){const m=RM(color,op,o);return m;}
+function fadeRM(mesh,a){const m=mesh.material,r=m.userData.rim,k=m.userData.f0||(m.userData.f0=[m.opacity,r.rimStr.value,r.rimAlpha.value]);m.opacity=k[0]*a;r.rimStr.value=k[1]*a;r.rimAlpha.value=k[2]*a;mesh.visible=a>0.02;}
+/* the animal cell outline is a surface of revolution that pinches in two */
+function animalProfile(t){const e=sm(3.4,4.3,t),f=sm(4.2,5.2,t),round=sm(5.15,5.5,t),apart=sm(5.45,5.95,t);
+  const Lp=lerp(3.0,3.7,e),R=lerp(3.0,2.72,e),Rd=2.4,d=lerp(2.4,2.85,apart),L=lerp(Lp,d+Rd,round);
+  return {L,d,inner:Math.max(0,d-Rd)*sm(0.6,1,round),r:x=>{const base=R*Math.sqrt(Math.max(0,1-Math.pow(x/(L||1),2)))*(1-f*Math.exp(-Math.pow(x/0.85,2)));
+    if(round<=0)return base;const q=Math.abs(x)-d;return lerp(base,Math.sqrt(Math.max(0,Rd*Rd-q*q)),round);}};}
+const MNH=36,MNX=2*MNH+1,MNA=48;
+function latheDyn(mat){const pos=new Float32Array((MNX+1)*(MNA+1)*3),idx=[];
+  for(let i=0;i<MNX;i++)for(let j=0;j<MNA;j++){const a=i*(MNA+1)+j,b=a+1,c=a+MNA+1,d=c+1;idx.push(a,b,c,b,d,c);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);const m=new THREE.Mesh(g,mat);m.frustumCulled=false;return m;}
+function setLathe(mesh,prof){const P=mesh.geometry.attributes.position.array;let k=0;
+  /* two halves, each sampled densely at both ends, so separated daughters close as round caps */
+  for(let i=0;i<=MNX;i++){const left=i<=MNH,u=left?1-i/MNH:(i-MNH-1)/MNH,x=(left?-1:1)*(prof.inner+(prof.L-prof.inner)*(1-Math.cos(Math.PI*u))/2),r=prof.r(x);for(let j=0;j<=MNA;j++){const a=j/MNA*TAU;P[k++]=x;P[k++]=r*Math.cos(a);P[k++]=r*Math.sin(a);}}
+  mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.computeVertexNormals();}
+function fiberMesh(mat){const m=new THREE.Mesh(GCy,mat);m.frustumCulled=false;return m;}
+const fDir=new THREE.Vector3();
+function setFiber(m,a,b,r){fDir.copy(b).sub(a);const len=fDir.length();if(len<0.02){m.visible=false;return;}m.visible=true;m.position.copy(a).addScaledVector(fDir,0.5);m.scale.set(r,len,r);m.quaternion.setFromUnitVectors(Y_UP,fDir.divideScalar(len));}
+function dotCloud(list,color,size,op){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(list,3));g.userData.own=true;
+  const p=new THREE.Points(g,new THREE.PointsMaterial({map:DOT,color,size,transparent:true,opacity:op,depthWrite:false}));p.frustumCulled=false;return p;}
+
+function mitBuild(plant){
+  const sc=altScene(),S={plant,scene:sc,cam:new THREE.PerspectiveCamera(36,1,0.05,300),anchors:{},rect:{x:0,y:0,w:1,h:1}};
+  const add=o=>{sc.add(o);return o;},anchor=name=>S.anchors[name]=mk(sc,0,0,0);
+  /* cell outline */
+  if(plant){
+    add(new THREE.Mesh(Object.assign(superGeo(3.55,2.85,1.95,9,64),{userData:{own:true}}),RM('#8fd06a',0.13,{rim:'#dcffb4',rimStr:0.95,rimAlpha:0.6,rough:0.3})));
+    add(new THREE.Mesh(Object.assign(superGeo(3.4,2.71,1.82,9,64),{userData:{own:true}}),RM('#5fd6c0',0.07,{rim:'#bfffee',rimStr:0.6,rimAlpha:0.3})));
+  }else{S.mem=add(latheDyn(RM('#4fd0bd',0.13,{rim:'#c8fff2',rimStr:0.95,rimAlpha:0.55,rough:0.25})));}
+  /* ribosomes and mitochondria are shared out between the two halves */
+  S.halves=[-1,1].map(sx=>{const g=add(new THREE.Group()),dots=[];
+    for(let i=0;i<150;i++){const u=inBall();const x=sx*(0.15+Math.abs(u[0])*(plant?2.9:2.3)),y=u[1]*(plant?2.4:2.4),z=u[2]*(plant?1.6:2.3);if(!plant&&(x*x+y*y+z*z>7.6||(Math.abs(x)-2.07)**2+y*y+z*z>5.3))continue;dots.push(x,y,z);}
+    g.add(dotCloud(dots,'#bfe9df',0.07,0.45));
+    const o=new Bake(),inn=new Bake(),spots=plant?[[2.75,1.7,0.5],[1.2,2.15,-0.7],[2.85,-1.2,-0.6],[1.6,-2.15,0.6],[2.9,0.3,0.9]]:[[1.9,1.5,0.6],[1.25,1.55,-0.9],[2.2,-1.1,-0.9],[1.25,-1.6,0.8],[2.0,0.9,1.35]];
+    for(const p of spots){const M4=mx(V3(sx*p[0],p[1],p[2]),0.52,qRnd());o.add(MITO_OUT,M4,'#ff9a5c');inn.add(MITO_IN,M4,'#ffe2b4');}
+    const i1=new THREE.Mesh(inn.geo(),OM({glow:0.3})),o1=new THREE.Mesh(o.geo(),OM({op:0.45,glow:0.18,edge:0.5}));g.add(i1,o1);return g;});
+  /* nucleus, before and after */
+  const env=(r,x)=>{const m=add(new THREE.Mesh(GSh,RM('#9a82ff',0.15,{rim:'#dcd2ff',rimStr:0.95,rimAlpha:0.55,rough:0.3})));m.scale.setScalar(r);m.position.x=x;return m;};
+  S.env=env(1.62,0);S.envD=[env(1.12,-2.05),env(1.12,2.05)];
+  const nuo=(r,x,y)=>{const m=add(new THREE.Mesh(GS,new THREE.MeshStandardMaterial({color:'#7c5ae0',emissive:'#4a2fa0',emissiveIntensity:0.6,transparent:true,opacity:0.9,depthWrite:false})));m.scale.setScalar(r);m.position.set(x,y,0.15);m.userData.r=r;return m;};
+  S.nuo=nuo(0.4,0.45,0.4);S.nuoD=[nuo(0.26,-1.9,0.3),nuo(0.26,2.25,0.3)];
+  const shards=new Bake(),disc=new THREE.CircleGeometry(0.17,7);for(const u of fibSphere(46)){const n=V3(...u);shards.add(disc,mx(n.clone().multiplyScalar(1.62),1,qTo(Z_AX,n)),'#c4b4ff');}disc.dispose();
+  S.shards=add(new THREE.Mesh(shards.geo(),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})));
+  /* chromosomes: two sister chromatids each */
+  S.chr=CHR.map((d,i)=>{const th=threadPath(0,1.3),off=V3(...inBall()).normalize().multiplyScalar(0.075);
+    const c={d,scatter:V3((i%2?0.35:-0.35)+rand(-0.2,0.2),(1.5-i)*0.6+rand(-0.15,0.15),rand(-0.4,0.4)),u0:V3(rand(-0.8,0.8),1,rand(-0.6,0.6)).normalize(),x0:V3(1,rand(-0.6,0.6),rand(-0.6,0.6)).normalize(),u1:V3(0.02*(i-1.5),1,0.16*(i%2?1:-1)).normalize(),sis:[]};
+    for(const sx of [-1,1]){const inter=th.map((p,k)=>sx<0?p:p.clone().add(off).add(V3(0,Math.sin(k*0.7)*0.02,Math.cos(k*0.55)*0.02)));
+      c.sis.push({sx,mesh:add(tubeMesh(d.col)),inter,late:threadPath(sx*2.05,0.92),pts:Array.from({length:SEG},()=>V3(0,0,0)),rads:new Float32Array(SEG),cen:V3(0,0,0),kin:add(new THREE.Mesh(GS,new THREE.MeshStandardMaterial({color:'#ffe27a',emissive:'#8a6a10',emissiveIntensity:0.6})))});}
+    return c;});
+  /* spindle */
+  S.fmat=new THREE.MeshBasicMaterial({color:'#ffe6a0',transparent:true,opacity:0.6,depthWrite:false});
+  S.kf=[];for(const c of S.chr)for(const s of c.sis)for(const k of [-1,1])S.kf.push({s,k,m:add(fiberMesh(S.fmat))});
+  S.pf=[];for(let i=0;i<10;i++){const sx=i%2?1:-1,a=(i>>1)/5*TAU+0.5*sx;S.pf.push({sx,y:Math.cos(a)*(1.1+(i%3)*0.45),z:Math.sin(a)*1.25,m:add(fiberMesh(S.fmat))});}
+  if(!plant){S.cent=[0,1].map(()=>{const g=add(new THREE.Group()),mat=new THREE.MeshStandardMaterial({color:'#ffd166',emissive:'#8a5a00',emissiveIntensity:0.6});
+      const geo=capsuleGeo(0.085,0.42,10);geo.userData.own=true;const a=new THREE.Mesh(geo,mat),b=new THREE.Mesh(geo,mat);b.rotation.set(0.6,0,Math.PI/2);b.position.set(-0.25,0.27,0);g.add(a,b);
+      const rays=[];for(const u of fibSphere(20)){rays.push(u[0]*0.28,u[1]*0.28,u[2]*0.28,u[0]*1.05,u[1]*1.05,u[2]*1.05);}
+      const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rays,3));rg.userData.own=true;
+      const l=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:'#ffe6a0',transparent:true,opacity:0,depthWrite:false}));g.add(l);return {g,rays:l};});}
+  /* equatorial plane marker (an imaginary plane, drawn dashed) */
+  const ring=[];for(let i=0;i<=80;i++){const a=i/80*TAU;ring.push(V3(0,Math.cos(a)*2.42,Math.sin(a)*1.6));}
+  const rg=new THREE.BufferGeometry().setFromPoints(ring);rg.userData.own=true;S.eq=add(new THREE.Line(rg,new THREE.LineDashedMaterial({color:'#bfffee',dashSize:0.16,gapSize:0.12,transparent:true,opacity:0,depthWrite:false})));S.eq.computeLineDistances();
+  if(plant){
+    S.vesicles=[0,1,2].map(b=>{const bk=new Bake();for(let i=0;i<26;i++){const y=rand(-1,1),z=rand(-1,1);bk.add(GSs,mx(V3(rand(-0.16,0.16),y*lerp(0.8,2.5,b/2),z*lerp(0.6,1.65,b/2)),rand(0.06,0.11)),'#d8ffa8');}
+      return add(new THREE.Mesh(bk.geo(),OM({op:0.9,glow:0.35})));});
+    const pg=superGeo(0.085,1,1,10,48);pg.userData.own=true;S.plate=add(new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:'#a8e07c',emissive:'#4a7a30',emissiveIntensity:0.55,transparent:true,opacity:0.82,roughness:0.5})));
+    const gb=new Bake();for(const p of [[-0.95,2.05,0.5],[1.0,-2.1,0.5]])gb.add(GOLGI,mx(V3(...p),0.34,qTo(Y_UP,V3(-p[0],-p[1],0))),null);S.golgi=add(new THREE.Mesh(gb.geo(),OM({glow:0.25,side:THREE.DoubleSide})));
+  }
+  for(const n of ['mem','env','nuo','thread','chrom','kin','eq','fiber','cent','furrow','nucD','dA','dB'])anchor(n);
+  return S;
+}
+const mv=new THREE.Vector3(),mU=new THREE.Vector3(),mX=new THREE.Vector3(),mC=new THREE.Vector3(),pA=new THREE.Vector3(),pB=new THREE.Vector3();
+function mitPose(S,t){
+  const plant=S.plant,cond=sm(1.6,2.45,t)*(1-sm(4.3,5.15,t)),align=sm(2.25,2.85,t),sep=sm(3.38,4.15,t),bend=sm(3.38,3.62,t),rep=sm(0.5,1.2,t);
+  const prof=plant?null:animalProfile(t),shift=plant?0:sm(5.15,5.95,t)*0.78,late=t>=3.3;
+  if(!plant)setLathe(S.mem,prof);
+  S.halves[0].position.x=-shift;S.halves[1].position.x=shift;
+  /* chromosomes */
+  for(const c of S.chr){const d=c.d;
+    mC.copy(c.scatter);mv.set(0,d.y,d.z);mC.lerp(mv,align);
+    mU.copy(c.u0).lerp(c.u1,align).normalize();mX.copy(c.x0).lerp(X_AX,align);mX.addScaledVector(mU,-mX.dot(mU)).normalize();
+    for(const s of c.sis){const sx=s.sx,base=late?s.late:s.inter,cx=sx*2.05*sep,cy=mC.y*(1-0.45*sep),cz=mC.z*(1-0.45*sep),beta=1.08*bend,ox=late?sx*shift:0;
+      s.cen.set(mC.x+cx+mX.x*sx*0.075*(1-sep),cy+mX.y*sx*0.075*(1-sep),cz+mX.z*sx*0.075*(1-sep));
+      const R=0.135;
+      for(let k=0;k<SEG;k++){const u=k/(SEG-1)*2-1,du=u-d.cen,len=du*d.L*0.5,al=Math.abs(du);
+        const q=s.pts[k],splay=(0.045+0.105*al)*(1-bend)*sx;
+        q.set(s.cen.x+mU.x*len*Math.cos(beta)-sx*Math.abs(len)*Math.sin(beta)+mX.x*splay*(1-sep),s.cen.y+mU.y*len*Math.cos(beta)+mX.y*splay*(1-sep),s.cen.z+mU.z*len*Math.cos(beta)+mX.z*splay*(1-sep));
+        if(cond<1){const b=base[k];q.set(lerp(b.x,q.x,cond),lerp(b.y,q.y,cond),lerp(b.z,q.z,cond));}
+        q.x+=ox;
+        const pinch=1-0.5*Math.exp(-Math.pow(du/0.13,2)),end=Math.abs(u)>0.86?Math.sqrt(Math.max(0.02,1-Math.pow((Math.abs(u)-0.86)/0.14,2))):1;
+        let r=lerp(0.03,R*pinch,cond)*end;
+        if(sx>0&&t<1.3)r*=clamp((rep*1.25-k/(SEG-1))*6,0,1);
+        s.rads[k]=r;}
+      s.cen.x+=ox;setTube(s.mesh,s.pts,s.rads);
+      s.kin.position.copy(s.cen);s.kin.scale.setScalar(0.085*cond);s.kin.visible=cond>0.5;}
+  }
+  /* nucleus */
+  const old=1-sm(1.9,2.35,t),neo=sm(4.45,5.1,t);
+  fadeRM(S.env,old);S.env.scale.setScalar(1.62*(1+0.06*sm(1.9,2.35,t)));
+  S.envD.forEach((m,i)=>{fadeRM(m,neo);m.position.x=(i?1:-1)*(2.05+shift);m.scale.setScalar(1.12*(0.8+0.2*neo));});
+  const sh=sm(1.85,2.1,t)*(1-sm(2.2,2.6,t));S.shards.material.opacity=sh*0.75;S.shards.visible=sh>0.02;S.shards.scale.setScalar(1+0.28*sm(1.9,2.6,t));
+  const nu=1-sm(1.7,2.1,t);S.nuo.visible=nu>0.02;S.nuo.scale.setScalar(S.nuo.userData.r*nu);
+  S.nuoD.forEach((m,i)=>{const k=sm(4.7,5.2,t);m.visible=k>0.02;m.scale.setScalar(m.userData.r*k);m.position.x=(i?2.25+shift:-1.9-shift);});
+  /* poles and spindle */
+  const poleX=plant?3.05:2.7+0.35*sm(3.4,4.3,t),grow=sm(1.9,2.55,t),gone=1-sm(4.25,4.7,t);
+  S.fmat.opacity=0.6*gone*sm(1.85,2.05,t);
+  for(const f of S.kf){const sx=f.s.sx;pA.set(sx*poleX,plant?f.s.cen.y*0.4+f.k*0.12:0,plant?f.s.cen.z*0.4+f.k*0.1:0);pB.copy(f.s.cen);pB.y+=f.k*0.045;pB.lerpVectors(pA,pB,grow);
+    if(gone>0.01&&t>1.85)setFiber(f.m,pA,pB,0.013);else f.m.visible=false;}
+  for(const f of S.pf){pA.set(f.sx*poleX,plant?f.y*0.45:0,plant?f.z*0.45:0);pB.set(-f.sx*0.55,f.y,f.z);pB.lerpVectors(pA,pB,grow);
+    if(gone>0.01&&t>1.85)setFiber(f.m,pA,pB,0.009);else f.m.visible=false;}
+  if(!plant){const born=sm(0.5,1.2,t),m=sm(1.6,2.45,t),back=sm(4.5,5.2,t);
+    S.cent.forEach((c,i)=>{const sx=i?1:-1,ang=lerp(Math.PI/2+(i?-0.17:0.17),i?0:Math.PI,m),r=lerp(1.98,poleX,m);
+      c.g.position.set(Math.cos(ang)*r,Math.sin(ang)*r,0.45*(1-m));
+      if(late){c.g.position.x+=sx*shift;c.g.position.lerp(mv.set(sx*(2.05+shift),1.38,0.35),back);}
+      c.g.scale.setScalar(i?Math.max(0.001,born):1);c.rays.material.opacity=0.75*sm(1.75,2.2,t)*(1-sm(4.0,4.5,t));});}
+  S.eq.material.opacity=0.55*sm(2.55,2.85,t)*(1-sm(3.38,3.6,t));S.eq.visible=S.eq.material.opacity>0.02;
+  if(plant){const fuse=sm(4.55,5.35,t);
+    S.vesicles.forEach((v,i)=>{const a=sm(4.2+i*0.17,4.4+i*0.17,t)*(1-sm(4.75+i*0.2,5.05+i*0.2,t));v.visible=a>0.02;v.material.opacity=0.9*a;});
+    S.plate.visible=fuse>0.02;S.plate.scale.set(1,lerp(0.3,2.72,fuse),lerp(0.25,1.82,fuse));
+    const gk=sm(3.9,4.4,t)*(1-sm(5.35,5.8,t));S.golgi.visible=gk>0.02;S.golgi.material.opacity=gk;S.golgi.material.transparent=true;}
+  /* label anchors */
+  const A=S.anchors,top=plant?2.72:prof.r(-1.7);
+  A.mem.position.set(-1.9,top*0.98,0);A.env.position.set(-1.12,1.14,0);A.nuo.position.copy(S.nuo.position);
+  A.thread.position.copy(S.chr[2].sis[0].pts[10]);A.chrom.position.copy(S.chr[0].sis[1].pts[SEG-4]);A.kin.position.copy(S.chr[2].sis[0].cen);
+  A.eq.position.set(0,-2.42,0);A.fiber.position.set(lerp(poleX,S.chr[3].sis[1].cen.x,0.45),lerp(plant?S.chr[3].sis[1].cen.y*0.4:0,S.chr[3].sis[1].cen.y,0.45),0);
+  if(!plant)A.cent.position.copy(S.cent[1].g.position);
+  A.furrow.position.set(0,plant?-lerp(0.3,2.72,sm(4.55,5.35,t)):-prof.r(0),0);A.nucD.position.set(2.05+shift,-1.05,0);
+  A.dA.position.set(-(2.05+shift),plant?1.9:1.7,0);A.dB.position.set(2.05+shift,plant?1.9:1.7,0);
+}
+/* which labels each stage shows: [anchor, text, dx, dy] */
+function mitLabels(ph,plant){const P=plant;return [
+  [['env','核膜',-52,-44],['nuo','核仁',56,-52],['thread','染色质（细丝状）',-44,58],P?['mem','细胞壁',0,-20]:['cent','中心体',52,-30]],
+  [['chrom','染色体',70,42],P?['fiber','纺锤丝',-10,66]:['cent','中心体与星射线',-20,-44],['env','核膜逐渐消失',-60,-40]],
+  [['kin','着丝粒',-78,26],['eq','赤道板（假想平面）',-46,30],['fiber','纺锤丝',52,46]],
+  [['chrom','子染色体',44,-52],['fiber','纺锤丝',30,58]],
+  [['furrow',P?'细胞板':'细胞膜向内凹陷',0,40],['nucD','子细胞核',34,48]],
+  [['dA','子细胞',-14,-46],['dB','子细胞',14,-46]].concat(P?[['furrow','新的细胞壁',0,34]]:[]),
+][ph];}
+
+function mitSetView(v){MIT.view=v;
+  altOv.innerHTML='';
+  const list=v==='both'?['animal','plant']:[v];
+  for(const k of list){const S=MIT.cells[k]||(MIT.cells[k]=mitBuild(k==='plant'));
+    const el=document.createElement('div');el.className='pane';el.innerHTML=`<div class="pchip">${k==='plant'?'植物细胞<small>根尖分生区</small>':'动物细胞'}</div><svg></svg>`;altOv.appendChild(el);S.el=el;S.rect={x:0,y:0,w:0,h:0};S.lbls=[];S.lph=-1;}
+  MIT.shown=list.map(k=>MIT.cells[k]);
+  altPanel.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
+function mitMakeLabels(S,ph){for(const l of S.lbls){l.el.remove();l.line.remove();}S.lbls=[];S.lph=ph;
+  for(const [a,text,dx,dy] of mitLabels(ph,S.plant)){const el=document.createElement('div');el.className='plbl';el.innerHTML='<span></span>';el.firstChild.textContent=text;S.el.appendChild(el);
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');S.el.querySelector('svg').appendChild(line);S.lbls.push({el,line,a:S.anchors[a],dx,dy});}}
+function mitPhaseCard(ph){const P=MPH[ph];
+  $('#mCard').innerHTML=`<h3>${P.n}<small>${ph+1} / ${MPH.length}</small></h3><p>${P.d}</p>`+(P.an?`<p class="who a"><b>动物细胞</b>${P.an}</p>`:'')+(P.pl?`<p class="who p"><b>植物细胞</b>${P.pl}</p>`:'');
+  document.querySelectorAll('#mitBar .mph button').forEach((b,i)=>b.classList.toggle('on',i===ph));}
+function mitCounts(t){
+  for(const s of MIT_SERIES){const v=s.f(t),el=document.getElementById('mc-'+s.k);if(!el)continue;
+    el.querySelector('b').textContent=t>=0.5&&t<1.2&&s.k!=='chr'?(s.k==='dna'?'4→8':'0→8'):Math.round(v);
+    const x=(t/MIT_END*300).toFixed(1);const c=el.querySelector('.cur');c.setAttribute('x1',x);c.setAttribute('x2',x);}
+  const w=$('#mWhose');if(w)w.textContent=t>=5.3?'（每个子细胞）':t>=4.2?'（细胞质尚未分开，整个细胞）':'（一个细胞）';
+}
+function mitSpark(s){let d='';for(let i=0;i<=600;i++){const t=i/100,x=(t/MIT_END*300).toFixed(1),y=(32-s.f(t)/8*28).toFixed(1);d+=(i?'L':'M')+x+' '+y;}
+  return `<div class="mc" id="mc-${s.k}"><span><i style="background:${s.col}"></i>${s.n}</span><svg viewBox="0 0 300 36" preserveAspectRatio="none" role="img" aria-label="${s.n}数量随时间变化">
+    <line class="ax" x1="0" y1="32" x2="300" y2="32"/><line class="gr" x1="0" y1="18" x2="300" y2="18"/><line class="gr" x1="0" y1="4" x2="300" y2="4"/><path d="${d}" stroke="${s.col}"/><line class="cur" x1="0" y1="0" x2="0" y2="36"/></svg><b></b></div>`;}
+function mitSeek(t,keep){MIT.t=clamp(t,0,MIT_END);if(!keep)MIT.playing=false;mitSyncUI(true);}
+function mitPlay(){if(!MIT.playing&&MIT.t>=MIT_END-0.01)MIT.t=0;MIT.playing=!MIT.playing;mitSyncUI();}
+function mitSyncUI(force){const r=$('#mRange');if(!r)return;if(force||MIT.playing)r.value=Math.round(MIT.t*100);
+  const b=$('#mPlay');const txt=MIT.playing?'⏸':'▶';if(b.textContent!==txt){b.textContent=txt;b.setAttribute('aria-label',MIT.playing?'暂停':'播放');}
+  const ph=mitPhase(MIT.t);if(ph!==MIT.phase){MIT.phase=ph;mitPhaseCard(ph);}mitCounts(MIT.t);}
+function mitEnter(){
+  altOrbit(1.36);MIT.t=0;MIT.playing=true;MIT.phase=-1;MIT.cells={};
+  HQ=!(MOB.matches||(navigator.hardwareConcurrency||8)<=4);
+  altPanel.innerHTML=`<h2 class="ah">有丝分裂</h2>
+    <div class="seg mview"><button data-v="animal">动物细胞</button><button data-v="plant">植物细胞</button><button data-v="both">并排对比</button></div>
+    <div id="mCard"></div>
+    <div class="sec">数量变化 <small id="mWhose"></small></div><div id="mCounts">${MIT_SERIES.map(mitSpark).join('')}</div>
+    <p class="hint">示意模型用 4 条染色体（长短各一对，红色来自父方，蓝色来自母方），人体细胞实际有 46 条。时间长短不代表各时期的真实比例。</p>
+    <button class="btn ${MIT.labels?'on':''}" id="mLab">标注</button>`;
+  altPanel.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>mitSetView(b.dataset.v));
+  $('#mLab').onclick=e=>{MIT.labels=!MIT.labels;e.currentTarget.classList.toggle('on',MIT.labels);};
+  altPanel.querySelectorAll('.mc svg').forEach(svg=>{const scrub=e=>{const r=svg.getBoundingClientRect();mitSeek((e.clientX-r.left)/r.width*MIT_END);};
+    svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);scrub(e);};svg.onpointermove=e=>{if(e.buttons)scrub(e);};});
+  mitSetView(MIT.view);mitSyncUI(true);
+}
+function mitLeave(){for(const k in MIT.cells){const S=MIT.cells[k];S.scene.traverse(o=>{if(o.geometry&&(o.geometry.userData.own||o.isMesh&&o.geometry.attributes.position&&o.geometry!==GS&&o.geometry!==GSs&&o.geometry!==GSh&&o.geometry!==GCy&&o.geometry!==MITO_OUT))o.geometry.dispose();if(o.material&&o.material.dispose)o.material.dispose();});}MIT.cells={};MIT.shown=[];}
+/* the timeline bar is static markup; wire it once */
+(function(){const bar=$('#mitBar');if(!bar)return;
+  bar.querySelector('.mph').innerHTML=MPH.map(p=>`<button style="flex-grow:${p.t1-p.t0}">${p.n}</button>`).join('');
+  bar.querySelectorAll('.mph button').forEach((b,i)=>b.onclick=e=>{mitSeek(MPH[i].at);if(e.detail)b.blur();});/* so the space bar goes back to play/pause after a mouse click */
+  $('#mPlay').onclick=mitPlay;$('#mRange').oninput=e=>mitSeek(+e.target.value/100);
+  $('#mSpd').querySelectorAll('button').forEach(b=>b.onclick=()=>{MIT.speed=+b.dataset.s;$('#mSpd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+})();
+function mitFrame(dtReal){
+  if(MIT.playing){MIT.t+=dtReal*0.34*MIT.speed;if(MIT.t>=MIT_END){MIT.t=MIT_END;MIT.playing=false;}mitSyncUI();}
+  const t=MIT.t,ph=mitPhase(t),rects=altRects(MIT.shown.length),z=altZoom(),tn=Math.tan(36*Math.PI/360),views=[];
+  MIT.shown.forEach((S,i)=>{const r=rects[i],a=r.w/r.h;mitPose(S,t);
+    const halfW=S.plant?3.75:lerp(3.3,5.5,sm(3.3,5.7,t)),halfH=S.plant?3.3:3.25;
+    aimCamera(S.cam,r,Math.max(halfW/(tn*a),halfH/(tn*0.84))*z+1,orbit.theta,orbit.phi,0,0,0);
+    if(S.rect.w!==r.w||S.rect.h!==r.h||S.rect.x!==r.x||S.rect.y!==r.y){S.rect=r;placePane(S.el,r);S.el.classList.toggle('below',i===1&&r.x===0);}
+    views.push({rect:r,scene:S.scene,cam:S.cam});});
+  altRender(views);
+  for(const S of MIT.shown){const r=S.rect;if(S.lph!==ph)mitMakeLabels(S,ph);
+    const small=r.w<520||r.h<300,k=small?0.62:1,max=small?3:4,used=[];
+    S.lbls.forEach((l,i)=>{const show=MIT.labels&&i<max;l.el.style.display=l.line.style.display=show?'':'none';if(!show)return;
+      S.scene.updateMatrixWorld();const p=toScreen(l.a,S.cam,r),w=l.el.firstChild.offsetWidth||70;
+      const x=clamp(p.x+l.dx*k,w/2+4,r.w-w/2-4);let y=clamp(p.y+l.dy*k,40,r.h-8);
+      for(const q of used)if(Math.abs(q.y-y)<23&&Math.abs(q.x-x)<(q.w+w)/2+4)y=q.y+24<=r.h-8?q.y+24:q.y-24;
+      used.push({x,y,w});
+      l.el.style.transform=`translate(${x}px,${y}px)`;l.line.setAttribute('x1',p.x);l.line.setAttribute('y1',p.y);l.line.setAttribute('x2',x);l.line.setAttribute('y2',y-8);});}
+}
 
 /* ================= main loop ================= */
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -2489,7 +2994,7 @@ function tick(now){const rawDt=(now-last)/1000;const dtReal=Math.min(0.05,Math.m
     c.group.position.set(v.x,c.def.groundY!=null?c.def.groundY:Y_CELL+(c.def.static?0:Math.sin(simTime*1.3+c.id)*0.05),v.z);if(!c.def.noRotate)c.group.rotation.y=-v.h;if(c.def.pose)c.def.pose(c,simTime);}
   renderFoods();renderDye();detailFrame(dt);
   if(selected&&!selected.removed&&!closeup){selected.visCenter(tmpV);selRing.visible=true;selRing.position.set(tmpV.x,0.18,tmpV.z);selRing.scale.setScalar((selected.def.pickR||selected.radius*1.25)*1.45*(1+Math.sin(now/300)*0.04));}else selRing.visible=false;
-  updateCamera(dtReal);fadeDevices(dtReal);renderer.render(scene,camera);updateLabels(dtReal);updateCallouts();
+  updateCamera(dtReal);fadeDevices(dtReal);if(mode==='cmp')cmpFrame(dtReal,dt);else if(mode==='mit')mitFrame(dtReal);else renderer.render(scene,camera);updateLabels(dtReal);updateCallouts();
   selTick+=dtReal;if(selTick>0.2){selTick=0;updateSelCard(false);$('#count').textContent=`细胞 ${cells.length} · 试剂 ${sources.length} · t=${simTime.toFixed(0)}s`;}
   hudTick+=dtReal;if(closeup&&(hudTick>0.25||hudDirty)){hudTick=0;updateHUD();}
   if(frameNo%2===0)drawTrace();
@@ -2532,7 +3037,7 @@ const onMob=()=>{placeHud();if(!MOB.matches&&$('#app').dataset.t!=='lib')setTab(
 if(MOB.addEventListener)MOB.addEventListener('change',onMob);else if(MOB.addListener)MOB.addListener(onMob);
 placeHud();
 requestAnimationFrame(tick);
-window.__lab={get cells(){return cells;},enterSpecimen,specApply,leaveSpecimen,get mode(){return mode;},get specCell(){return specCell;},get sources(){return sources;},startExp,addSource,spawnCell,select,openDetail,enterCloseup,exitCloseup,discovered,get simTime(){return simTime;},setSpeed,get pr(){return pr;},renderer,camera,focusStruct,get detail(){return detailCell&&detailCell.detail;},get closeup(){return closeup;},orbit};
+window.__lab={altEnter,altLeave,cmpSelect,CMP,MIT,mitSeek,mitSetView,mitPlay,get cells(){return cells;},enterSpecimen,specApply,leaveSpecimen,get mode(){return mode;},get specCell(){return specCell;},get sources(){return sources;},startExp,addSource,spawnCell,select,openDetail,enterCloseup,exitCloseup,discovered,get simTime(){return simTime;},setSpeed,get pr(){return pr;},renderer,camera,focusStruct,get detail(){return detailCell&&detailCell.detail;},get closeup(){return closeup;},orbit};
 })();
 </script>
 </body>
