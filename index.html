@@ -48,6 +48,13 @@ header p{color:#b9a98f;margin-top:10px;font-size:14px;letter-spacing:2px}
 .log li b{display:none}
 .lnone{color:#8a7a62;font-size:13px;margin-top:10px}.lnone[hidden]{display:none}
 .log .more{margin-top:12px;font-family:inherit;font-size:13px;padding:6px 14px;border:2px solid #4a3a2a;background:#16110d;color:#b9a98f;cursor:pointer}
+.igw{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.igw[hidden]{display:none}
+.ig{background:#241b14;border:3px solid #ffd166;box-shadow:0 6px 0 #0c0805;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:20px 20px 16px;position:relative;color:#f3ead8}
+.ig h4{font-size:20px;color:#ffd166;margin-bottom:8px}.ig .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#b9a98f;font-size:20px;cursor:pointer}
+.ig .cur{font-size:13px;color:#b9a98f}.ig .cur b{color:#f3ead8}
+.ig ol{margin:12px 0 4px 22px;font-size:15px;line-height:1.7}.ig ol li{margin-bottom:6px}
+.ig .oth{font-size:12px;color:#8a7a62;margin-top:12px;border-top:1px dashed #4a3a2a;padding-top:10px}
+.igk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.igk button{font-family:inherit;font-size:12px;padding:5px 9px;border:1px solid #4a3a2a;background:#16110d;color:#b9a98f;cursor:pointer;text-align:left}
 .ins{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#ffd166;color:#16110d;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 4px 0 #a8802a,0 10px 30px rgba(0,0,0,.5);max-width:92vw;z-index:9}
 .ins[hidden]{display:none}
 main{max-width:980px;margin:0 auto;display:grid;gap:26px}
@@ -219,6 +226,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <h3>更新日志</h3>
   <div class="ltabs" id="logTabs"></div>
   <ul id="logList">
+    <li><time>12-24</time><b class="lweb">网站</b><span>“装到手机桌面”改成分浏览器的详细步骤</span></li>
     <li><time>12-24</time><b class="lcell">细胞实验室</b><span>新增对比观察和有丝分裂两个模式</span></li>
     <li><time>12-24</time><b class="lsea">迷茫蓝海</b><span>v2.63 二十多种生物逐像素手绘重画；石壁深处有试炼房间和三种大怪，打败拿钥匙开宝箱；遗迹布局各不相同；洞穴允许被封住</span></li>
     <li><time>12-24</time><b class="lsword">造剑</b><span>生命之树技能改为萌芽：种下小树，不被打死就一直长</span></li>
@@ -345,13 +353,34 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});
 addEventListener('appinstalled',()=>{insB.hidden=true;show('装好了！去桌面找“我不要写作业”吧');});
 function show(t){tip.textContent=t;tip.hidden=false;clearTimeout(tt);tt=setTimeout(()=>tip.hidden=true,7000);}
 tip.onclick=()=>tip.hidden=true;
+const IG={
+ ios:['iPhone / iPad 自带 Safari',['点屏幕底部的“分享”按钮 ⬆️（新版 iOS 先点右下角 ··· 再点“分享”）','往下滑，点“添加到主屏幕”','点右上角“添加”']],
+ iosc:['iPhone 上的 Chrome / Edge',['点地址栏右边的“分享”按钮 ⬆️','往下滑，点“添加到主屏幕”','点“添加”（如果没有这一项，请换用 Safari 打开）']],
+ wx:['微信 / QQ 里打开的',['微信、QQ 里装不了，先点右上角 ···','选“在浏览器打开”（iPhone 选“在 Safari 中打开”）','到浏览器里再点一次“📲 装到手机桌面”']],
+ chrome:['安卓 Chrome',['点右上角 ⋮','点“添加到主屏幕”或“安装应用”','在弹出的框里点“安装”']],
+ edgea:['安卓 Edge',['点底部的 ≡ 菜单','点“添加到手机”或“添加到主屏幕”','点“添加”']],
+ sam:['三星浏览器',['点底部的 ≡ 菜单','点“添加页面到” → “主屏幕”','点“添加”']],
+ cn:['华为 / 小米 / OPPO / vivo / UC / QQ / 夸克等手机浏览器',['点底部（或右上角）的 ≡ 菜单','找“添加到桌面”或“发送到桌面”（有的在“收藏”“工具箱”或“分享”里面）','如果点了没反应：到手机“设置 → 应用 → 这个浏览器 → 权限”，打开“桌面快捷方式”，再试一次']],
+ pc:['电脑 Chrome / Edge',['Chrome：点地址栏最右边的“安装”小图标；或者点右上角 ⋮ → “投放、保存和分享” → “安装页面为应用”','Edge：点右上角 ··· → “应用” → “将此站点作为应用安装”','装好后桌面和开始菜单里就有“我不要写作业”了']],
+ mac:['Mac Safari',['点菜单栏“文件” → “添加到程序坞”','点“添加”']],
+ other:['其他浏览器',['这个浏览器不支持安装，可以按 Ctrl+D 收藏本页','或者换用 Chrome / Edge 打开再装']]};
+function detect(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(/MicroMessenger|QQ\/|WeiBo|DingTalk|Feishu|Lark/i.test(u))return'wx';
+ if(ios)return/CriOS|EdgiOS|FxiOS/.test(u)?'iosc':'ios';
+ if(/Android/.test(u)){if(/SamsungBrowser/.test(u))return'sam';if(/EdgA/.test(u))return'edgea';
+  if(/HuaweiBrowser|HONORBrowser|MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|VivoBrowser|UCBrowser|MQQBrowser|Quark|baidu|SogouMobile|360/i.test(u))return'cn';
+  return/Chrome\//.test(u)?'chrome':'cn';}
+ if(/Edg\/|Chrome\//.test(u)&&!/OPR\//.test(u))return'pc';
+ if(/Macintosh/.test(u)&&/Safari/.test(u))return'mac';return'other';}
+const box=document.createElement('div');box.className='igw';box.hidden=true;document.body.appendChild(box);
+function guide(k){const[t,st]=IG[k];
+ box.innerHTML='<div class="ig"><button class="x" aria-label="关闭">✕</button><h4>📲 装到手机桌面</h4><p class="cur">你现在用的好像是：<b>'+t+'</b></p><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+  '<p class="oth">不是这个浏览器？选一下：</p><div class="igk">'+Object.keys(IG).filter(x=>x!==k).map(x=>'<button data-k="'+x+'">'+IG[x][0]+'</button>').join('')+'</div></div>';
+ box.hidden=false;box.querySelector('.x').onclick=()=>box.hidden=true;box.querySelectorAll('.igk button').forEach(b=>b.onclick=()=>guide(b.dataset.k));}
+box.onclick=e=>{if(e.target===box)box.hidden=true;};
 insB.onclick=async()=>{
- if(dp){dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;return;}
- const ua=navigator.userAgent;
- if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))show('用 Safari 打开本页 → 点底部的“分享”按钮 ⬆️ → 选“添加到主屏幕”');
- else if(/MicroMessenger|QQ\//.test(ua))show('先点右上角 ··· 选“在浏览器打开”，再到浏览器菜单里选“添加到主屏幕”');
- else if(/Android/.test(ua))show('点浏览器右上角菜单 ⋮ → 选“添加到主屏幕”或“安装应用”');
- else show('电脑上：点地址栏右边的“安装”图标，或浏览器菜单 → “安装此网站为应用”');};
+ if(dp){dp.prompt();let r=null;try{r=await dp.userChoice;}catch(e){}dp=null;if(r&&r.outcome==='accepted')return;}
+ guide(detect());};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 
