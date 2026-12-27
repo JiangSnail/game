@@ -58,7 +58,8 @@ function buildScript(){const html=fs.readFileSync(path.join(PUB,'online.html'),'
 const conns=new Map();let nextId=1;
 // 兑换码存在 gifts.json（只存码的哈希），每次兑换时重新读，改了不用重启
 function redeem(code){const h=require('crypto').createHash('sha256').update(code).digest('hex');let L=[];try{L=JSON.parse(fs.readFileSync(path.join(__dirname,'gifts.json'),'utf8'));}catch(e){}
- const g=Array.isArray(L)&&L.find(x=>x&&x.h===h);if(!g||qKvGet.get('gift:'+h))return null;qKvSet.run('gift:'+h,'1',Date.now());return g.items;}
+ const g=Array.isArray(L)&&L.find(x=>x&&x.h===h);if(!g)return null;// k：几种写法算同一个码，只能领一次
+ const ks=[...new Set([g.k||h,h])];if(ks.some(k=>qKvGet.get('gift:'+k)))return null;for(const k of ks)qKvSet.run('gift:'+k,'1',Date.now());return g.items;}
 const API={redeem,max:MAXP,pw:PASSWORD,deviceName(p){const r=qDGet.get(p);return r?r.name:null;},nameBound:n=>!!qDName.get(n),hasPlayer:n=>!!qPGet.get(n),bindDevice(p,n){qDNew.run(p,n,Date.now());},log:m=>log(m),seed:()=>{const s=process.env.WORLD_SEED;return s?(/^-?\d+$/.test(s)?(+s|0):[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),7)|0):(Math.random()*1e9)|0;},
  send(id,s){const ws=conns.get(id);if(ws&&ws.readyState===1)ws.send(s);},close(id){const ws=conns.get(id);if(ws)setTimeout(()=>{try{ws.close();}catch(e){}},200);},
  loadPlayer(name){const r=qPGet.get(name);if(!r)return null;let data=null;try{data=r.data?JSON.parse(r.data):null;}catch(e){}return {data};},

@@ -7,7 +7,7 @@ ach=function(){};achAdd=function(){};achUniq=function(){};achSave=function(){};t
 allGhosts=()=>{const a=[];for(const c of CL.values())if(c.R)a.push(c.R.p);return a;};
 achNear=function(id,x,y){for(const G of allGhosts())if(G&&Math.hypot(G.x-x,G.y-y)<700)netSendP(G,{t:'ach',id});};
 const PERSONAL=new Set(['init','give','hurt','slow','rev','po','full','err','ach','cr']);
-const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt']);
+const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt','sea']);
 function sendC(c,o){if(!c)return;let s;try{s=JSON.stringify(o);}catch(e){return;}SRV.send(c.id,s);}
 function bcastRaw(s,ex){for(const c of CL.values())if(c.R&&c!==ex)SRV.send(c.id,s);}
 function bcast(o,ex){let s;try{s=JSON.stringify(o);}catch(e){return;}bcastRaw(s,ex);}
@@ -72,8 +72,9 @@ function engMsg(id,str){const c=CL.get(id);if(!c)return;let o;try{o=JSON.parse(s
   switch(o.t){
    case 'hello':return;
    case 'gs':if(o.g&&Array.isArray(o.g.inv)){if(o.g.ch)c.ch=cleanChar(Object.assign({},o.g.ch,{name:c.name}));c.data=o.g;c.dirty=1;if(o.leave)engSavePlayer(c);}return;
-   case 'chat':if(typeof o.s==='string'&&o.s.trim()[0]==='#'){// 兑换码：补东西用，每个码只能用一次
-    const it=(SRV.redeem(o.s.trim())||[]).filter(([id,n])=>IT[id]&&n>0);if(!it.length)sendC(c,{t:'sg',m:'这个兑换码不对，或者已经用过了'});for(const [id,n] of it)sendC(c,{t:'give',id,n,msg:'兑换成功，东西已经放进背包'});if(it.length)SRV.log(c.name+' 用了兑换码');return;}
+   case 'chat':if(typeof o.s==='string'&&o.s.length<40){// 兑换码：补东西用，每个码只能用一次；带不带 # 都行
+    const tx=o.s.trim(),it=(SRV.redeem(tx)||[]).filter(([id,n])=>IT[id]&&n>0);for(const [id,n] of it)sendC(c,{t:'give',id,n,msg:'兑换成功，东西已经放进背包'});if(it.length){SRV.log(c.name+' 用了兑换码');return;}
+    if(tx[0]==='#'){sendC(c,{t:'sg',m:'这个兑换码不对，或者已经用过了'});return;}}
     if(typeof o.s==='string')bcast({t:'chat',s:o.s.slice(0,40),id:c.id,name:c.name},c);return;
    case 'acht':if(typeof o.id==='string')bcast({t:'acht',id:o.id,who:c.name},c);return;
    case 'pj':if(o.p&&typeof o.p==='object')projs.push(Object.assign(o.p,{mir:1,from:c.id}));return;
