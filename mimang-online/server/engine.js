@@ -7,7 +7,7 @@ ach=function(){};achAdd=function(){};achUniq=function(){};achSave=function(){};t
 allGhosts=()=>{const a=[];for(const c of CL.values())if(c.R)a.push(c.R.p);return a;};
 achNear=function(id,x,y){for(const G of allGhosts())if(G&&Math.hypot(G.x-x,G.y-y)<700)netSendP(G,{t:'ach',id});};
 const PERSONAL=new Set(['init','give','hurt','slow','rev','po','full','err','ach','cr']);
-const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt','sea','cvs','gw']);
+const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt','sea','cvs']);
 function sendC(c,o){if(!c)return;let s;try{s=JSON.stringify(o);}catch(e){return;}SRV.send(c.id,s);}
 function bcastRaw(s,ex){for(const c of CL.values())if(c.R&&c!==ex)SRV.send(c.id,s);}
 function bcast(o,ex){let s;try{s=JSON.stringify(o);}catch(e){return;}bcastRaw(s,ex);}
@@ -56,7 +56,7 @@ function engLogin(c,o){if(SRV.pw&&String(o.pw||'')!==SRV.pw){sendC(c,{t:'err',m:
  let x=SPX*TS+8,y=SPY*TS+12;if(data&&!data.dead&&typeof data.x==='number'){x=data.x;y=data.y;}
  const R=mkRemote(c.ch,x,y);R.id=c.id;R.name=name;R.cl=c;c.R=R;if(data&&typeof data.sx==='number'){R.p.sx=data.sx;R.p.sy=data.sy;}
  for(const bt of boats)if(!bt.bid)bt.bid='b'+(++NET.mid);
- sendC(c,{t:'init',cx:1,name,id:c.id,me:data,boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],furn:[...FURNS],ck:[...COOKING].map(([k,q])=>[k,q.id,q.t,q.dur]),quests:[...QUESTS],gdead:[...GDEAD],crops:[...CROPS],vills:[...VILLS],recp:[...RKNOWN],caulw:[...CAULW],flags:FLAGS,sw:SEAW,cvs:cvAll(),time,day,sx:SPX,sy:SPY,hx:x,hy:y});
+ sendC(c,{t:'init',cx:1,name,id:c.id,me:data,boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],furn:[...FURNS],ck:[...COOKING].map(([k,q])=>[k,q.id,q.t,q.dur]),quests:[...QUESTS],gdead:[...GDEAD],crops:[...CROPS],vills:[...VILLS],recp:[...RKNOWN],caulw:[...CAULW],flags:FLAGS,cvs:cvAll(),time,day,sx:SPX,sy:SPY,hx:x,hy:y});
  sendC(c,{t:'flag',a:FLAGS});if(EVT.k)sendC(c,{t:'ev',k:EVT.k});
  SRV.loginPlayer(name,!rec);bcast({t:'sg',m:name+' 进入了世界'},c);SRV.log(name+(rec?' 上线':' 第一次进入世界')+'（在线 '+online()+' 人）');}
 function engSavePlayer(c){if(!c.name||!c.data)return;c.dirty=0;try{SRV.savePlayer(c.name,c.data);}catch(e){SRV.log('保存玩家失败 '+c.name+': '+e.message);}}
