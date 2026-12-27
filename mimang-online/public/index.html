@@ -1823,8 +1823,8 @@ function trialTick(dt){TRIT-=dt;if(TRIT>0)return;TRIT=.4;eachPlayer(p=>{const tx
 const TRIALLOOT={n:'试炼',sp:['spider_charm','bat_charm','beetle_charm'],ex:[['ruby',3,6],['ag',3,6],['au',3,7],['cshard',3,6],['fe',4,8]]};
 // 矿石成堆：每 10 格最多一堆，挨着石壁，中间密、边上稀
 const ORC=9;let oreCache=new Map(),oreSeed=null;
-function orePile(gx,gy){if(oreSeed!==SEED){oreCache=new Map();oreSeed=SEED;}const k=gx+','+gy;if(oreCache.has(k))return oreCache.get(k);let r=null;if(oreCache.size>5000)oreCache.clear();{const x=gx*ORC+2+hsh(gx,gy,SEED+751)*(ORC-4),y=gy*ORC+2+hsh(gy,gx,SEED+752)*(ORC-4),X=Math.round(x),Y=Math.round(y);let w=0,o=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const q=cavKind(X+i,Y+j+CAVY);if(q>=3)w++;else if(q===0)o++;}
-  if(w>=2&&o>=4){const z=hsh(gx,gy,SEED+753),q=caveNear(X,Y,60),d=q?q[1]:70;r={x,y,r:2.3+hsh(gx,gy,SEED+754)*2+(d<14?.5:0),o:z<.3?10:z<.56?8:z<.78?9:d>24?(z<.9?63:11):10};}}
+function orePile(gx,gy){if(oreSeed!==SEED){oreCache=new Map();oreSeed=SEED;}const k=gx+','+gy;if(oreCache.has(k))return oreCache.get(k);let r=null;if(oreCache.size>5000)oreCache.clear();if(hsh(gx,gy,SEED+750)<.72){const x=gx*ORC+2+hsh(gx,gy,SEED+751)*(ORC-4),y=gy*ORC+2+hsh(gy,gx,SEED+752)*(ORC-4),X=Math.round(x),Y=Math.round(y);let w=0,o=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const q=cavKind(X+i,Y+j+CAVY);if(q>=3)w++;else if(q===0)o++;}
+  if(w>=2&&o>=4){const z=hsh(gx,gy,SEED+753),q=caveNear(X,Y,60),d=q?q[1]:70;r={x,y,r:2+hsh(gx,gy,SEED+754)*1.9+(d<14?.4:0),o:z<.3?10:z<.56?8:z<.78?9:d>24?(z<.9?63:11):10};}}
  oreCache.set(k,r);return r;}
 function oreAt(x,y){const gx=Math.floor(x/ORC),gy=Math.floor(y/ORC);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const p=orePile(gx+i,gy+j);if(!p)continue;const d=Math.hypot(x-p.x,(y-p.y)*1.15)/p.r;if(d>1.15)continue;const h=hsh(x,y,SEED+755);if(h<1.02-d*.62)return hsh(y,x,SEED+756)<.08?7:p.o;}return 0;}
 // 返回：0 空地 1 浅水 2 岩浆 3 岩壁 4 坚岩（铁镐以上）
