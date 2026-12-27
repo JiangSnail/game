@@ -226,7 +226,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <div class="ltabs" id="logTabs"></div>
   <ul id="logList">
     <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.86 标题字重画，去掉花哨的装饰</span></li>
-    <li><time>12-27</time><b class="lsword">造剑</b><span>首页画面里的东西换成游戏现在的物品</span></li>
+    <li><time>12-27</time><b class="lsword">造剑</b><span>首页画面里的东西和锤子换成游戏现在的样子</span></li>
     <li><time>12-27</time><b class="lweb">网站</b><span>主页换上《迷失旷野》的新画面：黄昏、篝火、小屋和赶路的旅人</span></li>
     <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.85 “迷茫蓝海”改名“迷失旷野”，标题字重新设计</span></li>
     <li><time>12-27</time><b class="lsword">造剑</b><span>地窖炸炉几率提到四成：五成成功、四成两件都碎、一成只毁材料</span></li>
@@ -523,6 +523,33 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
  const sheet=new Image();sheet.src='data:image/png;base64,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';const N=12;
  const P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
  let idx=0,n=-1,parts=[],flash=0,big=0;
+ /* 锤子：和游戏里锻刀台上的是同一把 */
+ const HSPR=(()=>{const m=new Map();const set=(u,v,c)=>m.set(u+','+v,c);
+ for(let u=-40;u<=26;u++){const gr=((u+40)%7===0);let a='#c28569',b='#b86f50',c='#733e39';if(gr){a='#b86f50';b='#733e39';c='#3e2731';}
+  if(u>=-16&&u<=-3){const k=(u+16)%3===0;a=k?'#3e2731':'#733e39';b=k?'#3e2731':'#733e39';c='#3e2731';}
+  set(u,-1,a);set(u,0,b);set(u,1,c);}
+ for(let u=24;u<=26;u++)for(let v=-2;v<=2;v++)set(u,v,v<0?'#8b9bb4':v===0?'#5a6988':'#3a4466');
+ const row=(v,a,b,f)=>{for(let u=a;u<=b;u++)set(u,v,f(u));};
+ row(-9,28,38,u=>'#ffffff');
+ row(-8,27,39,u=>u>=37?'#ffffff':'#c0cbdc');
+ for(const v of [-7,-6,-5])row(v,27,39,u=>u>=37?'#c0cbdc':u<=28?'#3a4466':'#8b9bb4');
+ row(-4,27,39,u=>u<=28?'#3a4466':'#5a6988');
+ for(let v=-3;v<=3;v++)row(v,28,38,u=>u>=36?'#8b9bb4':u<=29?'#3a4466':'#5a6988');
+ row(4,29,37,u=>u>=35?'#8b9bb4':u<=30?'#3a4466':'#5a6988');
+ row(5,30,36,u=>u>=34?'#8b9bb4':'#3a4466');
+ row(6,32,34,u=>'#5a6988');
+ for(let v=-8;v<=3;v++)set(37,v,v<-3?'#ffffff':'#ffffff');
+ set(33,-1,'#262b44');set(33,1,'#262b44');
+ return m;})();
+const hamCache={};
+function hamSprite(th){const k=Math.round(th*80);if(hamCache[k])return hamCache[k];
+ const R=50,cv=document.createElement('canvas');cv.width=cv.height=R*2;const c=cv.getContext('2d');const cs=Math.cos(k/80),sn=Math.sin(k/80);const g={};
+ for(let Y=-R;Y<R;Y++)for(let X=-R;X<R;X++){const u=Math.round(X*cs+Y*sn),v=Math.round(-X*sn+Y*cs);const col=HSPR.get(u+','+v);if(col)g[X+','+Y]=col;}
+ const D=[[1,0],[-1,0],[0,1],[0,-1]];
+ for(const key in g){const [X,Y]=key.split(',').map(Number);for(const [a,b] of D){if(!g[(X+a)+','+(Y+b)]){c.fillStyle='#181425';c.fillRect(X+a+R,Y+b+R,1,1);}}}
+ for(const key in g){const [X,Y]=key.split(',').map(Number);c.fillStyle=g[key];c.fillRect(X+R,Y+R,1,1);}
+ return hamCache[k]=cv;}
+ const hamA=f=>f<7?3+.45*(1-(1-f/7)*(1-f/7)):f<=12?3.45-.95*((f-7)/5)**2:f<=22?2.5+.05*(f-12):3;
  function strike(cx,ay){big=idx%3===2;idx=(idx+1)%N;flash=big?.7:.35;
   for(let i=0;i<(big?40:14);i++){const a=Math.random()*6.28,v=big?.5+Math.random()*1.4:Math.random();parts.push({x:cx+(big?0:12),y:ay-6,vx:big?Math.cos(a)*v:(Math.random()-.5)*1.8,vy:big?Math.sin(a)*v:-Math.random()*1.5,l:20+Math.random()*16,c:Math.random()<.5?'#ffd27a':'#ffffff',gr:big?.02:.08});}}
  function draw(t){g.imageSmoothingEnabled=false;
@@ -536,10 +563,7 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
   const per=1.1,k=Math.floor(t/per),ph=(t%per)/per;
   if(k!==n){if(n>=0)strike(cx,ay);n=k;}
   if(sheet.complete)g.drawImage(sheet,0,idx*26,60,26,cx-30,ay-15,60,26);
-  let p=0;if(ph>.6)p=(ph-.6)/.4;else if(ph<.2)p=1-ph/.2;const e=p*p;
-  const hx=Math.round(cx+30-e*26),hy=Math.round(4+e*(ay-15));
-  g.fillStyle='#6a4020';for(let i=4;i<30;i++)g.fillRect(Math.round(hx+4+Math.cos(-.25-e*.5)*i),Math.round(hy+3+Math.sin(-.25-e*.5)*i),1,2);
-  P(hx-1,hy-1,11,8,'#0d0a10');P(hx,hy,9,6,'#8a94a0');P(hx,hy,9,2,'#c8d0d8');P(hx,hy+5,9,1,'#5a6270');
+  const af=ph*per*60,bf=(1-ph)*per*60,ha=hamA(af<10?12+af:bf<12?12-bf:0);g.drawImage(hamSprite(ha),cx+35-50,ay-32-50);
   for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vy+=q.gr;q.l--;g.globalAlpha=Math.min(1,q.l/15);P(q.x,q.y,1,1,q.c);}g.globalAlpha=1;parts=parts.filter(q=>q.l>0);
   if(flash>0){g.globalAlpha=flash;P(0,0,W,H,big?'#ffe060':'#ffffff');g.globalAlpha=1;flash-=.04;}
  }
