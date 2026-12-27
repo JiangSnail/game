@@ -3704,36 +3704,21 @@ document.getElementById('pMenu').onclick=()=>{if(NET.role==='guest'){netSaveGues
 document.getElementById('dRes').onclick=respawn;
 
 // ============ 像素标题 ============
-// 「迷失旷野」四个字是一笔一笔画的：[笔画粗细, x0,y0, x1,y1, …]，每个字 36×36
+// 「迷失旷野」标题字：横细竖粗的像素刻字，只有一种颜色
+// H 横 [x0,x1,y]  V 竖 [x,y0,y1,粗]  T 撇捺点 [起粗,收粗, x,y, x,y…]
 const TGLY=[
- // 迷：米字带四个点，走之底一路拖出去，像条岔路
- [[4,14,3,17,8],[4,33,2,29,8],[4,11,13,36,13],[5,23,1,23,25],[4,21,16,17,21,12,24],[4,26,16,30,21,35,24],[4,3,4,7,8],[4,1,14,8,14,8,19,5,25],[4,1,32,5,28,9,29,14,32,37,32]],
- // 失：撇和捺张开，像一个往前走的人
- [[4,9,2,7,8,3,13],[4,8,8,32,8],[4,1,18,36,18],[5,18,0,18,19],[4,17,19,14,26,9,30,2,34],[4,21,20,25,27,30,31,36,34]],
- // 旷：左边的日画成刚升起来的太阳，右边敞开，里面站一个小人
- [[4,2,4,12,4,12,27,2,27,2,4],[3,3,15,11,15],[4,25,0,27,4],[4,18,8,37,8],[4,18,9,18,19,16,27,13,34]],
- // 野：里字当田，予字的钩朝外甩
- [[3,1,2,15,2,15,18,1,18,1,2],[3,2,10,15,10],[3,8,2,8,30],[3,2,24,15,24],[4,1,31,8,31,17,29],[4,20,3,34,3,31,7,27,11],[4,22,9,28,14],[4,19,17,36,17,33,22],[5,28,18,28,33,22,33]]];
-function drawTitle(){const c=document.getElementById('titleC'),GAP=5,CW=38,ox=5,oy=8,W0=CW*4+GAP*3+ox*2,H0=62,S=4,M=new Uint8Array(W0*H0),sun=new Uint8Array(W0*H0);
- TGLY.forEach((L,gi)=>{const X=ox+gi*(CW+GAP);L.forEach((s,si)=>{const w=s[0];for(let i=1;i+3<s.length;i+=2){const [a,b2,c2,d]=[s[i],s[i+1],s[i+2],s[i+3]],n=Math.max(Math.abs(c2-a),Math.abs(d-b2),1);for(let k=0;k<=n;k++){const x=Math.round(a+(c2-a)*k/n),y=Math.round(b2+(d-b2)*k/n);for(let j=0;j<w;j++)for(let q=0;q<w;q++){const u=X+x+q-1,v=oy+y+j-1;if(u>=0&&v>=0&&u<W0&&v<H0){M[v*W0+u]=1;if(gi===2&&si<2)sun[v*W0+u]=1;}}}}});});
- const on=(x,y)=>x>=0&&y>=0&&x<W0&&y<H0&&M[y*W0+x];c.width=W0*S;c.height=H0*S;const g=c.getContext('2d');g.imageSmoothingEnabled=false;const px=(x,y,k,w=1,h=1)=>{g.fillStyle=k;g.fillRect(x*S,y*S,w*S,h*S);};
- const near=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.abs(i)+Math.abs(j)<=r+1&&on(x+i,y+j))return true;return false;};
- // 影子、厚度、描边
- for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)if(near(x-1,y-5,2))px(x,y,'rgba(10,16,10,.4)');
- for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)if(near(x,y,2)||near(x,y-2,2)||near(x,y-3,2))px(x,y,'#1c1210');
- for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)if(!on(x,y))for(let k=1;k<=3;k++)if(on(x,y-k)){px(x,y,k===1?'#7a3c1c':k===2?'#5c2a16':'#451e12');break;}
- // 字身：晒过的木头，上面亮、下面沉，带一点木纹
- const A=['#fff8dc','#ffefbe','#ffe298','#fcd074','#f4b856','#e79c42','#d58034'],B=['#fffbe0','#fff0a0','#ffe066','#ffcc3c','#ffb020','#f89018','#ea7414'];
- for(let y=0;y<H0;y++)for(let x=0;x<W0;x++){if(!on(x,y))continue;const P=sun[y*W0+x]?B:A,v=(y-oy)/36*7+(hsh(Math.floor(x/5),y,41)-.5)*.9;let k=P[clamp(Math.floor(v),0,6)];if(!on(x-1,y)&&on(x+1,y))k=P[clamp(Math.floor(v)-2,0,6)];if(!on(x,y+1))k=P===B?'#d05c10':'#b4602a';else if(!on(x+1,y))k=P[clamp(Math.floor(v)+1,0,6)];if(!on(x,y-1))k='#fffdf0';px(x,y,k);}
- // 草从笔画顶上长出来
- const Gr=['#234a1c','#3c7a28','#5aa638','#8ad04e'];for(let y=1;y<H0;y++)for(let x=1;x<W0-1;x++){if(!on(x,y)||on(x,y-1)||sun[y*W0+x])continue;if(!(on(x-1,y)||on(x+1,y)))continue;const p=hsh(Math.floor(x/7),Math.floor(y/5),57);if(p<.34)continue;let em=0;for(let k=1;k<=6;k++)if(on(x,y-k)){em=k;break;}if(em)continue;
-  px(x,y,Gr[2]);px(x,y-1,Gr[3]);const d=hsh(x,y,58);if(on(x,y+1))px(x,y+1,Gr[1]);if(d<.42&&on(x,y+2))px(x,y+2,Gr[1]);if(d>.62){px(x,y-2,Gr[2]);if(d>.86)px(x,y-3,Gr[3]);}}
- for(const [gi,x,y,k] of [[0,30,12,'#ff8aa8'],[1,5,17,'#ffffff'],[1,30,7,'#ffd24a'],[3,31,16,'#ff8aa8'],[2,34,7,'#ffffff']]){const X=ox+gi*(CW+GAP)+x,Y=oy+y-4;px(X,Y+1,Gr[1],1,2);px(X-1,Y,k,3,1);px(X,Y-1,k,1,3);px(X,Y,'#f0a020');}
- // 旷字里站着的旅人，拿着火把往外看
- {const X=ox+2*(CW+GAP)+25,Y=oy+17,D='#1c1210';g.save();for(let r=9;r>1;r--){g.globalAlpha=.055;for(let j=-r;j<=r;j++){const q=Math.round(Math.sqrt(r*r-j*j));px(X+9-q,Y+3+j,'#ffb040',q*2+1,1);}}g.restore();
-  px(X-1,Y-1,D,8,18);px(X+6,Y+3,D,4,6);px(X+8,Y,D,3,9);px(X,Y,'#5a3420',6,3);px(X,Y+3,'#5a3420',1,3);px(X+5,Y+3,'#5a3420',1,1);px(X+1,Y+3,'#f0c090',4,3);px(X+4,Y+4,D);px(X,Y+6,'#3a7ac0',6,5);px(X,Y+6,'#5a9ada',2,5);px(X+6,Y+7,'#f0c090',3,1);px(X,Y+11,'#6a4424',6,1);px(X,Y+12,'#3a4460',2,4);px(X+4,Y+12,'#3a4460',2,4);px(X+2,Y+12,D,2,4);px(X+9,Y+3,'#a8703c',1,5);px(X+8,Y,'#ff8a20',3,3);px(X+9,Y-1,'#ffd050',1,3);}
- // 脚下一条地平线：草地，中间断开一条小路
- const gy=oy+45;for(let x=2;x<W0-2;x++){const e=Math.min(x-2,W0-3-x),h=Math.round(Math.sin(x*.11)*1.1+Math.sin(x*.043+1)*1.2),t=e<8?1:hsh(x,1,71)<.5?3:2,pa=Math.abs(x-W0*.5-Math.sin(x*.2)*2)<6;if(e<22&&hsh(x,3,72)>e/20)continue;px(x,gy+h-1,'#1c1210',1,t+3);px(x,gy+h,pa?'#d8a868':Gr[3]);px(x,gy+h+1,pa?'#a87440':Gr[2],1,t-1||1);if(!pa&&hsh(x,2,73)>.72){px(x,gy+h-1,Gr[3]);px(x,gy+h-2,Gr[2]);}}}
+ [['T',2,5,16,3,19,9],['T',5,2,33,2,29,9],['H',12,36,12],['V',22,0,27,5],['T',4,1,20,15,11,26],['T',2,6,26,15,35,24],['T',2,5,2,2,6,7],['H',0,7,13,1],['T',3,3,6,14,5,20,3,25],['T',2,3,0,32,5,27],['T',3,6,5,27,12,31,22,33,37,34]],
+ [['T',5,2,10,3,4,14],['H',7,32,9],['H',0,37,19],['V',17,0,19,5],['T',5,1,19,20,14,28,1,37],['T',2,7,21,21,27,30,35,35]],
+ [['V',1,5,31,4],['V',10,5,31,5],['H',4,12,5,1],['H',4,11,17,1],['H',4,11,28,1],['T',2,6,24,0,28,5],['H',18,38,9],['T',5,1,19,10,18,23,12,37]],
+ [['V',0,2,18,3],['V',14,2,18,3],['H',2,15,2,1],['H',2,15,9,1],['H',2,15,16,1],['V',7,2,31,3],['H',1,16,24,1],['T',2.5,4,0,33,17,31],['H',21,34,3],['T',4,2,34,5,28,11],['T',2,5,23,8,28,13],['H',20,38,17],['T',4,1,36,19,33,24],['V',27,18,35,5],['T',5,1,28,35,21,31]]];
+function titleMask(){const CW=39,GAP=5,ox=4,oy=4,W0=CW*4+GAP*3+ox*2,H0=48,M=new Uint8Array(W0*H0);TGLY.forEach((L,gi)=>{const X=ox+gi*(CW+GAP),set=(x,y)=>{const u=X+x,v=oy+y;if(u>=0&&v>=0&&u<W0&&v<H0)M[v*W0+u]=1;};
+  for(const s of L){if(s[0]==='H'){const [,x0,x1,y,pl]=s;for(let x=x0;x<=x1;x++)for(let j=0;j<3;j++)set(x,y+j);if(!pl)for(let k=0;k<3;k++)for(let x=x1-4+k;x<=x1-k*.5;x++)set(Math.round(x),y-1-k);}
+   else if(s[0]==='V'){const [,x,y0,y1,w]=s;for(let y=y0;y<=y1;y++)for(let i=0;i<w;i++)set(x+i,y);set(x-1,y0);set(x-1,y0+1);if(w>4)set(x-2,y0);}
+   else{const [,a,b2,...q]=s,seg=[];let tot=0;for(let i=0;i+3<q.length;i+=2){const l=Math.hypot(q[i+2]-q[i],q[i+3]-q[i+1]);seg.push([q[i],q[i+1],q[i+2],q[i+3],l,tot]);tot+=l;}
+    for(const [x0,y0,x1,y1,l,at] of seg)for(let k=0;k<=l;k+=.5){const t=(at+k)/tot,w=a+(b2-a)*t,cx=x0+(x1-x0)*k/l,cy=y0+(y1-y0)*k/l,r=w/2;for(let j=Math.floor(-r);j<=r;j++)for(let i=Math.floor(-r);i<=r;i++)if((i+.5)**2+(j+.5)**2<=r*r+.35)set(Math.round(cx+i),Math.round(cy+j));}}}});return {M,W0,H0};}
+function drawTitle(ink,edge){const c=document.getElementById('titleC'),{M,W0,H0}=titleMask(),S=4,on=(x,y)=>x>=0&&y>=0&&x<W0&&y<H0&&M[y*W0+x];c.width=W0*S;c.height=H0*S;const g=c.getContext('2d'),px=(x,y,k)=>{g.fillStyle=k;g.fillRect(x*S,y*S,S,S);};
+ if(edge!==null)for(let y=0;y<H0;y++)for(let x=0;x<W0;x++){let n=0;for(let j=-1;j<=1&&!n;j++)for(let i=-1;i<=1;i++)if(on(x+i,y+j)||on(x+i,y+j-1)){n=1;break;}if(n)px(x,y,edge||'#1d2a22');}
+ for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)if(on(x,y))px(x,y,ink||'#f3e9cf');}
 drawTitle();
 // ============ 声音（全部实时合成） ============
 const SFX={ctx:null,master:null,mus:null,on:true,music:true,mul:1,last:{}};
