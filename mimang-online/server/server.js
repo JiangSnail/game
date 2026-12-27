@@ -10,6 +10,7 @@ const HOST=process.env.HOST||'0.0.0.0';
 const PUB=path.resolve(process.env.PUBLIC_DIR||path.join(__dirname,'..','public'));
 const DBF=path.resolve(process.env.DB_FILE||path.join(__dirname,'data','mimang.db'));
 const MAXP=+process.env.MAX_PLAYERS||10;
+const PASSWORD=process.env.SERVER_PASSWORD==null?'6767':process.env.SERVER_PASSWORD; // 进服务器的密码，设成空就不用密码
 const TICK=50; // 毫秒，服务器每秒运行 20 次
 const log=(...a)=>console.log(new Date().toISOString().replace('T',' ').slice(0,19),...a);
 
@@ -26,7 +27,9 @@ CREATE TABLE IF NOT EXISTS players(
   updated INTEGER NOT NULL,
   last_login INTEGER,
   logins INTEGER NOT NULL DEFAULT 0
-);`);
+);
+CREATE TABLE IF NOT EXISTS devices(pid TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, created INTEGER NOT NULL);`);
+const qDGet=db.prepare('SELECT name FROM devices WHERE pid=?'),qDName=db.prepare('SELECT 1 FROM devices WHERE name=?'),qDNew=db.prepare('INSERT INTO devices(pid,name,created) VALUES(?,?,?)');
 const qKvGet=db.prepare('SELECT v FROM kv WHERE k=?'),qKvSet=db.prepare('INSERT INTO kv(k,v,updated) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v,updated=excluded.updated'),qKvDel=db.prepare('DELETE FROM kv WHERE k=?');
 const qPGet=db.prepare('SELECT data FROM players WHERE name=?'),qPNew=db.prepare('INSERT OR IGNORE INTO players(name,data,created,updated,last_login,logins) VALUES(?,NULL,?,?,?,0)');
 const qPSave=db.prepare('UPDATE players SET data=?,updated=? WHERE name=?'),qPLogin=db.prepare('UPDATE players SET last_login=?,logins=logins+1 WHERE name=?');
@@ -49,11 +52,11 @@ const documentStub={getElementById:id=>{if(!elCache.has(id))elCache.set(id,eleme
  fonts:{load:()=>Promise.resolve([]),ready:Promise.resolve(),add(){},check:()=>true}};
 
 // ---------------- 把游戏脚本跑在服务器上 ----------------
-function buildScript(){const html=fs.readFileSync(path.join(PUB,'index.html'),'utf8');const m=html.match(/<script>([\s\S]*)<\/script>/);if(!m)throw new Error('index.html 里找不到游戏脚本');
+function buildScript(){const html=fs.readFileSync(path.join(PUB,'online.html'),'utf8');const m=html.match(/<script>([\s\S]*)<\/script>/);if(!m)throw new Error('online.html 里找不到游戏脚本');
  let js=m[1];const end=js.lastIndexOf('}');if(end<0)throw new Error('游戏脚本格式不对');
  return js.slice(0,end)+'\n'+fs.readFileSync(path.join(__dirname,'engine.js'),'utf8')+'\n}';}
 const conns=new Map();let nextId=1;
-const API={max:MAXP,log:m=>log(m),seed:()=>{const s=process.env.WORLD_SEED;return s?(/^-?\d+$/.test(s)?(+s|0):[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),7)|0):(Math.random()*1e9)|0;},
+const API={max:MAXP,pw:PASSWORD,deviceName(p){const r=qDGet.get(p);return r?r.name:null;},nameBound:n=>!!qDName.get(n),hasPlayer:n=>!!qPGet.get(n),bindDevice(p,n){qDNew.run(p,n,Date.now());},log:m=>log(m),seed:()=>{const s=process.env.WORLD_SEED;return s?(/^-?\d+$/.test(s)?(+s|0):[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),7)|0):(Math.random()*1e9)|0;},
  send(id,s){const ws=conns.get(id);if(ws&&ws.readyState===1)ws.send(s);},close(id){const ws=conns.get(id);if(ws)setTimeout(()=>{try{ws.close();}catch(e){}},200);},
  loadPlayer(name){const r=qPGet.get(name);if(!r)return null;let data=null;try{data=r.data?JSON.parse(r.data):null;}catch(e){}return {data};},
  savePlayer(name,data){const now=Date.now();qPNew.run(name,now,now,now);qPSave.run(JSON.stringify(data),now,name);},

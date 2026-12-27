@@ -6,7 +6,7 @@ const CL=new Map();let CURM=null,SPX=0,SPY=0,ESAVE=60,EPS=30,EFLAG=10,NACC=0;
 ach=function(){};achAdd=function(){};achUniq=function(){};achSave=function(){};toastMsg=function(){};sfx=function(){};chatLog=function(){};saveSeen=function(){};markSeen=function(){};
 allGhosts=()=>{const a=[];for(const c of CL.values())if(c.R)a.push(c.R.p);return a;};
 achNear=function(id,x,y){for(const G of allGhosts())if(G&&Math.hypot(G.x-x,G.y-y)<700)netSendP(G,{t:'ach',id});};
-const PERSONAL=new Set(['init','give','hurt','slow','rev','po','full','err','ach']);
+const PERSONAL=new Set(['init','give','hurt','slow','rev','po','full','err','ach','cr']);
 const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt']);
 function sendC(c,o){if(!c)return;let s;try{s=JSON.stringify(o);}catch(e){return;}SRV.send(c.id,s);}
 function bcastRaw(s,ex){for(const c of CL.values())if(c.R&&c!==ex)SRV.send(c.id,s);}
@@ -40,16 +40,23 @@ function engNet(dt){if(NET.mq.length){bcast({t:'mod',a:NET.mq});NET.mq=[];}
   const ps=[];for(const o2 of CL.values())if(o2!==c&&o2.R&&o2.last)ps.push({id:o2.id,name:o2.name,ch:o2.ch,s:o2.last});
   sendC(c,{t:'st',ps,tm:time,dy:day,wx:WX.k,m:mobDelta(near),d:drops.filter(d=>!d.gone&&near(d.x,d.y)).map(d=>({did:d.did,id:d.id,n:d.n,u:d.u,x:r1(d.x),y:r1(d.y),z:r1(d.z),t:r1(d.t),pick:r1(d.pick)})),pr:projs.filter(p=>!p.done&&near(p.x,p.y)&&p.from!==c.id).map(p=>ser(p,MSK))});}
  NET.sm=new Map();}
-function engLogin(c,o){const name=String(o.name||'').replace(/[\s<>&"'\\]/g,'').slice(0,8);
- if(!name){sendC(c,{t:'err',m:'名字不能为空'});SRV.close(c.id);return;}
- for(const x of CL.values())if(x!==c&&x.R&&x.name===name){sendC(c,{t:'err',m:'「'+name+'」已经在游戏里了'});SRV.close(c.id);return;}
+const cleanNm=n=>String(n||'').replace(/[\s<>&"'\\]/g,'').slice(0,8);
+// 每台电脑（浏览器里的编号）对应一个账号。第一次来：以前用名字登录过的认回原来的账号，否则新建一个
+function engAccount(o){const pid=String(o.pid||'');if(!/^[\w-]{6,40}$/.test(pid))return null;let name=SRV.deviceName(pid);if(name)return name;
+ const old=cleanNm(o.old);if(old&&SRV.hasPlayer(old)&&!SRV.nameBound(old))name=old;
+ else{const w=cleanNm(o.want),taken=n=>SRV.hasPlayer(n)||SRV.nameBound(n);name=w&&!taken(w)?w:'';for(let i=w?2:1;!name;i++){const n=w?w.slice(0,8-String(i).length)+i:'玩家'+i;if(!taken(n))name=n;}}
+ SRV.bindDevice(pid,name);return name;}
+function engLogin(c,o){if(SRV.pw&&String(o.pw||'')!==SRV.pw){sendC(c,{t:'err',m:o.v>=3?'密码不对':'游戏更新了，请刷新页面',pw:1});SRV.close(c.id);return;}
+ const name=engAccount(o);if(!name){sendC(c,{t:'err',m:'认不出这台电脑，请换个浏览器'});SRV.close(c.id);return;}
+ // 同一台电脑重新进来：把旧的连接换掉
+ for(const x of [...CL.values()])if(x!==c&&x.R&&x.name===name){sendC(x,{t:'err',m:'这个账号在别的窗口进入了'});engClose(x.id);SRV.close(x.id);}
  if(online()>=SRV.max){sendC(c,{t:'err',m:'服务器已满（最多 '+SRV.max+' 人）'});SRV.close(c.id);return;}
  const rec=SRV.loadPlayer(name),data=rec&&rec.data||null;
  c.name=name;c.ch=cleanChar(Object.assign({},(data&&data.ch)||o.ch||{},{name}));c.data=data;c.sm=new Map();c.dirty=0;c.parts={};
  let x=SPX*TS+8,y=SPY*TS+12;if(data&&!data.dead&&typeof data.x==='number'){x=data.x;y=data.y;}
  const R=mkRemote(c.ch,x,y);R.id=c.id;R.name=name;R.cl=c;c.R=R;if(data&&typeof data.sx==='number'){R.p.sx=data.sx;R.p.sy=data.sy;}
  for(const bt of boats)if(!bt.bid)bt.bid='b'+(++NET.mid);
- sendC(c,{t:'init',id:c.id,me:data,boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],furn:[...FURNS],ck:[...COOKING].map(([k,q])=>[k,q.id,q.t,q.dur]),quests:[...QUESTS],gdead:[...GDEAD],crops:[...CROPS],vills:[...VILLS],recp:[...RKNOWN],caulw:[...CAULW],time,day,sx:SPX,sy:SPY,hx:x,hy:y});
+ sendC(c,{t:'init',cx:1,name,id:c.id,me:data,boats:boats.map(bt=>({x:r1(bt.x),y:r1(bt.y),dir:bt.dir,bid:bt.bid})),seed:SEED,forced:FORCED,testz:TESTZ,mods:[...mods],floors:[...floors],chests:[...chests],furn:[...FURNS],ck:[...COOKING].map(([k,q])=>[k,q.id,q.t,q.dur]),quests:[...QUESTS],gdead:[...GDEAD],crops:[...CROPS],vills:[...VILLS],recp:[...RKNOWN],caulw:[...CAULW],time,day,sx:SPX,sy:SPY,hx:x,hy:y});
  sendC(c,{t:'flag',a:FLAGS});if(EVT.k)sendC(c,{t:'ev',k:EVT.k});
  SRV.loginPlayer(name,!rec);bcast({t:'sg',m:name+' 进入了世界'},c);SRV.log(name+(rec?' 上线':' 第一次进入世界')+'（在线 '+online()+' 人）');}
 function engSavePlayer(c){if(!c.name||!c.data)return;c.dirty=0;try{SRV.savePlayer(c.name,c.data);}catch(e){SRV.log('保存玩家失败 '+c.name+': '+e.message);}}
