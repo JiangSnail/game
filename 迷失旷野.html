@@ -3709,9 +3709,13 @@ function titleMask(){const CW=39,GAP=5,ox=4,oy=4,W0=CW*4+GAP*3+ox*2,H0=48,M=new 
    else if(s[0]==='V'){const [,x,y0,y1,w]=s;for(let y=y0;y<=y1;y++)for(let i=0;i<w;i++)set(x+i,y);set(x-1,y0);set(x-1,y0+1);if(w>4)set(x-2,y0);}
    else{const [,a,b2,...q]=s,seg=[];let tot=0;for(let i=0;i+3<q.length;i+=2){const l=Math.hypot(q[i+2]-q[i],q[i+3]-q[i+1]);seg.push([q[i],q[i+1],q[i+2],q[i+3],l,tot]);tot+=l;}
     for(const [x0,y0,x1,y1,l,at] of seg)for(let k=0;k<=l;k+=.5){const t=(at+k)/tot,w=a+(b2-a)*t,cx=x0+(x1-x0)*k/l,cy=y0+(y1-y0)*k/l,r=w/2;for(let j=Math.floor(-r);j<=r;j++)for(let i=Math.floor(-r);i<=r;i++)if((i+.5)**2+(j+.5)**2<=r*r+.35)set(Math.round(cx+i),Math.round(cy+j));}}}});return {M,W0,H0};}
-function drawTitle(ink,edge){const c=document.getElementById('titleC'),{M,W0,H0}=titleMask(),S=4,on=(x,y)=>x>=0&&y>=0&&x<W0&&y<H0&&M[y*W0+x];c.width=W0*S;c.height=H0*S;const g=c.getContext('2d'),px=(x,y,k)=>{g.fillStyle=k;g.fillRect(x*S,y*S,S,S);};
+// 一点小装饰：横画上歇着一只鸟，字脚边两丛草
+const TDECO=[[1,25,1,['..rr....','.rrkr...','.rrrryy.','wrrrr...','wwrrr...','..wr....','..k.k...']],[0,-3,31,['...g....','.g.g..g.','.g.gg.g.','..ggggg.','..gGgG..']],[3,31,31,['.....g..','..g..g.g','g.g.gg.g','.gg.ggg.','..GgGg..']]];
+function drawTitle(ink,edge,pal){const c=document.getElementById('titleC'),{M,W0,H0}=titleMask(),S=4,K=pal||{r:'#d9654a',w:'#8c3f38',k:'#1d2a22',y:'#f0b84a',g:'#8fbf5a',G:'#5f8f42'},D=new Map();
+ for(const [gi,x,y,R] of TDECO)R.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')D.set((4+y+j)*W0+4+gi*44+x+i,K[r[i]]);});
+ const on=(x,y)=>x>=0&&y>=0&&x<W0&&y<H0&&(M[y*W0+x]||D.has(y*W0+x));c.width=W0*S;c.height=H0*S;const g=c.getContext('2d'),px=(x,y,k)=>{g.fillStyle=k;g.fillRect(x*S,y*S,S,S);};
  if(edge!==null)for(let y=0;y<H0;y++)for(let x=0;x<W0;x++){let n=0;for(let j=-1;j<=1&&!n;j++)for(let i=-1;i<=1;i++)if(on(x+i,y+j)||on(x+i,y+j-1)){n=1;break;}if(n)px(x,y,edge||'#1d2a22');}
- for(let y=0;y<H0;y++)for(let x=0;x<W0;x++)if(on(x,y))px(x,y,ink||'#f3e9cf');}
+ for(let y=0;y<H0;y++)for(let x=0;x<W0;x++){const d=D.get(y*W0+x);if(d)px(x,y,d);else if(on(x,y))px(x,y,ink||'#f3e9cf');}}
 drawTitle();
 // ============ 声音（全部实时合成） ============
 const SFX={ctx:null,master:null,mus:null,on:true,music:true,mul:1,last:{}};
