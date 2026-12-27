@@ -69,12 +69,13 @@ main{max-width:980px;margin:0 auto;display:grid;gap:26px}
 .g .btn{align-self:flex-start;margin-top:6px;font-size:16px;padding:9px 22px}
 @media (max-width:720px){.g{grid-template-columns:1fr}.g canvas{height:200px}.g h2{font-size:26px}}
 
-/* ---------- 迷茫蓝海：木框 + 羊皮纸 + 像素 ---------- */
+/* ---------- 迷失旷野：木框 + 羊皮纸 + 像素 ---------- */
 .sea{background:#3a2414;padding:8px;box-shadow:0 0 0 3px #1a0f08,0 10px 0 #0d0805,0 14px 30px rgba(0,0,0,.5);image-rendering:pixelated}
 .sea::before{content:"";position:absolute;inset:3px;border:2px solid #8a5a32;pointer-events:none}
 .sea canvas{image-rendering:pixelated;box-shadow:0 0 0 3px #1a0f08;height:100%;min-height:200px}
 .sea .info{background:#e9d3a6;color:#3a2414;margin-left:8px;box-shadow:0 0 0 3px #1a0f08,inset 0 0 0 3px #f6e8c4,inset 0 0 30px rgba(120,70,20,.35);font-family:"PixelZH",monospace}
 .sea h2{font-family:"PixelZH",monospace;font-size:36px;color:#2a180c;text-shadow:3px 3px 0 #c8a46a;letter-spacing:2px}
+.sea h2 .logo{display:block;width:min(352px,100%);height:auto;image-rendering:pixelated;margin:-6px 0 -2px -4px}
 .sea p{font-family:"PixelZH",monospace;font-size:14px;color:#4a3020}
 .sea .t{font-size:12px;padding:3px 8px;background:#5a3e28;color:#f3dca4;box-shadow:0 0 0 2px #1a0f08}
 .sea .btn{font-family:"PixelZH",monospace;background:#4a7a2a;color:#fff6d8;box-shadow:0 0 0 3px #1a0f08,inset 0 -4px 0 #2e5418,inset 0 3px 0 #7ab04a;letter-spacing:2px}
@@ -187,7 +188,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <a class="g sea" href="https://game.pm123.site/">
     <canvas id="cSea" width="240" height="120"></canvas>
     <div class="info">
-      <h2>迷茫蓝海</h2>
+      <h2><img class="logo" alt="迷失旷野" src="data:image/png;base64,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"></h2>
       <p>无边大陆上的像素生存冒险。砍树、挖矿、造船出海，迎战沙漠蠕虫、冰霜巨人和巨剑骑士。</p>
       <div class="tags"><span class="t">生存</span><span class="t">建造</span><span class="t">多人联机</span></div>
       <span class="btn">开始冒险</span>
@@ -226,73 +227,74 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <h3>更新日志</h3>
   <div class="ltabs" id="logTabs"></div>
   <ul id="logList">
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.85 “迷茫蓝海”改名“迷失旷野”，标题字重新设计</span></li>
     <li><time>12-27</time><b class="lsword">造剑</b><span>地窖炸炉几率提到四成：五成成功、四成两件都碎、一成只毁材料</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.84 矿洞里的矿调少一些</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.84 矿洞里的矿调少一些</span></li>
     <li><time>12-27</time><b class="lsword">造剑</b><span>新增地窖：融合搬出锻刀台，从店里盾牌底下的石门下去，两座石台、一口坩埚，先看成品再开炉</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.83 野外洞口变少并重画，矿洞里的矿多了一倍，黑暗中会闪光</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.83 野外洞口变少并重画，矿洞里的矿多了一倍，黑暗中会闪光</span></li>
     <li><time>12-27</time><b class="lsword">造剑</b><span>技能可以选融合或增加，能反复做，成功率五成；武器样子跟着变：换一截颜色、长倒刺、嵌宝石</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.82 稻草人只在野外荒田出现，修了一批双人模式的 bug</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.82 稻草人只在野外荒田出现，修了一批双人模式的 bug</span></li>
     <li><time>12-27</time><b class="lsword">造剑</b><span>新增技能融合：两件武器的技能融进一件，会失败会炸炉，有 12 种隐藏融合</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.81 空村庄会重新有人，稻草人不再刷个不停，进海运镜重做、双人一起看</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.80 进入无边之海时有一段运镜</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.79 熬药不用学配方，材料够了就会显示；服务器加了兑换码</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.78 主页分成单人、双人、服务器；修好两人共用箱子丢东西；重画一批物品图标；野马变少</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.77 最终之战：海之门和无边之海，修好树多时点不中的毛病</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.76 家具不再显示裂纹</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.75 家具按材质算耐久，不同工具拆的快慢不同</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.74 地毯改成素色，只占一格</span></li>
-    <li><time>12-27</time><b class="lsea">迷茫蓝海</b><span>v2.73 农作物和地毯重画，厨具做菜要花时间</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.72 村民按职业换装，新地名改成一行渐隐白字</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.71 奶牛和绵羊的头改成侧面，站着时会低头吃草</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.70 新家畜奶牛和绵羊，能挤奶、剪毛、繁殖；去掉一大批弹字提示</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.69 山羊、野牛和野猪一样是野生的，驯服不了；要养就养猪</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.68 没驯服的猛兽被拴住照样会打人，驯服后才老实</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.81 空村庄会重新有人，稻草人不再刷个不停，进海运镜重做、双人一起看</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.80 进入无边之海时有一段运镜</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.79 熬药不用学配方，材料够了就会显示；服务器加了兑换码</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.78 主页分成单人、双人、服务器；修好两人共用箱子丢东西；重画一批物品图标；野马变少</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.77 最终之战：海之门和无边之海，修好树多时点不中的毛病</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.76 家具不再显示裂纹</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.75 家具按材质算耐久，不同工具拆的快慢不同</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.74 地毯改成素色，只占一格</span></li>
+    <li><time>12-27</time><b class="lsea">迷失旷野</b><span>v2.73 农作物和地毯重画，厨具做菜要花时间</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.72 村民按职业换装，新地名改成一行渐隐白字</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.71 奶牛和绵羊的头改成侧面，站着时会低头吃草</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.70 新家畜奶牛和绵羊，能挤奶、剪毛、繁殖；去掉一大批弹字提示</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.69 山羊、野牛和野猪一样是野生的，驯服不了；要养就养猪</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.68 没驯服的猛兽被拴住照样会打人，驯服后才老实</span></li>
     <li><time>12-26</time><b class="lsword">造剑</b><span>背景全部重画：天色随时段变化，铁匠铺、院子、锻造近景都换新</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.67 新道具拴绳，能牵动物、拴在栅栏上；猪会低头拱地；高野花变少</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.66 宠物喂饱能生宝宝，夜里没危险会回窝睡觉；猪改成家畜圈养；冰箱和储物箱不再染色</span></li>
-    <li><time>12-26</time><b class="lsea">迷茫蓝海</b><span>v2.65 草地长出七种颜色的高野花，采下得染料，能调色，给地毯、宠物窝、床、箱子等染色；每匹马脚力不同，马不下水</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.67 新道具拴绳，能牵动物、拴在栅栏上；猪会低头拱地；高野花变少</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.66 宠物喂饱能生宝宝，夜里没危险会回窝睡觉；猪改成家畜圈养；冰箱和储物箱不再染色</span></li>
+    <li><time>12-26</time><b class="lsea">迷失旷野</b><span>v2.65 草地长出七种颜色的高野花，采下得染料，能调色，给地毯、宠物窝、床、箱子等染色；每匹马脚力不同，马不下水</span></li>
     <li><time>12-26</time><b class="lsword">造剑</b><span>客人分散站位，一块地方只站一个人</span></li>
-    <li><time>12-24</time><b class="lsea">迷茫蓝海</b><span>v2.64 新宠物猫、马、猪、鹦鹉，马装鞍能骑；新增 7 种厨具、冰箱和 40 道菜；水稻和黄豆；修好灶台不能做菜的问题</span></li>
+    <li><time>12-24</time><b class="lsea">迷失旷野</b><span>v2.64 新宠物猫、马、猪、鹦鹉，马装鞍能骑；新增 7 种厨具、冰箱和 40 道菜；水稻和黄豆；修好灶台不能做菜的问题</span></li>
     <li><time>12-24</time><b class="lsword">造剑</b><span>重调物价和饰品价格，委托都做得出来，小屏手机排版修正</span></li>
     <li><time>12-24</time><b class="lweb">网站</b><span>“装到手机桌面”改成分浏览器的详细步骤</span></li>
     <li><time>12-24</time><b class="lcell">细胞实验室</b><span>新增对比观察和有丝分裂两个模式</span></li>
-    <li><time>12-24</time><b class="lsea">迷茫蓝海</b><span>v2.63 二十多种生物逐像素手绘重画；石壁深处有试炼房间和三种大怪，打败拿钥匙开宝箱；遗迹布局各不相同；洞穴允许被封住</span></li>
+    <li><time>12-24</time><b class="lsea">迷失旷野</b><span>v2.63 二十多种生物逐像素手绘重画；石壁深处有试炼房间和三种大怪，打败拿钥匙开宝箱；遗迹布局各不相同；洞穴允许被封住</span></li>
     <li><time>12-24</time><b class="lsword">造剑</b><span>生命之树技能改为萌芽：种下小树，不被打死就一直长</span></li>
     <li><time>12-24</time><b class="lsword">造剑</b><span>生命之树路线九件全部重画，画风改简单</span></li>
-    <li><time>12-24</time><b class="lsea">迷茫蓝海</b><span>v2.62 可以造矿井，从洞穴直通地面；矿石成堆分布，石壁变平滑；坚岩用铁镐能挖，武器不能挖掘</span></li>
+    <li><time>12-24</time><b class="lsea">迷失旷野</b><span>v2.62 可以造矿井，从洞穴直通地面；矿石成堆分布，石壁变平滑；坚岩用铁镐能挖，武器不能挖掘</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>生命之树重画，整条路线的大图缩小</span></li>
-    <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.61 洞穴石壁改成自然的岩石，矿石和地面一样；洞口、冰霜巨人重画；去掉沙漠漩涡</span></li>
+    <li><time>12-23</time><b class="lsea">迷失旷野</b><span>v2.61 洞穴石壁改成自然的岩石，矿石和地面一样；洞口、冰霜巨人重画；去掉沙漠漩涡</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>生命之树路线画成大图，长出锻造框和展柜；二选一改为提高选中的几率</span></li>
-    <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.60 新增地下洞穴（有挖不动的坚岩）和夜里会动的稻草人；所有 Boss 出招都有红色预警，翻滚能躲伤害</span></li>
+    <li><time>12-23</time><b class="lsea">迷失旷野</b><span>v2.60 新增地下洞穴（有挖不动的坚岩）和夜里会动的稻草人；所有 Boss 出招都有红色预警，翻滚能躲伤害</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>树枝新增生命之树路线；升阶时小几率二选一</span></li>
     <li><time>12-23</time><b class="lweb">网站</b><span>更新日志按游戏分开，只显示最近两周的</span></li>
-    <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.56 仙人掌怪伤害更高，出招前摇稍微变长</span></li>
+    <li><time>12-23</time><b class="lsea">迷失旷野</b><span>v2.56 仙人掌怪伤害更高，出招前摇稍微变长</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>钱老板每天固定送三件，偶尔混进一件怪东西</span></li>
     <li><time>12-23</time><b class="lweb">网站</b><span>改名“我不要写作业”，换新背景，加更新日志，意见箱收起，可装到手机桌面</span></li>
-    <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.55 仙人掌怪重做，出招有预警，撞晕后有破绽</span></li>
+    <li><time>12-23</time><b class="lsea">迷失旷野</b><span>v2.55 仙人掌怪重做，出招有预警，撞晕后有破绽</span></li>
     <li><time>12-23</time><b class="lsword">造剑</b><span>点货架拿东西；行商卖一次性重锤；钱老板每天送三把锈剑</span></li>
-    <li><time>12-23</time><b class="lsea">迷茫蓝海</b><span>v2.54 走到新地方不再卡顿</span></li>
+    <li><time>12-23</time><b class="lsea">迷失旷野</b><span>v2.54 走到新地方不再卡顿</span></li>
     <li><time>12-22</time><b class="lcell">细胞实验室</b><span>12 种细胞的内部结构精细建模，可看剖面和比例尺</span></li>
     <li><time>12-22</time><b class="lsword">造剑</b><span>开场剧情“怪炉子”，三种回答影响开局和结局</span></li>
     <li><time>12-21</time><b class="lsword">造剑</b><span>统一像素画风，后期神兵全部重画</span></li>
-    <li><time>12-20</time><b class="lsea">迷茫蓝海</b><span>v2.51–2.53 沙漠蜃妖变成只有一个人看得见的幻觉；工具图标重画</span></li>
-    <li><time>12-19</time><b class="lsea">迷茫蓝海</b><span>v2.40–2.50 蘑菇圈和蘑菇人、8 种新作物；怪物不再破坏方块</span></li>
+    <li><time>12-20</time><b class="lsea">迷失旷野</b><span>v2.51–2.53 沙漠蜃妖变成只有一个人看得见的幻觉；工具图标重画</span></li>
+    <li><time>12-19</time><b class="lsea">迷失旷野</b><span>v2.40–2.50 蘑菇圈和蘑菇人、8 种新作物；怪物不再破坏方块</span></li>
     <li><time>12-19</time><b class="lsword">造剑</b><span>每种武器出手快慢不同</span></li>
-    <li><time>12-18</time><b class="lsea">迷茫蓝海</b><span>v2.20–2.30 机关系统（铜线、拉杆、铁门、炸药）；沙漠、雪原大改</span></li>
+    <li><time>12-18</time><b class="lsea">迷失旷野</b><span>v2.20–2.30 机关系统（铜线、拉杆、铁门、炸药）；沙漠、雪原大改</span></li>
     <li><time>12-18</time><b class="lsword">造剑</b><span>第 20 天起每十天一届比武大会</span></li>
     <li><time>12-18</time><b class="lcell">细胞实验室</b><span>手机版界面</span></li>
     <li><time>12-17</time><b class="lmom">大战妈妈</b><span>扮演妈妈：怒吼全范围，新增狂暴（按 F），天降书范围加大</span></li>
-    <li><time>12-17</time><b class="lsea">迷茫蓝海</b><span>v2.10 四季轮换、陷阱和弩塔、树精、萤火虫</span></li>
+    <li><time>12-17</time><b class="lsea">迷失旷野</b><span>v2.10 四季轮换、陷阱和弩塔、树精、萤火虫</span></li>
     <li><time>12-17</time><b class="lsword">造剑</b><span>五万欠债主线、日夜循环、技能有前摇</span></li>
     <li><time>12-15</time><b class="lmom">大战妈妈</b><span>扮演妈妈：技能有前摇和红色预警，孩子会躲，难度提高</span></li>
     <li><time>12-15</time><b class="lsword">造剑</b><span>变成能走动的横版铁匠铺</span></li>
     <li><time>12-15</time><b class="lweb">网站</b><span>意见箱加入创作者查看</span></li>
     <li><time>12-14</time><b class="lsword">造剑</b><span>试刀场、顾客委托、咬人剑进化路线</span></li>
     <li><time>12-13</time><b class="lsword">造剑</b><span>新游戏上线</span></li>
-    <li><time>12-13</time><b class="lsea">迷茫蓝海</b><span>v2.00 拿武器的战斗姿势，挥剑更立体</span></li>
-    <li><time>12-12</time><b class="lsea">迷茫蓝海</b><span>在线版上线，最多 10 人联机</span></li>
+    <li><time>12-13</time><b class="lsea">迷失旷野</b><span>v2.00 拿武器的战斗姿势，挥剑更立体</span></li>
+    <li><time>12-12</time><b class="lsea">迷失旷野</b><span>在线版上线，最多 10 人联机</span></li>
     <li><time>12-05</time><b class="lmom">大战妈妈</b><span>每日挑战、四个角色、图鉴、手机横屏</span></li>
-    <li><time>12-05</time><b class="lsea">迷茫蓝海</b><span>v1.90–1.99 村庄发展、种田做饭、可以驯服的狗</span></li>
+    <li><time>12-05</time><b class="lsea">迷失旷野</b><span>v1.90–1.99 村庄发展、种田做饭、可以驯服的狗</span></li>
     <li><time>11-28</time><b class="lcell">细胞实验室</b><span>上线</span></li>
   </ul>
   <p class="lnone" id="logNone" hidden>最近两周没有更新，下面是上一次的</p>
@@ -303,7 +305,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <div id="fbBody" hidden>
   <p class="sub">发现 bug、想要新玩法、觉得哪里太难？写下来投进来吧。点“投递”会打开 GitHub 的留言页，内容已经帮你填好，登录后点 Submit 就送达了；没有 GitHub 账号就点“复制”，发给作者也行。</p>
   <div class="row">
-    <select id="fbGame"><option>迷茫蓝海</option><option>大战妈妈</option><option>细胞实验室</option><option>造剑</option><option>整个网站</option></select>
+    <select id="fbGame"><option>迷失旷野</option><option>大战妈妈</option><option>细胞实验室</option><option>造剑</option><option>整个网站</option></select>
     <input id="fbName" maxlength="20" placeholder="你的昵称（可不填）">
   </div>
   <div class="row kinds">
@@ -321,7 +323,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
     <button class="s lk" id="fbView">🔒 查看意见（创作者）</button>
     <div id="fbLock" hidden><input id="fbPw" type="password" inputmode="numeric" autocomplete="off" placeholder="输入创作者密码"><button id="fbPwGo">解锁</button><span class="msg" id="fbPwMsg"></span></div>
     <div id="fbBox" hidden>
-      <div class="row"><select id="fbF"><option value="">全部游戏</option><option>迷茫蓝海</option><option>大战妈妈</option><option>细胞实验室</option><option>造剑</option><option>整个网站</option></select>
+      <div class="row"><select id="fbF"><option value="">全部游戏</option><option>迷失旷野</option><option>大战妈妈</option><option>细胞实验室</option><option>造剑</option><option>整个网站</option></select>
         <select id="fbS"><option value="open">未处理</option><option value="all">全部</option><option value="closed">已处理</option></select>
         <button class="s" id="fbRe">刷新</button><button class="s" id="fbOut">上锁</button></div>
       <div class="msg" id="fbVMsg"></div><div id="fbList"></div>
@@ -362,7 +364,7 @@ fbO.onclick=()=>openFb(fbB.hidden);
 $('goFb').onclick=()=>{openFb(true);$('fb').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fbTxt').focus({preventScroll:true}),500);};
 $('goLog').onclick=()=>$('log').scrollIntoView({behavior:'smooth'});
 // 更新日志：按游戏分开，只显示最近 14 天（每个游戏最多 6 条）
-(()=>{const lis=[...document.querySelectorAll('#logList li')],now=new Date(),G=[['lsea','迷茫蓝海'],['lmom','大战妈妈'],['lcell','细胞实验室'],['lsword','造剑'],['lweb','网站']];
+(()=>{const lis=[...document.querySelectorAll('#logList li')],now=new Date(),G=[['lsea','迷失旷野'],['lmom','大战妈妈'],['lcell','细胞实验室'],['lsword','造剑'],['lweb','网站']];
  const age=li=>{const[m,d]=li.querySelector('time').textContent.split('-').map(Number);let t=new Date(now.getFullYear(),m-1,d);if(t-now>864e5*31)t=new Date(now.getFullYear()-1,m-1,d);return(now-t)/864e5;};
  const tabs=$('logTabs'),none=$('logNone');let first=null;
  function show(k){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
@@ -415,7 +417,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 function fit(c,dpr){const r=c.getBoundingClientRect(),d=dpr?Math.min(2,devicePixelRatio||1):1;const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}return d;}
 function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
 
-/* ================= 迷茫蓝海：低分辨率像素场景 ================= */
+/* ================= 迷失旷野：低分辨率像素场景 ================= */
 (()=>{const c=document.getElementById('cSea'),g=c.getContext('2d');let W=240,H=120;
  const rs=()=>{const r=c.getBoundingClientRect();H=120;W=Math.max(160,Math.round(r.width/r.height*H));c.width=W;c.height=H;};rs();addEventListener('resize',rs);
  const P=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -557,7 +559,7 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
  let lt=0;const loop=ts=>{const t=ts/1000,dt=lt?Math.min(.05,t-lt):0;lt=t;if(vis(c)||!c._d){c._d=1;draw(RM?1:t,RM?0:dt);}if(!RM)requestAnimationFrame(loop);};requestAnimationFrame(loop);addEventListener('resize',()=>RM&&draw(1,0));})();
 
 (()=>{const $=i=>document.getElementById(i),T=$('fbTxt');
- try{const d=JSON.parse(localStorage.getItem('fbDraft')||'{}');if(d.t)T.value=d.t;if(d.n)$('fbName').value=d.n;if(d.g)$('fbGame').value=d.g;}catch(e){}
+ try{const d=JSON.parse(localStorage.getItem('fbDraft')||'{}');if(d.t)T.value=d.t;if(d.n)$('fbName').value=d.n;if(d.g)$('fbGame').value=d.g.replace('迷茫'+'蓝海','迷失旷野');}catch(e){}
  const kind=()=>document.querySelector('input[name=fbK]:checked').value;
  const save=()=>{$('fbCnt').textContent=T.value.length+' / 1500';try{localStorage.setItem('fbDraft',JSON.stringify({t:T.value,n:$('fbName').value,g:$('fbGame').value}));}catch(e){}};
  [T,$('fbName'),$('fbGame')].forEach(e=>e.addEventListener('input',save));save();
@@ -581,7 +583,7 @@ function vis(c){const r=c.getBoundingClientRect();return r.bottom>0&&r.top<inner
   vm('读取中……');$('fbList').innerHTML='';
   try{let all=[];for(let pg=1;pg<=5;pg++){const r=await fetch('https://api.github.com/repos/JiangSnail/game/issues?state='+$('fbS').value+'&per_page=100&page='+pg);if(!r.ok)throw new Error(r.status===403?'GitHub 访问次数暂时用完，过几分钟再试':'读取失败（'+r.status+'）');const a=await r.json();all=all.concat(a);if(a.length<100)break;}
    const f=$('fbF').value;
-   const items=all.filter(i=>!i.pull_request&&/\*\*游戏\*\*：/.test(i.body||'')).map(i=>{const b=i.body||'',g=(b.match(/\*\*游戏\*\*：(.*)/)||[])[1]||'',k=(b.match(/\*\*类型\*\*：(.*)/)||[])[1]||'',n=(b.match(/\*\*昵称\*\*：(.*)/)||[])[1]||'',dv=(b.match(/\*\*设备\*\*：(.*)/)||[])[1]||'',t=b.split(/\n\n/).slice(1).join('\n\n');return {g:g.trim(),k:k.trim(),n:n.trim(),dv:dv.trim(),t,url:i.html_url,d:new Date(i.created_at),closed:i.state==='closed'};}).filter(i=>!f||i.g===f);
+   const items=all.filter(i=>!i.pull_request&&/\*\*游戏\*\*：/.test(i.body||'')).map(i=>{const b=i.body||'',g=(b.match(/\*\*游戏\*\*：(.*)/)||[])[1]||'',k=(b.match(/\*\*类型\*\*：(.*)/)||[])[1]||'',n=(b.match(/\*\*昵称\*\*：(.*)/)||[])[1]||'',dv=(b.match(/\*\*设备\*\*：(.*)/)||[])[1]||'',t=b.split(/\n\n/).slice(1).join('\n\n');return {g:g.trim().replace('迷茫'+'蓝海','迷失旷野'),k:k.trim(),n:n.trim(),dv:dv.trim(),t,url:i.html_url,d:new Date(i.created_at),closed:i.state==='closed'};}).filter(i=>!f||i.g===f);
    if(!items.length){vm('暂时没有意见');return;}
    vm('共 '+items.length+' 条');
    $('fbList').innerHTML=items.map(i=>`<div class="fbi"><div class="h"><b>${esc(i.g)}</b><span class="tg">${esc(i.k)}</span>${i.closed?'<span class="tg c">已处理</span>':''}<span>${esc(i.n)} · ${esc(i.dv)} · ${i.d.toLocaleString()}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">在 GitHub 打开</a></div><p>${esc(i.t)}</p></div>`).join('');

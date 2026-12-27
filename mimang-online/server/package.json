@@ -1,7 +1,7 @@
 {
   "name": "mimang-lanhai-server",
   "version": "1.0.0",
-  "description": "迷茫蓝海 多人联网服务端",
+  "description": "迷失旷野 多人联网服务端",
   "main": "server.js",
   "private": true,
   "scripts": { "start": "node server.js" },
