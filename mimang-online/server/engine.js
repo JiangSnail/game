@@ -72,7 +72,9 @@ function engMsg(id,str){const c=CL.get(id);if(!c)return;let o;try{o=JSON.parse(s
   switch(o.t){
    case 'hello':return;
    case 'gs':if(o.g&&Array.isArray(o.g.inv)){if(o.g.ch)c.ch=cleanChar(Object.assign({},o.g.ch,{name:c.name}));c.data=o.g;c.dirty=1;if(o.leave)engSavePlayer(c);}return;
-   case 'chat':if(typeof o.s==='string')bcast({t:'chat',s:o.s.slice(0,40),id:c.id,name:c.name},c);return;
+   case 'chat':if(typeof o.s==='string'&&o.s.trim()[0]==='#'){// 兑换码：补东西用，每个码只能用一次
+    const it=(SRV.redeem(o.s.trim())||[]).filter(([id,n])=>IT[id]&&n>0);if(!it.length)sendC(c,{t:'sg',m:'这个兑换码不对，或者已经用过了'});for(const [id,n] of it)sendC(c,{t:'give',id,n,msg:'兑换成功，东西已经放进背包'});if(it.length)SRV.log(c.name+' 用了兑换码');return;}
+    if(typeof o.s==='string')bcast({t:'chat',s:o.s.slice(0,40),id:c.id,name:c.name},c);return;
    case 'acht':if(typeof o.id==='string')bcast({t:'acht',id:o.id,who:c.name},c);return;
    case 'pj':if(o.p&&typeof o.p==='object')projs.push(Object.assign(o.p,{mir:1,from:c.id}));return;
    case 'pi':sendC(c,{t:'po',ts:o.ts});return;
