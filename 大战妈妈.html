@@ -154,7 +154,7 @@ h2{font-family:"ZCOOL KuaiLe",inherit;font-size:clamp(30px,7vw,44px);margin:0 0 
 <div id="codex" class="overlay hidden">
   <div class="paper codex-paper">
     <h2>📖 图鉴</h2>
-    <div class="tabs" id="codexTabs"><button class="tab on" data-t="w">武器</button><button class="tab" data-t="p">被动</button><button class="tab" data-t="x">高级卡</button><button class="tab" data-t="v">进化</button><button class="tab" data-t="c">角色</button><button class="tab" data-t="e">作业怪</button><button class="tab" data-t="b">Boss</button></div>
+    <div class="tabs" id="codexTabs"><button class="tab on" data-t="w">武器</button><button class="tab" data-t="p">被动</button><button class="tab" data-t="x">高级卡</button><button class="tab" data-t="v">进化</button><button class="tab" data-t="c">角色</button><button class="tab" data-t="e">作业怪</button><button class="tab" data-t="b">Boss</button><button class="tab hidden" data-t="s" id="slipTab">🩴 拖鞋的一生</button></div>
     <div id="codexList" class="codex-grid"></div>
     <button id="btnCodexClose" class="btn">关闭</button>
   </div>
@@ -420,13 +420,27 @@ function glowSpr(c){if(GLOW[c])return GLOW[c];
   const s2=document.createElement('canvas');s2.width=s2.height=64;const g2=s2.getContext('2d');const gr2=g2.createRadialGradient(32,32,0,32,32,32);gr2.addColorStop(0,c);gr2.addColorStop(1,'rgba(0,0,0,0)');g2.fillStyle=gr2;g2.fillRect(0,0,64,64);return GLOW[c]=s2;}
 function glow(x,y,r,c,a){ctx.globalAlpha=a;ctx.drawImage(glowSpr(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
 
+let waveHits=0;
+// 彩蛋：拖鞋的一生（跨局累计）
+const SLIP=(()=>{let d={hit:0,thrown:0,dist:0};try{Object.assign(d,JSON.parse(localStorage.getItem('battleMomSlip')||'{}'));}catch(e){}return d;})();
+function saveSlip(){try{localStorage.setItem('battleMomSlip',JSON.stringify({hit:SLIP.hit,thrown:SLIP.thrown,dist:Math.round(SLIP.dist)}));}catch(e){}}
+function slipHit(){SLIP.hit++;saveSlip();
+  if(SLIP.hit===100){banner('第 100 只拖鞋！','图鉴解锁新的一页：拖鞋的一生','#ff6fa5',3.2,true);addText(P.x,P.y-50,'🩴 ×100','#ff6fa5',26);updSlipTab();}}
+function loadAwards(){try{return +localStorage.getItem('battleMomAwards')||0;}catch(e){return 0;}}
+function dropAward(){const x=clamp(P.x+rand(-70,70),40,WORLD-40),y=clamp(P.y+rand(-50,30),40,WORLD-40);
+  gems.push({kind:'award',x,y,v:0,mag:false,sp:0,seed:Math.random()*6,fall:1});
+  banner('一整波没挨打！','天上掉下来一张“三好学生”奖状','#ffd84d',2.4);play('level');}
+function getAward(){const n=loadAwards()+1;try{localStorage.setItem('battleMomAwards',n);}catch(e){}
+  const v=Math.ceil(P.next*0.5);addXp(v/P.xpMul);P.hp=Math.min(P.maxHp,P.hp+P.maxHp*0.15);
+  addText(P.x,P.y-40,'三好学生！','#ff5a5a',24);addText(P.x,P.y-16,'+经验 +血','#ffd84d',16);play('level');shake=Math.max(shake,5);
+  for(let i=0;i<36;i++){const a=Math.random()*6.283,sp=rand(160,380);parts.push({x:P.x,y:P.y-20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-200,life:1.2,max:1.2,c:pick(['#ff5a5a','#ffd84d','#4aa8ff','#3ccf6e','#ffffff']),s:7,rot:Math.random()*6,vr:rand(-10,10),kind:'confetti'});}}
 function xpNeed(l){return Math.floor(5+l*3.6+Math.pow(l,1.55));}
 function newGame(isPractice,ch){
   practice=!!isPractice;CH=ch||null;lastRun={practice,chId:CH&&CH.id,daily:CH&&CH.daily,weapon:CH&&CH.weapon};
   P={x:WORLD/2,y:WORLD/2,r:14,speed:188,hp:100,maxHp:100,regen:0,magnet:75,dmg:1,cd:1,xp:0,lv:1,next:xpNeed(1),inv:0,face:1,faceAng:0,moving:false,anim:0,crit:0.08,critMul:2,bossDmg:1,ccRes:1,iframe:0.55,area:1,xpMul:1,steal:0,armor:1,proj:0,prem:{},evo:{}};
   skills={};wst={};enemies=[];pbul=[];ebul=[];gems=[];parts=[];texts=[];fx=[];puddles=[];zones=[];rings=[];banners=[];notes=[];
   wave=1;waveT=0;spawnT=1;time=0;kills=0;boss=null;bossSeq=null;shake=0;warnT=0;pending=0;momDefeat=null;winT=0;surroundDone=false;hurtFlash=0;
-  miniBoss=null;flashT=0;slowT=0;P.helper=0;P.shield=0;waveClear=false;blackout=null;blackoutRolled=false;
+  miniBoss=null;flashT=0;slowT=0;P.helper=0;P.shield=0;waveClear=false;waveHits=0;blackout=null;blackoutRolled=false;
   P.char=charId;const C=CHARS[charId];
   if(CH&&CH.id==='mom')initMomMode();
   else{applySkill(CH&&CH.id==='single'?CH.weapon:C.w);if(C.apply)C.apply();}
@@ -538,6 +552,15 @@ function fireMath(e){
 }
 
 /* ================= 横幅/文字/粒子 ================= */
+function drawAward(g,bob){const f=g.fall||0,y=g.y+bob-f*f*340,sw=Math.sin(time*3+g.seed)*(f>0?0.5:0.12);
+  ctx.save();if(f===0)glow(g.x,g.y+bob,40,'#ffe680',0.5+Math.sin(time*5)*0.15);
+  ctx.fillStyle='rgba(0,0,0,.18)';ell(g.x,g.y+18,16*(1-f*0.6),4);ctx.fill();
+  ctx.translate(g.x+Math.sin(time*2+g.seed)*f*30,y);ctx.rotate(sw);
+  ctx.fillStyle='#fffaf0';ctx.strokeStyle='#c0392b';ctx.lineWidth=2.5;ctx.fillRect(-20,-15,40,30);ctx.strokeRect(-20,-15,40,30);
+  ctx.strokeStyle='#e8b04a';ctx.lineWidth=1.5;ctx.strokeRect(-16.5,-11.5,33,23);
+  ctx.fillStyle='#c0392b';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('奖 状',0,-4);
+  ctx.fillStyle='#888';ctx.fillRect(-11,4,22,1.5);ctx.fillRect(-8,8,16,1.5);
+  ctx.fillStyle='#e0342f';ctx.beginPath();ctx.arc(11,8,4.5,0,7);ctx.fill();ctx.restore();}
 function banner(text,sub,color,dur,big){banners.push({text,sub,color,dur:dur||2,t:0,big});}
 function addText(x,y,txt,color,size){if(texts.length>140&&size<18)return;texts.push({x,y,txt,color,size,life:0.75,max:0.75,pop:1,vx:rand(-25,25)});}
 function burst(x,y,n,colors,spd,size,kind){
@@ -571,7 +594,7 @@ function stunPlayer(t){
 function hurtPlayer(d,stun){
   if(P.inv>0||P.shield>0||state!=='play'||momDefeat||(CH&&CH.won)||P.dashT>0)return false;
   if(stun)stunPlayer(stun);
-  d=Math.max(1,Math.round(d*P.armor*ENEMY_DMG*(CH?CH.dmgMul:1)*(1+(wave-1)*0.015)));P.hp-=d;P.inv=P.iframe||0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
+  d=Math.max(1,Math.round(d*P.armor*ENEMY_DMG*(CH?CH.dmgMul:1)*(1+(wave-1)*0.015)));P.hp-=d;waveHits++;P.inv=P.iframe||0.55;shake=Math.max(shake,7);hurtFlash=0.25;play('hurt');
   addText(P.x,P.y-30,'-'+d,'#ff4d4d',19);
   burst(P.x,P.y,10,['#ff4d4d','#ff9a9a','#fff'],200,4,'spark');
   if(P.hp<=0){if(P.helper>0)useHelper();else{P.hp=0;gameOver();}}
@@ -834,7 +857,7 @@ function bossExec(e){
     case 'books':throwBooks(e);if(a.vol>1)e.act={k:'books2',t:0.35,max:0.35,ang:Math.atan2(P.y-e.y,P.x-e.x)};break;
     case 'books2':throwBooks(e);break;
     case 'slipper':{const base=Math.atan2(P.y-e.y,P.x-e.x),n=e.phase2?2:1;
-      for(let i=0;i<n;i++){const aa=base+(n>1?(i?0.3:-0.3):0);ebul.push({k:'slipper',stun:0.5,x:e.x,y:e.y-10,vx:Math.cos(aa)*400,vy:Math.sin(aa)*400,r:14,dmg:16,t:0,out:1.3,life:3.8,rot:0,spin:16});}
+      for(let i=0;i<n;i++){const aa=base+(n>1?(i?0.3:-0.3):0);SLIP.thrown++;ebul.push({k:'slipper',stun:0.5,x:e.x,y:e.y-10,vx:Math.cos(aa)*400,vy:Math.sin(aa)*400,r:14,dmg:16,t:0,out:1.3,life:3.8,rot:0,spin:16});}
       play('throw');break;}
     case 'roar':rings.push({x:e.x,y:e.y,r:20,max:430,spd:390,dmg:18,hit:false,stun:1.2});play('roar');shake=Math.max(shake,10);break;
     case 'charge':e.act={k:'dash',t:0.72,ang:a.ang,combo:a.combo};play('swing');break;
@@ -928,6 +951,7 @@ function update(dt){
       if(wave>=4&&!EXAM_BY_WAVE[wave]&&!blackoutRolled&&waveT>5){blackoutRolled=true;if(Math.random()<0.35)startBlackout();}
       if(waveT>=WAVE_LEN){waveClear=true;banner('清剿剩余作业！','全部打完才能进入下一波','#ffffff',1.8);}
     }else if((remainN=enemies.reduce((n,e)=>n+(!e.dead&&!e.chalk?1:0),0))===0){
+      if(waveHits===0&&!practice)dropAward();waveHits=0;
       wave++;waveT=0;spawnT=0.6;surroundDone=false;waveClear=false;blackoutRolled=false;for(const g of gems)g.mag=true;
       if(wave===BOSS_WAVE)startBossSeq();
       else if(EXAM_BY_WAVE[wave])spawnExam();
@@ -996,11 +1020,11 @@ function update(dt){
   // 敌方子弹
   for(const b of ebul){
     b.life-=dt;b.rot+=b.spin*dt;
-    if(b.k==='slipper'){b.t+=dt;
+    if(b.k==='slipper'){b.t+=dt;SLIP.dist+=Math.hypot(b.vx,b.vy)*dt;
       if(b.t<=b.out){const want=Math.atan2(P.y-b.y,P.x-b.x),cur=Math.atan2(b.vy,b.vx),d=clamp(angDiff(want,cur),-2.6*dt,2.6*dt),sp=Math.hypot(b.vx,b.vy);b.vx=Math.cos(cur+d)*sp;b.vy=Math.sin(cur+d)*sp;}
       if(b.t>b.out){const tg=boss||{x:b.x,y:b.y};const dx=tg.x-b.x,dy=tg.y-b.y,d=Math.hypot(dx,dy)||1;b.vx=dx/d*440;b.vy=dy/d*440;if(d<30)b.life=0;}}
     b.x+=b.vx*dt;b.y+=b.vy*dt;
-    if(Math.hypot(P.x-b.x,P.y-b.y)<b.r+P.r){hurtPlayer(b.dmg,b.stun);if(b.k==='book'){b.life=0;burst(b.x,b.y,8,['#fff',b.c],120,6);}}
+    if(Math.hypot(P.x-b.x,P.y-b.y)<b.r+P.r){if(hurtPlayer(b.dmg,b.stun)&&b.k==='slipper')slipHit();if(b.k==='book'){b.life=0;burst(b.x,b.y,8,['#fff',b.c],120,6);}}
   }
   ebul=ebul.filter(b=>b.life>0);
 
@@ -1019,11 +1043,13 @@ function update(dt){
 
   // 经验与道具
   for(const g of gems){
+    if(g.fall>0){g.fall=Math.max(0,g.fall-dt*0.9);if(g.fall===0){burst(g.x,g.y,10,['#ffd84d','#fff'],140,5);}continue;}
     const dx=P.x-g.x,dy=P.y-g.y,d=Math.hypot(dx,dy)||1;
     if(!g.mag&&d<P.magnet)g.mag=true;
     if(g.mag){g.sp+=dt*1100;const s=Math.min(g.sp+120,900);g.x+=dx/d*s*dt;g.y+=dy/d*s*dt;}
     if(d<P.r+10){g.got=true;
       if(g.kind==='xp'){addXp(g.v);play('pick');}
+      else if(g.kind==='award')getAward();
       else if(g.kind==='magnet'){for(const o of gems)o.mag=true;addText(P.x,P.y-34,'吸！','#ffd84d',20);play('level');}}
   }
   gems=gems.filter(g=>!g.got);
@@ -1329,6 +1355,7 @@ function render(){
   // 经验
   for(const g of gems){if(!inView(g.x,g.y,20))continue;const bob=Math.sin(time*5+g.seed)*2;
     if(g.kind==='xp'){const big=g.v>=20,mid=g.v>=5;ctx.save();ctx.translate(g.x,g.y+bob);ctx.rotate(Math.sin(time*2+g.seed)*0.4);drawStar(0,0,big?11:mid?8:6,big?'#ff5a5a':mid?'#3ccf6e':'#4aa8ff');ctx.fillStyle='rgba(255,255,255,.7)';circ(-1.5,-2,big?2.5:1.5);ctx.fill();ctx.restore();}
+    else if(g.kind==='award')drawAward(g,bob);
     else{ctx.font='22px '+EMO;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(g.kind==='heal'?'🍎':'🧲',g.x,g.y+bob);}}
   // 降临光柱（地面层）
   for(const f of fx)if(f.k==='beam'){const p=f.t/f.dur,a=p<0.7?Math.min(1,p*4):(1-p)/0.3;ctx.save();ctx.globalCompositeOperation='lighter';
@@ -1814,7 +1841,7 @@ function toggleMute(){muted=!muted;if(master)master.gain.value=muted?0:0.6;$('bt
 try{if(localStorage.getItem('battleMomMute')==='1'){muted=true;$('btnMute').textContent='🔇';}}catch(e){}
 function statsHTML(){if(P.isMom)return `抓回孩子 <b>${Math.min(CH.caught,CH.target)} / ${CH.target}</b>　用时 <b>${fmt(time)}</b>`;return `坚持到 <b>第 ${wave} 波</b>　等级 <b>Lv ${P.lv}</b><br>击败作业 <b>${kills}</b> 份　用时 <b>${fmt(time)}</b>`;}
 function gameOver(){
-  state='over';stopMusic();play('lose');saveBest(false);
+  state='over';stopMusic();play('lose');saveBest(false);saveSlip();
   const momHere=!!boss;
   $('overTitle').textContent=P.isMom?(P.hp<=0?'妈妈被气晕了……':'孩子们都溜出去玩了！'):momHere?'被妈妈抓去写作业了！':'被作业淹没了……';
   $('overQuote').textContent=P.isMom?(P.hp<=0?'被铅笔扎得受不了，先去躺一会儿。':'时间到！只抓回 '+CH.caught+' 个孩子。'):momHere?'妈妈：“这么大了还玩！作业呢？拿过来我看看！”':'桌上的作业堆得比你还高。再来一次吧！';
@@ -1859,6 +1886,7 @@ function portrait(id){
   ctx=old;return PORT[id]=c.toDataURL();
 }
 let codexFrom='menu',codexTab='w';
+function updSlipTab(){const t=$('slipTab');if(t)t.classList.toggle('hidden',SLIP.hit<100);}updSlipTab();
 function renderCodex(){
   for(const b of $('codexTabs').children)b.classList.toggle('on',b.dataset.t===codexTab);
   let html='';
@@ -1873,6 +1901,15 @@ function renderCodex(){
       const meta=k.t==='x'?'每 5 级的高级卡'+(k.max<10?' · 最多 '+k.max+' 次':''):k.max>99?'普通卡升满后出现，可无限叠加':'最高 '+k.max+' 级';
       const ups=k.u&&k.u.length>1?'<div class="meta">升级：'+k.u.slice(1).join('；')+'</div>':'';
       html+=`<div class="entry ${k.t==='w'?'':k.t}"><div class="pic">${iconHTML(id)}</div><div><h3>${k.n}</h3><p>${k.d}</p>${ups}<div class="meta">${meta}${own?' · <span class="own">本局已有 '+(k.t==='x'?P.prem[id]+' 次':'Lv '+own)+'</span>':''}</div></div></div>`;}
+  }else if(codexTab==='s'){
+    const m=Math.round(SLIP.dist/40),acc=SLIP.thrown?Math.round(SLIP.hit/SLIP.thrown*100):0,aw=loadAwards();
+    const life=['我是一只粉红色的拖鞋。原本每天安安静静待在门口，直到那天——有人作业没写完。','从此我学会了飞。飞得越来越远，越来越准。'];
+    if(SLIP.hit>=200)life.push('现在我闭着眼都能找到你的后脑勺。');
+    if(SLIP.hit>=300)life.push('妈妈说我是她最得力的帮手，比鸡毛掸子还好使。');
+    if(SLIP.hit>=500)life.push('我的鞋底已经快磨平了。求求你，好好写作业吧，让我退休。');
+    html+=`<div class="entry x" style="grid-column:1/-1"><div class="pic" style="font-size:46px">🩴</div><div><h3>拖鞋的一生</h3><p>${life.join('<br>')}</p>
+      <div class="meta" style="font-size:14px;color:#c0392b;line-height:24px">打中你 <b>${SLIP.hit}</b> 次 · 一共飞出 <b>${SLIP.thrown}</b> 只 · 命中率 <b>${acc}%</b><br>累计飞行 <b>${m}</b> 米（${m>=1000?'约 '+(m/1000).toFixed(1)+' 公里，':''}相当于绕操场 <b>${(m/400).toFixed(1)}</b> 圈）</div>
+      <div class="meta">另外：你一共拿过 <b>${aw}</b> 张“三好学生”奖状</div></div></div>`;
   }else{
     for(const it of codexTab==='e'?CODEX_E:CODEX_B)html+=`<div class="entry ${codexTab}"><div class="pic"><img alt="" src="${portrait(it.id)}"></div><div><h3>${it.n}</h3><p>${it.d}</p><div class="meta">${it.m}</div></div></div>`;
   }
