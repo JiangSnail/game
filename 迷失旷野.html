@@ -2869,7 +2869,7 @@ function update(dt){menuT+=dt;
  if(P.boat&&Math.hypot(P.vx,P.vy)>20){P.padT=(P.padT||0)-dt;if(P.padT<=0){P.padT=.55;sfx('swim');}}
  if(inW&&P.moving){P.ripT-=dt;if(P.ripT<=0){P.ripT=.28;ripples.push({x:P.x,y:P.y,t:0});}}
  // 朝向
- const m=mWorld(),pc=pCenter(),adx=m.x-pc.x,ady=m.y-pc.y;if(Math.abs(adx)>Math.abs(ady)*.9){P.dir=2;P.flip=adx<0;}else{P.dir=ady<0?1:0;}
+ const m=mWorld(),pc=pCenter(),adx=m.x-pc.x,ady=m.y-pc.y;if(Math.hypot(adx,ady)<8){}else if(Math.abs(adx)>Math.abs(ady)*.9){P.dir=2;P.flip=adx<0;}else{P.dir=ady<0?1:0;}
  // 生存属性
  tempTick(dt);const bio=pt;let hr=.2,wr=.3;if(P.temp<50)hr*=1.4;if(bio===6&&nightF()<.5)wr*=1.8;if(bio===9&&!ST.coldImm)hr*=1.5;hr*=ST.hunger;wr*=ST.thirst*wxThirst();if(P.moving&&run)hr*=1.3;
  P.food=Math.max(0,P.food-hr*dt);P.water=Math.max(0,P.water-wr*dt);
@@ -3047,7 +3047,7 @@ function drawPlayer(cx0,cy0,now){if(P.rest)return;if(P.mt&&!P.dead&&!P.boat){con
 function drawPlayer0(cx0,cy0,now){let c=pSpr(P.dir,P.f,P.dir===2&&P.flip);if(P.dmgT>0)c=redC(c);const walk=P.f%2===1,idle=Math.hypot(P.vx||0,P.vy||0)<6;let lean=P.swing>0?Math.sin((1-P.swing/P.swDur)*Math.PI)*1.6:0,hop=0,sx0=0;
  if(P.swing>0&&P.swChop){const p=clamp(1-P.swing/P.swDur,0,1);if(p<.42){const t=p/.42;lean=-1.6*t;hop=-2*t;}else if(p<.56){const t=(p-.42)/.14;lean=-1.6+4.4*t;hop=-2+3*t;}else{const t=(p-.56)/.44;lean=2.8*(1-t);hop=1-t;}}
  else if(P.swing>0){const iS=state==='play'?curItem():null;if(iS&&iS.kind==='sword'){const Q=sw3(iS);lean=Q.ph===0?-1.2*(Q.p/Q.W):Q.ph===1?-1.2+3.8*Q.e:2.6*(1-(Q.p-Q.S)/(1-Q.S));if(Q.ph===1)hop=-Math.sin(Q.e*Math.PI)*(P.swK===2?2:.8);if(Q.ph===1&&P.swK===2){const pa=Q.a+Q.th,sn=Math.sin(pa);c=pSpr(sn>.55?0:sn<-.55?1:2,P.f,Math.cos(pa)<0);if(P.dmgT>0)c=redC(c);}}}
- const it0=state==='play'?curItem():null,gb=!P.boat&&!P.inW&&!(P.swing>0)&&!(P.roll>0)?guardBase(it0,(()=>{const m=mWorld(),pc=pCenter();return Math.atan2(m.y-pc.y,m.x-pc.x);})()):null;if(gb!=null){if(idle){sx0=(()=>{const m=mWorld(),pc=pCenter();return m.x>=pc.x?1:-1;})();hop+=Math.sin(now*3.2)>0?1:0;}else{const vx=P.vx||0;sx0=Math.abs(vx)>6?Math.sign(vx):0;hop+=1;}}
+ const it0=state==='play'?curItem():null,gb=!P.boat&&!P.inW&&!(P.swing>0)&&!(P.roll>0)?guardBase(it0,(()=>{const m=mWorld(),pc=pCenter();return Math.atan2(m.y-pc.y,m.x-pc.x);})()):null;if(gb!=null){if(idle){sx0=P.gSd||1;hop+=Math.sin(now*3.2)>0?1:0;}else{const vx=P.vx||0;sx0=Math.abs(vx)>6?Math.sign(vx):0;hop+=1;}}
  const px=Math.round(P.x-7-cx0+Math.cos(P.swAng||0)*lean)+sx0,py=Math.round(P.y-23-cy0+Math.sin(P.swAng||0)*lean*.5+hop)-(walk?1:0)-(gb==null&&idle&&Math.sin(now*2.6)>.6?1:0);
  if(P.boat){const bt=P.boat,bob=Math.round(Math.sin(now*2+bt.x)*.8),bx=Math.round(bt.x-18-cx0),by=Math.round(bt.y-15-cy0)+bob;b.fillStyle='rgba(10,30,60,.25)';b.fillRect(bx+2,by+14,32,3);b.drawImage(bt.dir<0?BOATL:BOAT,bx,by);const it2=state==='play'?curItem():null;
   b.drawImage(c,0,0,14,15,px,py+3+bob,14,15);drawHeld(cx0,cy0,it2,P.swing>0);b.drawImage(bt.dir<0?BOATL:BOAT,0,11,36,7,bx,by+11,36,7);return;}
@@ -3067,8 +3067,8 @@ function sw3(it){const p=clamp(1-P.swing/P.swDur,0,1),K=P.swK||0,a=P.swAng||0,sd
  let K0,K1,Z0,Z1,W,S,g=G;if(K===2){K0=-.8*sd;K1=K0+sd*(Math.PI*2+.6);Z0=3;Z1=2;W=.1;S=.6;g=G+sd*Math.PI*2;}else if(K===1){K0=1.9*sd;K1=-1.85*sd;Z0=-1;Z1=9;W=.12;S=.42;}else{K0=-2.05*sd;K1=1.95*sd;Z0=11;Z1=-3;W=.14;S=.42;}
  let th,z,ph,e=0;if(p<W){const t=io(p/W);th=f+(K0-f)*t;z=Z0*t;ph=0;}else if(p<S){const t=(p-W)/(S-W);e=eo(t);th=K0+(K1-K0)*e;z=Z0+(Z1-Z0)*e;ph=1;}else{const t=io((p-S)/(1-S));th=K1+(g-K1)*t;z=Z1*(1-t);ph=2;}
  return {p,th,z,ph,e,K0,K1,Z0,Z1,W,S,a,sd};}
-function heldBehind(it){if(P.swing>0&&it&&it.kind==='sword'&&!P.swChop){const Q=sw3(it);return Math.sin(Q.a+Q.th)<-.25;}const vx=P.vx||0,vy=P.vy||0;if(!(P.swing>0)&&Math.hypot(vx,vy)>6&&guardBase(it,0)!=null&&!P.boat&&!P.inW)return !(vy<-Math.abs(vx)*.6);return P.dir===1;}
-function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.atan2(m.y-pc.y,m.x-pc.x);const sword=it&&it.kind==='sword';let reach=it&&it.reach?it.reach:sword?38:it&&it.wpn?26:21;let off=0,dist=5,lift=0;const tnow=performance.now()/1000,gdt=Math.min(.1,tnow-(P.gT||tnow));P.gT=tnow;
+function heldBehind(it){if(P.swing>0&&it&&it.kind==='sword'&&!P.swChop){const Q=sw3(it);return Math.sin(Q.a+Q.th)<-.25;}const vx=P.vx||0,vy=P.vy||0;if(!(P.swing>0)&&P.gMv&&guardBase(it,0)!=null&&!P.boat&&!P.inW)return !(Math.sin(P.gMa||0)<-Math.abs(Math.cos(P.gMa||0))*.6);return P.dir===1;}
+function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.atan2(m.y-pc.y,m.x-pc.x);const sword=it&&it.kind==='sword';let reach=it&&it.reach?it.reach:sword?38:it&&it.wpn?26:21;let off=0,dist=5,lift=0;const tnow=performance.now()/1000,gdt=Math.min(.1,tnow-(P.gT||tnow));P.gT=tnow;if(sw)P.swW=1;
  if(sw&&P.swChop){const p=clamp(1-P.swing/P.swDur,0,1);a=P.swAng;const sd=Math.cos(a)>=0?1:-1,f0=P.swFrom||0,UP=-sd*2.5,DN=sd*.3,io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   if(p<.42){const t=1-Math.pow(1-p/.42,3);off=f0+(UP-f0)*t;lift=9*t;dist=4+2*t;}
   else if(p<.56){const t=Math.pow((p-.42)/.14,2);off=UP+(DN-UP)*t;lift=9*(1-t);dist=6+7*t;
@@ -3086,7 +3086,14 @@ function drawHeld(cx0,cy0,it,sw){const pc=pCenter();const m=mWorld();let a=Math.
   if(it&&it.kind==='spear'){dist=5+Math.sin(p*Math.PI)*12;}
   else{const Q=swPose(sword),A=Q.A,e=Q.e,d=Q.d;off=Q.off;P.heldOff=off;P.gSm=off;if(sword)dist=6+Math.sin(p*Math.PI)*3;if(Q.act){
    const n=sword?26:14,rr=[reach-3,reach-7,reach-11];for(let ring=0;ring<(sword?3:1);ring++)for(let i=0;i<n;i++){const t=i/(n-1);if(t>e)break;const al=(sword?.95:.55)*(1-p*.6)*Q.fade*(.3+.7*t/Math.max(e,.01))*(1-ring*.25);b.fillStyle=sword?`rgba(220,240,255,${al})`:`rgba(255,255,255,${al})`;const ta=a+d*(-A+2*A*t);b.fillRect(Math.round(pc.x+Math.cos(ta)*rr[ring]-cx0),Math.round(pc.y+Math.sin(ta)*rr[ring]-cy0),ring?1:2,ring?1:2);}}}}
- else{const G=state==='play'&&!P.boat&&!P.inW&&!(P.roll>0)?guardBase(it,a):null;if(G!=null){const mv=Math.hypot(P.vx||0,P.vy||0)>6,sd=Math.cos(a)>=0?1:-1;let tg,gx=pc.x+sd*4,gy=pc.y+3;if(mv){const ma=Math.atan2(P.vy||0,P.vx||0),ms=Math.abs(Math.cos(ma))>.25?(Math.cos(ma)>0?1:-1):sd,ta=ma+Math.PI-ms*.5+Math.sin(tnow*12)*.07;tg=Math.atan2(Math.sin(ta-a),Math.cos(ta-a));gx=pc.x-Math.cos(ma)*3+(Math.abs(Math.cos(ma))<.25?sd*4:0);gy=pc.y+4-Math.sin(ma)*2;}else tg=G+sd*Math.sin(tnow*2.6)*.05;if(P.gSm==null)P.gSm=tg;let dd=tg-P.gSm;dd=Math.atan2(Math.sin(dd),Math.cos(dd));P.gSm+=dd*Math.min(1,gdt*18);off=P.gSm;P.gHand=Math.min(1,(P.gHand||0)+gdt*9);lift=mv?Math.abs(Math.sin(tnow*12))*1:(Math.sin(tnow*3.2)>0?-1:0);const k=P.gHand;GHX=gx;GHY=gy;GHK=k;}else{P.gSm=P.gSm==null?0:P.gSm+(0-P.gSm)*Math.min(1,gdt*14);off=P.gSm;P.gHand=0;}}
+ else{const G=state==='play'&&!P.boat&&!P.inW&&!(P.roll>0)?guardBase(it,a):null,W3=v=>Math.atan2(Math.sin(v),Math.cos(v));
+  // 静止和跑动时武器的角度按世界方向算，不跟着鼠标转；左右换边要鼠标真的到另一边才换
+  if(P.swW||P.gW==null){P.gW=P.swW?(P.swAng||0)+(P.gSm||0):G!=null?a+G:a;P.swW=0;}const mdx=m.x-pc.x,mdy=m.y-pc.y;if(P.gSd==null||Math.abs(mdx)>10)P.gSd=mdx>=0?1:-1;
+  const run=Math.hypot(P.vx||0,P.vy||0)>6;P.gMt=clamp((P.gMt||0)+(run?gdt:-gdt),0,.26);if(P.gMt>=.2)P.gMv=1;else if(P.gMt<=.02)P.gMv=0;
+  if(G!=null){const sd=P.gSd;let tg,ox=sd*4,oy=3;if(P.gMv){if(run){const na=Math.atan2(P.vy||0,P.vx||0);if(P.gMa==null||Math.abs(W3(na-P.gMa))<1.7||(P.gTn=(P.gTn||0)+gdt)>.16){P.gMa=na;P.gTn=0;}}const ma=P.gMa||0,cm=Math.cos(ma);if(P.gMs==null||Math.abs(cm)>.3)P.gMs=Math.abs(cm)>.3?(cm>0?1:-1):sd;tg=ma+Math.PI-P.gMs*.5+(P.f%2?.05:0);ox=-cm*3+(Math.abs(cm)<.25?P.gMs*4:0);oy=4-Math.sin(ma)*2;}else {const b0=sd>0?0:Math.PI;tg=b0+(guardBase(it,b0)||0);}
+   P.gW+=W3(tg-P.gW)*Math.min(1,gdt*13);const kk=Math.min(1,gdt*15);P.gOx=P.gOx==null?ox:P.gOx+(ox-P.gOx)*kk;P.gOy=P.gOy==null?oy:P.gOy+(oy-P.gOy)*kk;P.gHand=Math.min(1,(P.gHand||0)+gdt*9);GHX=pc.x+P.gOx;GHY=pc.y+P.gOy;GHK=P.gHand;}
+  else{P.gHand=0;P.gOx=null;P.gOy=null;if(RAIM!=null||Math.hypot(mdx,mdy)>12)P.gA=a;P.gW+=W3((P.gA==null?a:P.gA)-P.gW)*Math.min(1,gdt*22);}
+  off=P.gSm=W3(P.gW-a);}
  const ang=a+off;let hx=pc.x+Math.cos(ang)*dist-cx0,hy=pc.y+2+Math.sin(ang)*dist-cy0-lift;if(GHK>0){hx+=(GHX-cx0-hx)*GHK;hy+=(GHY-cy0-lift-hy)*GHK;}GHK=0;
  if(!it||(!it.tool&&!it.wpn&&!it.place&&!it.floor&&!it.food)){if(!it&&sw){b.fillStyle=PC.skin;b.fillRect(Math.round(hx+Math.cos(ang)*3)-1,Math.round(hy+Math.sin(ang)*3)-1,3,3);}if(it&&!it.tool){b.drawImage(ICON[inv[sel].id],0,0,16,16,Math.round(hx-4),Math.round(hy-4),8,8);}return;}
  if(!it.tool&&!it.wpn){b.drawImage(ICON[inv[sel].id],0,0,16,16,Math.round(hx-4),Math.round(hy-5),8,8);return;}
