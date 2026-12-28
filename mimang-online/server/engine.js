@@ -6,7 +6,7 @@ const CL=new Map();let CURM=null,SPX=0,SPY=0,ESAVE=60,EPS=30,EFLAG=10,NACC=0;
 ach=function(){};achAdd=function(){};achUniq=function(){};achSave=function(){};toastMsg=function(){};sfx=function(){};chatLog=function(){};saveSeen=function(){};markSeen=function(){};
 allGhosts=()=>{const a=[];for(const c of CL.values())if(c.R)a.push(c.R.p);return a;};
 achNear=function(id,x,y){for(const G of allGhosts())if(G&&Math.hypot(G.x-x,G.y-y)<700)netSendP(G,{t:'ach',id});};
-const PERSONAL=new Set(['init','give','hurt','slow','rev','po','full','err','ach','cr']);
+const PERSONAL=new Set(['omen','init','give','hurt','slow','rev','po','full','err','ach','cr']);
 const RELAY=new Set(['mod','ch','chd','fp','flag','ck','cw','vs','crop','sg','qs','bt','sea','cvs','lamp','altl']);
 function sendC(c,o){if(!c)return;let s;try{s=JSON.stringify(o);}catch(e){return;}SRV.send(c.id,s);}
 function bcastRaw(s,ex){for(const c of CL.values())if(c.R&&c!==ex)SRV.send(c.id,s);}
