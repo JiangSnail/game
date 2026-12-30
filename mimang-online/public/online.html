@@ -574,7 +574,7 @@ O_SPR[76]=spr(30,48,g=>{const a=.36,ux=-Math.sin(a),uy=-Math.cos(a),nx=Math.cos(
 O_SPR[73]=spr(16,26,g=>{blob(g,8,20,5.5,5,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],1);blob(g,8,12,4.2,3.8,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],2);blob(g,8,6,3.2,3,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],3);R(g,6,5,1,1,'#1a1a1a');R(g,9,5,1,1,'#1a1a1a');R(g,8,6,3,1,'#f08a20');ln(g,3,11,0,8,'#6a4628');ln(g,13,11,16,8,'#6a4628');R(g,5,1,6,2,'#2a2a30');R(g,4,3,8,1,'#2a2a30');R(g,8,11,1,1,'#2a2a30');R(g,8,13,1,1,'#2a2a30');R(g,5,9,6,1,'#c83a3a');});
 function objSpr(o,tx,ty){if(o===87)return rugSpr(tx,ty);if(o===251)return FLSP[flCol(tx,ty)];if(DYO[o]&&mods.size){const m=mods.get(tx+','+ty);if(m&&m.c&&m.o===o)return dyeSpr(O_SPR[o],o,m.c);}if(o===241){const k=spkUp(tx,ty,performance.now()/1000);return O_SPR[241][k>.62&&k<.95?2:k>.46?1:0];}if(o===38||o===39){const h=o===38,A=objAt(h?tx-1:tx,h?ty:ty-1)===o,B=objAt(h?tx+1:tx,h?ty:ty+1)===o;return O_SPR[o][A?(B?1:2):B?0:3];}if(o===28)return O_SPR[28][(tx*7+ty*3&1023)%3];if(o===25||o===27)return O_SPR[o][Math.floor(performance.now()/130+(tx*2+ty&1023))%6];if(o>=262&&o<=267)return O_SPR[o][Math.floor(performance.now()/95+o)%6];if(o===252||o===253||o===268)return O_SPR[252][Math.floor(performance.now()/220)%4];if(o===195)return O_SPR[195][Math.floor(performance.now()/140+tx)%3];if(o===184)return holeSpr(tx,ty);if(o>=175&&o<=182)return cavWall(o,tx,ty);if(o>=80&&o<=82)return fenceSpr(o,fenceMask(tx,ty));if(o===77)return O_SPR[77]||(O_SPR[77]=frozenSpr());if(o===78)return O_SPR[78]||(O_SPR[78]=pitSpr());if(o===79)return O_SPR[79]||(O_SPR[79]=corpseSpr());if(o===100||o===101||o===140||o===141)return doorSpr(o,wallMask(o,tx,ty));if(OB[o]&&OB[o].circ&&o!==140&&o!==141)return circSpr(o,tx,ty);if(o===106)return moonSpr();if(o===103||o===105)return O_SPR[o];if(WALLC[o])return wallSpr(o,wallMask(o,tx,ty));const s=O_SPR[o];const r=Array.isArray(s)?s[(hsh(tx,ty,17)*s.length)|0]:s;return SEAS_O[o]&&SEAS_CUR>=2&&r?seasSpr(r,o,SEAS_CUR):r;}
 const FOOT={30:[[1,0]],83:[[1,0]],94:[[1,0]],33:[[0,-1]],88:[[0,-1]],96:[[0,-1]],97:[[0,-1]]};
-function footFill(o){return o===43||o===45?44:o===87?92:o===170?42:91;}
+function footFill(o){return o===87?92:o===170?42:91;}
 function footMain(x,y){for(const k in FOOT)for(const [dx,dy] of FOOT[k]){const mx=x-dx,my=y-dy;if(objAt(mx,my)===+k)return [mx,my,+k];}return null;}
 function footSet(x,y,o){for(const [dx,dy] of FOOT[o]||[])setObj(x+dx,y+dy,footFill(o));}
 function footClear(x,y,o){for(const [dx,dy] of FOOT[o]||[]){const q=objAt(x+dx,y+dy);if(q===91||q===92||q===42)mods.set((x+dx)+','+(y+dy),{o:0,hp:null});}}
@@ -2310,7 +2310,7 @@ function mobileAim(){const it=curItem(),pc=pCenter(),fx=P.fdx||1,fy=P.fdy||0;
   const sc=d-((e.x-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(D.hostile&&weap?30:0)-(D.trader?5:0);if(sc<bs){bs=sc;best={k:'mob',e,cx:e.x,cy};}}
  for(const bt of boats){if(bt===P.boat)continue;const d=Math.hypot(bt.x-pc.x,bt.y-5-pc.y);if(d<=REACH&&d+4<bs){bs=d+4;best={k:'boat',bt,cx:bt.x,cy:bt.y-5};}}
  const ptx=Math.floor(P.x/TS),pty=Math.floor(P.y/TS);
- for(let ty=pty-4;ty<=pty+3;ty++)for(let tx=ptx-4;tx<=ptx+4;tx++){const o=objAt(tx,ty);if(!o||OB[o]&&OB[o].hide)continue;const d0=OB[o];if(!d0)continue;const usable=d0.anv||d0.stall||d0.store||d0.st||d0.kit||d0.cave||o===40||o===41||o===89||o===90||o===196||o===240||o===76;if(d0.tool==='none'&&!usable)continue;
+ for(let ty=pty-4;ty<=pty+3;ty++)for(let tx=ptx-4;tx<=ptx+4;tx++){const o=objAt(tx,ty);if(!o||OB[o]&&OB[o].hide)continue;const d0=OB[o];if(!d0)continue;const usable=d0.anv||d0.store||d0.st||d0.kit||d0.cave||o===40||o===41||o===89||o===90||o===196||o===240||o===76;if(d0.tool==='none'&&!usable)continue;
   const cx=tx*TS+8,cy=ty*TS+10,d=Math.hypot(cx-pc.x,cy-pc.y);if(d>REACH)continue;const good=mineDmg(o,it)>(it&&it.pow?1:0);
   const sc=d-((cx-pc.x)*fx+(cy-pc.y)*fy)/Math.max(d,1)*10-(good?8:0);if(sc<bs){bs=sc;best={k:'obj',tx,ty,o,cx,cy,r:objRect(tx,ty,o)};}}
  if(best)return fin(best);
@@ -2553,7 +2553,6 @@ function interact(h){if(P.boat){leaveBoat();return;}if(P.pass){passAct();return;
  if(h.k==='obj'&&(h.o===40||h.o===41||h.o===89||h.o===90||h.o===196||h.o===240)){openChest(h);return;}
  if(h.k==='obj'&&h.o>=256&&h.o<=267){altarUse(h);return;}
  if(h.k==='obj'&&OB[h.o].anv){anvOpen(h);return;}
- if(h.k==='obj'&&OB[h.o].stall){stallUse(h);return;}
  if(h.k==='obj'&&h.o===76){summonKnight(h);return;}
  if(h.k==='obj'&&h.o===77){summonFrost(h);return;}
  if(h.k==='obj'&&h.o===161){exploreCave(h);return;}if(h.k==='obj'&&h.o===162){toastMsg('这个冰洞已经被你翻遍了');return;}
@@ -2907,7 +2906,7 @@ function update(dt){menuT+=dt;
  if(P.dead){mouse.l=mouse.r=mouse.lp=mouse.rp=false;}
  // 鼠标行为
  if(container&&Math.hypot(container.tx*TS+8-P.x,container.ty*TS+10-P.y)>REACH*1.8)closeInv();
- if(trader&&(trader.e.dead||trader.e.dying!=null||Math.hypot((trader.at||trader.e).x-P.x,(trader.at||trader.e).y-P.y)>REACH*2.4))closeInv();
+ if(trader&&(trader.e.dead||trader.e.dying!=null||Math.hypot(trader.e.x-P.x,trader.e.y-P.y)>REACH*2.4))closeInv();
  if(MOBILE&&(JOY.x||JOY.y)){const l=Math.hypot(JOY.x,JOY.y);P.fdx=JOY.x/l;P.fdy=JOY.y/l;}
  hover=(invOpen||mapOpen||CINE)?null:(MOBILE&&performance.now()-tapT>2500?mobileAim():findHover());
  {const itB=curItem();if(itB&&itB.bow&&!invOpen&&!mapOpen){const hold=mouse.r||(MOBILE&&mouse.l);if(hold){if(!P.draw&&!count('bolt')&&!count('pbolt')&&!count('sbolt')){if(mouse.rp||mouse.lp){toastMsg('没有弩箭（工作台：树枝+燧石）');sfx('deny');}}else{if(!P.draw)sfx('ui');P.draw=Math.min(1,(P.draw||0)+dt/.7);}}else if(P.draw>0){fireBolt(P.draw);P.draw=0;}if(!MOBILE&&(mouse.l||mouse.lp))startSwing();}
@@ -4215,7 +4214,7 @@ for(const k in IT)if(!ICON[k]&&IT[k].base&&ICON[IT[k].base])ICON[k]=ICON[IT[k].b
 
 // ============ 村庄发展（联网版） ============
 let VILLS=new Map(),VT=0;
-const VLV=[{n:'小村落',r:0},{n:'村庄',r:15,fx:'多一位村民，开始盖新房子'},{n:'大村',r:45,fx:'招募一名弓箭手，要开一个杂货摊'},{n:'集镇',r:100,fx:'多一名守卫、一位村民，再盖一间房、装上路灯，委托报酬 +30%'},{n:'小镇',r:190,fx:'再招一名弓箭手，卖稀罕货的行商也来摆摊了'}];
+const VLV=[{n:'小村落',r:0},{n:'村庄',r:15,fx:'多一位村民，开始盖新房子'},{n:'大村',r:45,fx:'招募一名弓箭手，还来了一位卖杂货的摊主'},{n:'集镇',r:100,fx:'多一名守卫、一位村民，再盖一间房、装上路灯，委托报酬 +30%'},{n:'小镇',r:190,fx:'再招一名弓箭手，还来了一位卖稀罕货的行商'}];
 const VPRE=['白桦','松风','雪松','溪石','鹿鸣','麦香','杉林','清泉','炉火','北风','石桥','暖阳','银杉','松果','落雪','青苔'];
 const AFFL=[[0,'陌生'],[15,'认识'],[40,'朋友'],[75,'挚友']];
 const VLIKE={hunter:{love:['stew','cmeat','fishchips','ppie','hotpot','roastc','burger'],like:['hide','bone','cvenison','cpork','cmutton','meat']},farmer:{love:['ppie','bread','ccake','sjam','dumpling','frice','applepie'],like:['rice_s','soy_s','seed','carrot_s','potato_s','tomato_s','pumpkin_s','fert','apple','pumpkin','wheat','corn_s','strawberry_s','onion_s','chili_s','watermelon_s','cabbage_s','beet_s','grape_s','watermelon','strawberry']},
@@ -6280,7 +6279,7 @@ const GUIDE=[
  ['牧场与天气',()=>`<h3>种子与喂养</h3>拔${icn('fiber')}高草有几率掉${icn('seed')}种子。手里拿着动物爱吃的食物，它们会跟着你走：<br>鸡、鸭吃${icn('seed')}种子，兔子吃${icn('berry')}浆果，鹿吃${icn('apple')}苹果，企鹅吃${icn('fish')}生鱼，骆驼吃${icn('cactus')}仙人掌果，海龟吃${icn('kelp')}海带，猴子吃${icn('coconut')}椰子。<br>对着动物右键喂食，它会被驯服（不再逃跑、不会消失）并进入求偶状态（头上冒爱心）。两只求偶的同种动物会走到一起，生下一只幼崽，幼崽喂食长得更快。驯服的鸡和鸭会定期下蛋。
 <h3>栅栏</h3>工作台做${icn('fence')}木栅栏和${icn('gate')}栅栏门，相邻的栅栏会自动连起来。右键或按 ${K('E')} 开关栅栏门，动物出不去。
 <h3>家畜</h3>奶牛、绵羊吃${icn('wheat')}小麦，猪吃${icn('beet')}蔬菜，鸡鸭吃${icn('seed')}种子。${icn('bottle')}玻璃瓶挤奶，${icn('shears')}剪刀剪毛，猪会拱出松露。野生的山羊、野牛、野猪养不了。<br>${icn('leash')}拴绳：右键动物牵走，右键栅栏拴住，再右键动物解开。<h3>宠物</h3>狗吃${icn('bone')}骨头和肉，猫吃${icn('fish')}鱼，马吃${icn('carrot')}胡萝卜，鹦鹉吃${icn('seed')}种子。多喂几次就跟你走，右键让它坐下或跟着，喂饱两只会生宝宝。<br>夜里会回${icn('petbed')}宠物窝睡觉。马装上${icn('saddle')}马鞍能骑，按 ${K('E')} 下马。<h3>野花与染料</h3>高野花掉${icn('dye_red')}染料，右键给地毯、宠物窝、床、长椅、花瓶、花盆染色。<br>红＋黄＝橙，红＋蓝＝紫，红＋白＝粉，黄＋蓝＝绿，蓝＋绿＝青，煤炭做黑。<h3>厨房</h3>${icn('board')}砧板台、${icn('wok')}炒锅、${icn('kpot')}汤锅、${icn('oven')}烤箱、${icn('steamer')}蒸笼、${icn('juicer')}榨汁机、${icn('mill')}石磨，各有各的菜。右键打开，鼠标放在菜上能看到效果。除了砧板台，做菜都要等几秒到十几秒；同一道菜多点几下能一锅做 5 份，做好后走过去就会收进背包。家具用料不同，拆起来也不同：木头的用斧头，石头的用镐子，铁的用锤子，布的空手就行，花瓶灯笼一碰就碎。站在${icn('fridge')}冰箱附近做菜，会自动用冰箱里的食材。<h3>天气</h3>天气会自己变化：<b>下雨</b>时口渴得慢；雪原里下的是雪。<b>雷暴</b>时天色很暗，会打雷闪电，别站在雷落下的地方。<b>大雾</b>时远处看不清，但怪物也更难发现你。
-<h3>灾厄</h3>野外有几率碰到<b>灾厄</b>的地盘：<b>营地</b>人最少，<b>前哨站</b>有瞭望塔、剑兵和弩手，<b>府邸</b>最大，里面有<b>法师</b>，会举起双手慢慢召唤帮手。把人打光就算清空，箱子随便拿。清空<b>前哨站</b>或<b>府邸</b>会沾上「灾厄」，不会自己消失；带着它走近村庄，灾厄就会分三波来袭，守住了村民会送谢礼、村子也会更繁荣。<b>村子会长大</b>：繁荣到 15 盖新房子，45 开杂货摊，100 再盖一间房、装路灯，190 会来一位卖稀罕货的行商。<br><h3>最终之战</h3>打败巨剑骑士、仙人掌怪、沙漠蠕虫、冰霜巨人、巨型鱿鱼和蓝鲸，会各掉一件<b>遗物</b>。用 2 个萤火虫瓶（夜里拿空瓶抓）、3 片月光花瓣（夜里摘月光花）、1 颗珍珠（钓鱼）和 5 块晶石（地下洞穴）在工作台做一盏${icn('sealamp')}<b>海萤灯</b>，拿着右键，海萤会往<b>潮汐祭坛</b>的方向飞。祭坛有六座火炬，每座刻着一件遗物，把遗物放上去火就亮；六座都亮了，中间会升起<b>海之门</b>，右键走进去。门后没有船，想坐船要自己带一条；打败巨石怪，回来的门才会出现。记得带弩、护甲和治疗药水。<h3>大型怪物</h3>野猪、狼、熊这类会追人的生物偶尔会长成<b>大型</b>个体：体型大得多，血更厚、打人更疼，跑得比普通个体慢一点但仍然比你快，打倒后掉落翻倍。史莱姆也常有大个的，打死后会<b>分裂成两只小史莱姆</b>。`],
+<h3>灾厄</h3>野外有几率碰到<b>灾厄</b>的地盘：<b>营地</b>人最少，<b>前哨站</b>有瞭望塔、剑兵和弩手，<b>府邸</b>最大，里面有<b>法师</b>，会举起双手慢慢召唤帮手。把人打光就算清空，箱子随便拿。清空<b>前哨站</b>或<b>府邸</b>会沾上「灾厄」，不会自己消失；带着它走近村庄，灾厄就会分三波来袭，守住了村民会送谢礼、村子也会更繁荣。<b>村子会长大</b>：繁荣到 15 盖新房子，45 来一位卖杂货的摊主，100 再盖一间房、装路灯，190 会来一位卖稀罕货的行商。<br><h3>最终之战</h3>打败巨剑骑士、仙人掌怪、沙漠蠕虫、冰霜巨人、巨型鱿鱼和蓝鲸，会各掉一件<b>遗物</b>。用 2 个萤火虫瓶（夜里拿空瓶抓）、3 片月光花瓣（夜里摘月光花）、1 颗珍珠（钓鱼）和 5 块晶石（地下洞穴）在工作台做一盏${icn('sealamp')}<b>海萤灯</b>，拿着右键，海萤会往<b>潮汐祭坛</b>的方向飞。祭坛有六座火炬，每座刻着一件遗物，把遗物放上去火就亮；六座都亮了，中间会升起<b>海之门</b>，右键走进去。门后没有船，想坐船要自己带一条；打败巨石怪，回来的门才会出现。记得带弩、护甲和治疗药水。<h3>大型怪物</h3>野猪、狼、熊这类会追人的生物偶尔会长成<b>大型</b>个体：体型大得多，血更厚、打人更疼，跑得比普通个体慢一点但仍然比你快，打倒后掉落翻倍。史莱姆也常有大个的，打死后会<b>分裂成两只小史莱姆</b>。`],
  ['生物图鉴',()=>{const g={flee:[],fight:[],hostile:[],water:[],npc:[],boss:[]};for(const t in MD){const D=MD[t];(D.boss?g.boss:D.npc?g.npc:D.water?g.water:D.hostile?g.hostile:D.neutral?g.fight:g.flee).push(t);}
   return `<h3>温顺动物（会逃跑）</h3><div class="cgrid">${g.flee.map(mobCard).join('')}</div><h3>会反击的动物</h3><div class="cgrid">${g.fight.map(mobCard).join('')}</div><h3>危险生物</h3><div class="cgrid">${g.hostile.map(mobCard).join('')}</div><h3>水中生物</h3><div class="cgrid">${g.water.map(mobCard).join('')}</div><h3>村民与商队</h3><div class="cgrid">${g.npc.map(mobCard).join('')}</div><h3>首领</h3><div class="cgrid">${g.boss.map(mobCard).join('')}</div>`;}],
  ['地形与遗迹',()=>{const bi=[[2,'海滩','椰子树、沙堆、贝壳、海龟和沙蟹'],[3,'草原','零散树丛、成片野花、鹿、野鸡、奶牛、绵羊、野牛'],[13,'地下洞穴','从丘陵、雪原、森林、草原里的石头洞口进去。里面漆黑，要带火把或晶石灯。石壁用石镐就能挖，深蓝色的坚岩要铁镐以上；矿石一堆一堆地长在石壁边，离洞口远了还有银和金。地下走多远，地上就是多远：在洞里放一座矿井，就能从那里直接上到地面。石壁深处偶尔埋着试炼房间：挖着挖着听到动静就说明快到了，打败里面的大怪拿到试炼钥匙，才能打开上锁的宝箱'],[4,'森林','成片树林、浆果丛、蘑菇、狐狸'],[8,'丘陵（石头地）','岩石、铜/铁/银/煤矿脉、山羊'],[5,'丛林','巨树、草药、猴子、毒蛇'],[6,'沙漠','沙丘纹、干裂的河床、火焰花、仙人掌、金矿、骆驼骨架、半埋的石像、沙漠玫瑰；偶尔有绿洲（水和椰子树）。小心海市蜃楼；白天口渴更快，夜里冷'],[7,'沼泽','沼泽树、黏土、鳄鱼、史莱姆'],[9,'雪原','雪松、雪堆、冰柱岩、银矿、企鹅、雪狐洞、雪原熊、雪怪、雪原村庄。冰洞可以进去摸索；冰封的生物敲开后可能是骸骨，也可能活过来；热泉能取暖回血。湖面会结冰，用镐子右键凿冰窟窿就能冰钓。暴风雪时看不清小地图；饿得更快']];
@@ -6456,34 +6455,10 @@ for(const C of CROP){const id=Object.keys(IT).find(k=>IT[k].crop===CROP.indexOf(
  for(const id of 'meat cmeat beef steak pork cpork mutton cmutton venison cvenison rabbitm crabbit poultry cpoultry bearm crocm ccroc whalemeat cwhale crabm ccrab cavmeat'.split(' '))slim(id);ICON.anymeat=ICON.meat;}
 // ============ 村庄会长大（v3.08）：等级到了就真的盖房子、开摊位、装路灯 ============
 const VPLAN=[['house',1],['shop',2],['house',3],['lamp',3],['gem',4]],VJOBO={shop:43,gem:45};
-OB[43]={n:'杂货摊',hp:999,tool:'none',solid:1,hard:1,stall:'shop',light:30,d:[],pc:'#8a5a32'};
-OB[45]={n:'行商的摊位',hp:999,tool:'none',solid:1,hard:1,stall:'gem',light:30,d:[],pc:'#6a4a8a'};
-OB[44]={n:'摊位',hp:999,tool:'none',solid:1,hide:1,foot:1,hard:1,d:[]};
+OB[43]=OB[44]=OB[45]={n:'',hp:1,tool:'none',flat:1,hide:1,d:[]};// 以前的摊位，走近村子就清掉
 OB[46]={n:'路灯',hp:999,tool:'none',solid:1,hard:1,light:100,d:[],pc:'#4a4a54'};
-FOOT[43]=FOOT[45]=[[-1,0],[1,0]];BOX[43]=BOX[44]=BOX[45]=[0,16,3,15];BOX[46]=[5,11,10,15];
-// 摊位：两根木柱撑着布棚，中间空着，能看见摊主
-function stallArt(gem){const A=gem?['#8a5ac8','#6a3ea4','#4a2878']:['#d8503e','#b03a2c','#7e241c'],W2=['#f6ecd4','#dccba6','#b09a74'],WD=['#c08a50','#94643a','#684224','#462c18'];
- return kPaint(52,64,(set)=>{const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,c);};
-  for(const x of [3,46]){r(x,10,3,52,WD[1]);r(x,10,1,52,WD[0]);r(x+2,10,1,52,WD[2]);}
-  // 柜台：一块块木板，有深浅和钉子
-  r(2,46,48,16,WD[1]);r(1,43,50,4,WD[0]);r(1,43,50,1,'#e0ae74');r(1,46,50,1,WD[3]);
-  for(let i=0;i<8;i++){const x=2+i*6,k=hsh(i,gem?7:3,771);r(x,47,6,15,k<.35?WD[1]:k<.7?'#a06e40':'#8a5c34');r(x+5,47,1,15,WD[2]);set(x+2,49,WD[3]);set(x+2,59,WD[3]);if(k>.5)r(x+1,53,3,1,WD[2]);}
-  r(2,61,48,1,WD[3]);
-  // 垂在柜台前的布
-  for(let y=0;y<9;y++)for(let x=0;x<16;x++){if(y>6&&(x+1)%4===0)continue;set(18+x,47+y,x===0||y===0?A[0]:x>13?A[2]:A[1]);}r(24,50,4,3,gem?'#f0c848':'#f6ecd4');r(25,49,2,5,gem?'#fff0a0':'#f6ecd4');
-  // 布棚：前沿一片片圆边
-  for(let x=0;x<52;x++){const st=Math.floor(x/6)%2,C=st?W2:A,u=x%6,top=Math.max(0,3-Math.min(x,51-x));for(let y=top;y<11;y++)set(x,y,y<top+2?C[0]:y<7?(u===5?C[1]:C[0]):C[1]);const dp=u===0||u===5?1:u===1||u===4?3:4;for(let y=0;y<dp;y++)set(x,11+y,y===dp-1?C[2]:C[1]);}
-  r(0,10,52,1,gem?'#3a1e60':'#64180f');
-  if(gem){ // 宝石、珍珠、卷轴、小药瓶
-   for(const [x,c] of [[9,['#ff8a9a','#e03048','#8e1428']],[15,['#a8f0ff','#3ab0d8','#1a6a94']]]){r(x+1,38,3,1,c[0]);r(x,39,5,2,c[1]);set(x+1,39,c[0]);r(x+1,41,3,1,c[1]);set(x+2,42,c[2]);set(x+4,40,c[2]);}
-   r(32,40,7,3,'#f2e2b4');r(32,40,7,1,'#fff4d4');r(32,39,1,5,'#b07a3a');r(38,39,1,5,'#b07a3a');r(42,37,1,2,'#b88a50');r(41,39,3,4,'#8ae0a0');r(41,39,1,4,'#d0ffe0');
-  }else{ // 面包、苹果、绳子
-   r(8,39,9,4,'#c88438');r(9,38,7,1,'#e8b060');r(9,39,7,1,'#e0a04c');for(let i=0;i<3;i++)set(10+i*2,40,'#8a5420');r(8,42,9,1,'#8a5420');
-   for(const [x,y] of [[33,40],[37,40],[35,37]]){r(x,y,3,3,'#d83a34');set(x,y,'#ff8a7a');set(x+2,y+2,'#8e1c1c');set(x+1,y-1,'#4a3018');}
-   r(41,38,4,5,'#d8c08a');r(41,39,4,1,'#a88a54');r(41,41,4,1,'#a88a54');
-  }
- });}
-O_SPR[43]=stallArt(0);O_SPR[45]=stallArt(1);O_SPR[44]=O_SPR[91];
+BOX[46]=[5,11,10,15];
+O_SPR[43]=O_SPR[44]=O_SPR[45]=O_SPR[91];
 O_SPR[46]=kPaint(17,46,(set)=>{const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,c);};
  r(8,14,2,28,'#4a4c58');r(8,14,1,28,'#747886');r(7,24,4,1,'#8a8e9c');r(7,25,4,1,'#34363f');r(6,40,6,2,'#5a5c68');r(5,42,8,3,'#43454f');r(5,42,8,1,'#7a7e8c');
  r(5,12,8,2,'#343640');r(4,4,10,2,'#343640');r(5,3,8,1,'#5a5e6c');r(7,1,4,2,'#43454f');set(8,0,'#747886');
@@ -6519,23 +6494,56 @@ function vBusy(x,y){const X=x*TS+8,Y=y*TS+8;let b=false;eachPlayer(p=>{if(Math.a
 // 房子的施工顺序：地板 → 墙（从后往前）→ 家具
 const VSTEP=(()=>{const F=[],W=[];for(let j=-3;j<=2;j++)for(let i=-3;i<=3;i++){F.push(['f',i,j]);if((i===-3||i===3||j===-3||j===2)&&!(j===2&&i===0))W.push(['w',i,j]);}const C=[];for(let j=3;j<=4;j++)for(let i=-2;i<=2;i++)C.push(['c',i,j]);return [...F,...C,...W,['o',-2,-1,33],['o',2,-1,33],['o',0,-2,83],['o',-1,-2,34]];})();
 function vPut(x,y,o){const h=objAt(x,y);if(h===o)return;setObj(x,y,o);if(o)footSet(x,y,o);}
-function vBuild(k,v){const l=vLvl(v);if(!v.bd)v.bd=[];
+function vBuild(k,v){const l=vLvl(v);if(!v.bd)v.bd=[];let old=0;for(let n=0;n<VPLAN.length;n++){const O=VJOBO[VPLAN[n][0]],b=v.bd[n];if(!O)continue;if(b&&b.x!=null){for(let i=-1;i<=1;i++){const q=objAt(b.x+i,b.y);if(q===O||q===44)setObj(b.x+i,b.y,0);}v.bd[n]={ok:1};old=1;}else if(VPLAN[n][1]<=l&&!(b&&b.ok)){v.bd[n]={ok:1};old=1;}}if(old)return 1;
  for(let n=0;n<VPLAN.length;n++){const [kind,need]=VPLAN[n];if(need>l)break;let b=v.bd[n];if(b&&b.ok)continue;if(b&&b.no===day)continue;
   if(!b||b.no!=null){const s=vSite(k,kind);if(!s){v.bd[n]={no:day};return 1;}b=v.bd[n]={x:s[0],y:s[1],n:0};if(kind==='lamp')b.p=[];return 1;}
   const dust=(x,y)=>{kDust(x*TS+8,y*TS+12,5,8);};let ch=0;
   if(kind==='house'){for(let c=0,q=0;q<7&&b.n<VSTEP.length;q++){const [t,i,j,o]=VSTEP[b.n],x=b.x+i,y=b.y+j;if(t==='c'){if(vFree(x,y)===2){setObj(x,y,0);dust(x,y);}}else if(t==='f'){if(objAt(x,y))setObj(x,y,0);floors.set(x+','+y,1);if(q%3===0)dust(x,y);}else{if(c>=2||vBusy(x,y))break;c++;vPut(x,y,t==='w'?(RUINS[v.t]||{}).st==='ice'?57:51:o);dust(x,y);if(c===1)sfx('place',x*TS,y*TS);}b.n++;ch=1;}
    if(b.n>=VSTEP.length){b.ok=1;v._h=null;}return ch;}
   if(kind==='lamp'){const s=vSite(k,'lamp',b.p);if(s&&!vBusy(s[0],s[1])){b.p.push(s);vPut(s[0],s[1],46);dust(s[0],s[1]);b.n++;}else if(!s)b.n=9;if(b.n>=5)b.ok=1;return 1;}
-  if(b.n<4){for(let i=-2;i<=2;i++)if(b.n<3){const y=b.y+b.n-1;if(objAt(b.x+i,y))setObj(b.x+i,y,0);dust(b.x+i,y);}b.n++;return 1;}
-  if([-1,0,1].some(i=>vBusy(b.x+i,b.y)))return 0;vPut(b.x,b.y,VJOBO[kind]);dust(b.x,b.y);dust(b.x-1,b.y);dust(b.x+1,b.y);sfx('place',b.x*TS,b.y*TS);b.ok=1;return 1;}
+ }
  return 0;}
 function vJobs(k,v){let ch=0;for(let n=0;n<VPLAN.length;n++){const J=VPLAN[n][0],b=v.bd&&v.bd[n];if(!VJOBO[J]||!b||!b.ok)continue;let has=false;for(const s in v.sl)if(v.sl[s].job===J)has=true;if(has)continue;const i=v.nx++;v.sl[i]={k:'v',aff:0,job:J};vSpawnSlot(k,i,'v');ch=1;}return ch;}
-function vStall(v,J){const b=v.bd&&v.bd[VPLAN.findIndex(p=>p[0]===J)];return b&&b.ok?b:null;}
-// 摊主白天在村里闲逛，点摊位随时能买；晚上睡觉就不卖了
-function stallUse(h){const J=OB[h.o].stall,m=mobs.filter(m=>m.type==='villager'&&m.dying==null&&!m.dead&&m.anchor&&m.slot!=null&&((VILLS.get(qKey(m.anchor))||{sl:{}}).sl[m.slot]||{}).job===J).map(m=>[Math.hypot(m.anchor.x-h.cx,m.anchor.y-h.cy),m]).sort((a,b)=>a[0]-b[0])[0];
- if(!m||m[0]>45*TS||m[1].zz||isNight()){toastMsg(isNight()?'摊主回家睡觉了，天亮再来':'摊主还没到，等一等');sfx('deny');return;}openVTrade(m[1],qKey(m[1].anchor));trader.at={x:h.cx,y:h.cy};}
 // 七秒都没有离目标更近，就算卡住了
 function vStuck(e,d){const n=performance.now(),q=e.jp;if(!q||n-q[1]>30000||d<q[0]-6){e.jp=[d,n];return false;}if(n-q[1]<7000)return false;e.jp=null;return true;}
+// ============ 农作物图标重画（v3.10）：形状先认得出，再加明暗和深色描边 ============
+{const K='#2a1a12',cI=(id,fn)=>{if(!IT[id])return;const G=new Map(),set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<16&&y<16)G.set(y*16+x,c);},get=(x,y)=>x<0||y<0||x>15||y>15?null:G.get(y*16+x);fn(set,get);const c=mk(16,16),g=c.getContext('2d');for(let y=0;y<16;y++)for(let x=0;x<16;x++){const v=get(x,y);if(v)R(g,x,y,1,1,v);else if(get(x-1,y)||get(x+1,y)||get(x,y-1)||get(x,y+1))R(g,x,y,1,1,K);}ICON[id]=c;},
+ ln=(s,x0,y0,x1,y1,c)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=n;i++)s(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c);},
+ rows=(s,x0,y0,L,C)=>L.forEach((r,y)=>[...r].forEach((k,x)=>{if(k!=='.')s(x0+x,y0+y,C[k]);})),
+ GR={g:'#4aa83c',G:'#2f7a2c',h:'#8ad860'};
+ cI('carrot',s=>rows(s,1,1,[
+  '........h..g..','.......g.g.gh.','.......Ggggg..','......h.gGg...','.....llmgGggh.','....llmmmd.g..','...llmmmmd....','...lmmdmmd....','..llmmmmd.....','..lmmmdd......','.llmmmd.......','.lmmdd........','.mmd..........','md............'],{...GR,l:'#ffb45a',m:'#f4822a',d:'#c4551a'}));
+ cI('chili',s=>rows(s,1,1,[
+  '..........gh..','.........gG...','........gg....','......hggGg...','......gmmGGd..','......lmmmmd..','......lmmmmd..','.....llmmmdd..','.....lmmmmd...','....llmmmdd...','...llmmmdd....','.llmmmddd.....','mmmmddd.......','dddd..........'],{...GR,l:'#ff8a70',m:'#e8322a',d:'#a81c20'}));
+ cI('corn',s=>rows(s,1,1,[
+  '......ll......','.....lymm.....','....lymymo....','....ymymyo....','....lymymo....','.h..ymymyo..g.','.gg.lymymo.gg.','.hgglymymoggG.','..hggymymgggG.','..hggglmgggG..','...hggggggG...','...hgggggGG...','....hgggGG....','.....ggGG.....'],{...GR,l:'#fff2a0',y:'#ffdc50',m:'#f4b828',o:'#c88818'}));
+ cI('wheat',s=>{for(const [x,y,b] of [[3,2,-1],[12,2,1]]){ln(s,8,14,x+b*-1,y+4,'#c8963a');}ln(s,8,14,8,5,'#d8a848');
+  const ear=(x,y,k,n)=>{for(let i=0;i<n;i++){const X=x-k*i*.45,Y=y+i*2;s(X-1,Y,'#ffe486');s(X-1,Y+1,'#e8b440');s(X+1,Y,'#f4c850');s(X+1,Y+1,'#b87c22');s(X,Y,'#f8d468');s(X,Y+1,'#d09a30');}s(x,y-1,'#ffe486');};
+  ear(3,2,-1,4);ear(13,2,1,4);ear(8,1,0,5);rows(s,6,11,['rrrr','RRRR'],{r:'#d84a3a',R:'#9a2c24'});ln(s,6,14,7,13,'#c8963a');ln(s,10,14,9,13,'#a87428');});
+ cI('strawberry',s=>rows(s,1,1,[
+  '......gG......','...h.ggG.g....','...ggggggGg...','..mGggGgGgGd..','.llmmGmmGmmmd.','.lmymmmymmymd.','.lmmmmmmmmmmd.','.mmmymmymmymd.','..mmmmmmmmmd..','..mymmymmydd..','...mmmmmmmd...','....mmymdd....','.....mmdd.....','......dd......'],{...GR,l:'#ff9aa0',m:'#ec3444',d:'#a81a34',y:'#ffe690'}));
+ cI('onion',s=>rows(s,1,1,[
+  '.....h..g.....','......gg......','......gG......','......bb......','.....bbbc.....','...llbbbccc...','..lwlbbcbccd..','.lwlbbbcbbcdd.','.llbbbbcbbccd.','.lbbbbbcbbccd.','.bbbbbcbbbccd.','..bbbbcbbccd..','...cbbcbccd...','.....erer.....'],{...GR,w:'#fff6dc',l:'#f8cc8c',b:'#e09a50',c:'#bc7030',d:'#8a4a1e',e:'#e8d8b0',r:'#b89a6a'}));
+ cI('grape',(s)=>{ln(s,8,0,8,3,'#8a5a30');rows(s,9,0,['hgg..','ggGg.','.GgG.'],GR);for(const [x,y] of [[3,4],[7,4],[11,4],[5,7],[9,7],[7,10]])rows(s,x-1,y-1+1,['.am.','abmd','mmmd','.dd.'],{a:'#c49af0',b:'#e8d4ff',m:'#8a4cc8',d:'#5a2890'});});
+ cI('beet',s=>rows(s,1,1,[
+  '..gg..h..gg...','.hgrg.gg.rgG..','.ggrG.gr.rGg..','..grr.rG.rg...','...grrrrrG....','....rrrrr.....','...llmmmmd....','..lwmmmmmdd...','..lmmmmmmmd...','..mmmcccmmd...','..mmmmmmmdd...','...mmmmmdd....','.....mdd......','......d.......'],{...GR,r:'#d83a6a',w:'#ffb4cc',l:'#e8608a',m:'#b02458',d:'#74123c',c:'#d04a78'}));
+ cI('tomato',s=>rows(s,1,2,[
+  '......G.......','...h.gG.g.....','...gggggGg....','..mlGggGgmmd..','.llmmgmmGmmmd.','.lwwmmmmmmmmd.','.lwmmmmmmmmdd.','.lmmmmmmmmmdd.','.mmmmmmmmmmdd.','..mmmmmmmmdd..','...mmmmmddd...','....ddddd.....'],{...GR,w:'#ffd0c0',l:'#ff8468',m:'#e63a2c',d:'#a81e20'}));
+ cI('potato',s=>rows(s,1,3,[
+  '....llllm.....','..lllmmmmmm...','.llmmmmkmmmmd.','.lmmkmmmmmmmmd','lmmmmmmmmmkmdd','lmmmmmkmmmmmdd','.mkmmmmmmmmddd','.mmmmmmmkmdddd','..mmmmmmmdddd.','....ddddddd...'],{l:'#ecc888',m:'#cc9a58',d:'#966430',k:'#805228'}));
+ cI('pumpkin',s=>rows(s,1,2,[
+  '......gG.g....','......G.gh....','...llmGGmll...','.llmmdmmdmmmd.','llmmdlmmmdmmdd','lmmmdlmmmdmmmd','lmmdlmmmmmdmmd','lmmdlmmmmmdmmd','mmmmdlmmmdmmdd','mmmmdmmmmdmmdd','.mmmddmmddmdd.','...dddddddd...'],{...GR,l:'#ffc460',m:'#f48c28',d:'#c05a14'}));
+ cI('watermelon',s=>rows(s,1,2,[
+  '.......r......','....llgrgl....','..llGglgGglg..','.llGgllgGglgG.','.lGggllgGgllG.','llGgllggGGglgG','llGgllggGGglgG','.lGggllgGgllG.','.lgGgllgGglGG.','..lgGglgGgGG..','....GGgGGG....'],{r:'#7a5a30',l:'#9ae05a',g:'#5ab83c',G:'#1f6a30'}));
+ cI('cabbage',s=>rows(s,1,2,[
+  '.....llll.....','...llhhhhgl...','..lhhgwhhhgg..','.lhhghwhgghgG.','.lhghhwhhghgG.','llhghwwwhhghgG','lghghhwhhghggG','lghhghwhghhgGG','.gghhgwghhggG.','.Gghhhwhhgg G.','..GggggggGGG..','....GGGGGG....'],{l:'#d4f4a0',h:'#aee07a',w:'#f0fcd8',g:'#7cc050',G:'#458a34'}));
+ // 种子袋上的小图跟着换
+ for(const k of Object.keys(IT)){const m=k.match(/^(.+)_s$/);if(!m&&k!=='seed')continue;const C=IT[k].crop!=null?CROP[IT[k].crop]:null,o=k==='seed'?'wheat':C?C.out:IT[m[1]]?m[1]:({star:'starberry'})[m[1]];if(!o||!ICON[o])continue;
+  const c=mk(16,16),g=c.getContext('2d');rows((x,y,v)=>R(g,x,y,1,1,v),1,0,['.aaaaaaaaaaaa.','.atmtmtmtmtma.','.assssssssssa.','.axxxxxxxxxxa.',...Array(9).fill('.apppppppppqa.'),'.apqqqqqqqqqa.','.aaaaaaaaaaaa.'],{a:K,t:'#f0cc90',m:'#c08a50',s:'#d8a468',x:'#a87440',p:'#fbeed0',q:'#dcc498'});g.imageSmoothingEnabled=false;
+  const d=ICON[o].getContext('2d').getImageData(0,0,ICON[o].width,ICON[o].height),W=d.width;for(let y=0;y<9;y++)for(let x=0;x<9;x++){const X=Math.floor((x+.5)*W/9),Y=Math.floor((y+.5)*d.height/9),i=(Y*W+X)*4;if(d.data[i+3]>120&&d.data[i]+d.data[i+1]+d.data[i+2]>110)R(g,x+3,y+4,1,1,`rgb(${d.data[i]},${d.data[i+1]},${d.data[i+2]})`);}
+  ICON[k]=c;}}
+// ---- 首领掉的装备修不了 ----
+const BOSSD=new Set(['golemcore','greatsword']);for(const k in MD)if(MD[k].boss)for(const a of MD[k].d||[])if(IT[a[0]]&&IT[a[0]].maxU)BOSSD.add(a[0]);
 // ============ 慢慢吃、分几口吃、铁砧、熔炉（v3.09） ============
 // ---- 饼和蛋糕重画，和别的菜一个画法 ----
 const recol=(src,out,m)=>{const c=ICON[src],W=c.width,H=c.height,k=mk(W,H),g=k.getContext('2d');g.drawImage(c,0,0);const I=g.getImageData(0,0,W,H),d=I.data;for(let i=0;i<d.length;i+=4){const h='#'+[d[i],d[i+1],d[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('');if(d[i+3]&&m[h]){const n=parseInt(m[h].slice(1),16);d[i]=n>>16;d[i+1]=n>>8&255;d[i+2]=n&255;}}g.putImageData(I,0,0);ICON[out]=k;};
@@ -6586,14 +6594,14 @@ O_SPR[47]=kPaint(20,17,(set)=>{const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let
 IT.anvil={n:'铁砧',place:47,desc:'右键打开，用材料修好旧东西'};ic('anvil',fit(O_SPR[47]));RC.splice(RC.findIndex(r=>r[0]==='furnace')+1,0,['anvil',1,{fe:6,stone:6},'bench','建造']);
 let ANV=null;const RPM=['dscale','obsidian','ag','fe','cu','au','hide','feather','wool','shell','stooth','cspine','bone','stone','flint','clay','wood','plank','herb','rope'],RPC=new Map();
 // 修它要什么材料：看做它的时候主要用什么；宝物用红宝石
-function repMat(id){const b=id.split('~')[0];if(RPC.has(b))return RPC.get(b);const it=IT[b];let m=null;if(it&&it.maxU&&!it.food&&!it.fill&&!/bowl|bottle|wcan/.test(b)&&(it.tool||it.wpn||it.slot||it.rod||it.bow||it.laser||it.throwW||b==='shears')){const r=RC.find(r=>r[0]===b);if(r){const k=RPM.find(k=>r[2][k]);if(k)m=[k,Math.max(1,Math.round(r[2][k]*.6))];}if(!m)m=b==='cdart'?['cspine',4]:it.rare?['ruby',4]:it.tool&&it.tier>=2||it.wpn?['fe',3]:['hide',3];}RPC.set(b,m);return m;}
+function repMat(id){const b=id.split('~')[0];if(RPC.has(b))return RPC.get(b);const it=IT[b];let m=null;if(it&&it.maxU&&!BOSSD.has(b)&&!it.food&&!it.fill&&!/bowl|bottle|wcan/.test(b)&&(it.tool||it.wpn||it.slot||it.rod||it.bow||it.laser||it.throwW||b==='shears')){const r=RC.find(r=>r[0]===b);if(r){const k=RPM.find(k=>r[2][k]);if(k)m=[k,Math.max(1,Math.round(r[2][k]*.6))];}if(!m)m=b==='cdart'?['cspine',4]:it.rare?['ruby',4]:it.tool&&it.tier>=2||it.wpn?['fe',3]:['hide',3];}RPC.set(b,m);return m;}
 function repCost(s){const m=repMat(s.id),U=IT[s.id].maxU;if(!m||s.u==null||s.u>=U)return null;return [m[0],Math.max(1,Math.ceil(m[1]*(1-Math.max(0,s.u)/U)))];}
 function repList(){const L=[];for(const s of inv)if(s&&repCost(s))L.push(s);for(const k of ['head','body','legs'])if(equip[k]&&repCost(equip[k]))L.push(equip[k]);for(const s of equip.acc)if(s&&repCost(s))L.push(s);return L.sort((a,b)=>a.u/IT[a.id].maxU-b.u/IT[b.id].maxU);}
 function anvOpen(h){ANV={tx:h.tx,ty:h.ty,pg:0};container=null;trader=null;stUI=null;GIFT=null;invOpen=true;mapOpen=false;sfx('ui');}
 function anvOk(){if(!ANV)return false;if(objAt(ANV.tx,ANV.ty)!==47||Math.hypot(P.x-ANV.tx*TS-8,P.y-ANV.ty*TS-8)>5*TS)ANV=null;return !!ANV;}
 function anvFix(s){const c=repCost(s);if(!c)return;if(count(c[0])<c[1]){sfx('deny');toastMsg('不够：'+IT[c[0]].n+' ×'+c[1]);return;}take(c[0],c[1]);s.u=IT[s.id].maxU;sfx('hammer');chips(ANV.tx*TS+8,ANV.ty*TS+4,'#ffd060',12);}
 function drawAnvPanel(rx,y0,rw,sz){const L=repList(),PER=7,pgs=Math.max(1,Math.ceil(L.length/PER));ANV.pg=Math.min(ANV.pg,pgs-1);const V=L.slice(ANV.pg*PER,ANV.pg*PER+PER),rh=Math.max(4*sz+180,60+PER*38+30);panel(rx,y0,rw,rh);T('铁砧',rx+14,y0+18,'#f3dca4',14);T('点一下就修好',rx+rw-14,y0+18,'#e8d0a0',11,'right');UI.anv=[];UI.rc=[];UI.cats=[];
- if(!L.length)TI('没有用旧的东西',rx+rw/2,y0+70,'#f3dca4',13,'center');
+ T('首领掉的东西修不了',rx+rw/2,y0+rh-16,'#e8d0a0',11,'center');if(!L.length)TI('没有能修的东西',rx+rw/2,y0+70,'#f3dca4',13,'center');
  V.forEach((s,i)=>{const y=y0+36+i*38,c=repCost(s),ok=count(c[0])>=c[1],hv=mouse.x>=rx+10&&mouse.x<rx+rw-10&&mouse.y>=y&&mouse.y<y+35,k=clamp(s.u/IT[s.id].maxU,0,1),bw=Math.max(60,rw-170);parch(rx+10,y,rw-20,35,hv?'hv':ok?'':'off');ctx.drawImage(ICON[s.id],rx+14,y+4,26,26);TI(IT[s.id].n,rx+46,y+13,'#3a2414',12);
   ctx.fillStyle='#1a0f08';ctx.fillRect(rx+46,y+23,bw,6);ctx.fillStyle=k>.5?'#6ad04a':k>.2?'#e8b030':'#e04a3a';ctx.fillRect(rx+47,y+24,(bw-2)*k,4);ctx.drawImage(ICON[c[0]],rx+rw-76,y+5,24,24);TI('×'+c[1],rx+rw-18,y+18,ok?'#2e6a24':'#a83020',13,'right');UI.anv.push({x:rx+10,y,w:rw-20,h:35,s});});
  if(pgs>1){const y=y0+36+PER*38;parch(rx+10,y,rw-20,26,'');TI('下一页（'+(ANV.pg+1)+' / '+pgs+'）',rx+rw/2,y+13,'#3a2414',12,'center');UI.anv.push({x:rx+10,y,w:rw-20,h:26,nx:pgs});}}
