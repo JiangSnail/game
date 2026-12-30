@@ -572,11 +572,11 @@ O_SPR[76]=spr(30,48,g=>{const a=.36,ux=-Math.sin(a),uy=-Math.cos(a),nx=Math.cos(
 O_SPR[73]=spr(16,26,g=>{blob(g,8,20,5.5,5,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],1);blob(g,8,12,4.2,3.8,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],2);blob(g,8,6,3.2,3,['#8aa0b8','#dce8f4','#f4f8fc','#ffffff'],3);R(g,6,5,1,1,'#1a1a1a');R(g,9,5,1,1,'#1a1a1a');R(g,8,6,3,1,'#f08a20');ln(g,3,11,0,8,'#6a4628');ln(g,13,11,16,8,'#6a4628');R(g,5,1,6,2,'#2a2a30');R(g,4,3,8,1,'#2a2a30');R(g,8,11,1,1,'#2a2a30');R(g,8,13,1,1,'#2a2a30');R(g,5,9,6,1,'#c83a3a');});
 function objSpr(o,tx,ty){if(o===87)return rugSpr(tx,ty);if(o===251)return FLSP[flCol(tx,ty)];if(DYO[o]&&mods.size){const m=mods.get(tx+','+ty);if(m&&m.c&&m.o===o)return dyeSpr(O_SPR[o],o,m.c);}if(o===241){const k=spkUp(tx,ty,performance.now()/1000);return O_SPR[241][k>.62&&k<.95?2:k>.46?1:0];}if(o===38||o===39){const h=o===38,A=objAt(h?tx-1:tx,h?ty:ty-1)===o,B=objAt(h?tx+1:tx,h?ty:ty+1)===o;return O_SPR[o][A?(B?1:2):B?0:3];}if(o===28)return O_SPR[28][(tx*7+ty*3&1023)%3];if(o===25||o===27)return O_SPR[o][Math.floor(performance.now()/130+(tx*2+ty&1023))%6];if(o>=262&&o<=267)return O_SPR[o][Math.floor(performance.now()/95+o)%6];if(o===252||o===253||o===268)return O_SPR[252][Math.floor(performance.now()/220)%4];if(o===195)return O_SPR[195][Math.floor(performance.now()/140+tx)%3];if(o===184)return holeSpr(tx,ty);if(o>=175&&o<=182)return cavWall(o,tx,ty);if(o>=80&&o<=82)return fenceSpr(o,fenceMask(tx,ty));if(o===77)return O_SPR[77]||(O_SPR[77]=frozenSpr());if(o===78)return O_SPR[78]||(O_SPR[78]=pitSpr());if(o===79)return O_SPR[79]||(O_SPR[79]=corpseSpr());if(o===100||o===101||o===140||o===141)return doorSpr(o,wallMask(o,tx,ty));if(OB[o]&&OB[o].circ&&o!==140&&o!==141)return circSpr(o,tx,ty);if(o===106)return moonSpr();if(o===103||o===105)return O_SPR[o];if(WALLC[o])return wallSpr(o,wallMask(o,tx,ty));const s=O_SPR[o];const r=Array.isArray(s)?s[(hsh(tx,ty,17)*s.length)|0]:s;return SEAS_O[o]&&SEAS_CUR>=2&&r?seasSpr(r,o,SEAS_CUR):r;}
 const FOOT={30:[[1,0]],83:[[1,0]],94:[[1,0]],33:[[0,-1]],88:[[0,-1]],96:[[0,-1]],97:[[0,-1]]};
-function footFill(o){return o===87?92:91;}
+function footFill(o){return o===87?92:o===170?42:91;}
 function footMain(x,y){for(const k in FOOT)for(const [dx,dy] of FOOT[k]){const mx=x-dx,my=y-dy;if(objAt(mx,my)===+k)return [mx,my,+k];}return null;}
 function footSet(x,y,o){for(const [dx,dy] of FOOT[o]||[])setObj(x+dx,y+dy,footFill(o));}
-function footClear(x,y,o){for(const [dx,dy] of FOOT[o]||[]){const q=objAt(x+dx,y+dy);if(q===91||q===92)mods.set((x+dx)+','+(y+dy),{o:0,hp:null});}}
-function jit(o,tx,ty){if(o===30||o===83||o===94)return 8;return o>=1&&o<=5||o===13?Math.round((hsh(tx,ty,19)-.5)*6):(o>=6&&o<=12)||o===14||o===18||o===62||o===63||o===15||o===19?Math.round((hsh(tx,ty,21)-.5)*5):0;}
+function footClear(x,y,o){for(const [dx,dy] of FOOT[o]||[]){const q=objAt(x+dx,y+dy);if(q===91||q===92||q===42)mods.set((x+dx)+','+(y+dy),{o:0,hp:null});}}
+function jit(o,tx,ty){if(o===170||o===30||o===83||o===94)return 8;return o>=1&&o<=5||o===13?Math.round((hsh(tx,ty,19)-.5)*6):(o>=6&&o<=12)||o===14||o===18||o===62||o===63||o===15||o===19?Math.round((hsh(tx,ty,21)-.5)*5):0;}
 function brickV(k,wood,v){const base=brickF(k,wood);return spr(16,16,g=>{g.drawImage(base,0,0);for(let by=0;by<16;by+=4)for(let bx=(by/4)%2?-4:0;bx<16;bx+=8)if(hsh(bx+v*7,by,k.length+v)<.16)g.clearRect(bx+1,by+1,7,3);
  for(let i=0;i<16;i++){if(hsh(i,v,1)<.45)g.clearRect(i,0,1,1+((hsh(v,i,2)*2)|0));if(hsh(i,v,3)<.45)g.clearRect(i,15-((hsh(v,i,4)*2)|0),1,2);if(hsh(i,v,5)<.45)g.clearRect(0,i,1+((hsh(v,i,6)*2)|0),1);if(hsh(i,v,7)<.45)g.clearRect(15-((hsh(v,i,8)*2)|0),i,2,1);}});}
 function brickF(k,wood){const C=wood?['#4a2e16','#7a5028','#9a6a3a','#b07a48']:RSC[k];return spr(16,16,g=>{R(g,0,0,16,16,C[1]);if(wood){for(let y=0;y<16;y+=4){R(g,0,y,16,1,C[0]);R(g,(y*5)%16,y+1,1,3,C[0]);}R(g,0,1,16,1,C[2]);}else for(let y=0;y<16;y+=4){g.globalAlpha=.75;R(g,0,y,16,1,C[0]);const o=(y/4)%2?4:0;for(let x=o;x<16;x+=8)R(g,x,y,1,4,C[0]);g.globalAlpha=1;R(g,o+1,y+1,5,1,C[2]);}
@@ -1943,7 +1943,7 @@ function crackAt(x,y){return tileAt(x,y)===10&&crackCore(x,y);}
 function crackCore(x,y){return hsh(x,y,SEED+501)<.045;}
 function grove(x,y,s,sc){return fbm(x*sc,y*sc,SEED+s,3);}
 function bushC(x,y,th){const c=fbm(x*.11,y*.11,SEED+61,2);if(c<th)return false;return hsh(x,y,SEED+62)<Math.min(.2,(c-th)*1.5);}
-function genObj(x,y,t){if(y<SEAY/2)return x===0&&y===SEAY-1?253:0;if(y>CAVY/2)return genCaveObj(x,y,t);if(t===8||t===9||t===7||t===4||t===3){const c=caveAt(Math.floor(x/CAVC),Math.floor(y/CAVC));if(c&&Math.hypot((x-c.x)*1.1,(y-c.y-1.2)*(y>c.y?.8:1.25))<=3.9+hsh(x,y,SEED+727)*.9)return y===c.y?(x===c.x?184:x===c.x-1?183:x===c.x+1?191:0):0;}const r=hsh(x,y,SEED+99),rt=hsh(x,y,SEED+97),d=Math.hypot(x,y);if(t>1&&t!==11&&d>30&&hsh(x,y,SEED+888)<.00009)return 76;if(t===9&&d>30&&hsh(x,y,SEED+889)<.00025)return 77;if(t===6&&d>30&&hsh(x,y,SEED+890)<.00022)return 78;
+function genObj(x,y,t){if(y<SEAY/2)return x===0&&y===SEAY-1?253:0;if(y>CAVY/2)return genCaveObj(x,y,t);if(t>1){const c=holeClr(x,y);if(c)return y===c.y?(x===c.x?184:x===c.x-1?183:x===c.x+1?191:0):0;}if(t===8){const z=ob4(x,y);if(z)return z;}const r=hsh(x,y,SEED+99),rt=hsh(x,y,SEED+97),d=Math.hypot(x,y);if(t>1&&t!==11&&d>30&&hsh(x,y,SEED+888)<.00009)return 76;if(t===9&&d>30&&hsh(x,y,SEED+889)<.00025)return 77;if(t===6&&d>30&&hsh(x,y,SEED+890)<.00022)return 78;
  switch(t){case 0:{if(r<.0007){const oc=fbm(x*.0011,y*.0011,SEED+12,4);if(oc<-.3&&r<.0007*clamp((-.3-oc)*14,.15,1))return 74;}return 0;}
  case 1:return r<.015?23:0;
  case 2:{const gv=grove(x,y,40,.05);if(rt<(gv>.12?.1+(gv-.12)*.5:.006))return 3;return r<.02?17:r<.032?18:r<.04?20:r<.05?14:r<.085?24:0;}
@@ -1952,7 +1952,7 @@ function genObj(x,y,t){if(y<SEAY/2)return x===0&&y===SEAY-1?253:0;if(y>CAVY/2)re
  case 5:{const gv=grove(x,y,43,.04);if(rt<clamp(.16+gv*.9,.05,.55))return 4;if(bushC(x,y,.37))return 6;return r<.04?0:r<.1?14:r<.115?19:r<.125?15:0;}
  case 6:{{const on=oasisN(x,y);if(on>.36){const q=hsh(x,y,SEED+120);if(q<(on>.42?.2:.1))return 3;if(q<(on>.42?.42:.2))return 16;if(q<.5&&on>.42)return 14;}}{const q=hsh(x,y,SEED+121);if(d>12&&!quickCore(x,y)){if(q<.0012)return 169;if(q<.006)return 154;if(q<.0068)return 155;if(q<.0098)return 156;}}const gv=grove(x,y,44,.06);if(rt<(gv>.15?.06:.01))return 13;return r<.018?7:r<.028?22:r<.0332?11:r<.04?18:r<.075?24:0;}
  case 7:{if(d>25&&hsh(x,y,SEED+171)<.0002)return 174;const gv=grove(x,y,45,.05);if(rt<clamp(.04+gv*.5,0,.3))return 5;return r<.05?15:r<.1?16:r<.125?20:r<.135?19:0;}
- case 8:{{const q=hsh(x,y,SEED+126);if(d>14){if(q<.008)return 168;if(q<.0105)return 170;}}const vc=fbm(x*.07,y*.07,SEED+31,2),vf=fbm(x*.065,y*.065,SEED+32,2),va=fbm(x*.08,y*.08,SEED+33,2),vk=fbm(x*.07,y*.07,SEED+34,2);
+ case 8:{{const q=hsh(x,y,SEED+126);if(d>14){if(q<.008)return 168;}}const vc=fbm(x*.07,y*.07,SEED+31,2),vf=fbm(x*.065,y*.065,SEED+32,2),va=fbm(x*.08,y*.08,SEED+33,2),vk=fbm(x*.07,y*.07,SEED+34,2);
   if(vc>.24&&r<Math.min(.16,(vc-.2)*.8))return 8;if(vf>.3&&r<Math.min(.155,(vf-.26)*.78))return 9;if(va>.38&&r<Math.min(.12,(va-.34)*.68))return 63;if(vk>.28&&r<Math.min(.15,(vk-.24)*.75))return 10;
   const gv=grove(x,y,46,.05);if(rt<(gv>.25?.08:.004))return 1;const rk=fbm(x*.09,y*.09,SEED+35,2);return r<(rk>.15?.1:.012)?7:r<(rk>.15?.13:.035)?18:r<.06?14:0;}
  case 9:{{const q=hsh(x,y,SEED+122);if(d>12){if(q<.012)return 158;if(q<.0165)return 159;if(q<.0172)return 161;if(q<.0184)return 163;if(q<.0194)return 164;if(q<.0206)return 165;}}const gv=grove(x,y,47,.045);if(rt<clamp(.03+gv*.6,0,.32))return 2;const va=fbm(x*.08,y*.08,SEED+33,2);if(va>.33&&r<Math.min(.155,(va-.29)*.74))return 63;return r<.03?7:r<.04?21:r<.0475?9:0;}
@@ -2072,7 +2072,7 @@ function genChunk(cx,cy){const g=genChunkG(cx,cy);let r;while(!(r=g.next()).done
 const GENP=new Map();
 function stepGen(cx,cy,ms){const k=cx+','+cy;if(chunks.has(k))return true;let g=GENP.get(k);if(!g){if(GENP.size>60)GENP.clear();GENP.set(k,g=genChunkG(cx,cy));}const t0=performance.now();do{const r=g.next();if(r.done){GENP.delete(k);chunks.set(k,r.value);return true;}}while(performance.now()-t0<ms);return false;}
 function* genChunkG(cx,cy){const tiles=new Uint8Array(CH*CH),obj=new Uint8Array(CH*CH);let water=0;
- for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;{let o=genObj(x,y,t);if(!o&&flHere(x,y,t))o=251;obj[j*CH+i]=o;}if((i&15)===15)yield;}
+ for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j,t=genTile(x,y);tiles[j*CH+i]=t;if(t<=1)water++;{let o=genObj(x,y,t);if(!o&&flHere(x,y,t)&&!holeClr(x,y))o=251;obj[j*CH+i]=o;}if((i&15)===15)yield;}
  const flo=new Uint8Array(CH*CH),X0=cx*CH,Y0=cy*CH;if(inCave(Y0))stampTrials(X0,Y0,tiles,obj,flo);
  for(let gy=Math.floor((Y0-4)/CONEC);gy<=Math.floor((Y0+CH+4)/CONEC);gy++)for(let gx=Math.floor((X0-4)/CONEC);gx<=Math.floor((X0+CH+4)/CONEC);gx++){const c=coneAt(gx,gy);if(!c)continue;for(let dj=-2;dj<=0;dj++)for(let di=-3;di<=3;di++){if(!(Math.abs(di)<=3-(dj+2)||dj===0))continue;const lx=c.x+di-X0,ly=c.y+dj-Y0;if(lx<0||ly<0||lx>=CH||ly>=CH)continue;obj[ly*CH+lx]=di===0&&dj===0?70:71;}}for(let gy=Math.floor((Y0-14)/RCELL);gy<=Math.floor((Y0+CH+14)/RCELL);gy++)for(let gx=Math.floor((X0-14)/RCELL);gx<=Math.floor((X0+CH+14)/RCELL);gx++){const r=yield* ruinG(gx,gy);yield;if(r)stampRuin(r,X0,Y0,tiles,obj,flo);}
  for(const r of FORCED)if(r.x0<X0+CH&&r.x0+r.w>X0&&r.y0<Y0+CH&&r.y0+r.h>Y0)stampRuin(r,X0,Y0,tiles,obj,flo);
@@ -2438,7 +2438,7 @@ function tempTick(dt){if(P.temp==null)P.temp=100;P.tmpT=(P.tmpT||0)-dt;if(P.tmpT
  if(c>0&&!P.warm&&P.temp<60&&!P.coldTip){P.coldTip=1;toastMsg('你在发冷！进屋（墙+门围起来）、靠近篝火，或者喝抗寒药水',4);}if(P.temp>=90)P.coldTip=0;}
 function foesNear(x,y,r){return mobs.some(m=>m.dying==null&&!m.dead&&!m.dorm&&!m.tame&&!m.pet&&!MD[m.type].npc&&(MD[m.type].hostile||m.angry>0)&&m.st!=='sleep'&&Math.hypot(m.x-x,m.y-y)<r);}
 const WALLD=10;
-function smashAhead(e,D,mx,my){const ax=Math.floor((e.x+mx*(D.r+7))/TS),ay=Math.floor((e.y+my*(D.r+7))/TS),o=objAt(ax,ay);if(!o||!OB[o]||!OB[o].solid||!(OB[o].built||OB[o].foot)||o===37||o===249)return false;if(e.cd<=0){e.cd=1.2;e.lunge=.2;e.ldx=mx;e.ldy=my;dmgBuilt(ax,ay,e.elite?1.2:.5);}return true;}
+function smashAhead(e,D,mx,my){const ax=Math.floor((e.x+mx*(D.r+7))/TS),ay=Math.floor((e.y+my*(D.r+7))/TS),o=objAt(ax,ay);if(!o||!OB[o]||!OB[o].solid||!(OB[o].built||OB[o].foot)||o===42||o===37||o===249)return false;if(e.cd<=0){e.cd=1.2;e.lunge=.2;e.ldx=mx;e.ldy=my;dmgBuilt(ax,ay,e.elite?1.2:.5);}return true;}
 function nearBed(x,y,r){const tx=Math.floor(x/TS),ty=Math.floor(y/TS);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(objAt(tx+i,ty+j)===33)return [tx+i,ty+j];return null;}
 function homeTick(dt){
  if((USTK-=dt)<=0){USTK=.4;unstick();}if(container&&container.cauldron){const o=objAt(container.tx,container.ty);if(o!==135&&o!==136)closeInv();}if(GIFT&&(GIFT.e.dead||GIFT.e.dying!=null))closeInv();
@@ -4139,7 +4139,7 @@ function dmgBuilt(tx,ty,d,src){let o=objAt(tx,ty);if(!o)return;if(OB[o].foot){co
  if(hp<=0){mods.set(k,{o:0,hp:null});footClear(tx,ty,o);dropStore(tx,ty);sfx('brk',tx*TS+8,ty*TS+8);floatText(OB[o].n+'被拆掉了！',tx*TS+8,ty*TS-6,'#ff8a7a');}else mods.set(k,{o,hp});}
 function siegeMove(e,D){const h=SIEGE.h,hx=h.x-e.x,hy=h.y-e.y,hd=Math.hypot(hx,hy)||1;let mx=hx/hd,my=hy/hd;
  if(hd<D.r+14)return [0,0];
- const ax=Math.floor((e.x+mx*(D.r+7))/TS),ay=Math.floor((e.y+my*(D.r+7))/TS),o=objAt(ax,ay);if(o&&OB[o].solid&&(OB[o].built||OB[o].foot)){return [0,0];}
+ const ax=Math.floor((e.x+mx*(D.r+7))/TS),ay=Math.floor((e.y+my*(D.r+7))/TS),o=objAt(ax,ay);if(o&&o!==42&&OB[o].solid&&(OB[o].built||OB[o].foot)){return [0,0];}
  return [mx,my];}
 // ---- 灶台 ----
 O_SPR[134]=kPaint(18,22,(set)=>{const S=['#3a3a42','#55555e','#74747e','#9a9aa4','#c0c0c8'];
@@ -5530,13 +5530,22 @@ function drawRaidHud(){const h=RDH;if(!h)return;const d=Math.hypot(P.x-h.x,P.y-h
  // 每种矿六种样子：三种轮廓左右翻，石面和露矿的位置、大小、多少再各自挪一点
  pile=(M,id)=>[0,1,2,3,4,5].map(n=>{const v=(n+id)%3,mir=(n+(id>>1))%2,q=(i,s2)=>hsh(id*7+n,i*3+s2,591),mx=x=>mir?22-x:x,[t,st,o]=V[v],tt=t.map(([x,y],i)=>[mx(x),y+(i&&i<t.length-1?(q(i,1)-.5)*1.8:0)]);if(mir)tt.reverse();
   const S2=st.map(([x,y,k],i)=>[mx(x)+(q(i,4)-.5)*2.4,y+(q(i,5)-.5)*1.8,clamp(k+(mir&&(x<9||x>14)?(x<9?-1:1):0),1,3)]),spots=[[8,7],[13,6],[5,11],[10,10],[15,10],[7,13],[12,13],[17,13]].map((p,i)=>[p,q(i,8)]).sort((a,b2)=>a[1]-b2[1]),N=3+Math.floor(q(9,9)*1.9),O2=[];
-  for(const [p] of spots){if(O2.length>=N)break;if(O2.some(c=>Math.hypot(c[0]-p[0],c[1]-p[1])<4.6))continue;O2.push([p[0],p[1],O2.length?Math.floor(q(O2.length,11)*2.4):1+Math.round(q(0,12))]);}
-  return heap(23,18,tt,S2,O2,GR,M,n);}),ob1=(W,H,k)=>heap(W,H,V[0][0].map(([x,y])=>[x*k,y*k*1.02]),V[0][1].map(([x,y,c])=>[x*k,y*k*1.02,c]),(k>1?[[12,6,1],[7,14,1],[20,15,2]]:[[8,6,1],[14,11,0]]),OBC,['#3c2458','#7c5ca4','#d8c4f8'],0);
+  for(const [p] of spots){if(O2.length>=N)break;if(O2.some(c=>Math.hypot(c[0]-p[0],c[1]-p[1])<5.4))continue;O2.push([p[0],p[1],O2.length?Math.floor(q(O2.length,11)*2.4):1+Math.round(q(0,12))]);}
+  const K=.73,z=([x,y,...r])=>[(x-.4)*K+.6,(y+.2)*K+.4,...r];return heap(17,14,tt.map(z),S2.map(z),O2.map(([x,y,n2],i)=>{const [a,b2]=z([x,y]);return [Math.round(a),Math.round(b2),i?0:n2>1?1:n2];}),GR,M,n);}),
+ // 黑曜石：一整块有棱有角的黑玻璃，大片平整的断面，棱边反光。[各个角], [断面: 角的序号, 明暗], [亮棱: 两个角, 亮度]
+ OG=['#08050d','#140d1e','#221732','#35254e','#4e3a74','#8069b0','#dccdfa'],
+ obs=(W,H,P,F,E,G2)=>kPaint(W,H,(set)=>{const inP=(q,x,y)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const [a,b2]=P[q[i]],[e,d]=P[q[j]];if((b2>y)!==(d>y)&&x<(e-a)*(y-b2)/(d-b2)+a)c=!c;}return c;};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(const [q,k] of F)if(inP(q,x+.5,y+.5)){let c=k;if(hsh(x*3+y*5>>3,y-x>>2,595)<.16&&k<5)c++;set(x,y,OG[c]);break;}
+  const yM=Math.floor(Math.max(...P.map(p=>p[1])))-1;for(const [a,b2,k] of E){const [x0,y0]=P[a],[x1,y1]=P[b2],n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0)));for(let i=0;i<=n;i++){const u=i/n;set(Math.floor(x0+(x1-x0)*u),Math.min(yM,Math.floor(y0+(y1-y0)*u)),OG[u>.72?Math.max(1,k-2):k]);}}
+  for(const [x,y] of G2){set(x,y,OG[6]);set(x+1,y-1,OG[6]);set(x-1,y+1,OG[5]);}});
  O_SPR[8]=pile(['#9a4410','#e07a30','#ffb878'],1);O_SPR[9]=pile(['#94664e','#d8a88c','#fbe0cc'],2);O_SPR[10]=pile(['#0a0a0e','#1a1a20','#4a4a56'],3);O_SPR[11]=pile(['#a8740c','#f0bc28','#fff2a0'],4);O_SPR[63]=pile(['#7e94b0','#d2e2f2','#ffffff'],5);
  // 黑曜石就一种样子
- O_SPR[12]=ob1(23,18,1);O_SPR[170]=ob1(34,28,1.52);
+ O_SPR[12]=obs(18,16,[[1.4,14.6],[2,9],[6,3.4],[10.6,1.4],[14,6],[16.8,10],[16.4,14.6],[8.4,8.4],[9,14.6],[4.6,10]],[[[2,3,7,9],4],[[3,4,7],2],[[1,2,9],3],[[0,1,9,8],2],[[9,7,8],3],[[4,5,6,8,7],1]],[[3,7,5],[2,9,5],[7,8,4]],[[7,5]]);
+ // 大块的实打实占 2×2 格
+ O_SPR[170]=obs(37,40,[[1.6,38],[1,27],[6,15],[13,10],[17.4,1.6],[25,4.6],[30.6,14],[35.6,24],[35,38],[15,21],[23,16],[28.4,25],[8,26],[11.4,38],[21,38],[3,34]],[[[4,3,9,10],5],[[4,5,10],3],[[3,2,12,9],4],[[5,6,11,10],1],[[2,1,12],3],[[1,0,13,12],2],[[9,12,13,14],3],[[10,9,14,11],2],[[6,7,8,11],1],[[11,14,8],0]],[[4,10,6],[3,9,6],[9,10,5],[2,12,5],[9,14,5],[12,13,4],[10,11,4],[6,11,3],[11,14,2]],[[17,9],[10,19],[14,28]]);
+ OB[170].hp=36;OB[170].d=[['obsidian',3,5]];OB[42]={n:'大块黑曜石',hp:999,tool:'none',solid:1,hide:1,foot:1,d:[]};O_SPR[42]=O_SPR[91];FOOT[170]=[[1,0],[0,-1],[1,-1]];BOX[170]=BOX[42]=[0,16,0,16];
  // 硫磺偏黄绿，还从石头缝里长出几根小晶体，和金矿分开
- O_SPR[168]=pile(['#6c7c0c','#c4dc24','#f4ffa4'],6).map((c0,v)=>kPaint(23,21,(set)=>{const d=c0.getContext('2d').getImageData(0,0,23,18).data;for(let y=0;y<18;y++)for(let x=0;x<23;x++){const i=(y*23+x)*4;if(d[i+3]&&!(d[i]===16&&d[i+1]===18&&d[i+2]===26))set(x,y+3,'#'+[d[i],d[i+1],d[i+2]].map(n=>n.toString(16).padStart(2,'0')).join(''));}for(const [x,y,h] of [[[8,10,4],[11,8,5],[17,14,3]],[[7,13,3],[14,8,5],[17,11,4]],[[7,9,5],[10,8,3],[16,12,4]]][v%3])for(let i=0;i<h;i++){set(x,y-i,i===h-1?'#fbffc8':'#e4f45c');set(x+1,y-i+1,'#a8bc18');}}));
+ O_SPR[168]=pile(['#6c7c0c','#c4dc24','#f4ffa4'],6).map((c0,v)=>kPaint(17,17,(set)=>{const d=c0.getContext('2d').getImageData(0,0,17,14).data;for(let y=0;y<14;y++)for(let x=0;x<17;x++){const i=(y*17+x)*4;if(d[i+3]&&!(d[i]===16&&d[i+1]===18&&d[i+2]===26))set(x,y+3,'#'+[d[i],d[i+1],d[i+2]].map(n=>n.toString(16).padStart(2,'0')).join(''));}for(const [x,y,h] of [[[6,8,3],[8,7,4],[12,11,3]],[[5,10,3],[10,7,4],[12,9,3]],[[5,8,4],[8,7,3],[12,10,3]]][v%3])for(let i=0;i<h;i++){set(x,y-i,i===h-1?'#fbffc8':'#e4f45c');set(x+1,y-i+1,'#a8bc18');}}));
 }
 // ============ 史莱姆：外面一层半透明的软胶，里面裹着一团更浓的身子 ============
 // 帧 0 摊着、1 压扁蓄力、2 跳起来拉长
@@ -5618,6 +5627,13 @@ function slmF(e){const s=Math.sin(e.hop);return (e.mv||0)>3?(s>.3?2:s<-.45?1:0):
   // 门洞拱道
   for(let y=26;y<by;y++)for(let x=24;x<57;x++){const u=(x-40)/15,v=(by-y)/23;if(u*u+v*v>1)continue;const r=Math.hypot(u,v),a=Math.atan2(v,u)*4.4,f2=a-Math.floor(a);if(r<.62){set(x,y,r<.5?'#16263a':'#2c4660');continue;}set(x,y,f2<.13?IG[0]:r>.93?IG[1]:r>.8?IG[4]:u<.2?IG[3]:IG[2]);}
   for(let x=1;x<79;x++){const h=1+Math.round(Math.abs(Math.sin(x*.37))*2);if(Math.abs(x-40)<8)continue;for(let j=0;j<h;j++)set(x,by-j,j===h-1?IG[4]:IG[2]);}});}
+// ============ 洞口留空、大块黑曜石占四格 ============
+// 地面洞口周围一圈不长任何东西：上面的不会压在洞口图案上，下面的树冠也不会盖住
+function holeClr(x,y){const gx=Math.floor(x/CAVC),gy=Math.floor(y/CAVC),fx=x-gx*CAVC,fy=y-gy*CAVC,hit=(i,j)=>{const c=caveAt(i,j);return c&&Math.abs(x-c.x)<8&&Math.abs(y-c.y)<9&&Math.hypot((x-c.x)/5,(y-c.y)/(y<c.y?5:5.6))<=1+hsh(x,y,SEED+727)*.16?c:null;};let c=hit(gx,gy);if(c)return c;const di=fx<8?-1:fx>CAVC-9?1:0,dj=fy<9?-1:fy>CAVC-10?1:0;if(di&&(c=hit(gx+di,gy)))return c;if(dj&&(c=hit(gx,gy+dj)))return c;return di&&dj?hit(gx+di,gy+dj):null;}
+// 左下角那格是 170，其余三格是 42
+const ob4R=(x,y)=>{const q=hsh(x,y,SEED+126);return q>=.008&&q<.0105&&Math.hypot(x,y)>14;};
+function ob4A(x,y){if(!ob4R(x,y))return false;for(let j=-1;j<=0;j++)for(let i=-1;i<=1;i++)if((j<0||i<0)&&ob4R(x+i,y+j))return false;for(const [a,b2] of [[0,0],[1,0],[0,-1],[1,-1]]){const X=x+a,Y=y+b2;if(genTile(X,Y)!==8||holeClr(X,Y))return false;const m=mods.size?mods.get(X+','+Y):null;if(m&&m.o!==170&&m.o!==42)return false;}return !ruinNear(x,y);}
+function ob4(x,y){return ob4A(x,y)?170:ob4A(x-1,y)||ob4A(x,y+1)||ob4A(x-1,y+1)?42:0;}
 // ============ 物品介绍：一句话说清楚，不讲故事 ============
 // 药水回血和介绍写的一样多
 IT.hpot.heal=45;IT.jspot.food[2]=30;IT.yspot.food[2]=30;
