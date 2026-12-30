@@ -25,7 +25,7 @@ function engTick(dt){
  spawnT-=dt;if(spawnT<=0){spawnT=1.6;netAt(trySpawn);}
  netAt(()=>{P.aniT=(P.aniT||0)-dt;if(P.aniT<=0){P.aniT=8;trySpawnAnimal();}});
  updCones(dt);updProjs(dt);netAt(()=>seaTick(dt));
- for(const e of mobs){if(MD[e.type].boss&&e.dying==null){updMobN(e,dt);continue;}if(e.dying!=null){e.dying-=dt;if(e.lootP)dieTick(e);e.kbx*=.9;e.kby*=.9;e.x+=e.kbx*dt*.3;e.y+=e.kby*dt*.3;if(e.dying<=0)e.dead=true;continue;}if(nearD(e)>45*TS){e.acc=(e.acc||0)+dt;if(e.acc<.25)continue;updMobN(e,e.acc);e.acc=0;}else updMobN(e,dt);}mobs=mobs.filter(e=>!e.dead);
+ for(const e of mobs){if(MD[e.type].boss&&e.dying==null){if(!bossWait(e,dt))updMobN(e,dt);continue;}if(e.dying!=null){e.dying-=dt;if(e.lootP)dieTick(e);e.kbx*=.9;e.kby*=.9;e.x+=e.kbx*dt*.3;e.y+=e.kby*dt*.3;if(e.dying<=0)e.dead=true;continue;}if(nearD(e)>45*TS){e.acc=(e.acc||0)+dt;if(e.acc<.25)continue;updMobN(e,e.acc);e.acc=0;}else updMobN(e,dt);}mobs=mobs.filter(e=>!e.dead);
  for(const d of drops){if(d.z<=0&&d.t>.3&&tileAt(Math.floor(d.x/TS),Math.floor(d.y/TS))===11&&floorAt(Math.floor(d.x/TS),Math.floor(d.y/TS))===0){d.gone=true;continue;}d.t+=dt;d.pick-=dt;d.vz-=200*dt;d.z+=d.vz*dt;if(d.z<=0){d.z=0;d.vz=Math.abs(d.vz)>25?-d.vz*.35:0;d.vx*=.6;d.vy*=.6;}d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=Math.pow(.05,dt);d.vy*=Math.pow(.05,dt);if(d.t>300)d.gone=true;}drops=drops.filter(d=>!d.gone);
  parts=[];texts=[];ripples=[];feed=[];HITSTOP=0;quake=0;
  netAt(()=>{const pcx=Math.floor(P.x/TS/CH),pcy=Math.floor(P.y/TS/CH);for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const c=getChunk(pcx+i,pcy+j);if(!c.pop){populateChunk(c);return;}}});
