@@ -6626,7 +6626,7 @@ function omCap(f){return kPaint(42,46,(set)=>{const r=(x,y,w,h,c)=>{for(let j=0;
  r(ox+2+lg,oy+12,2,5,OMC.C);r(ox+2+lg,oy+17,2,2,'#4a3a28');r(ox+12-lg,oy+12,2,4,OMC.c);r(ox+12-lg,oy+16,3,2,'#4a3a28');
  for(let i=0;i<13;i++){const x=ox+14-lg+i*.42,y=oy+15-i;set(x,y,OMC.I);set(x+1,y,OMC.i);set(x+2,y+1,OMC.j);}r(ox+12-lg,oy+15,5,1,OMC.d);set(ox+13-lg,oy+17,OMC.b);set(ox+13-lg,oy+18,OMC.b);});}
 MD.omcap={n:'灾厄旗兵',hp:72,dmg:14,spd:42,cs:62,r:5,hostile:1,om:1,aggro:200,bi:[],d:[['omflag',0,1],['fe',1,2],['ruby',1,1]],w:0};MOB_ART.omcap=omCap;MSC.omcap=1;
-MD.omflag.d=[['ruby',2,3]];
+MD.omflag.d=[['hpot',1,1],['ruby',1,2]];
 // 野外偶尔走过一队：旗兵带头，几个兵跟着
 function omTry(){if(NET.role==='guest'||day<2||Math.random()>.0035||wDist(P.x/TS,P.y/TS)<90)return false;return omSquad();}
 function omSquad(){if(mobs.some(m=>m.sq&&!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<90*TS))return false;for(const k of VILLS.keys()){const a=vPos(k);if(Math.hypot(P.x-a.x,P.y-a.y)<45*TS)return false;}
