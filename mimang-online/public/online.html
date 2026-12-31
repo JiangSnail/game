@@ -219,7 +219,7 @@ button.sec{font-size:24px!important}
   <div class="hide"><input id="seed"></div>
   <button id="bMP" class="hide">双人模式</button>
  </div>
- <div class="foot"><span>联网版 v3.16</span></div>
+ <div class="foot"><span>联网版 v3.17</span></div>
 </div>
 <div id="chat"><div id="chatLog" aria-live="polite"></div><input id="chatIn" class="hide" maxlength="40" placeholder="说点什么，回车发送，Esc 取消" autocomplete="off" aria-label="聊天"></div>
 <div id="mp" class="ov hide">
@@ -2086,7 +2086,7 @@ function getChunk(cx,cy){if(gcA&&gcA.cx===cx&&gcA.cy===cy)return gcA;if(gcB&&gcB
 function tileAt(x,y){const cx=Math.floor(x/CH),cy=Math.floor(y/CH);return getChunk(cx,cy).tiles[(y-cy*CH)*CH+(x-cx*CH)];}
 function objAt(x,y){const cx=Math.floor(x/CH),cy=Math.floor(y/CH);if(mods.ck.has(cx*131071+cy)){const m=mods.get(x+','+y);if(m)return m.o;}return getChunk(cx,cy).obj[(y-cy*CH)*CH+(x-cx*CH)];}
 function maxHp(o,x,y){const d=OB[o];if(d.tree){const c=objSpr(o,x,y);return Math.max(d.hp,Math.round(d.hp*c.height/44));}return d.hp;}
-function objHp(x,y){const m=mods.get(x+','+y);const o=objAt(x,y);if(!o)return 0;return m&&m.hp!=null?m.hp:maxHp(o,x,y);}
+function objHp(x,y){const m=mods.get(x+','+y);const o=objAt(x,y);if(!o)return 0;return m&&m.hp!=null?(OB[o].tree||OB[o].tool==='pick'?Math.min(m.hp,maxHp(o,x,y)):m.hp):maxHp(o,x,y);}
 function setObj(x,y,o,hp){const v={o,hp:hp==null?(o?OB[o].hp:null):hp},k=x+','+y,q=mods.get(k);if(q&&q.c&&q.o===o)v.c=q.c;mods.set(k,v);}
 function floorAt(x,y){const cx=Math.floor(x/CH),cy=Math.floor(y/CH);if(floors.ck.has(cx*131071+cy)){const v=floors.get(x+','+y);if(v!==undefined)return v;}return getChunk(cx,cy).flo[(y-cy*CH)*CH+(x-cx*CH)];}
 function isWater(x,y){return tileAt(x,y)<=1&&floorAt(x,y)!==2;}
@@ -3220,7 +3220,7 @@ function drawMap(x,y,w,h,s,mini){ctx.save();ctx.beginPath();ctx.arc(x+w/2,y+h/2,
  const a=Math.atan2(mouse.y-H/2,mouse.x-W/2);ctx.fillStyle='#fff';ctx.fillRect(cx-2,cy-2,5,5);ctx.fillStyle='#e8404a';ctx.fillRect(cx-1,cy-1,3,3);ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(cx+Math.cos(a)*5)-1,Math.round(cy+Math.sin(a)*5)-1,2,2);
  ctx.restore();ctx.strokeStyle='#0b121c';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+1,0,6.283);ctx.stroke();ctx.strokeStyle='#5a86ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3,0,6.283);ctx.stroke();}
 function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const sz=H<520?36:44,iw=9*sz+24,rw=Math.min(340,W-iw-40),tw=iw+16+rw,x0=Math.max(70,Math.round(W/2-tw/2)),y0=H<520?8:Math.max(110,Math.round(H/2-170));const ih=4*sz+80;UI.pr=[x0,y0,iw+16+rw,Math.max(ih+112,4*sz+180)];
- panel(x0,y0,iw,ih);T('背包',x0+14,y0+18,'#f3dca4',14);UI.slots=[];
+ panel(x0,y0,iw,ih);T('背包',x0+14,y0+18,'#f3dca4',14);UI.slots=[];UI.bt=[];holdTick();if(!GIFT)invBtn('整理',x0+iw-12,y0+8,()=>sortArr(inv,9,36));
  for(let r=0;r<4;r++)for(let c=0;c<9;c++){const i=r===3?c:9+r*9+c;const sx=x0+12+c*sz,sy=y0+32+r*sz+(r===3?10:0);slot(sx,sy,inv[i],sz-2,i===sel&&r===3);UI.slots.push({x:sx,y:sy,w:sz-2,i,arr:inv});}
  const ay=y0+ih+8;panel(x0,ay-4,iw,96);UI.eq=[];T('盔甲',x0+14,ay+9,'#f3dca4',12);T('饰品（5格）',x0+12+3*sz+14,ay+9,'#f3dca4',12);
  [['head','头'],['body','身'],['legs','腿']].forEach(([k,lab],i)=>{const sx=x0+12+i*sz,sy=ay+18;slot(sx,sy,equip[k],sz-2,false);if(!equip[k])T(lab,sx+sz/2-1,sy+sz/2-1,'rgba(200,220,240,.4)',14,'center');UI.eq.push({x:sx,y:sy,w:sz-2,k});});
@@ -3235,7 +3235,7 @@ function drawInv(){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);const s
  else if(GIFT){drawGiftPanel(x0+iw+16,y0,rw,sz);}
  else if(container&&container.cauldron){drawCaulPanel(x0+iw+16,y0,rw,sz);}
  else if(container&&container.furn){drawFurnPanel(x0+iw+16,y0,rw,sz);UI.rc=[];UI.cats=[];}
- else if(container){const rx=x0+iw+16,rh=Math.max(4*sz+80,Math.ceil(container.arr.length/6)*sz+50);panel(rx,y0,rw,rh);T(container.title||'储物箱',rx+14,y0+18,'#f3dca4',14);const cols=6;
+ else if(container){const rx=x0+iw+16,rh=Math.max(4*sz+80,Math.ceil(container.arr.length/6)*sz+50);panel(rx,y0,rw,rh);T(container.title||'储物箱',rx+14,y0+18,'#f3dca4',14);{const A=container.arr;invBtn('放入同类',invBtn('整理',rx+rw-12,y0+8,()=>sortArr(A,0,A.length)),y0+8,()=>putSame(A));}const cols=6;
   container.arr.forEach((v,i2)=>{const sx=rx+12+(i2%cols)*sz,sy=y0+36+Math.floor(i2/cols)*sz;slot(sx,sy,v,sz-2,false);UI.slots.push({x:sx,y:sy,w:sz-2,i:i2,arr:container.arr});});UI.rc=[];UI.cats=[];}
  else{
  // 合成
@@ -3261,10 +3261,11 @@ function icnTxt(){return '红宝石 '+count('ruby');}
 function invClick0(btn,shift){
  if(GIFT){for(const s2 of UI.slots)if(mouse.x>=s2.x&&mouse.x<s2.x+s2.w&&mouse.y>=s2.y&&mouse.y<s2.y+s2.w){const v=s2.arr[s2.i];if(!v)return;if(MOBILE&&GIFT.pick!==s2.i){GIFT.pick=s2.i;sfx('ui');return;}const G=GIFT;closeInv();vGive(G.e,G.k,G.sl,v.id);return;}return;}
  if(container&&container.cauldron){const b=UI.brew;if(b&&!cursor&&mouse.x>=b.x&&mouse.x<b.x+b.w&&mouse.y>=b.y&&mouse.y<b.y+b.h){caulBrew();return;}for(const r of UI.recp||[])if(!cursor&&mouse.x>=r.x&&mouse.x<r.x+r.w&&mouse.y>=r.y&&mouse.y<r.y+r.h){caulFill(r.k);return;}}
+ if(btnClick())return;
  if(ANV&&anvClick())return;
  if(trader){for(const r of UI.tr||[])if(mouse.x>=r.x&&mouse.x<r.x+r.w&&mouse.y>=r.y&&mouse.y<r.y+r.h){if(!cursor)doTrade(r.o);return;}}
  for(const c of UI.cats)if(mouse.x>=c.x&&mouse.x<c.x+c.w&&mouse.y>=c.y&&mouse.y<c.y+c.h){rcCat=c.c;rcScroll=0;return;}
- for(const r of UI.rc)if(mouse.x>=r.x&&mouse.x<r.x+r.w&&mouse.y>=r.y&&mouse.y<r.y+r.h){if(!cursor)craft(r.r);return;}
+ for(const r of UI.rc)if(mouse.x>=r.x&&mouse.x<r.x+r.w&&mouse.y>=r.y&&mouse.y<r.y+r.h){if(!cursor){craft(r.r);if(btn===0)holdOn(r.r);}return;}
  for(const e of UI.eq||[])if(mouse.x>=e.x&&mouse.x<e.x+e.w&&mouse.y>=e.y&&mouse.y<e.y+e.w){const cur=e.k==='acc'?equip.acc[e.i]:equip[e.k];const put=v=>{if(e.k==='acc')equip.acc[e.i]=v;else equip[e.k]=v;};
   if(cursor&&IT[cursor.id].enbook&&cur){if(enchantApply(cur,cursor))cursor=null;return;}
   if(cursor){const d=IT[cursor.id];if(d.slot!==e.k){toastMsg(d.slot?'这件要放在'+({head:'头部',body:'身体',legs:'腿部',acc:'饰品'}[d.slot])+'栏':'这里只能放装备');return;}if(e.k==='acc'&&equip.acc.some((a,j)=>a&&a.id===cursor.id&&j!==e.i)){toastMsg('同一种饰品只能戴一个');return;}put({id:cursor.id,n:1,u:cursor.u});cursor=cur;}else if(cur){cursor=cur;put(null);}return;}
@@ -6754,6 +6755,25 @@ Object.assign(OB,{48:{n:'柴堆',hp:8,tool:'axe',hand:1,solid:1,d:[['wood',1,3]]
 // ---- 每个行当说话不一样，@ 换成村里另一个人的名字 ----
 function vSay(e,k,v,sl){const r=vRole(k,e.anchor,sl),L=(VSAY[r]||[]).concat(VSAY.any);const T0=L[Math.floor(hsh(sl*7+day*3,day+k.length,SEED+1700)*L.length)];let o=null;for(const s in v.sl)if(+s!==+sl&&v.sl[s].dead==null&&(o==null||hsh(+s,day,SEED+1701)<.5))o=s;return T0.replace('@',o==null?'隔壁那位':vSlotName(k,+o));}
 const VSAY={"hunter": ["嘘，小点声。那边有鹿。", "我爹说打猎靠耐心。我没耐心，所以我用弩。", "@昨天又把我的陷阱踩坏了，还说是狼干的。", "看脚印。这么大的，绕着走。", "兔子肉？吃腻了。你有鱼吗？", "前年我见过一头野猪，有这么高！好吧，没那么高。"], "farmer": ["别踩我的苗！哦，你走的是路，那没事。", "下雨好，下雨我就不用挑水。", "稻草人昨晚是不是换了个地方？", "@老来“借”我的南瓜，从来没还过。", "胡萝卜要等叶子蔫一点再拔，更甜。", "我腰疼。你年轻，你来锄。"], "fisher": ["我钓过一条鱼，比这条船还长。跑了而已。", "今天？今天一条都没有。别问。", "远处那块大石头，我划了三天都没划到跟前。", "你闻到鱼味没有？没有？那就好，@老说我身上臭。", "浮漂一沉就拉，慢一点就没了。", "大鱿鱼是真的。我这根手指就是它……算了，是切菜切的。"], "smith": ["不修。没空。……拿来我看看。", "这把剑谁打的？难看。", "石镐也叫镐？", "烫！别摸。", "@上次让我打一口锅，拿回去说太重。锅不重那叫碗。", "铁要自己挖，我不送。"], "herbalist": ["舌头伸出来我看看。嗯，少吃生肉。", "白花那种别碰，紫的才是草药。", "这罐是给@治打呼噜的，没什么用，他不知道。", "我上次配错药，绿了两天。", "你眼圈黑成这样，昨晚又没睡吧？", "蘑菇我认得，红的那种……我也不敢全认得。"], "any": ["我家的门昨晚自己开了。应该是风吧。", "你走路怎么没声音，吓我一跳。", "@做的饭，你千万别答应去吃。", "我正在想晚上吃什么，你别说话。", "那只猫不是我的，它自己来的。"]};GCHAT.splice(0,99,...["站住。哦，是你啊。", "昨晚来了三只狼。现在没有了。", "这身铁皮夏天能煎蛋。", "换班的人又迟到了。", "看见背黑旗的人就跑来告诉我，别自己上。", "别靠墙，刚刷的。骗你的。"]);Object.assign(JCHAT,{"shop": ["便宜，真便宜。比我进价还……差不多吧。", "只能看，看完要买啊。", "昨天那批卖完了，别问我还有没有。"], "gem": ["小声点，这个不能让别人看见。", "你看这成色。别上手。", "我在沙漠里走丢过四天，就为了这一颗。"]});{const I={"hunter": ["弩弦断了，等我换好再说。", "今天没活，我歇着。你也歇着吧。", "不用帮忙。真的不用。上次你把鹿全吓跑了。"], "farmer": ["活干完了，正晒太阳呢，你挡着我了。", "没事找事是吧？没有。", "路边的浆果能吃，别吃我地里的。"], "fisher": ["风大，今天不出海。", "网补到一半，别跟我说话，会数错。", "没事。你帮我听听，那边是不是有水声？"], "smith": ["没活。", "炉子灭了，等它热。", "你站远点，火星子不长眼。"], "herbalist": ["药都晒着呢，别对着它打喷嚏。", "今天没人生病，挺好，就是有点无聊。", "缺什么我会说的。现在不缺。"]};for(const k in I)QROLE[k].idle=I[k];}
+// ---- 背包好用一点：整理、放入同类、按住连续做 ----
+const IOR=Object.keys(IT);
+function iKind(id){const d=IT[id];return d.tool||d.kind||d.maxU&&!d.slot?0:d.slot?1:d.heal||d.food?2:d.place!=null?3:4;}
+const iPlain=v=>Object.keys(v).every(k=>k==='id'||k==='n'||v[k]==null);
+function mergeIn(A,a,b,v){if(!iPlain(v))return;const mx=stackMax(v.id);for(let i=a;i<b&&v.n>0;i++){const s=A[i];if(s&&s!==v&&s.id===v.id&&iPlain(s)&&s.n<mx){const k=Math.min(v.n,mx-s.n);s.n+=k;v.n-=k;}}}
+function sortArr(A,a,b){const L=[];for(let i=a;i<b;i++){const v=A[i];if(!v)continue;const c={...v};mergeIn(L,0,L.length,c);if(c.n>0)L.push(c);}
+ L.sort((p,q)=>iKind(p.id)-iKind(q.id)||IOR.indexOf(p.id)-IOR.indexOf(q.id)||q.n-p.n);for(let i=a;i<b;i++)A[i]=L[i-a]||null;}
+function putSame(A){let ok=0;const ids=new Set(A.filter(Boolean).map(v=>v.id));for(let i=9;i<36;i++){const v=inv[i];if(!v||!ids.has(v.id)||!iPlain(v))continue;const n0=v.n;mergeIn(A,0,A.length,v);
+  if(v.n>0){const j=A.findIndex(s=>!s);if(j>=0){A[j]={id:v.id,n:v.n};v.n=0;}}if(v.n<n0)ok=1;if(!v.n)inv[i]=null;}return ok;}
+function invBtn(s,xr,y,fn){ctx.font=`12px ${FONT}`;const w=Math.ceil(ctx.measureText(s).width)+16,x=xr-w,hv=!cursor&&mouse.x>=x&&mouse.x<x+w&&mouse.y>=y&&mouse.y<y+21;parch(x,y,w,21,hv?'hv':'');TI(s,x+w/2,y+10,'#3a2414',12,'center');UI.bt.push({x,y,w,h:21,fn});return x-6;}
+function btnClick(){const b=!cursor&&(UI.bt||[]).find(b=>mouse.x>=b.x&&mouse.x<b.x+b.w&&mouse.y>=b.y&&mouse.y<b.y+b.h);if(!b)return false;b.fn();sfx('ui');return true;}
+let HOLDC=null;
+function holdTick(){if(!HOLDC)return;if(!invOpen||cursor){HOLDC=null;return;}const n=performance.now();if(n<HOLDC.t)return;const r=HOLDC.r;if(!canCraft(r,stationsNear())){HOLDC=null;return;}craft(r);HOLDC.t=n+Math.max(60,150-HOLDC.k++*8);}
+function holdOn(r){HOLDC=r[4]==='食物'&&KTM[r[3]]?null:{r,t:performance.now()+400,k:0,y:mouse.y};}
+if(!window.__SERVER){for(const e of ['mouseup','blur','touchcancel'])addEventListener(e,()=>{HOLDC=null;});addEventListener('touchend',()=>{HOLDC=null;},{capture:true,passive:true});
+ addEventListener('touchmove',e=>{if(HOLDC&&Math.abs(cpt(e.touches[0].clientX,e.touches[0].clientY).y-HOLDC.y)>10)HOLDC=null;},{capture:true,passive:true});}
+// 树和矿少敲几下（掉落总量不变）
+for(const k in OB){const d=OB[k];if(d.tree&&d.hp<30)d.hp=Math.max(3,Math.round(d.hp*.67));}
+for(const k of [7,8,9,10,11,12,63,175])if(OB[k])OB[k].hp=Math.round(OB[k].hp*.7);
 // ============ 联网登录 ============
 function loginMsg(m,bad){const e=document.getElementById('lgMsg');if(e){e.textContent=m||'';e.style.color=bad?'#ff9a8a':'#ffe08a';}}
 function wsURL(){const q=new URLSearchParams(location.search).get('ws');if(q)return q;if(window.__WSURL)return window.__WSURL;return (location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';}
