@@ -31,6 +31,7 @@ header p{color:#b9a98f;margin-top:10px;font-size:14px;letter-spacing:2px}
 .nav button{font-family:inherit;font-size:14px;padding:7px 14px;border:2px solid #4a3a2a;background:rgba(36,27,20,.85);color:#f3ead8;cursor:pointer}
 .nav button:hover{border-color:#ffd166;color:#ffd166}
 .nav button[hidden]{display:none}
+.pxi{width:24px;height:24px;image-rendering:pixelated;vertical-align:-6px;margin-right:8px}
 @media (max-width:720px){header h1{font-size:34px}}
 .log{max-width:980px;margin:34px auto 0;background:rgba(36,27,20,.92);border:3px solid #4a3a2a;box-shadow:0 6px 0 #0c0805;padding:20px 24px}
 .log h3{font-size:22px;font-weight:900;color:#ffd166;letter-spacing:3px}
@@ -180,7 +181,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
 <header>
   <h1>我不要<span>写作业</span></h1>
   <p>选一个开始玩吧</p>
-  <div class="nav"><button id="goLog">📜 更新日志</button><button id="goFb">💬 提意见</button><button id="goIns">📲 装到手机桌面</button></div>
+  <div class="nav"><button id="goLog"><img class="pxi" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtklEQVR42mNgoBAwwhhaUkL/idFw7dk7RgwDtKSE/q9bVMDAwMDAEBQ3geHMmVVYNT+6dowhKG4CiiFMyAoe9OzAa7uclhXDukUFKK5lxOb8M2dWMUxp6UDRnFNTgdUFLOj+ghmWU1NBVCCy4JLA5gKSDKCqC/AZRh8XoBsIC+hrz94xMqJr1JIS+o8rIZmYhDHAEhws0bHgUogPPOjZwaBQ4oHpBXy2o4ASBniCwuoFcjIV2QAAJIFQDPniPJUAAAAASUVORK5CYII=">更新日志</button><button id="goFb"><img class="pxi" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAq0lEQVR42mNgoBAwwhhaUkL/SdF47dk7RrgBWlJC/6/eu0SSzdpKegzXnr1jZCJHMwMDA8O6RQUMWlJC/5mQBXcGhDHsDAgjms/AwMDAhG7ysUcvSOIzkuuFm0fmMQTFTcB0AbGaUaJRS0ro/7pFBQwMDAwM6jZJWBWig6C4CQzXnr1jxJoOYF6CORNfOsAAWlJC////ePL/xp6m/6QmLrgBZGuGGUC25qEJABX8UXkvok9ZAAAAAElFTkSuQmCC">提意见</button><button id="goIns"><img class="pxi" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR42mNkQANaUkL/GfCAa8/eMSLzWdA1J5T14dR84dwpBoY9K/4jG8KCTeGCriKsBhi4RGCIseCyzWHaORT+gSwjrOqY8Pl3qmIbw1TFNnxK8BtADGDBJ5l9v4oCAwSyEOwP00j3woUDzxDsCwHkeQHZEJIN+DDrEfmBCEswR44dY2BgYGCwsbKiYzReOHcKzka3+cixYww8aOoZKc2NFAMA+dkwijGuH10AAAAASUVORK5CYII=">装到手机桌面</button></div>
 </header>
 <main>
   <a class="g sea" href="https://game.pm123.site/">
@@ -225,6 +226,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   <h3>更新日志</h3>
   <div class="ltabs" id="logTabs"></div>
   <ul id="logList">
+    <li><time>12-31</time><b class="lsea">迷失旷野</b><span>v3.14 每个首领都有自己的血条；新村子房子有大有小、门口有柴堆和晾鱼架；村民说话各有脾气；图鉴和提示重写</span></li>
     <li><time>12-31</time><b class="lsea">迷失旷野</b><span>v3.13 打倒灾厄法师会掉一瓶治疗药水</span></li>
     <li><time>12-31</time><b class="lsea">迷失旷野</b><span>v3.12 灾厄据点有了背旗的旗兵，野外会遇到灾厄小队；营地里能救出俘虏带回村；祭坛点火更有气势；铜更耐用</span></li>
     <li><time>12-31</time><b class="lsea">迷失旷野</b><span>v3.11 重画麦子；镐子只管矿和石头、锤子拆墙和雕像最快；石镐能挖铁；水里挥武器往前冲得少</span></li>
@@ -333,7 +335,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
 </section>
 
 <section class="fb" id="fb">
-  <div class="top"><h3><i></i>意见箱</h3><p class="sub" style="margin:0">发现 bug、想要新玩法？告诉作者吧。</p><button id="fbOpen">💬 提意见</button></div>
+  <div class="top"><h3><i></i>意见箱</h3><p class="sub" style="margin:0">发现 bug、想要新玩法？告诉作者吧。</p><button id="fbOpen">提意见</button></div>
   <div id="fbBody" hidden>
   <p class="sub">发现 bug、想要新玩法、觉得哪里太难？写下来投进来吧。点“投递”会打开 GitHub 的留言页，内容已经帮你填好，登录后点 Submit 就送达了；没有 GitHub 账号就点“复制”，发给作者也行。</p>
   <div class="row">
@@ -363,7 +365,7 @@ footer{text-align:center;color:#8a7a62;font-size:12px;margin-top:34px}
   </div>
   </div>
 </section>
-<footer>手机、电脑都能玩 · 点上面“📲 装到手机桌面”，下次一点就能打开</footer>
+<footer>手机、电脑都能玩 · 点上面“装到手机桌面”，下次一点就能打开</footer>
 <div class="ins" id="insTip" hidden></div>
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -391,7 +393,7 @@ addEventListener('resize',rs);rs();if(RM){g.setTransform(d,0,0,d,0,0);grid();ite
 /* ================= 导航、更新日志、意见箱展开、装到桌面 ================= */
 (()=>{const $=id=>document.getElementById(id);
 const fbB=$('fbBody'),fbO=$('fbOpen');
-function openFb(o){fbB.hidden=!o;fbO.textContent=o?'收起 ▴':'💬 提意见';}
+function openFb(o){fbB.hidden=!o;fbO.textContent=o?'收起 ▴':'提意见';}
 fbO.onclick=()=>openFb(fbB.hidden);
 $('goFb').onclick=()=>{openFb(true);$('fb').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fbTxt').focus({preventScroll:true}),500);};
 $('goLog').onclick=()=>$('log').scrollIntoView({behavior:'smooth'});
@@ -418,7 +420,7 @@ tip.onclick=()=>tip.hidden=true;
 const IG={
  ios:['iPhone / iPad 自带 Safari',['点屏幕底部的“分享”按钮 ⬆️（新版 iOS 先点右下角 ··· 再点“分享”）','往下滑，点“添加到主屏幕”','点右上角“添加”']],
  iosc:['iPhone 上的 Chrome / Edge',['点地址栏右边的“分享”按钮 ⬆️','往下滑，点“添加到主屏幕”','点“添加”（如果没有这一项，请换用 Safari 打开）']],
- wx:['微信 / QQ 里打开的',['微信、QQ 里装不了，先点右上角 ···','选“在浏览器打开”（iPhone 选“在 Safari 中打开”）','到浏览器里再点一次“📲 装到手机桌面”']],
+ wx:['微信 / QQ 里打开的',['微信、QQ 里装不了，先点右上角 ···','选“在浏览器打开”（iPhone 选“在 Safari 中打开”）','到浏览器里再点一次“装到手机桌面”']],
  chrome:['安卓 Chrome',['点右上角 ⋮','点“添加到主屏幕”或“安装应用”','在弹出的框里点“安装”']],
  edgea:['安卓 Edge',['点底部的 ≡ 菜单','点“添加到手机”或“添加到主屏幕”','点“添加”']],
  sam:['三星浏览器',['点底部的 ≡ 菜单','点“添加页面到” → “主屏幕”','点“添加”']],
@@ -436,7 +438,7 @@ function detect(){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/
  if(/Macintosh/.test(u)&&/Safari/.test(u))return'mac';return'other';}
 const box=document.createElement('div');box.className='igw';box.hidden=true;document.body.appendChild(box);
 function guide(k){const[t,st]=IG[k];
- box.innerHTML='<div class="ig"><button class="x" aria-label="关闭">✕</button><h4>📲 装到手机桌面</h4><p class="cur">你现在用的好像是：<b>'+t+'</b></p><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+ box.innerHTML='<div class="ig"><button class="x" aria-label="关闭">✕</button><h4>装到手机桌面</h4><p class="cur">你现在用的好像是：<b>'+t+'</b></p><ol>'+st.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
   '<p class="oth">不是这个浏览器？选一下：</p><div class="igk">'+Object.keys(IG).filter(x=>x!==k).map(x=>'<button data-k="'+x+'">'+IG[x][0]+'</button>').join('')+'</div></div>';
  box.hidden=false;box.querySelector('.x').onclick=()=>box.hidden=true;box.querySelectorAll('.igk button').forEach(b=>b.onclick=()=>guide(b.dataset.k));}
 box.onclick=e=>{if(e.target===box)box.hidden=true;};
