@@ -219,7 +219,7 @@ button.sec{font-size:24px!important}
   <div class="hide"><input id="seed"></div>
   <button id="bMP" class="hide">双人模式</button>
  </div>
- <div class="foot"><span>联网版 v3.15</span></div>
+ <div class="foot"><span>联网版 v3.16</span></div>
 </div>
 <div id="chat"><div id="chatLog" aria-live="polite"></div><input id="chatIn" class="hide" maxlength="40" placeholder="说点什么，回车发送，Esc 取消" autocomplete="off" aria-label="聊天"></div>
 <div id="mp" class="ov hide">
@@ -6685,10 +6685,22 @@ function bbMk(t){const lay=fn=>kPaint(BBW,BBH,fn),rp=(C,v)=>C[clamp(Math.floor(v
  if(t==='kraken'){const B=bar(['#1c1226','#241830','#160e1e'],['#ffa8c8','#e85c94','#c03878','#902660','#641a48'],(x,y)=>{const q=(x*13)%61;return q<3&&(y===14+q%3||y===19)?'#ffd8e8':null;});
   B.T=lay(set=>{fr(set,['#9a78b8','#6c4e8c','#4a3466','#2c1e42']);for(let x=X0+5;x<X1-3;x+=12){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(i||j)set(x+i,Y1+3+j,'#f0b0c8');set(x,Y1+3,'#7a2c58');}
    both(set,s=>{for(let k=0;k<44;k++){const a=k*.2+1.2,r=9.2-k*.19,x=11+Math.cos(a)*r,y=18+Math.sin(a)*r*1.15,w=Math.max(1,3.2-k*.055);for(let j=0;j<w;j++)for(let i=0;i<w;i++)s(Math.round(x+i-1),Math.round(y+j-1),i+j<1?'#f08ab0':i+j<3?'#c03878':'#7a2458');if(k%6===2)s(Math.round(x),Math.round(y),'#ffd0e0');}});});return B;}
- if(t==='whale'){const B=bar(['#0e1a30','#14223c','#0a1426'],['#d0f4ff','#7cd0f4','#46a4dc','#2a7cba','#1c5a94'],(x,y)=>Math.abs(Math.sin(x*.16)*1.6+15-y)<.6?'#ffffff':Math.abs(Math.sin(x*.12+2)*1.4+20-y)<.5?'#a8e4fa':null);
-  B.T=lay(set=>{fr(set,['#7ab8e0','#3e7cb0','#275888','#143458']);for(let x=X0-3;x<=X1+3;x++){const u=(x+300)%16,h=u<9?Math.round(Math.sin(u/9*3.14)*5):0;for(let y=0;y<h;y++)set(x,Y0-3-y,y===h-1?'#ffffff':y>h-3?'#a8e4fa':'#46a4dc');}
-   both(set,s=>{const S=['.....ww.....','...wwaaww...','..waawaaaw..','.wabaawabaw.','.wabaawabaw.','wabbaawabbaw','wabbaawabbaw','wabbbaababbw','.wabbbabbbw.','.wwabbabbww.','..wwabbaww..','...wwbbww...','....pppp....','....pppp....'],P={w:'#fff0e0',a:'#ffc8b0',b:'#e8987c',p:'#c87860'};S.forEach((l,j)=>[...l].forEach((k,i)=>{if(P[k])s(3+i,12+j,P[k]);}));});
-   for(const [x,y] of [[24,30],[60,31],[118,30],[176,31]]){set(x,y,'#ffffff');set(x+1,y,'#d0f4ff');set(x,y+1,'#a8e4fa');}});return B;}
+ if(t==='whale'){const B=bar(['#0c1830','#12223e','#0a1428'],['#b8f0ff','#5cc0ee','#3498d4','#2278b4','#175a92'],(x,y)=>hsh(x>>2,y>>1,83)<.05?'#46a8de':null);
+  B.T=lay(set=>{fr(set,['#8ec4e4','#3e7cb0','#235480','#102c4c']);for(let x=X0+30;x<X1-26;x+=18){R2(set,x-1,Y1+1,3,3,'#e8dcc8');set(x-1,Y1+1,'#ffffff');set(x+1,Y1+3,'#a89a88');}
+   // 左边：卷起来的大浪
+   for(let y=0;y<34;y++)for(let x=0;x<36;x++){const dx=x-15,dy=y-15,d=Math.hypot(dx,dy*.96),ix=x-19,iy=y-14,di=Math.hypot(ix,iy*1.05),a=Math.atan2(dy,dx);let ok=d<=14.6&&di>=8.4&&!(a>-.25&&a<1.5&&x>17);if(y>20&&x>1&&x<30-(y-20)*.4&&d<=20&&di>=8.4)ok=ok||y<34;if(!ok)continue;const u=(14.6-d)/5.4+Math.sin(a*3)*.12;set(x,y,d>13.2&&y<20?'#ffffff':u<.42?'#5cc0ee':u<.6?'#d8f6ff':u<.95?'#2f90cc':u<1.12?'#a8e4fa':'#1d6aa6');}
+   for(const [x,y,r] of [[7,3,2],[12,1,2],[17,1,2],[22,2,2.4],[26,5,2.6],[28,9,2.2],[27,13,1.6],[24,15,1.1],[3,7,1.6]])for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(Math.hypot(i,j)<=r)set(x+i,y+j,i+j>r*.8?'#c4e8f6':'#ffffff');
+   for(let x=2;x<30;x++){const h=Math.round(Math.abs(Math.sin(x*.55))*2);for(let y=0;y<=h;y++)set(x,32-y,y===h?'#ffffff':'#c4e8f6');}
+   // 右边：一丛珊瑚、一只扇贝、一颗海星
+   const br=(x,y,a,L,w,C)=>{for(let k=0;k<L;k++){const X=x+Math.cos(a)*k,Y=y+Math.sin(a)*k,ww=Math.max(1,w*(1-k/L*.45));for(let j=0;j<ww;j++)for(let i=0;i<ww;i++)set(Math.round(X+i-ww/2),Math.round(Y+j-ww/2),i+j<1?C[0]:i<ww-1?C[1]:C[2]);}set(Math.round(x+Math.cos(a)*L),Math.round(y+Math.sin(a)*L),C[0]);if(L>6)for(const [q,da] of [[.45,-.75],[.65,.7]])br(x+Math.cos(a)*L*q,y+Math.sin(a)*L*q,a+da,L*.5,w*.75,C);};
+   br(201,31,-1.75,24,3.4,['#ffc0a8','#f4705c','#b03c3c']);br(205,32,-1.5,10,2.4,['#ffe09a','#f0a83c','#b0701c']);br(193,31,-2.0,13,2.6,['#f0b0ff','#c060d8','#7a3098']);
+   {const S=['...wwww...','.wwawwaww.','wwawawwaww','wawwawawaw','bawbaabwab','.bababab..','..babab...','...ppp....'],P={w:'#fff4ea',a:'#ffd0b8',b:'#e8a088',p:'#c87860'};S.forEach((l,j)=>[...l].forEach((k,i)=>{if(P[k])set(180+i,26+j,P[k]);}));}
+   for(let a=0;a<5;a++)for(let k=0;k<5;k++){const q=a*1.257-1.57,x=170+Math.cos(q)*k,y=30+Math.sin(q)*k;set(Math.round(x),Math.round(y),k<2?'#ffd86a':'#f09a30');if(k<3)set(Math.round(x)+1,Math.round(y),'#f0b84a');}});
+  // 会动的：身后两层浪、里面的气泡和水光
+  B.pre=(dot,now)=>{const wv=(x,sp,L,am,by)=>{const u=(((x+now*sp)/L)%1+1)%1,p=u<.68?Math.pow(u/.68,1.7):1-Math.pow((u-.68)/.32,.7);return Math.round(by-p*am);};for(let x=27;x<199;x++){const b=wv(x+9,-7,31,5,6),f=wv(x,-16,23,5.5,8),t=Math.min(b,f);dot(x,t-1,1,1,'#10121a');dot(x,t,1,9-t,'#1f6096');if(b<f)dot(x,b,1,1,'#7cc4e8');dot(x,f,1,9-f,'#46aee0');dot(x,f,1,f<4?2:1,'#ffffff');}};
+  B.mid=(dot,now,e)=>{const w=e-X0;if(w<4)return;for(let x=X0;x<e;x++){const y=Math.round(Y0+2.2+Math.sin(x*.13+now*2.6)*1.3+Math.sin(x*.05-now*1.7)*.8);dot(x,y,1,1,'#ffffff');if((x+Math.floor(now*7))%3)dot(x,y+1,1,1,'#a0e4fa');const z=Math.round(Y0+8+Math.sin(x*.09-now*1.8)*1.6);if((x*7+Math.floor(now*3))%23<15)dot(x,z,1,1,'#58b8e8');}
+   for(let k=0;k<12;k++){const u=(now*(.28+k%4*.07)+k*.37)%1,x=X0+4+((k*47+Math.floor(now*(.28+k%4*.07)+k*.37)*31)%(X1-X0-8)),y=Y1-1-u*(Y1-Y0-3);if(x+2>=e)continue;dot(x+Math.sin(u*9+k)*1.2,y,k%3?1:2,k%3?1:2,k%2?'#e4faff':'#b8ecff');}};
+  return B;}
  if(t==='gspider'){const B=bar(['#16141c','#1e1a26','#121018'],['#e4ff9a','#a4e04c','#74b834','#4e8c26','#30641c'],(x,y)=>hsh(x>>1,y>>1,79)<.05?'#f4ffd0':null);
   B.T=lay(set=>{fr(set,['#7a7288','#564e66','#3a3448','#221e2c']);const W='#eeeef6',V='#b4b4c8';for(const s of [set,(x,y,c)=>set(BBW-1-x,y,c)]){for(const [dx,dy] of [[1,.12],[1,.55],[.6,1],[.1,1]])for(let k=0;k<30;k++){const x=4+dx*k,y=3+dy*k;if(y<33&&x<34)s(Math.round(x),Math.round(y),V);}for(const r of [9,16,23])for(let a=0;a<=20;a++){const q=.1+a/20*1.36,rr=r-Math.sin(a/20*3*3.14)**2*2;const x=4+Math.cos(q)*rr,y=3+Math.sin(q)*rr;if(y<33)s(Math.round(x),Math.round(y),W);}}
    for(const [x,h] of [[58,6],[90,4],[132,7],[158,4]]){for(let k=0;k<h;k++)set(x,Y1+4+k,V);set(x,Y1+4+h,'#c8f070');}});return B;}
@@ -6706,11 +6718,13 @@ function drawBossBar(now){let near=null,bd=60*TS;const cv=inCave(P.y/TS);for(con
  let sx=0;const one=(m,x0,x1,left)=>{const k=clamp(m.hp/m.max,0,1);let s=BBS.get(m.nid);if(!s)BBS.set(m.nid,s={v:k,h:k,t:now,l:now,f:-9});const dt=Math.min(.1,Math.max(0,now-s.l));s.l=now;if(k<s.h-.0005){s.t=now;s.f=now;}s.h=k;if(k>s.v)s.v=k;else if(now-s.t>.35)s.v=Math.max(k,s.v-dt*.6);if(now-s.f<.12)sx=((now*40|0)%2?1:-1)*S;return [k,s.v,now-s.f];};
  const st=L.map((m,i)=>B.gap?one(m):one(m)),px=(c,a,b2,al,dx)=>{if(b2<=a)return;ctx.globalAlpha=al;ctx.drawImage(c,a,0,b2-a,BBH,X+a*S+dx,Y,(b2-a)*S,BBH*S);ctx.globalAlpha=1;};ctx.imageSmoothingEnabled=false;
  const seg=B.gap?[[B.x0,102],[108,B.x1]]:[[B.x0,B.x1]];if(sx&&Math.abs(sx)>2)sx=2;
+ const dot=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(X+Math.round(x)*S+sx,Y+Math.round(y)*S,w*S,h*S);};
+ if(B.pre)B.pre(dot,now);
  if(B.E2)px(B.E2,0,BBW,1,sx);if(B.gap)seg.forEach(([a,b2])=>px(B.E,a-1,b2+2,1,sx));else px(B.E,0,BBW,1,sx);
  seg.forEach(([a,b2],i)=>{const q=st[i];if(!q)return;const w=b2-a+1,e=Math.round(a+w*q[0]),l=Math.round(a+w*q[1]);if(l>e){px(B.F,e,l,.9,sx);ctx.save();ctx.beginPath();ctx.rect(X+e*S+sx,Y,(l-e)*S,BBH*S);ctx.clip();if(!B.w){const c=mk(BBW,BBH),g=c.getContext('2d');g.drawImage(B.F,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,BBW,BBH);B.w=c;}px(B.w,e,l,.75,sx);ctx.restore();}
   if(q[0]>0){px(B.F,Math.max(0,a-1),e+(q[0]>=1?2:0),1,sx);if(near.ph2){px(B.w||B.F,a,e,.10+.10*Math.sin(now*7),sx);}if(q[0]<1&&e>a+1){ctx.fillStyle='rgba(255,255,255,.75)';const col=B.edge||(B.edge={});if(!(e in col)){const d=B.F.getContext('2d').getImageData(e-1,0,1,BBH).data;let y0=99,y1=-1;for(let y=0;y<BBH;y++)if(d[y*4+3]&&d[y*4]+d[y*4+1]+d[y*4+2]>80){y0=Math.min(y0,y);y1=y;}col[e]=[y0,y1];}const [y0,y1]=col[e];if(y1>=y0)ctx.fillRect(X+(e-1)*S+sx,Y+y0*S,S,(y1-y0+1)*S);}}});
+ if(B.mid)B.mid(dot,now,Math.round(B.x0+(B.x1-B.x0+1)*st[0][0]));
  if(B.gap){px(B.T,0,103,1,sx-S*2);px(B.T,107,BBW,1,sx+S*2);}else px(B.T,0,BBW,1,sx);
- const dot=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(X+Math.round(x)*S+sx,Y+Math.round(y)*S,w*S,h*S);};
  if(B.eye){const a=Math.atan2(P.y-near.y,P.x-near.x),ex=17+Math.cos(a)*4,ey=18+Math.sin(a)*4,bl=(now*.31)%1<.03;if(bl)dot(9,17,17,2,'#5e6270');else{dot(ex-4,ey-4,9,9,'#ff5a1e');dot(ex-3,ey-3,7,7,'#ffb040');dot(ex-1,ey-1,3,3,'#fff8d8');}}
  const nm=near.type==='rockling'?'巨石怪':MD[t].n,hp=L.reduce((a,m)=>a+Math.max(0,Math.ceil(m.hp)),0);T(nm+'　'+hp,W/2,Y+BBH*S+(S>1?9:8),'#fff0d0',S>1?13:11,'center');}
 // ============ 村子不再横平竖直（v3.14） ============
