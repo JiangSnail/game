@@ -219,7 +219,7 @@ button.sec{font-size:24px!important}
   <div class="hide"><input id="seed"></div>
   <button id="bMP" class="hide">双人模式</button>
  </div>
- <div class="foot"><span>联网版 v3.18</span></div>
+ <div class="foot"><span>联网版 v3.19</span></div>
 </div>
 <div id="chat"><div id="chatLog" aria-live="polite"></div><input id="chatIn" class="hide" maxlength="40" placeholder="说点什么，回车发送，Esc 取消" autocomplete="off" aria-label="聊天"></div>
 <div id="mp" class="ov hide">
@@ -1578,7 +1578,7 @@ const IT={seed:{n:'种子',desc:'拔高草时偶尔掉落。拿在手里鸡和�
  stone_hammer:{n:'石锤',tool:'hammer',tier:1,pow:2,dmg:6,stack:1},cu_hammer:{n:'铜锤',tool:'hammer',tier:2,pow:3,dmg:8,stack:1},fe_hammer:{n:'铁锤',tool:'hammer',tier:3,pow:5,dmg:10,stack:1},ag_hammer:{n:'银锤',tool:'hammer',tier:4,pow:7,dmg:12,stack:1},ag_pick:{n:'银镐',tool:'pick',tier:4,pow:7,dmg:9,stack:1},
  ancient_sword:{n:'古代长剑',dmg:15,stack:1,wpn:1,kind:'sword',rare:1},sun_blade:{n:'太阳弯刀',dmg:16,stack:1,wpn:1,kind:'sword',rare:1},frost_spear:{n:'寒霜长矛',dmg:15,reach:44,arc:.42,cd:.45,stack:1,wpn:1,kind:'spear',rare:1},
 
- workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33,desc:'右键：设为重生点并躺下休息（回血快，不会跳过夜晚）'},stone_hoe:{n:'石锄头',tool:'hoe',tier:1,pow:1,dmg:3,stack:1,maxU:150,desc:'左键把草地、林地、泥地翻成耕地；铲掉没长成的作物会退回种子'},fe_hoe:{n:'铁锄头',tool:'hoe',tier:2,pow:1,dmg:6,stack:1,maxU:400,desc:'一次朝挥动方向翻 3 格耕地'},
+ workbench:{n:'工作台',place:30},campfire:{n:'篝火',place:31},furnace:{n:'熔炉',place:32},bed:{n:'床',place:33,desc:'右键：设为重生点并躺下休息（回血快，不会跳过夜晚）'},stone_hoe:{n:'石锄头',tool:'hoe',tier:1,pow:1,dmg:3,stack:1,maxU:150,desc:'左键把草地、林地、泥地翻成耕地；铲掉没长成的作物会退回种子。对着耕地按 X 可以拆掉'},fe_hoe:{n:'铁锄头',tool:'hoe',tier:2,pow:1,dmg:6,stack:1,maxU:400,desc:'一次朝挥动方向翻 3 格耕地'},
  wcan:{n:'洒水壶（空）',fill:'wcanf',stack:1,desc:'右键水面装满水'},wcanf:{n:'洒水壶',stack:1,maxU:20,desc:'右键给耕地浇水。浇过水的耕地当天作物会生长，下雨天不用浇'},
  fert:{n:'肥料',desc:'右键撒在作物上：立刻长大一截，成熟后多收 1 个'},shears:{n:'剪刀',stack:1,maxU:60,desc:'右键给驯服的绵羊剪毛（每天一次）'},
  carrot_s:{n:'胡萝卜种子',desc:'右键种在耕地上'},corn_s:{n:'玉米种子',desc:'右键种在耕地上'},strawberry_s:{n:'草莓种子',desc:'右键种在耕地上；摘了还会再结果'},onion_s:{n:'洋葱种球',desc:'右键种在耕地上'},chili_s:{n:'辣椒种子',desc:'右键种在耕地上；摘了还会再结果'},watermelon_s:{n:'西瓜种子',desc:'右键种在耕地上；长得慢，一个瓜很解渴'},cabbage_s:{n:'卷心菜种子',desc:'右键种在耕地上'},beet_s:{n:'甜菜种子',desc:'右键种在耕地上'},grape_s:{n:'葡萄苗',desc:'右键种在耕地上；长得慢，摘了还会再结果'},corn:{n:'玉米',food:[10,2,0]},strawberry:{n:'草莓',food:[5,6,2]},onion:{n:'洋葱',food:[4,4,0]},chili:{n:'辣椒',food:[3,0,0],buff:{n:'辣',fx:{coldImm:1},t:90},desc:'生吃很辣，1.5 分钟不怕冷'},watermelon:{n:'西瓜',food:[12,28,2],desc:'又甜又解渴'},cabbage:{n:'卷心菜',food:[10,8,0]},beet:{n:'甜菜',food:[8,4,0]},grape:{n:'葡萄',food:[5,8,2]},rcorn:{n:'烤玉米',food:[22,0,3]},csoup:{n:'玉米浓汤',food:[40,16,4],buff:{n:'暖胃',fx:{coldImm:1},t:240},desc:'喝了 4 分钟内不怕冷'},scake:{n:'草莓蛋糕',food:[50,6,10],buff:{n:'开心',fx:{spd:1.1},t:240},desc:'吃了 4 分钟内走得更快'},chmeat:{n:'辣椒炒肉',food:[46,0,6],buff:{n:'火辣',fx:{atk:4,coldImm:1},t:240},desc:'吃了 4 分钟内攻击 +4，还不怕冷'},borscht:{n:'罗宋汤',food:[44,18,8],buff:{n:'饱足',fx:{regen:.5},t:180},desc:'喝了 3 分钟内慢慢回血'},oring:{n:'洋葱圈',food:[28,0,3]},gjuice:{n:'葡萄汁',food:[4,26,4],drink:1,ret:'bottle'},potato_s:{n:'土豆种块',desc:'右键种在耕地上'},tomato_s:{n:'番茄种子',desc:'右键种在耕地上；成熟后摘了还会再结果'},pumpkin_s:{n:'南瓜种子',desc:'右键种在耕地上；长得慢，但能做南瓜派'},star_s:{n:'星莓种子',rare:1,desc:'稀有种子。右键种在耕地上，摘了还会再结果'},
@@ -2178,7 +2178,7 @@ ST=calcStats();
 const FXN={def:v=>'防御+'+v,spd:v=>'移速+'+Math.round((v-1)*100)+'%',atk:v=>'攻击+'+v,maxhp:v=>'生命上限+'+v,regen:v=>'持续回血',thirst:v=>'口渴减缓'+Math.round((1-v)*100)+'%',swim:v=>'游泳省力'+Math.round((1-v)*100)+'%',swimSpd:v=>'游速+'+Math.round((v-1)*100)+'%',poisonImm:()=>'免疫中毒',mine:v=>'采集力+'+v,light:()=>'自身发光',compass:()=>'小地图标出 50 格内的遗迹和 Boss 召唤点',coldImm:()=>'不惧寒冷',seaRegen:()=>'在水里慢慢回血',rollx:v=>'翻滚距离×'+v,thorns:v=>'反伤'+v+'+'};
 function fxText(fx){return Object.keys(fx).map(k=>FXN[k]?FXN[k](fx[k]):'').join(' ');}
 function curItem(){const s=inv[sel];return s?IT[s.id]:null;}
-function stackMax(id){return IT[id].stack||99;}
+function stackMax(id){return IT[id].stack||100;}
 // ============ 耐久度 ============
 (function(){const CONT={bowl:40,wbowl:40,bottle:80,wbottle:80,pbottle:80,juice:80,fsoup:80};
  for(const k in IT){const it=IT[k];if(it.maxU)continue;let u=0;
@@ -2475,16 +2475,6 @@ function furnLit(k){const f=FURNS.get(k);return f&&f.p>0;}
 function drawFurnFx(b,cx0,cy0,now){for(const [k,f] of FURNS){if(!(f.p>0))continue;const [tx,ty]=k.split(',').map(Number);if(objAt(tx,ty)!==32)continue;const x=tx*TS+8-cx0,y=ty*TS+16-cy0;if(x<-30||y<-40||x>BW+30||y>BH+40)continue;
  const fl=.7+Math.sin(now*14+tx)*.2;b.fillStyle=`rgba(255,${(150+fl*60)|0},40,${.85})`;b.fillRect(x-4,y-9,8,5);b.fillStyle='rgba(255,240,160,.9)';b.fillRect(x-2,y-8,4,2);b.globalAlpha=.25*fl;b.fillStyle='#ff9a30';b.beginPath();b.arc(x,y-7,12,0,6.283);b.fill();b.globalAlpha=1;
  if(Math.random()<.15)parts.push({x:tx*TS+8+rnd(-1,1),y:ty*TS-12,vx:rnd(-3,3),vy:0,z:0,vz:rnd(12,20),t:0,life:1.1,c:'140,130,120',sm:1});}}
-function drawFurnPanel(rx,y0,rw,sz){const a=container.arr,rh=4*sz+60;panel(rx,y0,rw,rh);T('熔炉',rx+14,y0+18,'#f3dca4',14);const f=FURNS.get(container.key)||{b:0,p:0};
- const ix=rx+44,iy=y0+48,fx=ix,fy=iy+sz*2+8,ox=rx+rw-44-sz,oy=iy+sz+4;
- TI('矿石',ix+sz/2,iy-8,'#3a2414',12,'center');TI('燃料',fx+sz/2,fy+sz+10,'#3a2414',12,'center');TI('产出',ox+sz/2,oy-8,'#3a2414',12,'center');
- slot(ix,iy,a[0],sz-2,false);UI.slots.push({x:ix,y:iy,w:sz-2,i:0,arr:a});slot(fx,fy,a[1],sz-2,false);UI.slots.push({x:fx,y:fy,w:sz-2,i:1,arr:a});slot(ox,oy,a[2],sz-2,false);UI.slots.push({x:ox,y:oy,w:sz-2,i:2,arr:a});
- // 火焰
- const lit=f.b>=1e-6&&f.p>0,cx=ix+sz/2-1,cy=iy+sz+sz/2+2,t=performance.now()/120;ctx.fillStyle='#1a0f08';ctx.fillRect(cx-9,cy-10,18,20);ctx.fillStyle=lit?'#3a1a08':'#2a1c12';ctx.fillRect(cx-8,cy-9,16,18);
- if(lit){for(let i=0;i<5;i++){const h=8+((Math.sin(t+i*1.7)+1)*3)|0;ctx.fillStyle=i%2?'#ff8a20':'#ffc040';ctx.fillRect(cx-7+i*3,cy+8-h,3,h);}ctx.fillStyle='#fff0a0';ctx.fillRect(cx-2,cy+2,4,5);}else{ctx.fillStyle='#4a3a30';ctx.fillRect(cx-6,cy+5,12,3);}
- // 箭头 + 进度
- const ax=ix+sz+10,ay=oy+sz/2-6,aw=ox-ax-12;ctx.fillStyle='#1a0f08';ctx.fillRect(ax,ay,aw,12);ctx.fillStyle='#5a4230';ctx.fillRect(ax+1,ay+1,aw-2,10);ctx.fillStyle='#ffb030';ctx.fillRect(ax+1,ay+1,(aw-2)*furnSmooth(container.key,f),10);ctx.fillStyle='#1a0f08';for(let i=0;i<8;i++)ctx.fillRect(ax+aw+i,ay-4+i,1,20-2*i);ctx.fillStyle=f.p>0?'#ffb030':'#5a4230';for(let i=0;i<6;i++)ctx.fillRect(ax+aw+i,ay-2+i,1,16-2*i);
-}
 function furnCheck(A,i,item){if(!(container&&container.furn&&A===container.arr))return true;if(i===2){toastMsg('这里是产出，只能取出');sfx('deny');return false;}if(i===0&&!SMELT[item.id]){toastMsg(IT[item.id].n+'不能熔炼');sfx('deny');return false;}if(i===1&&!FUEL[item.id]){toastMsg(IT[item.id].n+'不能当燃料');sfx('deny');return false;}return true;}
 
 function cookTick(dt){for(const [k,c] of COOKING){c.t+=dt;const [tx,ty]=k.split(',').map(Number),x=tx*TS+8,y=ty*TS+10;if(objAt(tx,ty)!==31){if(c.mine)spawnDrop(c.id,c.need||1,x,y,true);COOKING.delete(k);continue;}
@@ -2581,6 +2571,8 @@ function placeOk(it,tx,ty){if(it.place===192){const w=shaftOk(tx,ty);if(w)return
 function dropStore(tx,ty){const k=tx+','+ty,a=chests.get(k);FURNS.delete(k);if(!a)return;for(const it of a)if(it)spawnDrop(it.id,it.n,tx*TS+8,ty*TS+10,true,undefined,it.u);chests.delete(k);FURNS.delete(k);if(netLive())netSend({t:'chd',k});if(container&&container.key===k)contGone();}
 function removeBuilt(){return brkRun(hover&&hover.tx!=null?[hover.tx,hover.ty]:null,()=>removeBuilt0());}
 function removeBuilt0(){let h=hover;if(!h||!h.inRange)return;if(h.k==='obj'&&OB[h.o]&&OB[h.o].foot){const mn=footMain(h.tx,h.ty);if(!mn){mods.set(h.tx+','+h.ty,{o:0,hp:null});return;}h={...h,tx:mn[0],ty:mn[1],o:mn[2],cx:mn[0]*TS+8,cy:mn[1]*TS+10};}if(h.k==='boat'&&h.bt!==P.boat){if(rpOnBoat(h.bt)){toastMsg('船上有人');return;}boats.splice(boats.indexOf(h.bt),1);netSend({t:'bt',op:'del',bid:h.bt.bid});spawnDrop('boat',1,h.cx,h.cy);return;}if(h.k==='obj'&&useBlock(h.tx,h.ty,h.o))return;if(h.k==='obj'&&OB[h.o].built){dyeBack(h.tx,h.ty,h.o);mods.set(h.tx+','+h.ty,{o:0,hp:null});footClear(h.tx,h.ty,h.o);dropStore(h.tx,h.ty);for(const [id,a] of OB[h.o].d)spawnDrop(id,a,h.cx,h.cy);chips(h.cx,h.cy,OB[h.o].pc,10);kDust(h.cx,h.cy+4,6,12);sfx('brk',h.cx,h.cy);}
+ else if(h.k==='obj'&&cropOf(h.o))cropHarvest(h.tx,h.ty);
+ else if(h.k==='floor'&&(h.fl===10||h.fl===11)){floors.set(h.tx+','+h.ty,0);chips(h.cx,h.cy,'#8e6440',8);sfx('brk',h.cx,h.cy);}
  else if(h.k==='floor'&&h.fl<=2){floors.set(h.tx+','+h.ty,0);spawnDrop(FLN[h.fl][1],1,h.cx,h.cy);}}
 function pushDrop(d){if(NET.role==='guest'&&netLive()){netSend({t:'dp',d:{id:d.id,n:d.n,u:d.u,x:r1(d.x),y:r1(d.y),vx:r1(d.vx),vy:r1(d.vy)}});return;}d.did=++NET.did;drops.push(d);}
 function dropSel(){const s=inv[sel];if(!s)return;const m=mWorld(),a=Math.atan2(m.y-P.y,m.x-P.x);const n=keys.ControlLeft?s.n:1;s.n-=n;pushDrop({id:s.id,n,u:s.u,x:P.x+Math.cos(a)*6,y:P.y+Math.sin(a)*6,vx:Math.cos(a)*90,vy:Math.sin(a)*90,z:6,vz:30,t:0,pick:1.2});if(!s.n)inv[sel]=null;}
@@ -6809,6 +6801,37 @@ function drawWhale(b,e,cx0,cy0,now){whWarm();let w=WHX.get(e);if(!w){w={t:now,ph
  // 冲撞时船头一样的水花
  if(e.st==='ram'&&dt>0)for(let i=0;i<2;i++)if(Math.random()<.7)parts.push({x:e.x+e.dir*rnd(70,112),y:e.y-26+rnd(-3,5),vx:-e.dir*rnd(10,70),vy:rnd(-22,22),z:0,vz:rnd(40,95),t:0,life:rnd(.35,.7),c:Math.random()<.5?'225,242,255':'150,205,240',sm:1});
  if(e.st==='dive'&&dt>0&&al>.25&&Math.random()<.4)parts.push({x:e.x+rnd(-60,60),y:e.y-28,vx:rnd(-20,20),vy:0,z:0,vz:rnd(25,60),t:0,life:rnd(.4,.7),c:'225,242,255',sm:1});}
+// ---- 熔炉界面：石头炉子、真的火、流出来的铁水 ----
+const FRK={};
+function furnBody(w,h,cy,ch){const k=w+','+h+','+cy;if(FRK[k])return FRK[k];const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),P2=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(x,y,a,b);};const S=['#2a2c34','#565a66','#6b707c','#828794','#a2a7b2'];
+ P2(0,2,w,h-4,'#1a0f08');P2(2,0,w-4,h,'#1a0f08');P2(2,2,w-4,h-4,S[0]);
+ for(let y=2,r=0;y<h-2;y+=10,r++){const H=Math.min(9,h-3-y);for(let x=2-(r%2?9:0);x<w-2;x+=18){const x0=Math.max(2,x),x1=Math.min(w-2,x+17);if(x1-x0<2||H<2)continue;const q=hsh(x+9,y,77),M=q<.3?S[1]:q<.75?S[2]:S[3];P2(x0,y,x1-x0,H,M);P2(x0,y,x1-x0,2,q<.3?S[2]:S[4]);P2(x0,y+H-1,x1-x0,1,S[1]);if(q>.5)P2(x0+3+((q*9)|0),y+4,2,2,S[1]);if(q<.15)P2(x0+5,y+3,4,1,'#5a7a4a');}}
+ const mx=w>>1,hw=(w>>1)-9;for(let y=-3;y<=ch+2;y++){const k2=y<8?Math.round(Math.sqrt(Math.max(0,1-Math.pow((8-y)/11,2)))*8)-8:0;P2(mx-hw-3-k2,cy+y,(hw+3+k2)*2,1,y<0||y>ch?S[4]:S[3]);}
+ for(let y=0;y<ch;y++){const k2=y<8?Math.round(Math.sqrt(1-Math.pow((8-y)/8.5,2))*8)-8:0;P2(mx-hw-k2,cy+y,(hw+k2)*2,1,y<2?'#0c0806':'#1c110c');}
+ return FRK[k]=c;}
+const MELT={cu:['#a83c10','#f07a28','#ffc070'],fe:['#9a3410','#ff9a40','#fff0c0'],au:['#b06a10','#ffc838','#fff4b0'],ag:['#8a5a4a','#e8c8b0','#ffffff'],glass:['#2a7a8a','#7ad8d8','#e8ffff']};
+function furnPut(a){let ok=0;const mv=(i,test)=>{let id=a[i]&&a[i].id;if(!id){const s=test.map(t=>inv.find(v=>v&&t(v.id))).find(Boolean);if(!s)return;id=s.id;}const mx=stackMax(id);for(let j=35;j>=0;j--){const v=inv[j];if(!v||v.id!==id)continue;const k=Math.min(v.n,mx-(a[i]?a[i].n:0));if(k<=0)break;if(a[i])a[i].n+=k;else a[i]={id,n:k};v.n-=k;if(!v.n)inv[j]=null;ok=1;}};
+ mv(0,[id=>SMELT[id]&&id!=='sand',id=>SMELT[id]]);mv(1,[id=>id==='coal',id=>id==='wood']);if(!ok)toastMsg('背包里没有能放的矿石或燃料');}
+function furnGet(a){const v=a[2];if(!v)return;const l=addTo(inv,v.id,v.n,0,36,v.u);if(l)v.n=l;else a[2]=null;}
+function drawFurnPanel(rx,y0,rw,sz){const a=container.arr,rh=4*sz+60,f=FURNS.get(container.key)||{b:0,p:0};panel(rx,y0,rw,rh);T('熔炉',rx+14,y0+18,'#f3dca4',14);
+ invBtn('放入',invBtn('取出',rx+rw-12,y0+8,()=>furnGet(a)),y0+8,()=>furnPut(a));
+ const lit=f.p>0,now=performance.now()/1000,bw=sz+36,bx=rx+18,by=y0+36,bh=rh-48,ch=Math.round(sz*.8),g1=Math.round((bh-2*sz-ch)/4),cy=g1*2+sz;ctx.drawImage(furnBody(bw,bh,cy,ch),bx,by);
+ const ix=bx+18,iy=by+g1,fy=by+bh-g1-sz+2,ox=rx+rw-26-sz,oy=by+cy+(ch>>1)-(sz>>1),gh=(id,x,y)=>{ctx.globalAlpha=.32;ctx.drawImage(ICON[id],x+6,y+6,sz-14,sz-14);ctx.globalAlpha=1;};
+ // 炉膛
+ const mx=bx+(bw>>1),hw=(bw>>1)-11,fb=by+cy+ch;ctx.fillStyle='#3a3230';for(let i=0;i<4;i++)ctx.fillRect(mx-hw+4+i*((hw*2-8)>>2),fb-5-(i%2),((hw*2-8)>>2)-1,5);
+ if(lit){const fl=.5+.5*Math.sin(now*11)*Math.sin(now*7.3);ctx.fillStyle=`rgba(255,110,20,${.22+fl*.12})`;ctx.fillRect(mx-hw,by+cy+4,hw*2,ch-4);
+  for(const [q,w,C] of [[1,3,'#d8401a'],[.74,3,'#ff8a20'],[.46,3,'#ffd050'],[.22,3,'#fff6c0']])for(let x=-hw+2;x<hw-2;x+=w){const e=1-Math.pow(x/hw,2)*.75,h=ch*.82*q*e*(.72+.28*Math.sin(now*9+x*.55)+.16*Math.sin(now*15-x*.9));if(h>1){const y=Math.round(h/2)*2;ctx.fillStyle=C;ctx.fillRect(mx+x,fb-2-y,w,y);}}
+  for(let i=0;i<4;i++){const p=(now*.7+i*.27)%1;ctx.fillStyle=p<.5?'#ffe090':'#ff8a30';ctx.fillRect(Math.round(mx+Math.sin(i*5+p*5)*hw*.6),Math.round(fb-6-p*(ch-10)),2,2);}}
+ else if(f.b>.01){ctx.fillStyle='#a83a18';ctx.fillRect(mx-7,fb-5,5,2);ctx.fillRect(mx+4,fb-4,4,2);}
+ slot(ix,iy,a[0],sz-2,false);slot(ix,fy,a[1],sz-2,false);if(!a[0])gh('cuore',ix,iy);if(!a[1])gh('coal',ix,fy);
+ // 石槽：铁水从炉子流到右边
+ const pr=furnSmooth(container.key,f),sm=a[0]&&SMELT[a[0].id],M=MELT[sm?sm.out:a[2]?a[2].id:'fe']||MELT.fe,ax=bx+bw-2,aw=ox-ax-4,ay=oy+(sz>>1)-9;ctx.fillStyle='#1a0f08';ctx.fillRect(ax,ay,aw+2,18);ctx.fillStyle='#828794';ctx.fillRect(ax,ay+1,aw,16);ctx.fillStyle='#a2a7b2';ctx.fillRect(ax,ay+1,aw,2);ctx.fillStyle='#565a66';ctx.fillRect(ax,ay+15,aw,2);ctx.fillStyle='#241a16';ctx.fillRect(ax,ay+4,aw-2,10);
+ const w=Math.round((aw-2)*pr);if(w>1){ctx.fillStyle=M[1];ctx.fillRect(ax,ay+4,w,10);ctx.fillStyle=M[0];ctx.fillRect(ax,ay+12,w,2);for(let x=0;x<w;x+=2){const s=Math.sin(x*.21-now*6)+Math.sin(x*.09-now*3.4);if(s>.7){ctx.fillStyle=M[2];ctx.fillRect(ax+x,ay+6+((x>>3)%3)*2,2,2);}}ctx.fillStyle=M[2];ctx.fillRect(ax+w-2,ay+5,2,8);}
+ ctx.fillStyle='#1a0f08';ctx.fillRect(ox-6,oy-6,sz+10,sz+10);ctx.fillStyle='#6b707c';ctx.fillRect(ox-5,oy-5,sz+8,sz+8);ctx.fillStyle='#a2a7b2';ctx.fillRect(ox-5,oy-5,sz+8,2);slot(ox,oy,a[2],sz-2,false);if(!a[2]&&sm)gh(sm.out,ox,oy);
+ for(const [x,y,i] of [[ix,iy,0],[ix,fy,1],[ox,oy,2]])UI.slots.push({x,y,w:sz-2,i,arr:a});
+ // 一句话说清楚现在怎么了
+ const fu=(a[1]&&FUEL[a[1].id]?a[1].n*FUEL[a[1].id]:0)+f.b,full=sm&&a[2]&&(a[2].id!==sm.out||a[2].n+sm.n>stackMax(sm.out)),cnt=a[0]&&sm?Math.floor(a[0].n/sm.need):0,tx=(ax+rx+rw-12)/2,s=!a[0]?'放矿石进来':cnt<1?IT[a[0].id].n+'要 '+sm.need+' 个才能炼':full?'先把产出拿走':fu<1-1e-6&&!lit?'没有燃料了':'还要 '+Math.max(1,Math.ceil((1-pr)*SMT))+' 秒';
+ TI(s,tx,oy-20,a[0]&&(full||cnt<1||fu<1-1e-6&&!lit)?'#a83020':'#3a2414',12,'center');if(fu>=1-1e-6)TI('燃料够炼 '+Math.floor(fu+1e-6)+' 次',tx,oy+sz+18,'#6a4626',12,'center');}
 // ============ 联网登录 ============
 function loginMsg(m,bad){const e=document.getElementById('lgMsg');if(e){e.textContent=m||'';e.style.color=bad?'#ff9a8a':'#ffe08a';}}
 function wsURL(){const q=new URLSearchParams(location.search).get('ws');if(q)return q;if(window.__WSURL)return window.__WSURL;return (location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';}
