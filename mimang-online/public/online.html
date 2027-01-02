@@ -221,7 +221,7 @@ button.sec{font-size:24px!important}
   <div class="hide"><input id="seed"></div>
   <button id="bMP" class="hide">双人模式</button>
  </div>
- <div class="foot"><span>联网版 v3.27</span></div>
+ <div class="foot"><span>联网版 v3.28</span></div>
 </div>
 <div id="sign" class="hide"><div class="sgb"><p>路标上写什么？</p><input id="sgIn" maxlength="12" autocomplete="off" aria-label="路标文字"><div class="chbtns"><button id="sgOk" class="prim small">写好</button><button id="sgNo" class="sec small">取消</button></div></div></div>
 <div id="chat"><div id="chatLog" aria-live="polite"></div><input id="chatIn" class="hide" maxlength="40" placeholder="说点什么，回车发送，Esc 取消" autocomplete="off" aria-label="聊天"></div>
@@ -6988,7 +6988,7 @@ function drawCaulPanel(rx,y0,rw,sz){const A=container.arr,th=sz+98,KS=Object.key
 function drawStorePanel(rx,y0,rw,sz){const A=container.arr,C=6,w=C*sz+24,rows=Math.ceil(A.length/C),rh=36+rows*sz+14,ice=container.title==='冰箱';panel(rx,y0,w,rh);if(ice){ctx.fillStyle='rgba(150,205,235,.55)';ctx.fillRect(rx+7,y0+7,w-14,rh-14);ctx.fillStyle='#e8f8ff';for(let i=0;i<w-16;i+=4){const h=2+Math.floor(hsh(i,7,31)*5);ctx.fillRect(rx+8+i,y0+7,3,h);}}
  T(container.title||'储物箱',rx+14,y0+18,'#f3dca4',14);invBtn('放入同类',invBtn('整理',rx+w-12,y0+8,()=>sortArr(A,0,A.length)),y0+8,()=>putSame(A));A.forEach((v,i)=>{const x=rx+12+(i%C)*sz,y=y0+36+Math.floor(i/C)*sz;slot(x,y,v,sz-2,false);UI.slots.push({x,y,w:sz-2,i,arr:A});});UI.rc=[];UI.cats=[];}
 let RCON=false;
-for(const r of RC){if(r[0]==='wwall')r[2]={plank:4};if(r[0]==='swall')r[2]={stone:4};}
+for(const r of RC){if(r[0]==='wwall')r[2]={plank:4};if(r[0]==='swall')r[2]={stone:5};}
 // ============ 联网登录 ============
 function loginMsg(m,bad){const e=document.getElementById('lgMsg');if(e){e.textContent=m||'';e.style.color=bad?'#ff9a8a':'#ffe08a';}}
 function wsURL(){const q=new URLSearchParams(location.search).get('ws');if(q)return q;if(window.__WSURL)return window.__WSURL;return (location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';}
